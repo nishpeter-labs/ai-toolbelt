@@ -248,6 +248,9 @@ pub fn is_new(m: &Model) -> bool {
         (0..=7).contains(&gap)
     })
 }
+/// The score each word starts at, best first. Anything lower is "Basic". Artificial Analysis's v5.1 scores run about 3
+/// points below v5.0.2's, so these moved down 3 with them.
+pub const RATINGS: [(u32, &str); 3] = [(57, "Top tier"), (47, "Strong"), (37, "Capable")];
 /// A plain word for a score.
 pub fn rating(m: &Model) -> &'static str {
     if m.kind != ModelKind::General {
@@ -256,10 +259,10 @@ pub fn rating(m: &Model) -> &'static str {
     match score(m) {
         None if m.aa.is_some() => "Not yet rescored",
         None => "Not yet scored",
-        Some(a) if a.index >= 60.0 => "Top tier",
-        Some(a) if a.index >= 50.0 => "Strong",
-        Some(a) if a.index >= 40.0 => "Capable",
-        _ => "Basic",
+        Some(a) => RATINGS
+            .iter()
+            .find(|(from, _)| a.index >= f64::from(*from))
+            .map_or("Basic", |r| r.1),
     }
 }
 
@@ -415,6 +418,23 @@ mod tests {
             .collect();
         for m in closed {
             assert!(!suggested.contains(&m.id.0), "{}", m.name);
+        }
+    }
+
+    #[test]
+    fn a_word_starts_exactly_at_its_score() {
+        assert!(RATINGS.windows(2).all(|w| w[0].0 > w[1].0), "best first");
+        let any = *MODELS.iter().find(|m| comparable(m)).unwrap();
+        let word = |index| {
+            let aa = any.aa.map(|a| facts::Score { index, ..a });
+            rating(&Model { aa, ..any })
+        };
+        for (i, (from, name)) in RATINGS.iter().enumerate() {
+            assert_eq!(word(f64::from(*from)), *name);
+            assert_eq!(
+                word(f64::from(*from) - 0.1),
+                RATINGS.get(i + 1).map_or("Basic", |r| r.1)
+            );
         }
     }
 

@@ -17,15 +17,15 @@
     "Eclipse"
   ],
   "pricing": [
-    { "name": "Free", "monthlyUSD": 0, "yearlyUSD": null, "note": "A weekly allowance, with Gemini 4 Hydrogen only." },
-    { "name": "Google AI Plus", "monthlyUSD": 4.99, "yearlyUSD": null, "note": "The same allowance and model as Free." },
+    { "name": "Free", "monthlyUSD": 0, "yearlyUSD": null, "note": "A weekly allowance, with Gemini Helium and Gemini 4 Hydrogen." },
+    { "name": "Google AI Plus", "monthlyUSD": 4.99, "yearlyUSD": null, "note": "The same allowance and models as Free." },
     { "name": "Google AI Pro", "monthlyUSD": 19.99, "yearlyUSD": null, "note": "More usage, refreshed every 5 hours within a weekly limit. Adds Neon, Carbon and Claude." },
     { "name": "Google AI Ultra (5x)", "monthlyUSD": 99.99, "yearlyUSD": null, "note": "The highest limits on a personal plan, at two levels." },
     { "name": "Google AI Ultra (20x)", "monthlyUSD": 199.99, "yearlyUSD": null, "note": "The higher Ultra level." },
     { "name": "Gemini Team", "monthlyUSD": 25, "yearlyUSD": 240, "note": "Per seat, up to 200 seats. Premium seats cost $125, or $100 billed yearly." },
     { "name": "Gemini API key", "monthlyUSD": null, "yearlyUSD": null, "note": "Pay as you go at API prices." }
   ],
-  "models": ["Gemini 4 Neon", "Gemini 4 Carbon", "Gemini 4 Hydrogen", "Claude Opus 5.5", "Claude Sonnet 5.5"],
+  "models": ["Gemini 4 Neon", "Gemini 4 Carbon", "Gemini Helium", "Gemini 4 Hydrogen", "Claude Opus 5.5", "Claude Sonnet 5.5"],
   "limits": "Google doesn’t publish numbers. Free and Google AI Plus refresh weekly. Pro and Ultra refresh every 5 hours until a weekly limit, and extra use costs AI credits. Trials get less.",
   "note": "Takes over from Gemini CLI on free and Google AI plans.",
   "sources": ["AG_HOME", "AG_PRICING", "AG_PLANS", "AG_MODELS", "GOO_SUBS"]

@@ -34,6 +34,14 @@
   {
     "date": "2026-12-19",
     "type": "atlas",
+    "title": "Gemini’s paid plans now use Gemini Helium",
+    "body": "Google’s paid plans include Gemini Helium in place of Gemini 4 Hydrogen, and its coding tool, Antigravity, has both on every plan. Google doesn’t say which model the free Gemini app uses. Our words for scores, such as “Top tier”, also start 3 points lower, because the new index scores every model lower.",
+    "models": ["helium", "hydrogen"],
+    "source": "GOO_SUBS"
+  },
+  {
+    "date": "2026-12-19",
+    "type": "atlas",
     "title": "A named tool and model for coding",
     "body": "AI for coding now says where to start when you want AI to change files in your project: Antigravity with Gemini 4 Neon. It also says what else came close, and what each one costs.",
     "models": ["neon"],

@@ -11,7 +11,7 @@ use facts::{APPS, App, Band, DATES, PLANS, Plans, TOOLS, source};
 use maud::{Html, html};
 use rules::{
     apps::{ANY_BUDGET, Feature, Row, pick},
-    models::{active, rating, sample_cost, score},
+    models::{RATINGS, active, rating, sample_cost, score},
     say, today,
     words::{ctx, date, fixed, lab_of, money, month, price, reviewed_on},
 };
@@ -206,8 +206,9 @@ pub fn page(a: &'static App) -> Page {
                                 p {
                                     "Your plan decides which ones you get in "
                                     (a.name.0)
-                                    ". Higher scores are smarter. Top tier is 60 or more on Artificial Analysis’s "
-                                    "Intelligence Index, Strong 50, Capable 40, and Basic below that."
+                                    ". Higher scores are smarter. On Artificial Analysis’s Intelligence Index, "
+                                    @for (from, name) in RATINGS { (name) " starts at " (from) ", " }
+                                    "and Basic is anything below that."
                                 }
                             }
                             a.text-link href={ "/models?labs=" (encode(lab)) } {

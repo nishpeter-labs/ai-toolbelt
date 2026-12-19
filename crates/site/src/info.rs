@@ -8,6 +8,7 @@ use crate::{
 use facts::{CAD_PER_USD, CHANGES, Change, DATES, GLOSSARY, MODELS, News, SOURCES};
 use maud::{Html, html};
 use rules::{
+    models::RATINGS,
     prices::{effort_example, price_rules, recent_steps, speed_rules},
     say, today,
     words::{date, fixed, money, month, trim},
@@ -197,21 +198,30 @@ fn at(share: f64) -> String {
     [fixed(share * 100.0, 2).as_str(), "%"].concat()
 }
 fn score_figure() -> Html {
+    /// Where the drawn scale starts and ends.
+    const LOW: u32 = 20;
+    const HIGH: u32 = 70;
+    let capable = RATINGS[2].0;
     html! {
         figure.method-figure {
             figcaption { "The word we use for each Intelligence Index score" }
-            div.band-bar role="img" aria-label="Basic below 40, Capable from 40, Strong from 50, Top tier from 60" {
-                @for (name, from, to) in [
-                    ("Basic", 20, 40),
-                    ("Capable", 40, 50),
-                    ("Strong", 50, 60),
-                    ("Top tier", 60, 70),
-                ] {
+            div.band-bar
+                role="img"
+                aria-label={
+                    "Basic below "
+                    (capable)
+                    @for (from, name) in RATINGS.iter().rev() { ", " (name) " from " (from) }
+                } {
+                span style={ "flex-grow:" (capable - LOW) } { "Basic" }
+                @for (i, (from, name)) in RATINGS.iter().enumerate().rev() {
+                    @let to = if i == 0 {HIGH} else {RATINGS[i - 1].0};
                     span style={ "flex-grow:" (to - from) } { (name) }
                 }
             }
             div.band-scale aria-hidden="true" {
-                @for v in [40, 50, 60] { span style={ "left:" (at(f64::from(v - 20) / 50.0)) } { (v) } }
+                @for (v, _) in RATINGS {
+                    span style={ "left:" (at(f64::from(v - LOW) / f64::from(HIGH - LOW))) } { (v) }
+                }
             }
         }
     }
@@ -412,8 +422,11 @@ pub fn methods() -> Page {
                             "what each plan includes, not how good its answers are, so try two before you pay."
                         }
                         p {
-                            "On app pages, models receive a plain rating from the Intelligence Index: Top tier (60+), "
-                            "Strong (50+), Capable (40+), and Basic below 40. Recommended effort on model pages is the "
+                            "On app pages, models receive a plain rating from the Intelligence Index: "
+                            @for (from, name) in RATINGS { (name) " (" (from) "+), " }
+                            "and Basic below "
+                            (RATINGS[2].0)
+                            ". Recommended effort on model pages is the "
                             "cheapest setting within 2 points of the model’s best score."
                         }
                     },

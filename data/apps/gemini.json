@@ -14,8 +14,8 @@
       "Gemini Notebook",
       "15 GB storage"
     ],
-    "models": ["Gemini 4 Hydrogen"],
-    "limits": "Google doesn’t publish the free limits. Paid limits refresh every 5 hours until you reach a weekly limit.",
+    "models": [],
+    "limits": "Google doesn’t publish the free limits, or say which model Free uses. Paid limits refresh every 5 hours until you reach a weekly limit.",
     "sources": ["GOO_SUBS"],
     "allowance": {
       "usage": "occasional",
@@ -37,7 +37,7 @@
         "Gemini in Chrome (auto browse)",
         "400 GB storage"
       ],
-      "models": ["Gemini 4 Hydrogen", "Gemini Omni Flash (Flow)"],
+      "models": ["Gemini Helium", "Gemini Omni Flash (Flow)"],
       "note": null,
       "sources": ["GOO_SUBS"],
       "allowance": {
@@ -62,7 +62,7 @@
         "Google Home Premium Standard",
         "5 TB storage"
       ],
-      "models": ["Gemini 4 Neon", "Gemini 4 Hydrogen", "Gemini Omni Flash (Flow)"],
+      "models": ["Gemini 4 Neon", "Gemini Helium", "Gemini Omni Flash (Flow)"],
       "note": null,
       "sources": ["GOO_SUBS"],
       "allowance": {
@@ -86,7 +86,7 @@
         "YouTube Premium Family",
         "20 TB+ storage"
       ],
-      "models": ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini 4 Hydrogen"],
+      "models": ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini Helium"],
       "note": null,
       "sources": ["GOO_SUBS"],
       "allowance": {
@@ -106,7 +106,7 @@
         "Highest Antigravity rate limits",
         "Everything in Ultra (5x)"
       ],
-      "models": ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini 4 Hydrogen"],
+      "models": ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini Helium"],
       "note": null,
       "sources": ["GOO_SUBS"],
       "allowance": {
