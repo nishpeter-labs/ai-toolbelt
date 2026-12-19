@@ -1,0 +1,29 @@
+name: Set up
+description: Node with its packages, Rust, and the last build's work.
+inputs:
+  rust:
+    description: Names this job's saved Rust build, since jobs compile different things.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - run: npm ci
+      shell: bash
+    # rust-toolchain.toml names the Rust version and the WebAssembly target.
+    - name: Install Rust
+      run: rustup show active-toolchain || rustup toolchain install
+      shell: bash
+    - name: Cache Rust builds
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+          target
+          docs/starter/target
+        key: rust-${{ inputs.rust }}-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'docs/starter/Cargo.lock') }}
+        restore-keys: rust-${{ inputs.rust }}-${{ runner.os }}-

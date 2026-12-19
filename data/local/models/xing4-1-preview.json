@@ -1,0 +1,44 @@
+{
+  "id": "xing4-1-preview",
+  "name": "Xing4.1-Preview",
+  "lab": "China Telecom",
+  "use": "Agentic-coding MoE under Apache-2.0; needs a server for now",
+  "size": "server",
+  "minGB": null,
+  "released": "2026-11-25",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 285,
+  "activeB": 17,
+  "arch": "MoE with MLA + DSA",
+  "inputs": ["text"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+  "card": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+  "aa": null,
+  "kvPer8k": null,
+  "watch": "Only BF16 weights (about 573 GB) so far; no GGUF build. No independent index yet.",
+  "ev": {
+    "released": {
+      "src": ["hf-xing41"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["hf-xing41"],
+      "status": "confirmed",
+      "note": "Card: 285B / 17B active (Hugging Face counts 286.5B)."
+    },
+    "ctx": {
+      "src": ["hf-xing41"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-xing41"],
+      "status": "confirmed"
+    }
+  },
+  "sources": ["hf-xing41"],
+  "benchmarkTable": "card-xing4-1-preview",
+  "builds": []
+}

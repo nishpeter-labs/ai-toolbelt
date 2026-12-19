@@ -1,0 +1,92 @@
+{
+  "id": "gpt-oss-120b",
+  "name": "gpt-oss-120b",
+  "lab": "OpenAI",
+  "use": "Fast, mature tool use on 96–128 GB machines",
+  "size": "workstation",
+  "minGB": 71.5,
+  "released": "2025-08-05",
+  "releasedBasis": "model release",
+  "totalB": 116.8,
+  "activeB": 5.1,
+  "arch": "MoE (128 experts, 4 active), native MXFP4",
+  "inputs": ["text"],
+  "ctx": 131072,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "card": "https://huggingface.co/openai/gpt-oss-120b",
+  "aa": { "score": 4, "effort": null, "status": "snapshot" },
+  "kvPer8k": 0.3,
+  "speedNote": "RTX PRO 6000 196.3; M5 Ultra 121.4 (MLX); RTX Spark 64.2; Strix Halo 44.7–55.6; DGX Spark 44.4 (vLLM)",
+  "watch": "OpenAI’s reference setup is one 80 GB GPU. Other memory pools and contexts are judged separately.",
+  "ev": {
+    "released": {
+      "src": ["gptoss-openai"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["gptoss-openai"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["gptoss-openai"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (openai/gpt-oss-120b), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-gpt-oss-120b", "unsloth-gpt-oss-120b", "rigbase", "localaiprices", "gptoss-openai"],
+  "builds": [
+    {
+      "id": "gpt-oss-120b--ollama",
+      "label": "Ollama gpt-oss:120b",
+      "publisher": "Ollama",
+      "format": "Ollama",
+      "quant": "MXFP4 (native)",
+      "repo": "https://ollama.com/library/gpt-oss",
+      "downloadGB": 65,
+      "runtimes": ["ollama"],
+      "ollamaTag": "gpt-oss:120b",
+      "pref": 0,
+      "ev": {
+        "src": ["ollama-gptoss"],
+        "status": "confirmed",
+        "note": "Ollama lists its package at about 65 GB."
+      }
+    },
+    {
+      "id": "gpt-oss-120b--f16",
+      "label": "F16 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "F16",
+      "tag": "F16",
+      "repo": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF",
+      "downloadGB": 65.37,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "snapshot",
+        "note": "Labelled F16, but it is a mixed-precision export of the native MXFP4 weights."
+      }
+    }
+  ]
+}

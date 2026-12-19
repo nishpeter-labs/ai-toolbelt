@@ -1,0 +1,40 @@
+{
+  "id": "flash38",
+  "name": "Gemini 3.8 Flash",
+  "lab": "Google",
+  "kind": "General",
+  "released": "2026-09-02",
+  "role": "Low list price, heavy usage",
+  "summary": "An older Flash model with cheap tokens that needs a lot of them per task.",
+  "caution": "Its tokens are cheap but it uses a lot of them: about $3.02 a benchmark task at High. The price doubles on 1 January 2027. Gemini 4 Hydrogen is its replacement, though Google hasn’t set a shutdown date.",
+  "prices": [
+    { "from": "2026-11-20", "input": 0.75, "output": 3.75, "cached": 0.075, "batchOut": 1.875 },
+    { "from": "2027-01-01", "input": 1.5, "output": 7.5, "cached": 0.15, "batchOut": 3.75 }
+  ],
+  "tier": null,
+  "context": 1048576,
+  "maxInput": 1048576,
+  "maxOutput": 65536,
+  "longDecode": false,
+  "modalities": "Text, image, video, audio + PDF → text",
+  "access": "Google’s Gemini API. Requests to Gemini 2.5 Pro have come here since 1 December 2026.",
+  "tasks": [],
+  "sources": ["G8", "G1", "B5", "B10"],
+  "priceSource": "G1",
+  "longContext": null,
+  "speed": { "tps": 116, "ttfa": 17.3 },
+  "discounts": { "cacheRead": 0.1, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/gemini-3-8-flash",
+  "superseded": "hydrogen",
+  "efforts": [
+    { "level": "high", "index": 30.7, "taskCost": 3.022, "reasoningTokens": 60067, "outputTokens": 98940, "taskMinutes": 14.2, "tps": 116 },
+    { "level": "medium", "index": 30.1, "taskCost": 2.606, "reasoningTokens": 47228, "outputTokens": 82068, "taskMinutes": null, "tps": 115 }
+  ],
+  "aa": { "index": 30.7, "effort": "High", "taskCost": 3.022, "taskMinutes": 14.2 },
+  "speedTiers": [
+    { "name": "Priority", "mult": 1.8, "what": "Served first at busy times, for 1.8× the token price." }
+  ],
+  "speedSource": "G1",
+  "benchmarkTable": "google-gemini-3-8-flash"
+}

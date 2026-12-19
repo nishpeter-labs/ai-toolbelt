@@ -1,0 +1,87 @@
+{
+  "id": "mimo-v2-6-pro",
+  "name": "MiMo-V2.6-Pro",
+  "lab": "Xiaomi",
+  "use": "Omnimodal generalist, server-class",
+  "size": "server",
+  "minGB": 460.6,
+  "released": "2026-09-22",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 1020,
+  "activeB": 42,
+  "arch": "MoE (384 experts, 8 active), omnimodal",
+  "inputs": ["text", "image", "video", "audio"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "vision", "agents", "automation"],
+  "license": "MIT",
+  "licenseUrl": "https://opensource.org/license/mit",
+  "card": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+  "aa": { "score": 30, "effort": null, "status": "snapshot" },
+  "kvPer8k": null,
+  "ev": {
+    "released": {
+      "src": ["hf-mimo"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf-mimo"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["hf-mimo"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-mimo"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (XiaomiMiMo/MiMo-V2.6-Pro-RL), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-mimo", "isdept", "gpuwerk", "ggml-mimo"],
+  "agentic": { "automationBench": 58.6, "terminalBench": 34.8 },
+  "benchmarkTable": "card-mimo-v2-6-pro",
+  "builds": [
+    {
+      "id": "mimo-v2-6-pro--mxfp4-ggml-org",
+      "label": "MXFP4 · ggml-org",
+      "publisher": "ggml-org",
+      "format": "MXFP4",
+      "quant": "MXFP4",
+      "tag": "MXFP4",
+      "repo": "https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF",
+      "downloadGB": 554.2,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["ggml-mimo"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "mimo-v2-6-pro--q2-k-ggml-org",
+      "label": "Q2_K · ggml-org",
+      "publisher": "ggml-org",
+      "format": "GGUF",
+      "quant": "Q2_K",
+      "tag": "Q2_K",
+      "repo": "https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF",
+      "downloadGB": 418.77,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["ggml-mimo"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+.compare-verdict { margin:14px 0 0; max-width:46ch; font-size:clamp(18px, 1.9vw, calc(24px * var(--grow))); font-weight:560; letter-spacing:-.026em; line-height:1.32; text-wrap:pretty }
+.compare-picks { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px }
+.compare-pick { display:flex; align-items:center; gap:11px; min-height:58px; padding:8px 8px 8px 10px; border-radius:18px; background:var(--surface); box-shadow:var(--shadow-sm); font-size:var(--t4); letter-spacing:-.018em }
+.compare-pick .brand-tile { width:40px; height:40px; border-radius:12px }
+.compare-pick .brand-tile svg { width:22px; height:22px }
+.compare-pick button { display:grid; place-items:center; width:38px; height:38px; border:0; border-radius:12px; background:none; color:var(--muted) }
+.compare-pick button:hover { background:var(--surface-2); color:var(--ink) }
+.compare-picks .select-pill:only-child { flex-basis:min(100%,400px); background-color:var(--surface); box-shadow:var(--shadow-sm) }
+.compare-picks .select-pill { flex:0 0 190px; min-height:58px; padding-left:18px; border-radius:18px; background-color:var(--surface-2); box-shadow:none; font-size:var(--t4); font-weight:600 }
+.comparison-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:16px }
+.comparison-actions .btn { min-height:46px; padding-inline:17px; border-radius:15px; font-size:var(--t3); gap:8px }
+.compare-page>p[role=status] { margin:0 0 16px; padding:13px 16px; border-radius:15px; background:var(--amber-soft); font-size:var(--t3) }
+
+/* Four plain questions, one bar per model (crates/site/src/compare.rs). */
+.h2h-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:clamp(30px,4vw,50px) }
+.h2h-card { padding:24px 26px; border-radius:var(--r-xl); background:var(--surface); box-shadow:var(--shadow-card) }
+.h2h-card h2 { margin:0; font-size:var(--t6); font-weight:640; letter-spacing:-.025em }
+.h2h-card h2 small { display:block; margin-top:2px; font-size:var(--t3); font-weight:430; letter-spacing:-.008em; color:var(--muted) }
+.h2h-card li small { font-size:var(--t3); color:var(--muted) }
+.h2h-card ul { display:grid; gap:15px; margin:19px 0 0; padding:0; list-style:none }
+.h2h-card li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:8px 10px; font-size:var(--t3); color:var(--ink-2) }
+.h2h-card .brand-tile { width:28px; height:28px; border-radius:9px }
+.h2h-card .brand-tile svg { width:16px; height:16px }
+.h2h-card li strong { font-size:var(--t5); font-weight:640; letter-spacing:-.025em; color:var(--ink); font-variant-numeric:tabular-nums }
+.h2h-card li i { grid-column:1/-1; height:9px; border-radius:6px; background:var(--surface-2); overflow:hidden }
+.h2h-card li b { display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#a9a69d,#85827a); transition:width var(--t-med) }
+.h2h-card .is-best { color:var(--ink); font-weight:600 }
+.h2h-card .is-best strong { color:var(--emerald) }
+.h2h-card .is-best b { background:linear-gradient(90deg,#0a6e4a,#2fae83) }
+.compare-tools>div:last-child { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px }
+.compare-tools .select-pill { min-height:44px; border-radius:14px; font-size:var(--t3); font-weight:600 }
+.compare-basis { max-width:var(--measure); margin:16px 0 0; font-size:var(--t3); line-height:1.55; color:var(--muted) }
+.compare-table th { min-width: 195px; }
+.compare-table thead th { padding-block:15px }
+.compare-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.compare-quick { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px }
+.compare-quick button { display:flex; flex-direction:column; align-items:flex-start; padding:20px; border:0; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm); color:var(--ink); text-align:left; font:inherit; transition:translate var(--t-med),box-shadow var(--t-med) }
+.quick-logos { display:flex; margin-bottom:22px; padding-left:3px }
+.quick-logos .brand-tile { width:46px; height:46px; border-radius:14px; box-shadow:0 0 0 3px var(--surface),0 0 0 3.5px var(--border-2) }
+.quick-logos .brand-tile+.brand-tile { margin-left:-4px }
+.quick-logos .brand-tile svg { width:23px; height:23px }
+.compare-quick strong { font-size:var(--t6); font-weight:660; letter-spacing:-.035em }
+.compare-quick button>span:last-child { margin-top:4px; font-size:var(--t3); line-height:1.5; color:var(--muted) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .compare-quick button:hover { translate:0 -3px; box-shadow:var(--shadow-card-hover) } }
+
+.compare-table th { text-transform:none }
+.compare-table td:first-child { font-weight:600 }
+.compare-table td { font-size:var(--t3) }
+.compare-table .compare-group { padding-block:9px; background:var(--surface-2); font-size:var(--t2); font-weight:650; color:var(--ink) }
+.compare-model { display:block; margin-top:5px; font-size:var(--t5); font-weight:680; color:var(--ink) }
+.compare-role { display:block; font-size:var(--t1); font-weight:500; line-height:1.45; color:var(--muted) }
+.compare-evidence { margin-top:4px; font-size:var(--t1) }
+.compare-remove { display:inline-flex; align-items:center; justify-content:center; flex:none; width:32px; height:32px; border:0; border-radius:var(--r-sm); background:none; color:var(--muted) }
+.compare-remove:hover { background:var(--surface-2); color:var(--ink) }
+.compare-value { display:inline-flex; align-items:center; gap:5px }
+.compare-none { font-size:var(--t2); color:var(--muted) }
+.compare-diff { display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:var(--t3); font-weight:560; cursor:pointer }
+.compare-diff input,.cost-check input { width:16px; height:16px; accent-color:var(--accent) }
+
+@media (--phone) {
+  .compare-quick { grid-template-columns:minmax(0,1fr); gap:10px }
+
+  /* Keep a pair together on phones. Larger comparisons retain horizontal scrolling. */
+  .compare-table.is-pair { table-layout: fixed; }
+  .compare-table.is-pair :is(th, td) {
+    min-width: 0;
+    padding: 10px 7px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: normal;
+  }
+  .compare-table.is-pair :is(th, td):first-child {
+    position: static;
+    box-shadow: none;
+    font-size: var(--t1);
+  }
+  .compare-table.is-pair th:first-child { width: 29%; }
+  .is-pair .compare-heading { display: block; position: relative; }
+  .is-pair .compare-heading button { position: absolute; right: -7px; top: -7px; }
+  .is-pair .compare-heading .lab-inline { max-width: calc(100% - 22px); white-space: normal; font-size: var(--t1); }
+  .is-pair .compare-heading .text-link :is(svg, span) { display: none; }
+  .is-pair .gl-btn { white-space: normal; text-align: left; overflow-wrap: anywhere; }
+  .is-pair td span { max-width: 100%; }
+  .is-pair td svg { flex-shrink: 0; }
+}
+
+.comparison-hint { display: none; }
+@media (--tablet) {
+  .comparison-hint { display: block; color: var(--muted); font-size: var(--t2); margin-bottom: 10px; }
+  .compare-table:not(.is-pair) :is(td,th):first-child {
+    width: clamp(100px, 30vw, 160px);
+    max-width: clamp(100px, 30vw, 160px);
+    min-width: 100px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-inline: 10px;
+  }
+  .compare-table:not(.is-pair) .gl-btn { white-space: normal; text-align: left; }
+}
+
+@media (--phone) {
+  .compare-picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:18px }
+  .compare-pick { gap:9px; min-height:56px; padding:7px 4px 7px 8px; font-size:var(--t3); line-height:1.2 }
+  .compare-pick .brand-tile { width:34px; height:34px; border-radius:11px }
+  .compare-pick strong { flex:1; min-width:0 }
+  .compare-pick button { width:30px }
+  .compare-picks .select-pill { min-height:56px; width:100%; padding-left:14px; font-size:var(--t3) }
+  .comparison-actions { display:grid; grid-template-columns:1fr 1fr }
+  .comparison-actions .btn { min-height:48px; padding-inline:8px }
+  .comparison-actions .btn-primary { grid-column:1/-1 }
+  .h2h-grid { grid-template-columns:minmax(0,1fr); gap:10px }
+  .h2h-card { padding:18px }
+  .compare-picks .select-pill:only-child { grid-column:1/-1 }
+  .compare-quick button { padding:16px }
+  .quick-logos { margin-bottom:15px }
+}
+@media (--phone) { .comparison-actions .btn-ghost { grid-column:1/-1; justify-self:center; min-height:40px } }

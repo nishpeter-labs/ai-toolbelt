@@ -1,0 +1,71 @@
+{
+  "id": "nemotron-3-5-bolt-74b",
+  "name": "Nemotron 3.5 Bolt 74B-A9B (24GB pack)",
+  "lab": "NVIDIA",
+  "use": "A 74B-class model packed for one 24 GB card",
+  "size": "desktop",
+  "minGB": 24.2,
+  "released": "2026-10-15",
+  "releasedBasis": "model release",
+  "totalB": 74,
+  "activeB": 9,
+  "arch": "Hybrid Mamba2-Transformer MoE (512 experts, top-9), vision+video",
+  "inputs": ["text", "image", "video"],
+  "ctx": 262144,
+  "tasks": ["chat", "documents", "coding", "agents", "automation"],
+  "license": "OpenMDW-1.1",
+  "licenseUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+  "card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+  "aa": null,
+  "kvPer8k": 0.1,
+  "speedNote": "RTX Spark (Surface Laptop Ultra) 42.7 (NVIDIA 24GB GGUF, llama.cpp b12110)",
+  "ev": {
+    "released": {
+      "src": ["bolt-24gb-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf", "llr-bolt"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["bolt-24gb-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["bolt-24gb-card"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["hf", "llr-bolt"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["hf-nemotron-3-5-bolt-74b", "llr-bolt", "rigbase-surface-n1x", "bolt-24gb-card"],
+  "benchmarkTable": "card-nemotron-3-5-bolt-74b",
+  "builds": [
+    {
+      "id": "nemotron-3-5-bolt-74b--nvidia-24gb",
+      "label": "NVIDIA 24GB pack (GGUF)",
+      "publisher": "NVIDIA",
+      "format": "GGUF",
+      "quant": "NVIDIA mixed compression",
+      "repo": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+      "downloadGB": 22.02,
+      "runtimes": ["llamacpp", "lmstudio"],
+      "vendorTarget": { "gb": 24, "maxCtx": 131072, "text": "NVIDIA targets below 24 GB at batch size 1 and 128K context for this artifact" },
+      "pref": 0,
+      "ev": {
+        "src": ["bolt-24gb-card"],
+        "status": "vendor",
+        "note": "A vendor target for this specific artifact, not a measured peak on a consumer GPU."
+      }
+    }
+  ]
+}

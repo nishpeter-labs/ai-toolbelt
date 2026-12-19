@@ -1,0 +1,4 @@
+# The standard Rust style, with lines up to 120 characters.
+max_width = 120
+# Attributes such as a long cfg_attr stay on one line when they fit.
+attr_fn_like_width = 120

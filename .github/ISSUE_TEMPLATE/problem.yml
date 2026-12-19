@@ -1,0 +1,23 @@
+name: Something doesn't work
+description: A page looks broken, a button does nothing, or an answer makes no sense.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: Copy the whole address. It carries the choices you made.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot helps. You can paste one here.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Your device and browser
+      placeholder: iPhone 17, Safari

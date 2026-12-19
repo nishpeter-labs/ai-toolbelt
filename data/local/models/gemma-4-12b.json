@@ -1,0 +1,100 @@
+{
+  "id": "gemma-4-12b",
+  "name": "Gemma 4 12B",
+  "lab": "Google",
+  "use": "Best small model for images and chat",
+  "size": "small",
+  "minGB": 6.6,
+  "released": "2026-06-03",
+  "releasedBasis": "Google launch",
+  "totalB": 12,
+  "activeB": 12,
+  "arch": "Dense ('Unified', encoder-free), text+image+video+audio",
+  "inputs": ["text", "image", "video", "audio"],
+  "ctx": 262144,
+  "tasks": ["chat", "documents", "vision", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://ai.google.dev/gemma/docs/gemma_4_license",
+  "card": "https://huggingface.co/google/gemma-4-12b-it",
+  "aa": null,
+  "kvPer8k": null,
+  "speedNote": "Strix Halo 29.3",
+  "ev": {
+    "released": {
+      "src": ["gemma4-12b-launch"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf-gemma4", "unsloth-gguf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["gemma4-12b-launch"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["gemma4-12b-launch"],
+      "status": "confirmed"
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (google/gemma-4-12b-it), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["hf-gemma4", "unsloth-gemma-4-12b", "localaiprices", "gemma4-12b-launch"],
+  "benchmarkTable": "card-gemma-4-12b",
+  "builds": [
+    {
+      "id": "gemma-4-12b--q4-k-m",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+      "downloadGB": 7.12,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "gemma-4-12b--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+      "downloadGB": 6.02,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "gemma-4-12b--q8-0",
+      "label": "Q8_0 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+      "downloadGB": 12.67,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "gemini-cli",
+  "name": "Gemini CLI",
+  "maker": "Google",
+  "surface": "terminal",
+  "surfaces": ["Terminal", "VS Code companion extension"],
+  "pricing": [
+    {
+      "name": "Gemini Code Assist Standard / Enterprise",
+      "monthlyUSD": null,
+      "yearlyUSD": null,
+      "note": "The supported licence for Gemini CLI since 18 June 2026. Google Cloud sets the price."
+    },
+    { "name": "Gemini API key / Vertex AI", "monthlyUSD": null, "yearlyUSD": null, "note": "Pay as you go at API prices; free API key tier is 250 requests/day, Flash model only." }
+  ],
+  "models": ["Gemini models, chosen by the tool"],
+  "limits": "Requests per user per day: Code Assist Standard 1,500; Code Assist Enterprise 2,000; free API key 250 (Flash only). Per-minute limits apply too. Free personal accounts and Google AI Pro and Ultra moved to Antigravity CLI on 18 June 2026. Google’s own pages disagree: the quota page still lists 1,500 requests a day for AI Pro and 2,000 for AI Ultra.",
+  "status": "Replaced by Antigravity CLI for free and Google AI plan users (18 June 2026).",
+  "sources": ["GCLI_README", "GCLI_QUOTA", "GOO_SUBS"]
+}

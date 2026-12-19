@@ -1,0 +1,10 @@
+{
+  "kwhCents": 18.2,
+  "cadPerUsd": 1.4369,
+  "openRates": [
+    { "id": "or-qwen3-8-27b", "model": "qwen3-8-27b", "name": "Qwen3.8-27B via OpenRouter", "input": 0.035, "output": 1.5 },
+    { "id": "or-qwen3-6-35b", "model": "qwen3-6-35b-a3b", "name": "Qwen3.6-35B-A3B via OpenRouter", "input": 0.05, "output": 0.7 },
+    { "id": "or-gpt-oss-120b", "model": "gpt-oss-120b", "name": "gpt-oss-120b via OpenRouter", "input": 0.05, "output": 0.25 },
+    { "id": "or-glm-5-3", "model": "glm-5-3", "name": "GLM-5.3 via OpenRouter", "input": 0.07, "output": 1.4 }
+  ]
+}

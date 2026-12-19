@@ -1,0 +1,6 @@
+/* Memory bars inside tables (crates/site/src/local_kit.rs). */
+.mem-track { position:relative; display:block; width:100%; min-width:72px; height:5px; margin:7px 0 2px; border-radius:3px; background:var(--surface-3) }
+.mem-track i { position:absolute; inset:0 auto 0 0; border-radius:3px; background:var(--emerald) }
+.mem-track b { position:absolute; inset-block:-3px; width:2px; margin-left:-1px; background:var(--ink) }
+.mem-track.is-tight i { background:var(--amber) }
+.mem-track.is-over i { background:var(--border-strong) }

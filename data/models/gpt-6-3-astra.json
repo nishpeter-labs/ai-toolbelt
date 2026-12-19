@@ -1,0 +1,40 @@
+{
+  "id": "astra63",
+  "name": "GPT-6.3 Astra",
+  "lab": "OpenAI",
+  "kind": "General",
+  "released": "2026-12-11",
+  "verified": "2026-12-11",
+  "role": "Coding and visual design",
+  "summary": "Analyze audio, review a screen recording or test a code change. Persistent mode supports longer tasks in Codex and the Responses API.",
+  "caution": "Prompts over 272K tokens cost 2× for input and 1.5× for output, for the whole request. Fast mode costs 2×. There is no Ultrafast mode.",
+  "prices": [
+    { "from": "2026-12-11", "input": 8, "output": 40, "cached": 0.4, "batchOut": 20 }
+  ],
+  "aa": { "index": 64, "effort": "Max", "taskCost": 6.131, "taskMinutes": null },
+  "aaNote": "Persistent mode is a separate option. The dial compares fixed efforts only.",
+  "context": 1050000,
+  "maxInput": 922000,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text, image, audio + video via tool → text",
+  "access": "OpenAI’s API (gpt-6.3-astra), and ChatGPT and Codex on Plus, Pro, Business, Enterprise and Edu.",
+  "tasks": ["Coding", "Design", "Research", "Documents", "Automation", "Audio", "Video"],
+  "sources": ["O63", "O5", "OAI_63", "B63"],
+  "priceSource": "O63",
+  "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
+  "efforts": [
+    { "level": "max", "index": 64, "taskCost": 6.131, "reasoningTokens": 24631, "outputTokens": 44633, "taskMinutes": null },
+    { "level": "xhigh", "index": 62.2, "taskCost": 2.737, "reasoningTokens": 7303, "outputTokens": 20164, "taskMinutes": 5.8 },
+    { "level": "high", "index": 61.1, "taskCost": 1.951, "reasoningTokens": 3654, "outputTokens": 13992, "taskMinutes": 4.2 },
+    { "level": "medium", "index": 57.2, "taskCost": 1.014, "reasoningTokens": 1164, "outputTokens": 7939, "taskMinutes": 2.3 },
+    { "level": "low", "index": 43.2, "taskCost": 0.385, "reasoningTokens": 191, "outputTokens": 3128, "taskMinutes": 0.9 }
+  ],
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+  "speedTiers": [
+    { "name": "Fast", "mult": 2, "what": "Twice the standard token rate at the same context length." }
+  ],
+  "benchmarkTable": "openai-gpt-6-3-astra"
+}

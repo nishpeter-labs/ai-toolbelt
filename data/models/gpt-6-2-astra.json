@@ -1,0 +1,43 @@
+{
+  "id": "astra",
+  "name": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "kind": "General",
+  "released": "2026-11-17",
+  "role": "Complex projects",
+  "summary": "Difficult software, computer-use and document workflows.",
+  "caution": "Costs 20% less per token than GPT-6 Astra. Prompts over 272K tokens cost 2× for input and 1.5× for output.",
+  "prices": [
+    { "from": "2026-11-20", "input": 8, "output": 40, "cached": 0.4, "batchOut": 20 }
+  ],
+  "tier": null,
+  "aa": { "index": 62.2, "effort": "Max", "taskCost": 3.998, "taskMinutes": 17.4 },
+  "context": 1050000,
+  "maxInput": 922000,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "OpenAI’s API. Also in ChatGPT and Codex, where limits depend on your plan.",
+  "tasks": ["Research", "Coding", "Documents", "Automation"],
+  "sources": ["O3", "O5", "B1", "B6", "B7"],
+  "priceSource": "O3",
+  "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
+  "efforts": [
+    { "level": "max", "index": 62.2, "taskCost": 3.998, "reasoningTokens": 26150, "outputTokens": 41029, "taskMinutes": 17.4, "tps": 39 },
+    { "level": "xhigh", "index": 61.8, "taskCost": 2.521, "reasoningTokens": 11095, "outputTokens": 22238, "taskMinutes": 9.6, "tps": 48 },
+    { "level": "high", "index": 60.3, "taskCost": 2.074, "reasoningTokens": 7931, "outputTokens": 17828, "taskMinutes": 8, "tps": 47 },
+    { "level": "medium", "index": 57, "taskCost": 1.618, "reasoningTokens": 5547, "outputTokens": 13165, "taskMinutes": 5.6, "tps": 45 },
+    { "level": "low", "index": 45.7, "taskCost": 0.662, "reasoningTokens": 1476, "outputTokens": 5216, "taskMinutes": 2.3, "tps": 43 }
+  ],
+  "speed": { "tps": 39, "ttfa": 207.3 },
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+  "speedTiers": [
+    { "name": "Fast", "mult": 2, "what": "Faster output for 2× the token price." },
+    { "name": "Ultrafast", "mult": 3, "until": "2027-02-28", "then": 6, "what": "Fastest output. 3× through 28 Feb 2027, then 6×." }
+  ],
+  "speedSource": "O5",
+  "superseded": "astra63",
+  "benchmarkTable": "openai-gpt-6-2-astra-sol"
+}

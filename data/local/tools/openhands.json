@@ -1,0 +1,10 @@
+{
+  "id": "openhands",
+  "name": "OpenHands",
+  "kind": "Coding agent (autonomous)",
+  "platforms": "Docker",
+  "license": "MIT",
+  "version": "v1.51.0 (Dec 8)",
+  "url": "https://github.com/OpenHands/OpenHands",
+  "what": "An autonomous software-engineering agent that works in a sandbox and reaches local models through LiteLLM."
+}

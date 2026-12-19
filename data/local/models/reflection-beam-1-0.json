@@ -1,0 +1,109 @@
+{
+  "id": "reflection-beam-1-0",
+  "name": "Reflection Beam 1.0",
+  "lab": "Reflection AI",
+  "use": "Apache-licensed large model with 1M context",
+  "size": "server",
+  "minGB": 113.4,
+  "released": "2026-10-16",
+  "releasedBasis": "model release",
+  "totalB": 501,
+  "activeB": 23,
+  "arch": "MoE (256 experts, 8 active; 3 dense + 49 MoE layers), text-only",
+  "inputs": ["text"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "card": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+  "aa": { "score": 18, "effort": null, "status": "snapshot" },
+  "kvPer8k": 0.4,
+  "ev": {
+    "released": {
+      "src": ["hf-beam"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "llr-beam"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["hf-beam"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-beam"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "llr-beam"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (reflection/Beam-1.0-501B-A23B), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "llr-beam", "isdept", "hf-beam", "unsloth-beam"],
+  "agentic": { "automationBench": 48.5, "terminalBench": 3 },
+  "benchmarkTable": "card-reflection-beam-1-0-t1",
+  "builds": [
+    {
+      "id": "reflection-beam-1-0--q4-k-xl",
+      "label": "Q4_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_XL",
+      "tag": "UD-Q4_K_XL",
+      "repo": "https://huggingface.co/unsloth/Beam-1.0-501B-A23B-GGUF",
+      "downloadGB": 306.53,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-beam"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "reflection-beam-1-0--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Beam-1.0-501B-A23B-GGUF",
+      "downloadGB": 242.31,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-beam"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "reflection-beam-1-0--iq1-s",
+      "label": "IQ1_S · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "IQ1_S",
+      "tag": "UD-IQ1_S",
+      "repo": "https://huggingface.co/unsloth/Beam-1.0-501B-A23B-GGUF",
+      "downloadGB": 103.06,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-beam"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

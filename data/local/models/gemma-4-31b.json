@@ -1,0 +1,110 @@
+{
+  "id": "gemma-4-31b",
+  "name": "Gemma 4 31B",
+  "lab": "Google",
+  "use": "Writing, multilingual chat and images",
+  "size": "desktop",
+  "minGB": 16.9,
+  "released": "2026-04-02",
+  "releasedBasis": "Google launch",
+  "totalB": 30.7,
+  "activeB": 30.7,
+  "arch": "Dense, vision",
+  "inputs": ["text", "image"],
+  "ctx": 262144,
+  "tasks": ["chat", "documents", "vision", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://ai.google.dev/gemma/docs/gemma_4_license",
+  "card": "https://huggingface.co/google/gemma-4-31B-it",
+  "aa": { "score": 4, "effort": null, "status": "snapshot" },
+  "kvPer8k": 1.5,
+  "speedNote": "RTX 5090 71.3; 4090 43.8; 3090 38.8; R9700 Q6 19.3; Strix Halo 8.8",
+  "ev": {
+    "released": {
+      "src": ["gemma4-31b-it"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["gemma4-31b-it", "hf-gemma-4-31b"],
+      "status": "confirmed",
+      "note": "Official Gemma 4 family property table (Hugging Face card, checked 29 Nov 2026): 30.7B total parameters. Vision encoder listed separately at ~550M and is not added into the total. The previous 31.3 figure is withdrawn."
+    },
+    "ctx": {
+      "src": ["gemma4-31b-it"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["gemma4-31b-it"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (google/gemma-4-31B-it), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-gemma-4-31b", "unsloth-gemma-4-31b", "rigbase", "llr-gemma31", "gemma4-31b-it"],
+  "benchmarkTable": "google-gemma-4-dense-specs",
+  "builds": [
+    {
+      "id": "gemma-4-31b--q4-k-m",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF",
+      "downloadGB": 18.32,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "gemma-4-31b--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF",
+      "downloadGB": 15.38,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "gemma-4-31b--q8-0",
+      "label": "Q8_0 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF",
+      "downloadGB": 32.64,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

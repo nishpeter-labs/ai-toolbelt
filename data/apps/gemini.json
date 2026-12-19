@@ -1,0 +1,123 @@
+{
+  "id": "gemini",
+  "name": "Gemini",
+  "lab": "Google",
+  "freeTier": {
+    "includes": [
+      "Auto model selection",
+      "Image generation and editing",
+      "Deep Research",
+      "Gemini Live",
+      "Canvas",
+      "Skills",
+      "Google Flow with limited Nano Banana Pro",
+      "Gemini Notebook",
+      "15 GB storage"
+    ],
+    "models": ["Gemini 4 Hydrogen"],
+    "limits": "Google doesn’t publish the free limits. Paid limits refresh every 5 hours until you reach a weekly limit.",
+    "sources": ["GOO_SUBS"],
+    "allowance": {
+      "usage": "occasional",
+      "limit": "Standard shared allowance. Research uses more of it than chat.",
+      "access": { "imageGeneration": "occasional", "fileUploads": "occasional", "deepResearch": "occasional", "voice": "occasional" },
+      "sources": ["GOO_SUBS", "GOO_LIMITS", "GOO_FILES", "GOO_RESEARCH"]
+    }
+  },
+  "paidTiers": [
+    {
+      "name": "Google AI Plus",
+      "monthlyUSD": 4.99,
+      "yearlyUSD": null,
+      "includes": [
+        "2x the Free usage limits",
+        "Video generation and Daily Brief",
+        "200 Google Flow credits",
+        "Gemini in Gmail, Vids and more",
+        "Gemini in Chrome (auto browse)",
+        "400 GB storage"
+      ],
+      "models": ["Gemini 4 Hydrogen", "Gemini Omni Flash (Flow)"],
+      "note": null,
+      "sources": ["GOO_SUBS"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "2× the standard shared allowance.",
+        "access": { "imageGeneration": "regular", "fileUploads": "regular", "deepResearch": "occasional", "voice": "regular" },
+        "sources": ["GOO_SUBS", "GOO_LIMITS", "GOO_FILES", "GOO_RESEARCH"]
+      }
+    },
+    {
+      "name": "Google AI Pro",
+      "monthlyUSD": 19.99,
+      "yearlyUSD": null,
+      "includes": [
+        "4x the Free usage limits",
+        "Video generation and Daily Brief",
+        "1,000 Google Flow credits",
+        "Entry rate limits in Google Antigravity",
+        "Gemini in Gmail, Docs, Vids and more",
+        "Up to 1,500 pages of file uploads",
+        "YouTube Premium Lite",
+        "Google Home Premium Standard",
+        "5 TB storage"
+      ],
+      "models": ["Gemini 4 Neon", "Gemini 4 Hydrogen", "Gemini Omni Flash (Flow)"],
+      "note": null,
+      "sources": ["GOO_SUBS"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "4× the standard allowance and higher research limits.",
+        "access": { "imageGeneration": "regular", "fileUploads": "regular", "deepResearch": "regular", "voice": "regular" },
+        "sources": ["GOO_SUBS", "GOO_LIMITS", "GOO_FILES", "GOO_RESEARCH"]
+      }
+    },
+    {
+      "name": "Google AI Ultra (5x)",
+      "monthlyUSD": 99.99,
+      "yearlyUSD": null,
+      "includes": [
+        "5x AI Pro usage limits",
+        "Early access to new features (some countries)",
+        "Connects to other companies’ agents (pilot)",
+        "10,000 Google Flow credits",
+        "Higher Antigravity rate limits",
+        "Project Genie",
+        "YouTube Premium Family",
+        "20 TB+ storage"
+      ],
+      "models": ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini 4 Hydrogen"],
+      "note": null,
+      "sources": ["GOO_SUBS"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "5× the Pro usage limit, shared across tools.",
+        "access": { "imageGeneration": "heavy", "fileUploads": "heavy", "deepResearch": "heavy", "voice": "heavy" },
+        "sources": ["GOO_SUBS", "GOO_LIMITS", "GOO_FILES", "GOO_RESEARCH"]
+      }
+    },
+    {
+      "name": "Google AI Ultra (20x)",
+      "monthlyUSD": 199.99,
+      "yearlyUSD": null,
+      "includes": [
+        "20x AI Pro usage limits",
+        "25,000 Google Flow credits",
+        "Highest Antigravity rate limits",
+        "Everything in Ultra (5x)"
+      ],
+      "models": ["Gemini 4 Carbon", "Gemini 4 Neon", "Gemini 4 Hydrogen"],
+      "note": null,
+      "sources": ["GOO_SUBS"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "20× the Pro usage limit, shared across tools.",
+        "access": { "imageGeneration": "heavy", "fileUploads": "heavy", "deepResearch": "heavy", "voice": "heavy" },
+        "sources": ["GOO_SUBS", "GOO_LIMITS", "GOO_FILES", "GOO_RESEARCH"]
+      }
+    }
+  ],
+  "features": { "imageGeneration": true, "voice": true, "deepResearch": true, "fileUploads": true, "webSearch": null, "memory": null },
+  "featureNote": "Voice chat is called Gemini Live. Google’s plans page doesn’t say whether the app searches the web or remembers past chats.",
+  "sources": ["GOO_SUBS"]
+}

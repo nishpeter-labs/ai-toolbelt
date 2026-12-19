@@ -1,0 +1,9 @@
+/* The effort settings on a model's page. The browser shows the matching answer (crates/site/src/model.rs). */
+.effort>.sr-only { position:absolute }
+.effort-at { display:none }
+.effort label { cursor:pointer }
+/* --on is 1 for the labels of whatever is picked. */
+.effort .chip { --on:0; color:color-mix(in srgb,var(--ink) calc(var(--on)*100%),var(--ink-2)); background:color-mix(in srgb,var(--accent-soft) calc(var(--on)*100%),var(--surface)); box-shadow:inset 0 0 0 calc(1px + var(--on)*.5px) color-mix(in srgb,var(--emerald) calc(var(--on)*100%),var(--border)) }
+.effort .curve-point { --on:0 }
+.effort .curve-point::before { inset:calc(10px - var(--on)*2px); background:color-mix(in srgb,var(--ink) calc(var(--on)*100%),var(--emerald)); box-shadow:0 0 0 2px var(--surface),0 0 0 calc(var(--on)*7px) var(--accent-ring) }
+.effort:has(>:focus-visible) .effort-panel { outline:3px solid var(--emerald); outline-offset:4px }

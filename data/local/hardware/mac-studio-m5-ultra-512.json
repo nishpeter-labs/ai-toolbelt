@@ -1,0 +1,23 @@
+{
+  "id": "mac-studio-m5-ultra-512",
+  "name": "Mac Studio M5 Ultra (512 GB)",
+  "maker": "Apple",
+  "kind": "system",
+  "category": "Apple desktop",
+  "device": "mac",
+  "pools": [
+    { "kind": "unified", "gb": 512 }
+  ],
+  "bandwidthGBs": 1200,
+  "watts": { "value": 480, "type": "maximum continuous power (Apple)" },
+  "offer": {
+    "usd": 22299,
+    "kind": "reported",
+    "label": "Apple configuration price as tracked",
+    "src": "ai-studio-prices",
+    "checked": "2026-11-23",
+    "note": "Needs the 80-core GPU M5 Ultra."
+  },
+  "note": "Only single box that runs GLM-5.3 / DeepSeek V4.1 Flash at Q4. 480 W max.",
+  "sources": ["apple-studio-specs", "localaiprices"]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "rtx-5070-ti",
+  "name": "GeForce RTX 5070 Ti (16 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 16 }
+  ],
+  "bandwidthGBs": 896,
+  "watts": { "value": 300, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 1439.99,
+    "kind": "retailer",
+    "label": "Lowest new Newegg listing",
+    "src": "cp-5070ti",
+    "checked": "2026-11-24",
+    "note": "Launch price $749. RTX 50 street prices are far above launch prices in the 2026 memory shortage."
+  },
+  "note": "Best new 16 GB card for speed/$.",
+  "sources": ["cc", "localaiprices", "nv-compare", "rigbase"]
+}

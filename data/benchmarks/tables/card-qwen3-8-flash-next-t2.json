@@ -1,0 +1,27 @@
+{
+  "id": "card-qwen3-8-flash-next-t2",
+  "model": "Qwen3.8-Flash-Next",
+  "lab": "Alibaba Qwen",
+  "release_date": "2026-08-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/qwen3-8-flash-next", "label": "Qwen3.8-Flash-Next" },
+  "columns": ["Qwen3.8-Flash-Next", "Qwen3.8-27B", "Qwen3.7-Plus", "Claude-Opus-4.6 (Max)"],
+  "rows": [
+    ["Agentic Multimodal Intelligence", "", "", "", ""],
+    ["Multimodal tool use ClawEval-MM", "Pass@3 64.4 Average 60.4", "Pass@3 57.4 Average 56.9", "Pass@3 57.4 Average 60.1", "Pass@3 52.5 Average 54.7"],
+    ["Application recreation RecreationBench", "49.9", "47.1", "30.2", "--"],
+    ["Mobile use AndroidWorld", "84.5", "81.9", "81.0", "62.0"],
+    ["Computer use OSWorld 2.0", "Binary 19.4 Partial 52.3", "Binary 19.4 Partial 48.0", "Binary 2.8 Partial 21.5", "--"],
+    ["Visual web development Vision2Web", "64.0", "62.9", "42.1", "--"],
+    ["General Multimodal Intelligence", "", "", "", ""],
+    ["Embodied intelligence ERQA", "72.3", "65.5", "69.8", "40.8"],
+    ["Long video understanding LVBench", "76.6", "72.4", "76.2", "63.0"],
+    ["Real-world perception RealWorldQA", "88.5", "85.9", "86.9", "73.9"],
+    ["Visual math problem solving MathVision", "Without CI 90.6 With CI 95.7", "Without CI 90.0 With CI 94.6", "Without CI 90.3 With CI 88.7", "Without CI 65.5"],
+    ["Scientific chart analysis CharXiv (RQ)", "Without CI 84.6 With CI 90.6", "Without CI 83.7 With CI 90.2", "Without CI 85.8 With CI 85.9", "Without CI 66.0"]
+  ]
+}

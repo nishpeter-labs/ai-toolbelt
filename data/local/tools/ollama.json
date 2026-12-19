@@ -1,0 +1,10 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "kind": "Runner",
+  "platforms": "macOS, Windows, Linux",
+  "license": "MIT",
+  "version": "v0.40.21 (Dec 3)",
+  "url": "https://github.com/ollama/ollama",
+  "what": "The easiest place to start. Since version 0.40 it runs supported models on its MLX runner by default on Apple silicon, and it can launch Codex or Claude Code for you. Most frontier models are offered only as cloud tags."
+}

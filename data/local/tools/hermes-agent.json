@@ -1,0 +1,10 @@
+{
+  "id": "hermes-agent",
+  "name": "Hermes Agent",
+  "kind": "Agent (personal)",
+  "platforms": "All",
+  "license": "MIT",
+  "version": "v1.0.0 “Olympus” (Dec 8) — out of beta",
+  "url": "https://github.com/NousResearch/hermes-agent",
+  "what": "Nous Research’s agent harness. Works with local OpenAI-compatible servers."
+}

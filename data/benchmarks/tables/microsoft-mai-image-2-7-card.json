@@ -1,0 +1,23 @@
+{
+  "id": "microsoft-mai-image-2-7-card",
+  "model": "MAI Image 2.7 / MAI Image 2.7 Flash",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+  "source_type": "Official model card PDF (property/specs table)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "Transcribed from the official MAI Image 2.7 / MAI Image 2.7 Flash model card PDF (https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf, dated Nov 2026), checked 29 Nov 2026. Text extract also saved as raw/mai-image-2.7-model-card.txt. The card states 2e10 (20B) non-embedding parameters, a 32K-token context length, and a maximum total pixel count of 4,194,304. Release date is 17 Nov 2026 (2.7). The card says MAI Image 2.7 Flash is an optimized version of MAI Image 2.7; it does not publish a separate parameter count for Flash. The card has no transcribable numeric quality-score table (qualitative Elo/Arena discussion only), so none was invented.",
+  "modelPage": { "path": "/models/specialist-models#image", "label": "MAI Image 2.7" },
+  "columns": ["MAI Image 2.7 / MAI Image 2.7 Flash"],
+  "rows": [
+    ["Non-embedding parameters", "20B (2e10)"],
+    ["Context length", "32K tokens"],
+    ["Maximum total pixel count", "4194304"],
+    ["Equivalent square resolution at that pixel cap", "2048x2048"],
+    ["Release date (2.7)", "2026-11-17"],
+    ["MAI Image 2.7 Flash relationship", "Optimized version of MAI Image 2.7"],
+    ["Training dates", "April 2026 – November 2026"]
+  ]
+}

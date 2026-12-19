@@ -1,0 +1,14 @@
+[package]
+name = "compare"
+description = "The compare page, for the browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[lib]
+crate-type = ["cdylib"]
+[dependencies]
+site.workspace = true
+rules.workspace = true
+wasm-bindgen.workspace = true
+[lints]
+workspace = true

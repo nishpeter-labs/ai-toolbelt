@@ -1,0 +1,97 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "lab": "Anthropic",
+  "freeTier": {
+    "includes": [
+      "Chat on web, desktop and mobile",
+      "Search the web, create files, and run code",
+      "Memory across conversations",
+      "Connect your apps and tools",
+      "Create Artifacts",
+      "Claude Design, Slides, Docs"
+    ],
+    "models": ["Sonnet", "Haiku"],
+    "limits": "Limited usage every 5 hours and every week. No Claude Code on Free.",
+    "sources": ["ANT_PRICING"],
+    "allowance": {
+      "usage": "occasional",
+      "limit": "Shared five-hour and weekly limits. Research requires Pro.",
+      "access": { "webSearch": "occasional", "voice": "occasional", "memory": "occasional", "fileUploads": "occasional", "deepResearch": "none" },
+      "sources": ["ANT_PRICING", "ANT_FILES"]
+    }
+  },
+  "paidTiers": [
+    {
+      "name": "Pro",
+      "monthlyUSD": 20,
+      "yearlyUSD": 200,
+      "includes": [
+        "More usage than Free",
+        "Fable, paid with usage credits",
+        "Hand off and schedule tasks",
+        "Claude Data, plus Sheets and Whiteboards (beta)",
+        "Claude Code",
+        "Claude Duet (depends on your billing country)",
+        "Claude Science",
+        "Projects",
+        "Research",
+        "Claude in Chrome and Microsoft 365"
+      ],
+      "models": ["Opus", "Sonnet", "Haiku", "Fable (usage credits)"],
+      "note": "$17 a month if you pay $200 for the year up front.",
+      "sources": ["ANT_PRICING"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "Research included. Higher five-hour and weekly limits than Free.",
+        "access": { "webSearch": "regular", "voice": "regular", "memory": "regular", "fileUploads": "regular", "deepResearch": "regular" },
+        "sources": ["ANT_PRICING", "ANT_FILES"]
+      }
+    },
+    {
+      "name": "Max",
+      "monthlyUSD": 100,
+      "yearlyUSD": null,
+      "includes": [
+        "Everything in Pro",
+        "5x Pro usage every 5 hours and every week",
+        "Fable included, up to half the weekly limit",
+        "$100 a month in Claude Platform API credits",
+        "Early access to advanced features",
+        "Priority access at high traffic times"
+      ],
+      "models": ["Opus", "Sonnet", "Haiku", "Fable (up to 50% of weekly limits)"],
+      "note": null,
+      "sources": ["ANT_PRICING"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "5× Pro usage per five hours and per week.",
+        "access": { "webSearch": "heavy", "voice": "heavy", "memory": "heavy", "fileUploads": "heavy", "deepResearch": "heavy" },
+        "sources": ["ANT_PRICING", "ANT_FILES"]
+      }
+    },
+    {
+      "name": "Ultra",
+      "monthlyUSD": 200,
+      "yearlyUSD": null,
+      "includes": [
+        "Everything in Max",
+        "No 5-hour limit (verified accounts)",
+        "10x Pro usage every week",
+        "$200 a month in Claude Platform API credits"
+      ],
+      "models": ["Opus", "Sonnet", "Haiku", "Fable (up to 50% of weekly limits)"],
+      "note": null,
+      "sources": ["ANT_PRICING"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "10× Pro weekly usage. Five-hour limit waived for verified accounts.",
+        "access": { "webSearch": "heavy", "voice": "heavy", "memory": "heavy", "fileUploads": "heavy", "deepResearch": "heavy" },
+        "sources": ["ANT_PRICING", "ANT_FILES"]
+      }
+    }
+  ],
+  "features": { "imageGeneration": null, "voice": true, "deepResearch": true, "fileUploads": true, "webSearch": true, "memory": true },
+  "featureNote": "Research needs Pro or above. Anthropic’s plans page doesn’t mention image generation. Large files use up your limit faster.",
+  "sources": ["ANT_PRICING"]
+}

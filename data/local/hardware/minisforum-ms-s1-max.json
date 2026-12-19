@@ -1,0 +1,16 @@
+{
+  "id": "minisforum-ms-s1-max",
+  "name": "Minisforum MS-S1 MAX (128 GB / 2 TB)",
+  "maker": "Minisforum",
+  "kind": "system",
+  "category": "Strix Halo mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 256,
+  "watts": null,
+  "offer": { "usd": 3959, "kind": "store", "label": "Minisforum US store (in stock 23 Nov)", "src": "minisforum-us", "checked": "2026-11-23" },
+  "sources": ["localaiprices", "minisforum-store"],
+  "usableGB": { "gb": 96, "text": "Up to 96 GB can be assigned to graphics", "src": "corsair-300" }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "qwen3-5-4b",
+  "name": "Qwen3.5-4B",
+  "lab": "Qwen",
+  "use": "Smallest starter: runs on almost any computer",
+  "size": "small",
+  "minGB": 3.3,
+  "released": "2026-03-02",
+  "releasedBasis": "model release",
+  "totalB": 4,
+  "activeB": 4,
+  "arch": "Dense, vision-language (early fusion)",
+  "inputs": ["text", "image", "video"],
+  "ctx": 262144,
+  "ctxNote": "Extends to about 1M tokens under the configurations on the model card.",
+  "tasks": ["chat", "documents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/Qwen/Qwen3.5-4B",
+  "card": "https://huggingface.co/Qwen/Qwen3.5-4B",
+  "aa": null,
+  "kvPer8k": null,
+  "ev": {
+    "ctx": {
+      "src": ["qwen4b-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["qwen4b-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["qwen4b-card"],
+      "status": "unresolved",
+      "note": "Licence not re-read in this pass."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (Qwen/Qwen3.5-4B), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["qwen4b-card", "ollama-qwen4b", "bartowski-qwen4b"],
+  "builds": [
+    {
+      "id": "qwen3-5-4b--ollama",
+      "label": "Ollama qwen3.5:4b",
+      "publisher": "Ollama",
+      "format": "Ollama",
+      "quant": "Q4 (Ollama default)",
+      "repo": "https://ollama.com/library/qwen3.5:4b",
+      "downloadGB": 3.4,
+      "includesProjector": true,
+      "runtimes": ["ollama"],
+      "ollamaTag": "qwen3.5:4b",
+      "pref": 0,
+      "ev": {
+        "src": ["ollama-qwen4b"],
+        "status": "confirmed",
+        "note": "Ollama lists the package at 3.4 GB (checked 23 Nov)."
+      }
+    },
+    {
+      "id": "qwen3-5-4b--q4-k-m-bartowski",
+      "label": "Q4_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "repo": "https://huggingface.co/bartowski/Qwen_Qwen3.5-4B-GGUF",
+      "downloadGB": 3.01,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["bartowski-qwen4b"],
+        "status": "confirmed",
+        "note": "3.01 GB file (checked 23 Nov)."
+      },
+      "tag": "Q4_K_M"
+    }
+  ]
+}

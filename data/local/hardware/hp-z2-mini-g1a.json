@@ -1,0 +1,23 @@
+{
+  "id": "hp-z2-mini-g1a",
+  "name": "HP Z2 Mini G1a (128 GB)",
+  "maker": "HP",
+  "kind": "system",
+  "category": "Strix Halo workstation",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 256,
+  "watts": null,
+  "offer": {
+    "usd": 7146.64,
+    "kind": "converted",
+    "label": "Converted from C$10,269 at 1.4369",
+    "src": "cc-mach",
+    "checked": "2026-11-24",
+    "note": "US listings exist but could not be confirmed on 24 Nov, so this uses the Canadian price."
+  },
+  "note": "ISV-certified business workstation; pay ~2× for the same chip.",
+  "sources": []
+}

@@ -1,0 +1,24 @@
+{
+  "id": "card-gigachat4-37b-a4b-t3",
+  "model": "GigaChat 4 37B-A4B — Evaluation Results › Reasoning › STEM",
+  "lab": "Sber AI",
+  "release_date": "2026-11-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Evaluation Results › Reasoning › STEM. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/gigachat4-37b-a4b", "label": "GigaChat 4 37B-A4B" },
+  "columns": ["GigaChat 4 37B", "GigaChat 3.5 37B", "Qwen3.5-35B-A3B", "Qwen3.6-35B-A3B", "GigaChat 3.5 Ultra 432B"],
+  "rows": [
+    ["GPQA Diamond", "70.00", "66.00", "85.00", "80.00", "82.30"],
+    ["HMMT (pass@8)", "95.00", "86.70", "87.00", "83.00", "93.00"],
+    ["HMMT (mean@8)", "87.00", "61.50", "74.00", "70.00", "—"],
+    ["AIME 2025 (pass@8)", "93.00", "80.00", "93.00", "93.00", "93.00"],
+    ["AIME 2025 (mean@8)", "88.00", "73.00", "88.00", "92.00", "89.00"],
+    ["AIME 2026 (pass@8)", "93.00", "93.00", "97.00", "97.00", "97.00"],
+    ["AIME 2026 (mean@8)", "92.00", "78.00", "88.00", "87.00", "91.00"],
+    ["IMO-AnswerBench", "76.00", "60.00", "74.00", "76.00", "73.00"],
+    ["HLE (text only)", "9.00", "6.00", "19.00", "20.00", "13.00"]
+  ]
+}

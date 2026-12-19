@@ -1,0 +1,31 @@
+/* A long list's controls: search, two ways to order it, and everything else behind Filters. */
+.directory-controls { display:flex; gap:10px; align-items:center }
+.directory-controls .input-box { flex:1; min-height:54px; padding:0 18px; gap:12px; border-radius:18px; color:var(--muted) }
+.directory-controls .input-box input { font-size:var(--t5); color:var(--ink) }
+.directory-controls .btn { min-height:54px; padding-inline:18px; border-radius:18px; font-size:var(--t3) }
+.directory-filters .phone-control { display:none }
+.filter-btn b { display:grid; place-items:center; min-width:22px; height:22px; border-radius:8px; background:var(--emerald); color:var(--bg); font-size:var(--t2) }
+.directory-filters { display:flex; flex-wrap:wrap; gap:16px 34px; margin-top:12px; padding:18px 20px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm) }
+.directory-filters[hidden] { display:none }
+.directory-note { max-width:var(--measure); margin:16px 0 12px; font-size:var(--t3); line-height:1.55; color:var(--muted) }
+.directory-note a:not(.text-link) { padding-block:4px; text-decoration:underline; text-underline-offset:3px }
+.directory-note .local-checked { font-size:inherit }
+.directory-none { padding:46px 20px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm); text-align:center; color:var(--muted) }
+
+@media (--tablet) { .directory-controls { flex-wrap:wrap } .directory-controls .input-box { flex-basis:100% } }
+@media (--tablet) {
+  .directory-filters .phone-control { display:inline-flex }
+}
+@media (--phone) {
+  .directory-controls { gap:8px }
+  .directory-controls .filter-btn { flex:none; min-width:52px; min-height:50px; padding-inline:15px; border-radius:17px }
+  .filter-btn span { display:none }
+  .directory-filters { padding:16px }
+  .directory-note { font-size:var(--t2) }
+}
+.directory-controls .select-pill { min-height:54px; padding-inline:18px 36px; border-radius:18px; font-size:var(--t3); font-weight:600 }
+@media (--phone) {
+  .directory-controls .select-pill { flex:1; min-width:0; min-height:50px; border-radius:17px }
+  .directory-controls .filter-btn { order:1 }
+  .directory-controls:has(.select-pill) .directory-order { order:2; flex-basis:100% }
+}

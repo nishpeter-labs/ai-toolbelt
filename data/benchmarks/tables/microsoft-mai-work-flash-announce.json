@@ -1,0 +1,21 @@
+{
+  "id": "microsoft-mai-work-flash-announce",
+  "model": "MAI Work Flash",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+  "source_type": "Official announcement",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "From the official 17 Nov 2026 MAI Code 2 / Code 2 Flash announcement. The post says that from Code 2 Flash, Microsoft further optimized a single model, MAI Work Flash, to serve multiple Microsoft products across Microsoft 365 and FabricIQ. Claims are internal / production / offline evaluations as labelled on the page. Qualitative wording (on par, performs similarly, beats, outperforms) is recorded as published; no numeric quality scores were invented. The only published numeric margins are ~42% fewer input tokens per call vs GPT-6.1 Sol on Word, and up to 28% fewer tokens on Teams instruction following and tool calling. The standalone page https://microsoft.ai/models/mai-work-flash/ returned no usable model card on 29 Nov 2026; the Azure Foundry catalog had no data. Not added as a priced general API row.",
+  "modelPage": { "path": "/models/specialist-models#work", "label": "MAI Work Flash" },
+  "columns": ["Comparison model", "Official result as published"],
+  "rows": [
+    ["Excel (key internal Excel customer-scenario benchmarks)", "GPT-6 Luna", "on par for accuracy and token efficiency"],
+    ["PowerPoint (key production benchmark scenarios for frequent PowerPoint tasks)", "GPT-6 Luna", "on par in quality and token efficiency"],
+    ["Word (5 key internal benchmarks)", "GPT-6.1 Sol", "performs similarly (while being significantly smaller); ~42% fewer input tokens per call than GPT-6.1 Sol in production"],
+    ["Teams (tracking decisions, filling knowledge gaps, adapting to custom instructions)", "GPT-6 Luna", "beats GPT-6 Luna; up to 28% fewer tokens on instruction following and tool calling"],
+    ["FabricIQ / DAX query generation (offline evaluation; “Chat With Your Data” for Power BI semantic models)", "GPT-5.6 Sol, GPT-6 Astra, and Claude Opus 5.5", "outperforms (no numeric margin published)"]
+  ]
+}

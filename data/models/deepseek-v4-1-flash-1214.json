@@ -1,0 +1,34 @@
+{
+  "id": "dsflash1214",
+  "name": "DeepSeek V4.1 Flash 1214",
+  "lab": "DeepSeek",
+  "kind": "General",
+  "released": "2026-12-14",
+  "role": "Low-cost agents",
+  "summary": "DeepSeek’s MIT-licensed open-weights MoE (552B total, 16B active), updated for long agent tasks and computer use, with a 1M-token window and very low token prices.",
+  "caution": "These are peak prices. They halve outside 01:00–04:00 and 06:00–10:00 UTC, at weekends and on Chinese public holidays. Only its highest effort has an independent score so far.",
+  "prices": [
+    { "from": "2026-12-14", "input": 0.3, "output": 1.2, "cached": 0.006, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": { "index": 40.6, "effort": "Max", "taskCost": 0.857, "taskMinutes": 14.9 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": 384000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "DeepSeek’s API (deepseek-flash). Open weights on Hugging Face (MIT).",
+  "tasks": ["High-volume", "Coding"],
+  "sources": ["D3", "D2", "B10"],
+  "priceSource": "D2",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 40.6, "taskCost": 0.857, "reasoningTokens": 145887, "outputTokens": 207899, "taskMinutes": 14.9, "tps": 233 }
+  ],
+  "speed": { "tps": 233, "ttfa": 27.7 },
+  "discounts": { "cacheRead": 0.02, "batch": null },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+  "verified": "2026-12-17",
+  "benchmarkTable": "deepseek-v4-1-flash-1214"
+}

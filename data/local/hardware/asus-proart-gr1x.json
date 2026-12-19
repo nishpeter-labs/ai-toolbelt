@@ -1,0 +1,16 @@
+{
+  "id": "asus-proart-gr1x",
+  "name": "ASUS ProArt GR1X RTX Spark desktop (64 GB)",
+  "maker": "ASUS",
+  "kind": "system",
+  "category": "RTX Spark desktop",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 64 }
+  ],
+  "bandwidthGBs": 300,
+  "watts": null,
+  "offer": { "usd": 4499, "kind": "store", "label": "ASUS US store (64 GB / 1 TB; out of stock 18 Nov)", "src": "sr-gr1x", "checked": "2026-11-24" },
+  "note": "Desktop N1X runs at 140 W.",
+  "sources": ["storagereview-rtxspark"]
+}

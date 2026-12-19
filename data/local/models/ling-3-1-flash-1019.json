@@ -1,0 +1,89 @@
+{
+  "id": "ling-3-1-flash-1019",
+  "name": "Ling 3.1 Flash 1019",
+  "lab": "inclusionAI",
+  "use": "MIT generalist for 256–512 GB machines",
+  "size": "server",
+  "minGB": 144.1,
+  "released": "2026-10-27",
+  "releasedBasis": "model release",
+  "totalB": 560,
+  "activeB": 25,
+  "arch": "MoE (512 experts, 8 active)",
+  "inputs": ["text"],
+  "ctx": 1048576,
+  "tasks": ["chat", "documents", "agents", "automation"],
+  "license": "MIT",
+  "licenseUrl": "https://opensource.org/license/mit",
+  "card": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
+  "aa": { "score": 30, "effort": null, "status": "snapshot" },
+  "kvPer8k": null,
+  "ev": {
+    "released": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["aa", "hf"],
+      "status": "unresolved",
+      "note": "Sources disagree on the supported context."
+    },
+    "license": {
+      "src": ["aa"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (inclusionAI/Ling-3.1-flash-1019), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-ling-3-1-flash-1019", "isdept", "bartowski-ling"],
+  "agentic": { "automationBench": 67.5, "terminalBench": 32.8 },
+  "watch": "Artificial Analysis now lists Ling-3.2-flash as its successor and has archived this model’s score.",
+  "benchmarkTable": "card-ling-3-1-flash-1019",
+  "builds": [
+    {
+      "id": "ling-3-1-flash-1019--q4-k-m-bartowski",
+      "label": "Q4_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF",
+      "downloadGB": 357.97,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["bartowski-ling"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "ling-3-1-flash-1019--iq1-s-bartowski",
+      "label": "IQ1_S · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "IQ1_S",
+      "tag": "IQ1_S",
+      "repo": "https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF",
+      "downloadGB": 131.01,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["bartowski-ling"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "tier": null,
+  "maxInput": null,
+  "longDecode": false,
+  "longContext": null,
+  "speedTiers": [],
+  "speedSource": null,
+  "id": "ergo",
+  "name": "Amazon Ergo",
+  "lab": "Amazon",
+  "kind": "General",
+  "released": "2026-12-01",
+  "role": "Fast open-weights coding agent",
+  "summary": "Amazon’s first open-weights frontier model, built for software engineering and agents. It has a 1M-token window and writes up to 128K tokens.",
+  "caution": "It scores 38 but it’s quick, at about 345 tokens a second, and cheap, at $1.67 a benchmark task. Keeping requests in the US costs 10% more ($1.10 in, $3.30 out).",
+  "prices": [
+    { "from": "2026-12-01", "input": 1, "output": 3, "cached": 0.03, "batchOut": 3 }
+  ],
+  "aa": { "index": 38, "effort": "Default", "taskCost": 1.675, "taskMinutes": 6.8 },
+  "context": 1048576,
+  "maxOutput": 131072,
+  "modalities": "Text → text",
+  "access": "Amazon Bedrock, worldwide or kept in the US. Open weights on Hugging Face (Amazon-FMR/Ergo).",
+  "tasks": ["Coding", "Automation"],
+  "sources": ["AMZ1", "AMZ2", "AMZ3", "B9"],
+  "priceSource": "AMZ2",
+  "efforts": [
+    { "level": "max", "index": 38, "taskCost": 1.675, "reasoningTokens": 84134, "outputTokens": 141086, "taskMinutes": 6.8, "tps": 345 }
+  ],
+  "speed": { "tps": 345, "ttfa": 15.3 },
+  "discounts": { "cacheRead": 0.03, "batch": 0 },
+  "caps": { "tools": true, "structured": true, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/amazon-ergo",
+  "benchmarkTable": "amazon-ergo"
+}

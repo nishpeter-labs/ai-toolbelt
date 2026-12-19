@@ -1,0 +1,23 @@
+{
+  "id": "card-gigachat4-37b-a4b-t6",
+  "model": "GigaChat 4 37B-A4B — Evaluation Results › Instant › General",
+  "lab": "Sber AI",
+  "release_date": "2026-11-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Evaluation Results › Instant › General. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/gigachat4-37b-a4b", "label": "GigaChat 4 37B-A4B" },
+  "columns": ["GigaChat 4 37B", "GigaChat 3.5 37B", "Qwen3.5-35B-A3B", "Qwen3.6-35B-A3B", "GigaChat 3.5 Ultra 432B"],
+  "rows": [
+    ["IFBench (prompt-level loose)", "48.00", "35.00", "41.30", "37.30", "43.66"],
+    ["JSONSchemaBench", "86.00", "85.00", "91.00", "92.10", "83.94"],
+    ["StructEval Text", "87.00", "72.00", "83.80", "82.40", "74.35"],
+    ["POLLUX", "—", "70.00", "65.10", "—", "74.25"],
+    ["GraphWalks", "26.00", "7.00", "56.20", "55.60", "19.99"],
+    ["Natural Plan", "45.00", "21.00", "44.10", "44.60", "66.42"],
+    ["NIH Complex", "92.00", "82.00", "96.60", "99.99", "97.11"],
+    ["AA-LCR", "54.00", "10.70", "52.70", "52.30", "27.60"]
+  ]
+}

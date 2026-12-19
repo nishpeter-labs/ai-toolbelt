@@ -1,0 +1,64 @@
+// Biome formats and lints the JavaScript and TypeScript, and lints the stylesheets. `npm run lint` runs it.
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "crates/site/boot/*.js",
+      "docs/starter/generate/src/loader.js",
+      "scripts/**/*.mjs",
+      "tests/**/*.ts",
+      "*.ts",
+      "styles/**/*.css",
+      // The theme script runs inline, allowed by its exact fingerprint in vercel.json: it stays as written.
+      "!crates/site/theme.js"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "css": {
+    // The stylesheets keep their compact layout; only the minified copy reaches visitors.
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // Each sheet is ordered by the part of the page it styles. Reordering rules to suit specificity would change
+        // how pages look, so it waits for a design-system pass with visual checks.
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        // The few !important rules override third-party or browser styles on purpose (print, reduced motion).
+        "noImportantStyles": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Playwright's boundingBox()! and friends: a missing element fails the test either way.
+      "includes": ["tests/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          }
+        }
+      }
+    }
+  ],
+  "assist": {
+    "enabled": false
+  }
+}

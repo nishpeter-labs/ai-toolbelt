@@ -1,0 +1,142 @@
+/* The calculator: what you're building and how much on one side, the bill on the other, every model below. */
+.cost-layout { display:grid; grid-template-columns:minmax(320px,.8fr) minmax(0,1.2fr); gap:18px; align-items:start }
+.cost-form-card { display:flex; flex-direction:column; gap:22px; padding:26px; border-radius:30px; background:var(--surface); box-shadow:var(--shadow-card) }
+.cost-notice { width:fit-content; margin:14px 0 0; padding:12px 16px; border-radius:15px; background:var(--amber-soft); font-size:var(--t3) }
+.cost-presets>span:first-child { font-size:var(--t5); color:var(--ink) }
+.field-group { display:flex; flex-direction:column; gap:8px }
+.field-group label { display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-size:var(--t4); font-weight:600; letter-spacing:-.015em }
+.field-group small { font-size:var(--t3); font-weight:480; letter-spacing:-.008em; color:var(--muted) }
+.field-unit { position:relative; display:block }
+.field-unit em { position:absolute; right:15px; top:50%; translate:0 -50%; font-style:normal; font-size:var(--t3); color:var(--muted) }
+.field-input { width:100%; min-height:50px; padding:0 15px; border:0; border-radius:15px; background:var(--surface-2); color:var(--ink); font:620 var(--t6) var(--font-sans); letter-spacing:-.025em; font-variant-numeric:tabular-nums }
+.field-unit .field-input { padding-right:88px; appearance:textfield }
+.field-unit .field-input::-webkit-inner-spin-button { display:none }
+/* At rest a long number shows its thousands. The plain number returns while you edit it. */
+.field-shown { position:absolute; left:15px; top:50%; translate:0 -50%; font:620 var(--t6) var(--font-sans); letter-spacing:-.025em; font-variant-numeric:tabular-nums; pointer-events:none }
+.field-unit:focus-within .field-shown { display:none }
+.field-unit:not(:focus-within) .field-input { color:transparent }
+@media (forced-colors:active) { .field-shown { display:none } }
+.field-input:focus { outline:2px solid var(--emerald); outline-offset:1px }
+.cost-form-card .select-pill { min-height:50px; border-radius:15px; background-color:var(--surface-2); box-shadow:none; font-size:var(--t4) }
+.cost-tip { font-size:var(--t2); color:var(--muted) }
+.cost-form-card summary { display:flex; align-items:center; justify-content:space-between; min-height:44px; font-size:var(--t4); font-weight:600; letter-spacing:-.015em; list-style:none; cursor:pointer }
+.cost-form-card summary::-webkit-details-marker { display:none }
+.cost-form-card summary svg { color:var(--muted); transition:rotate var(--t-med) }
+.cost-form-card details[open]>summary svg { rotate:180deg }
+.cost-options { display:flex; flex-direction:column; gap:16px; padding-top:8px }
+.cost-check { display:flex; align-items:center; gap:11px; min-height:36px; font-size:var(--t3); line-height:1.4; cursor:pointer }
+.cost-check input { flex:none }
+.cost-currency { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+
+.cost-live { display:none }
+
+/* ---------- The live bill (crates/site/src/cost.rs) ---------- */
+.bill { display:grid; gap:20px; padding:28px clamp(20px,2.4vw,34px) 22px; border-radius:30px }
+.bill h2 { margin:0; font-size:clamp(23px, 2.1vw, calc(29px * var(--grow))); font-weight:680; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.bill header p { margin:6px 0 0; font-size:var(--t3); line-height:1.5; color:var(--panel-muted) }
+.bill-lines { display:grid; margin:0; padding:0; list-style:none; border-top:1px solid var(--line) }
+.bill-lines li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:0 14px; padding:18px 0 16px; border-bottom:1px solid var(--line) }
+.bill .brand-tile { background:linear-gradient(160deg,#ffffff24,#ffffff0f); box-shadow:inset 0 0 0 .5px #ffffff38 }
+.bill-lines .brand-tile { width:44px; height:44px; border-radius:14px }
+.bill-lines .brand-tile svg { width:24px; height:24px }
+.bill-lines li>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px }
+.bill-lines b { font-size:var(--t5); font-weight:640; letter-spacing:-.022em }
+.bill-tag { font-size:var(--t3); color:#6ff0bb }
+.bill-lines small { flex-basis:100%; margin-top:1px; font-size:var(--t2); color:var(--panel-muted) }
+.bill-lines .mono,.bill-reason { text-align:right; font-size:var(--t3); color:var(--panel-muted) }
+.bill-lines strong { font-size:clamp(25px, 2.3vw, calc(33px * var(--grow))); font-weight:690; letter-spacing:-.05em; line-height:1.1; color:var(--panel-ink) }
+/* Bars share one scale, so their lengths compare the models. Each splits into reading, then writing. */
+.bill-bar { grid-column:1/-1; display:flex; gap:2px; height:14px; margin-top:15px; transition:width var(--t-med) }
+.bill-bar i { flex-basis:0; min-width:3px; border-radius:3px; background:linear-gradient(#d3cfc4,#8f8b80); transition:flex-grow var(--t-med) }
+.bill-bar i:first-child { border-radius:8px 3px 3px 8px }
+.bill-bar i+i { border-radius:3px 8px 8px 3px; background:linear-gradient(#4ee3ac,#0f8f64) }
+.bill-split { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:2px 20px; margin:9px 0 0; font-size:var(--t3); color:var(--panel-muted); font-variant-numeric:tabular-nums }
+.bill-split span::before { content:''; display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:3px; background:#b5b1a6 }
+.bill-split span+span::before { background:#34d399 }
+/* The same work on every model, cheapest to highest. Chosen models carry their logo. */
+.bill-range h3 { margin:2px 0 0; font-size:var(--t5); font-weight:620; letter-spacing:-.022em }
+.bill-track { position:relative; margin:0 12px; padding:50px 0 10px; cursor:crosshair; touch-action:pan-y }
+.bill-track .cost-scale { box-shadow:inset 0 1px 1px #0005,0 1px 0 #ffffff1f }
+.bill-track .cost-scale span { position:absolute; top:2px; width:3px; height:8px; margin-left:-1.5px; border-radius:2px; background:#0b120fb3; transition:scale var(--t-fast) }
+.bill-track .cost-scale .is-near { scale:1.4 2.2; background:#fff }
+.bill-track .cost-scale i { top:-5px; width:5px; height:22px; margin-left:-2.5px; background:#fff; box-shadow:0 0 0 3px #1a1c1b }
+.bill-pin { position:absolute; top:10px; width:32px; margin-left:-16px; transition:translate var(--t-fast) }
+.bill-pin .brand-tile { width:32px; height:32px; border-radius:10px; background:#f6f4ee }
+.bill-pin .brand-tile svg { width:18px; height:18px }
+.bill-pin.is-near { translate:0 -3px }
+.bill .scale-ends { margin-top:6px; font-size:var(--t2); color:var(--panel-muted) }
+.bill .scale-ends span+span { text-align:right }
+.bill .scale-ends b { display:block; font-weight:640; color:var(--panel-ink); font-variant-numeric:tabular-nums }
+.bill-near { min-height:1.5em; margin:15px 0 0; font-size:var(--t4); line-height:1.5; color:var(--panel-muted) }
+.bill-near strong { font-weight:620; color:var(--panel-ink) }
+.cost-actions { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:14px }
+.cost-actions .btn { min-height:46px; padding-inline:17px; border-radius:15px; font-size:var(--t3); gap:8px }
+.cost-actions .text-link { min-height:46px; margin-left:auto; font-size:var(--t3) }
+
+/* ---------- Every model ---------- */
+.cost-list { margin-top:clamp(40px,4.6vw,64px) }
+.cost-key { display:flex; gap:16px }
+.section-head .cost-key { margin:0 }
+.cost-key span::before { content:''; display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:3px; background:#97948a }
+.cost-key span+span::before { background:#1d8f67 }
+.cost-group { margin:24px 0 10px; font-size:var(--t5); font-weight:640; letter-spacing:-.022em }
+.cost-rows { margin-top:14px; padding:4px 22px; border-radius:var(--r-xl); background:var(--surface); box-shadow:var(--shadow-card) }
+.cost-group+.cost-rows { margin-top:0 }
+.cost-row-card { display:grid; grid-template-columns:auto minmax(180px,1.1fr) minmax(100px,1.2fr) minmax(104px,auto) 40px; align-items:center; gap:0 16px; padding:13px 0 }
+.cost-row-card+.cost-row-card { border-top:1px solid var(--border) }
+.cost-row-card>.brand-tile { width:42px; height:42px; border-radius:13px }
+.cost-row-card>.brand-tile svg { width:23px; height:23px }
+.cost-row-card.na { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 14px; font-size:var(--t3); color:var(--muted) }
+.cost-row-card.na a { font-weight:620; color:var(--ink) }
+.cost-row-name a { font-size:var(--t5); font-weight:640; letter-spacing:-.022em }
+.cost-row-name a:hover { color:var(--emerald) }
+.cost-row-name small { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; margin-top:1px; font-size:var(--t2); color:var(--muted) }
+.cost-row-sum { text-align:right; font-size:var(--t2); color:var(--muted); font-variant-numeric:tabular-nums }
+.cost-row-sum strong { display:block; font-size:var(--t7); font-weight:670; line-height:1.2; letter-spacing:-.04em; color:var(--ink) }
+.cost-row-notes { grid-column:2/-1; margin:5px 0 0; font-size:var(--t2); color:var(--muted) }
+.cost-stack-track { display:flex; height:9px; border-radius:6px; background:var(--surface-2); overflow:hidden }
+.cost-bar-in { height:100%; background:linear-gradient(90deg,#a9a69d,#85827a); transition:width var(--t-med) }
+.cost-bar-out { height:100%; background:linear-gradient(90deg,#0a6e4a,#2fae83); transition:width var(--t-med) }
+/* Closed, the maths is one button at the end of the row. Open, it takes the width below. */
+.maths-drawer summary { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--muted); cursor:pointer; list-style:none }
+.maths-drawer summary::-webkit-details-marker { display:none }
+.maths-drawer summary:hover { background:var(--surface-2); color:var(--ink) }
+.maths-drawer summary svg { transition:rotate var(--t-med) }
+.maths-drawer[open] summary svg { rotate:45deg }
+.maths-drawer[open] { display:contents }
+.maths-drawer[open]::details-content { display:contents }
+.maths-drawer>div { grid-column:1/-1; margin:12px 0 4px; padding:16px 18px; border-radius:16px; background:var(--surface-2); font-size:var(--t3); line-height:1.6; color:var(--ink-2); font-variant-numeric:tabular-nums }
+.maths-drawer ol { margin:0; padding-left:18px }
+.maths-drawer p { margin:9px 0 13px; color:var(--muted) }
+.cost-fine { max-width:var(--measure); margin:18px 0 0; font-size:var(--t3); line-height:1.55; color:var(--muted) }
+.cost-fine a { padding-block:4px; text-decoration:underline; text-underline-offset:3px }
+
+/* The form stays beside the bill only when all of it fits. Otherwise Tab could reach a field below the screen. */
+@media (--laptop-up) and (min-height:1080px) { .cost-result { position:sticky; top:76px } }
+/* Arriving with models already picked, the bill is the answer, so it comes first. */
+@media (--tablet) { .cost-layout { grid-template-columns:minmax(0,1fr); gap:14px } .has-picks .cost-result { order:-1 } }
+@media (--phone) {
+  .cost-form-card { gap:20px; padding:18px; border-radius:var(--r-xl) }
+  .cost-live { position:sticky; bottom:calc(var(--tabs) + 8px); z-index:3; display:flex; align-items:baseline; justify-content:center; gap:7px; margin:-4px -8px -6px; padding:11px 16px; border-radius:17px; background:var(--panel-bg); color:var(--panel-muted); box-shadow:inset 0 1px 0 #ffffff2e,0 14px 26px -14px #000c; font-size:var(--t3) }
+  .cost-live strong { font-size:var(--t7); font-weight:680; letter-spacing:-.04em; color:var(--panel-ink); font-variant-numeric:tabular-nums }
+  .bill { gap:15px; padding:20px 18px 8px; border-radius:var(--r-xl) }
+  .bill-lines li { gap:0 12px; padding:15px 0 14px }
+  .bill-lines .brand-tile { width:40px; height:40px }
+  .bill-lines .mono,.bill-reason { grid-column:1/-1; margin-top:8px; text-align:left }
+  .bill-bar { margin-top:11px }
+  .bill-track { margin-inline:10px }
+  .bill-near { margin-bottom:12px }
+  .cost-actions { display:grid; grid-template-columns:1fr 1fr }
+  .cost-actions .btn { min-height:48px; padding-inline:8px }
+  .cost-actions :is(.text-link,.btn-ghost) { grid-column:1/-1 }
+  .cost-actions .text-link { order:-1; min-height:38px; margin:0; justify-content:center; white-space:normal }
+  .cost-actions .btn-ghost { justify-self:center; min-height:40px; padding-inline:16px }
+  .cost-rows { padding:2px 16px }
+  .cost-row-card { grid-template-columns:auto minmax(0,1fr) auto 30px; gap:0 11px }
+  .cost-row-card>.brand-tile { width:36px; height:36px; border-radius:11px }
+  .cost-row-card>.brand-tile svg { width:20px; height:20px }
+  .cost-row-name a { font-size:var(--t4) }
+  .cost-row-name .pill { padding:1px 6px }
+  .cost-stack-track,.cost-key { display:none }
+  .maths-drawer summary { width:38px; height:44px; margin-right:-8px }
+}

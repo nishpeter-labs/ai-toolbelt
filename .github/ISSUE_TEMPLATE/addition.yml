@@ -1,0 +1,23 @@
+name: Suggest an addition
+description: A model, app, tool or computer the site should cover, or an idea for the site.
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be added?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who would it help?
+      description: For a product, include a link to its maker's page and price.
+    validations:
+      required: true
+  - type: checkboxes
+    id: connection
+    attributes:
+      label: Your connection
+      options:
+        - label: I work for the company that makes it, or I'm paid by them. (That's fine. It just helps to know.)

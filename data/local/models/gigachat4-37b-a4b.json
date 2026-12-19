@@ -1,0 +1,101 @@
+{
+  "id": "gigachat4-37b-a4b",
+  "name": "GigaChat 4 37B-A4B",
+  "lab": "Sber AI",
+  "use": "Bilingual Russian–English MoE with a 1M window for 32 GB machines (non-commercial)",
+  "size": "desktop",
+  "minGB": 25.6,
+  "released": "2026-11-26",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 37,
+  "activeB": 4,
+  "arch": "MoE (192 experts, 8 active) with DSA and Gated DeltaNet",
+  "inputs": ["text"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents"],
+  "license": "Non-commercial licence for individuals 1.0",
+  "licenseUrl": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/blob/main/LICENSE.txt",
+  "card": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+  "aa": null,
+  "kvPer8k": 0.1,
+  "watch": "Licence allows personal, non-commercial use only. Needs a llama.cpp build with GigaChat 4 support (PR #32767). Sber’s blog says 3.8B active; the card says 4B.",
+  "ev": {
+    "released": {
+      "src": ["hf-gigachat4-37b"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf-gigachat4-37b"],
+      "status": "confirmed",
+      "note": "Card: 37B total / 4B active (Hugging Face counts 38.26B)."
+    },
+    "ctx": {
+      "src": ["hf-gigachat4-37b"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-gigachat4-37b"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-gigachat4-37b"],
+      "status": "estimate",
+      "note": "Computed from config.json: 8 MLA layers of 32 (3:1 Gated DeltaNet), 576-dim latent; fp16 cache at 8K tokens. An estimate, not a measured figure."
+    }
+  },
+  "sources": ["hf-gigachat4-37b", "gguf-gigachat4-37b"],
+  "benchmarkTable": "card-gigachat4-37b-a4b-t1",
+  "builds": [
+    {
+      "id": "gigachat4-37b-a4b--q4-k-m-sber",
+      "label": "Q4_K_M · Sber AI (official)",
+      "publisher": "Sber AI (official)",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF",
+      "downloadGB": 23.3,
+      "runtimes": ["llamacpp"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-gigachat4-37b"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026. Needs llama.cpp with GigaChat 4 support (PR #32767)."
+      }
+    },
+    {
+      "id": "gigachat4-37b-a4b--q6-k-sber",
+      "label": "Q6_K · Sber AI (official)",
+      "publisher": "Sber AI (official)",
+      "format": "GGUF",
+      "quant": "Q6_K",
+      "tag": "Q6_K",
+      "repo": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF",
+      "downloadGB": 31.5,
+      "runtimes": ["llamacpp"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-gigachat4-37b"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026. Needs llama.cpp with GigaChat 4 support (PR #32767)."
+      }
+    },
+    {
+      "id": "gigachat4-37b-a4b--q8-0-sber",
+      "label": "Q8_0 · Sber AI (official)",
+      "publisher": "Sber AI (official)",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF",
+      "downloadGB": 40.7,
+      "runtimes": ["llamacpp"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-gigachat4-37b"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026. Needs llama.cpp with GigaChat 4 support (PR #32767)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "card-ling-3-2-air-evals",
+  "model": "Ling-3.2-air",
+  "lab": "inclusionAI (Ant Group)",
+  "release_date": "2026-11-23",
+  "tier": "official",
+  "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+  "source_type": "Official model card (Hugging Face README, published evaluation figures)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-29",
+  "notes": "Transcribed from the official Ling-3.2-air card introduction, checked 29 Nov 2026. Predecessor scores are the card's own 'rises from' figures; the predecessor is described as sharing the Ling-3.0-flash-VL architecture and is not named as a separate catalog row here. The Artificial Analysis Intelligence Index 23 is the lab citing AA Index v5.0.1 on its official card (independent index, labelled as such). Current AA changelog as of this check still shows 23 and remains on Intelligence Index v5.0.2 (released 24 Nov 2026). Harvey LAB-AA all-pass rates are reported before and after a material hallucination check, as published.",
+  "localPage": { "path": "/local/models/ling-3-2-air", "label": "Ling-3.2-air" },
+  "columns": ["Predecessor (as cited)", "Ling-3.2-air"],
+  "rows": [
+    ["AutomationBench-AA (%)", "15.7", "61"],
+    ["GDP.pdf all-pass rate (%)", "8.4", "16"],
+    ["AA-Briefcase v1.1 Elo", "987", "1340"],
+    ["Terminal-Bench 4.0 pass rate (%)", "0", "27"],
+    ["Artificial Analysis Intelligence Index v5.0.1 (cited on official card; independent)", "—", "23"],
+    ["Harvey LAB-AA v1.1 criterion pass rate (%)", "—", "87.7"],
+    ["Harvey LAB-AA v1.1 all-pass before material hallucination check (%)", "—", "8.3"],
+    ["Harvey LAB-AA v1.1 all-pass after material hallucination check (%)", "—", "0.8"]
+  ]
+}

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output: the site (dist/) and Rust's work (target/)
+dist/
+target/
+
+# Local environment & Vercel CLI
+.env
+.env.*
+.vercel/
+
+# Local working notes (research, brand references) kept beside the code, not published
+notes/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Test and coverage output
+test-results/
+playwright-report/
+blob-report/
+coverage/

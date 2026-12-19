@@ -1,0 +1,108 @@
+{
+  "id": "grok",
+  "name": "Grok",
+  "lab": "xAI (SpaceXSI)",
+  "bundle": {
+    "name": "The X Subscription",
+    "summary": "Grok is sold as The X Subscription: one plan for Grok, the Grok Build coding app (called Cursor until 30 November) and X. Grok and Grok Build share a weekly usage pool, and each plan adds X benefits to the personal X account you connect.",
+    "teams": "Teams pay $30, $100 or $200 a seat each month for Premium, Super or Ultra. Enterprise is priced on request.",
+    "legacy": "Already pay for X Premium (Basic $3, Premium $8 or Premium+ $40 a month)? Your plan and price stay the same unless you switch. Switching is permanent; to keep Premium+ benefits, choose Premium or higher.",
+    "checked": "2026-12-17",
+    "sources": ["XAI_PRICING", "XSUB", "XSUB_X", "X_PREMIUM"]
+  },
+  "freeTier": {
+    "includes": ["Limited chat requests", "Limited image creation", "Limited Grok Build agent requests"],
+    "models": [],
+    "limits": "xAI doesn’t publish the free limits. Usage refreshes every week and is shared by Grok and Grok Build.",
+    "x": "Standard X: post, reply and follow",
+    "sources": ["XAI_PRICING", "XSUB_X"],
+    "allowance": {
+      "usage": "occasional",
+      "limit": "Limited chat, image and agent requests.",
+      "access": { "imageGeneration": "occasional" },
+      "sources": ["XAI_PRICING"]
+    }
+  },
+  "paidTiers": [
+    {
+      "name": "Plus",
+      "monthlyUSD": 8,
+      "yearlyUSD": 80,
+      "includes": ["Grok Chat and Grok Build", "Image creation", "Grok API access (billed separately)"],
+      "x": "Checkmark, fewer timeline ads, creator tools and advanced analytics",
+      "models": [],
+      "note": null,
+      "sources": ["XAI_PRICING", "XSUB_X"],
+      "allowance": {
+        "usage": "occasional",
+        "limit": "The smallest paid usage pool, with image creation.",
+        "access": { "imageGeneration": "occasional" },
+        "sources": ["XAI_PRICING"]
+      }
+    },
+    {
+      "name": "Premium",
+      "monthlyUSD": 30,
+      "yearlyUSD": 300,
+      "includes": [
+        "4x Plus usage",
+        "Grok Bot",
+        "Latest Grok models",
+        "AI images and videos",
+        "Code and app hosting, with AI code review",
+        "Cloud agents and automations",
+        "Other companies’ models in Grok Build, at API prices"
+      ],
+      "x": "Full X Premium+ benefits, including fewer ads, a preferred @handle and a bigger reply boost",
+      "models": [],
+      "note": null,
+      "sources": ["XAI_PRICING", "XSUB_X"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "4× Plus usage, including image creation.",
+        "access": { "imageGeneration": "regular" },
+        "sources": ["XAI_PRICING"]
+      }
+    },
+    {
+      "name": "Super",
+      "monthlyUSD": 100,
+      "yearlyUSD": 1000,
+      "includes": ["15x Plus usage", "Early access to new features", "Faster responses at peak times"],
+      "x": "Full X Premium+ benefits",
+      "models": [],
+      "note": null,
+      "sources": ["XAI_PRICING", "XSUB_X"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "15× Plus usage in a shared pool.",
+        "access": { "imageGeneration": "heavy" },
+        "sources": ["XAI_PRICING"]
+      }
+    },
+    {
+      "name": "Ultra",
+      "monthlyUSD": 200,
+      "yearlyUSD": 2000,
+      "includes": [
+        "50x Plus usage",
+        "Earliest access to new features and models",
+        "Priority access at peak times",
+        "A team of experts for the hardest questions"
+      ],
+      "x": "Full X Premium+ benefits",
+      "models": [],
+      "note": null,
+      "sources": ["XAI_PRICING", "XSUB_X"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "50× Plus usage in a shared pool.",
+        "access": { "imageGeneration": "heavy" },
+        "sources": ["XAI_PRICING"]
+      }
+    }
+  ],
+  "features": { "imageGeneration": true, "voice": true, "deepResearch": null, "fileUploads": true, "webSearch": true, "memory": true },
+  "featureNote": "Web search includes live posts from X. xAI doesn’t list a separate deep research feature. Older SuperGrok and X Premium plans continue for people who already have them.",
+  "sources": ["XAI_PRICING", "XAI_GROK", "XSUB", "XSUB_X"]
+}

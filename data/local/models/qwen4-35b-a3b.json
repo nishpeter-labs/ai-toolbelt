@@ -1,0 +1,147 @@
+{
+  "watch": "Bigger on disk than the name suggests: the 20B n-gram embedding and 2B MTP module bring the checkpoint to 56.8B parameters (113.65 GB in BF16), so a Q4_K_M build is about 33–36 GB, not 20 GB. Vision needs the extra 0.6 GB projector. Artificial Analysis measured it at Xhigh effort (24.7).",
+  "agentic": { "automationBench": 57.9, "terminalBench": 21.2, "effort": "xhigh", "terminalBenchVersion": "4.1" },
+  "id": "qwen4-35b-a3b",
+  "name": "Qwen4-35B-A3B",
+  "lab": "Qwen",
+  "use": "Fast multimodal all-rounder for 48–64 GB machines",
+  "size": "desktop",
+  "released": "2026-12-03",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 35,
+  "activeB": 3,
+  "arch": "MoE (256 experts, 8 active) with hybrid linear attention (30 linear + 10 full-attention layers), plus a 20B n-gram embedding and a 2B MTP module",
+  "inputs": ["text", "image", "video"],
+  "ctx": 1000000,
+  "tasks": ["chat", "coding", "documents", "vision", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "card": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "aa": { "effort": "Xhigh", "status": "confirmed", "score": 25 },
+  "kvPer8k": 0.2,
+  "ev": {
+    "released": {
+      "src": ["hf-qwen4-35b"],
+      "status": "confirmed",
+      "note": "Repository created 3 Dec 2026; Qwen announced it on 4 Dec."
+    },
+    "params": {
+      "src": ["hf-qwen4-35b"],
+      "status": "confirmed",
+      "note": "Card: 35B total, 3B activated (plus 20B n-gram embedding and 2B MTP); safetensors total 56.82B."
+    },
+    "ctx": {
+      "src": ["hf-qwen4-35b"],
+      "status": "confirmed",
+      "note": "Card overview: “native 1,000,000-token context window”; card spec list and config.json: 1,048,576. Shown as 1M."
+    },
+    "license": {
+      "src": ["hf-qwen4-35b"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa-dec9"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-qwen4-35b"],
+      "status": "estimate",
+      "note": "Computed from config.json: 10 full-attention layers × 2 KV heads × 256 dims, fp16 cache at 8K tokens (linear-attention state is fixed size). An estimate, not a measured figure."
+    },
+    "tools": {
+      "src": ["hf-qwen4-35b", "aa-dec9"],
+      "status": "confirmed",
+      "note": "Tool calling in the chat template; AutomationBench-AA 57.9% (Terminal-Bench 4.1: 21.2%)."
+    }
+  },
+  "sources": ["hf-qwen4-35b", "gguf-qwen4-35b", "ollama-qwen4", "aa-dec9"],
+  "minGB": 34,
+  "benchmarkTable": "qwen-qwen4-35b-a3b",
+  "builds": [
+    {
+      "id": "qwen4-35b-a3b--q4-k-m-ggml-org",
+      "label": "Q4_K_M · ggml-org",
+      "publisher": "ggml-org",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "downloadGB": 32.9,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-qwen4-35b"],
+        "status": "snapshot",
+        "note": "Q4_K_M text model (3 files, 32.90 GB); vision projector 0.61 GB and MTP draft extra. Read 9 Dec 2026, file list checked by hand."
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b--ud-q3-k-xl-unsloth",
+      "label": "UD-Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "UD-Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "downloadGB": 30.88,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-qwen4-35b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b--ud-q4-k-m-unsloth",
+      "label": "UD-Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "UD-Q4_K_M",
+      "tag": "UD-Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "downloadGB": 35.18,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-qwen4-35b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b--q8-0-ggml-org",
+      "label": "Q8_0 · ggml-org",
+      "publisher": "ggml-org",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "downloadGB": 49,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 3,
+      "ev": {
+        "src": ["gguf-qwen4-35b"],
+        "status": "snapshot",
+        "note": "Q8_0 text model (3 files, 49.00 GB) excluding projector and MTP. Read 9 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b--ollama",
+      "label": "Ollama qwen4:35b-a3b",
+      "publisher": "Ollama",
+      "format": "Ollama",
+      "quant": "Q4_K_M (Ollama default)",
+      "tag": "qwen4:35b-a3b",
+      "repo": "https://ollama.com/library/qwen4",
+      "downloadGB": 36,
+      "runtimes": ["ollama"],
+      "pref": 4,
+      "ev": {
+        "src": ["ollama-qwen4"],
+        "status": "snapshot",
+        "note": "Ollama library page shows 36 GB (rounded) for qwen4:35b-a3b, read 9 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "copilot",
+  "name": "Microsoft Copilot",
+  "lab": "Microsoft",
+  "freeTier": {
+    "includes": ["Chat, search and create (images) on web, desktop and mobile", "Free with a signed-in Microsoft account"],
+    "models": [],
+    "limits": "Microsoft doesn’t publish the free limits. Paid plans include more.",
+    "sources": ["MS_COPILOT", "MS_INDIV"],
+    "allowance": {
+      "usage": "occasional",
+      "limit": "Sign in to use chat, search and image creation.",
+      "access": { "webSearch": "occasional", "imageGeneration": "occasional", "deepResearch": "none" },
+      "sources": ["MS_INDIV", "MS_LIMITS", "MS_COPILOT"]
+    }
+  },
+  "paidTiers": [
+    {
+      "name": "Microsoft 365 Personal",
+      "monthlyUSD": 9.99,
+      "yearlyUSD": 99.99,
+      "includes": [
+        "1 person, 5 devices",
+        "1 TB storage",
+        "Word, Excel, PowerPoint, Outlook, OneNote with Copilot",
+        "Advanced Copilot chat with higher usage than free",
+        "Higher-than-free image creation, screen/camera assistance and AI audio"
+      ],
+      "models": [],
+      "note": "New subscribers could pay $6.99 for the first month or $69.99 for the first year on 17 December 2026.",
+      "sources": ["MS_INDIV", "MS_PREMIUM"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "Standard voice and image limits. AI benefits are for the owner.",
+        "access": { "webSearch": "regular", "voice": "regular", "imageGeneration": "regular", "deepResearch": "none" },
+        "sources": ["MS_INDIV", "MS_LIMITS", "MS_COPILOT"]
+      }
+    },
+    {
+      "name": "Microsoft 365 Family",
+      "monthlyUSD": 12.99,
+      "yearlyUSD": 129.99,
+      "includes": [
+        "Everything in Personal",
+        "1 to 6 people (AI for the subscription owner only)",
+        "Shared storage (2 TB on the plans page; up to 6 TB, 1 TB per person, on the compare page)"
+      ],
+      "models": [],
+      "note": "Microsoft’s own pages disagree on Family storage.",
+      "sources": ["MS_INDIV", "MS_PREMIUM"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "Standard voice and image limits. AI benefits are for the owner.",
+        "access": { "webSearch": "regular", "voice": "regular", "imageGeneration": "regular", "deepResearch": "none" },
+        "sources": ["MS_INDIV", "MS_LIMITS", "MS_COPILOT"]
+      }
+    },
+    {
+      "name": "Microsoft 365 Premium",
+      "monthlyUSD": 19.99,
+      "yearlyUSD": 199.99,
+      "includes": [
+        "Everything in Family",
+        "Copilot chat with extensive usage",
+        "Researcher and Analyst agents (limited usage)",
+        "Cowork",
+        "Copilot features exclusive to Premium and Pro",
+        "Extensive image creation"
+      ],
+      "models": [],
+      "note": "New subscribers could pay $13.99 for the first month or $139.99 for the first year on 17 December 2026.",
+      "sources": ["MS_INDIV", "MS_PREMIUM"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "Extensive image creation and access to Researcher for the owner.",
+        "access": { "webSearch": "heavy", "voice": "regular", "imageGeneration": "heavy", "deepResearch": "regular" },
+        "sources": ["MS_INDIV", "MS_LIMITS", "MS_COPILOT"]
+      }
+    },
+    {
+      "name": "Microsoft 365 Pro",
+      "monthlyUSD": 99.99,
+      "yearlyUSD": null,
+      "includes": [
+        "Everything in Premium",
+        "5 TB shared storage",
+        "Highest Copilot chat usage",
+        "Highest usage for research and analytics agents"
+      ],
+      "models": [],
+      "note": "Monthly billing only.",
+      "sources": ["MS_INDIV"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "Highest usage for Researcher and voice for the account owner.",
+        "access": { "webSearch": "heavy", "voice": "heavy", "imageGeneration": "heavy", "deepResearch": "heavy" },
+        "sources": ["MS_INDIV", "MS_LIMITS", "MS_COPILOT"]
+      }
+    }
+  ],
+  "features": { "imageGeneration": true, "voice": true, "deepResearch": true, "fileUploads": true, "webSearch": true, "memory": null },
+  "featureNote": "Deep research is the Researcher agent, on Premium and Pro. You can upload notes to Copilot in Word. Voice limits depend on your plan. Microsoft doesn’t say whether Copilot remembers past chats, or which models it uses.",
+  "sources": ["MS_INDIV", "MS_PREMIUM", "MS_COPILOT", "MS_LIMITS"]
+}

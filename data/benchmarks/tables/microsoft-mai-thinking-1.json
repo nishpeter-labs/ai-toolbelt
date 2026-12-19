@@ -1,0 +1,23 @@
+{
+  "id": "microsoft-mai-thinking-1",
+  "model": "MAI Thinking 1",
+  "lab": "Microsoft AI",
+  "release_date": "2026-06-02",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/news/introducing-mai-thinking-1/",
+  "source_type": "Official launch post (embedded HTML table 1)",
+  "accessed": "2026-11-29",
+  "notes": "Params: ~1T total, 35B active MoE; 256K context (stated in post). Competitors are early-2026 models, so this card is stale vs the Nov 2026 frontier.",
+  "modelPage": { "path": "/models/mai-thinking-1", "label": "MAI Thinking 1" },
+  "columns": ["MAI Thinking 1", "Sonnet 4.6", "Opus 4.6", "GPT 5.4", "Kimi K2.6", "DeepSeek V3.2", "DeepSeek V4", "GLM-5.1"],
+  "rows": [
+    ["AIME 2025", "97.0", "95.6", "99.8", "", "", "93.1", "", ""],
+    ["AIME 2026", "94.5", "", "", "", "96.4", "", "", "95.3"],
+    ["HMMT Feb 2026", "84.9", "", "", "", "92.7", "", "95.2", "82.6"],
+    ["GPQA Diamond", "84.2", "89.9", "91.3", "92.8", "90.5", "82.4", "90.1", "86.2"],
+    ["LCB v6", "87.7", "", "", "", "89.6", "83.3", "93.5", ""],
+    ["Terminal Bench 2.0", "46.0", "59.1", "65.4", "75.1", "66.7", "46.4", "67.9", "69.0"],
+    ["SWE-Bench Verified", "73.5", "79.6", "80.8", "", "80.2", "73.1", "80.6", ""],
+    ["SWE-Bench Pro", "52.8", "", "53.4", "57.7", "58.6", "", "55.4", "58.4"]
+  ]
+}

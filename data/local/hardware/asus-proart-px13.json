@@ -1,0 +1,22 @@
+{
+  "id": "asus-proart-px13",
+  "name": "ASUS ProArt PX13 (128 GB)",
+  "maker": "ASUS",
+  "kind": "system",
+  "category": "Strix Halo laptop",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 256,
+  "watts": null,
+  "offer": {
+    "usd": 4627.32,
+    "kind": "converted",
+    "label": "Converted from C$6,649 at 1.4369",
+    "src": "cc-mach",
+    "checked": "2026-11-24",
+    "note": "US listings exist but could not be confirmed on 24 Nov, so this uses the Canadian price."
+  },
+  "sources": []
+}

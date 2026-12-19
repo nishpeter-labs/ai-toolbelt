@@ -1,0 +1,10 @@
+{
+  "id": "lm-studio",
+  "name": "LM Studio",
+  "kind": "Desktop app",
+  "platforms": "macOS, Windows, Linux",
+  "license": "Proprietary (free); lms CLI MIT",
+  "version": "0.4.31 build 1 (Dec 9)",
+  "url": "https://lmstudio.ai/changelog/lmstudio",
+  "what": "The most polished desktop app. Runs llama.cpp, MLX and its new Splash engine, speeds up answers with draft models (DFlash, DSpark, MTP), offers OpenAI- and Anthropic-compatible endpoints, and adds LM Link for remote use."
+}

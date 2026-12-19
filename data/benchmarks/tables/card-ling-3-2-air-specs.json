@@ -1,0 +1,30 @@
+{
+  "id": "card-ling-3-2-air-specs",
+  "model": "Ling-3.2-air",
+  "lab": "inclusionAI (Ant Group)",
+  "release_date": "2026-11-23",
+  "tier": "official",
+  "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+  "source_type": "Official model card (Hugging Face README, architecture/specs table)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-29",
+  "notes": "Transcribed from the official inclusionAI Ling-3.2-air Hugging Face card overview table, checked 29 Nov 2026. Official total parameters are 124B, activated 5.5B. The Hugging Face sidebar 'Model size 128B params' conflicts with that table and is not used here (see conflicts.json). The card does not state a native maximum context in the overview table; the SGLang example uses --context-length 262144 as a recommended recipe, which was not entered as a native context figure. Release date is not stated on the card and was left blank (not invented). License: MIT.",
+  "localPage": { "path": "/local/models/ling-3-2-air", "label": "Ling-3.2-air" },
+  "columns": ["Ling-3.2-air"],
+  "rows": [
+    ["Architecture", "Hybrid-linear MoE"],
+    ["Total parameters", "124B"],
+    ["Activated parameters", "5.5B"],
+    ["Transformer layers", "35 KDA + 7 Gated MLA (5:1)"],
+    ["Number of dense layers", "2"],
+    ["Number of routed experts", "512"],
+    ["Number of shared experts", "1"],
+    ["Number of activated experts", "8"],
+    ["Attention heads", "32"],
+    ["Hidden size", "2560"],
+    ["Expert intermediate size", "768"],
+    ["Dense intermediate size", "6144"],
+    ["Vocabulary size", "157184"],
+    ["License", "MIT"]
+  ]
+}

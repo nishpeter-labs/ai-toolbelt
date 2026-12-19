@@ -1,0 +1,24 @@
+# The site's "Report a mistake" links open this form with `page` filled in (report in crates/site/src/bits.rs).
+name: A fact is wrong
+description: A price, limit, score, date or anything else on the site that isn't right.
+labels: [facts]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      placeholder: https://aitoolbelt.site/models/claude-haiku-5-5
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong, and what should it say?
+      placeholder: The output price says $0.50. It should be $0.40.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: A link that shows the right answer
+      description: The maker's own page, if there is one. Leave this empty if you don't have a link.

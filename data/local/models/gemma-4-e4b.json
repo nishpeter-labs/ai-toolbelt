@@ -1,0 +1,86 @@
+{
+  "id": "gemma-4-e4b",
+  "name": "Gemma 4 E4B",
+  "lab": "Google",
+  "use": "Smallest useful model that takes images and audio",
+  "size": "small",
+  "minGB": 5.5,
+  "released": "2026-04-02",
+  "releasedBasis": "Google launch",
+  "totalB": 8,
+  "activeB": 4.5,
+  "arch": "Dense (4.5B effective, 8B with embeddings), text+image+audio",
+  "inputs": ["text", "image", "audio"],
+  "ctx": 131072,
+  "tasks": ["chat", "vision", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://ai.google.dev/gemma/docs/gemma_4_license",
+  "card": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+  "aa": { "score": 5, "effort": null, "status": "snapshot" },
+  "kvPer8k": null,
+  "ev": {
+    "released": {
+      "src": ["gemma4-launch"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf-gemma4"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["gemma4-launch"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["gemma4-launch"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (google/gemma-4-E4B-it), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-gemma4", "unsloth-gemma-4-e4b", "gemma4-launch"],
+  "benchmarkTable": "google-gemma-4-dense-specs",
+  "builds": [
+    {
+      "id": "gemma-4-e4b--q4-k-m",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+      "downloadGB": 4.98,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "gemma-4-e4b--q8-0",
+      "label": "Q8_0 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+      "downloadGB": 8.19,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "msi-prestige-n16-rtx-spark",
+  "name": "MSI Prestige N16 Flip AI+ (128 GB)",
+  "maker": "MSI",
+  "kind": "system",
+  "category": "RTX Spark laptop",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 300,
+  "watts": null,
+  "offer": { "usd": 6799, "kind": "store", "label": "MSI US store (128 GB / 2 TB)", "src": "b2g-n16", "checked": "2026-11-24" },
+  "sources": []
+}

@@ -1,0 +1,24 @@
+{
+  "id": "xai-grok-4-7",
+  "model": "Grok 4.7",
+  "lab": "xAI (SpaceXSI)",
+  "release_date": "2026-09-21",
+  "tier": "official",
+  "source_url": "https://x.ai/news/grok-4-7",
+  "source_type": "Official launch post (HTML benchmark grid)",
+  "accessed": "2026-11-29",
+  "notes": "Also states LatchBio biosafety 62.4% and HackerBench v0.3 3.3% risky prompts let through. Comparisons are against older models (GPT-5.6 Sol, Fable 5.1), not the current frontier.",
+  "modelPage": { "path": "/models/grok-4-7", "label": "Grok 4.7" },
+  "columns": ["Grok 4.7 (xHigh)", "Grok 4.6 (High)", "GPT-5.6 Sol (Max)", "Fable 5.1 (Max)"],
+  "rows": [
+    ["Input price $/1M", "$2", "$2", "$4", "$10"],
+    ["Output price $/1M", "$6", "$6", "$20", "$50"],
+    ["CursorBench 4.0", "46.3%", "40.4%", "41.7%", "51.8%"],
+    ["DeepSWE v1.1", "71.0%* (high effort)", "65.2%", "72.7%", "70.0%"],
+    ["EEBench", "64.0%", "53.0%", "39.4%", "56.4%"],
+    ["AA Briefcase v1.1 (Elo)", "1,657", "1,546", "1,487", "1,678"],
+    ["Terminal-Bench 4.0", "37.6%", "20.3%", "37.3%", "57.9%"],
+    ["Harvey Legal Agent Benchmark", "19.6%", "15.8%", "2.5%", "6.7%"],
+    ["HealthBench Professional", "56.7%", "48.5%", "60.5%", "62.1%"]
+  ]
+}

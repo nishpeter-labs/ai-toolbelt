@@ -1,0 +1,23 @@
+{
+  "id": "card-step-5-preview",
+  "model": "Step 5 Preview",
+  "lab": "StepFun",
+  "release_date": "2026-09-20",
+  "tier": "official",
+  "source_url": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+  "source_type": "Official model card benchmark image",
+  "accessed": "2026-11-29",
+  "notes": "Transcribed from the horizontal bar chart (labels printed on bars).",
+  "localPage": { "path": "/local/models/step-5-preview", "label": "Step 5 Preview" },
+  "columns": ["Step 5 Preview (High)", "Kimi K3 (Max)", "GLM-5.3 (Max)", "GPT-6 Astra (Max)", "Claude Opus 5 (Max)"],
+  "rows": [
+    ["DeepSWE v1.1", "67.7", "67.5", "66.9", "74.1", "74.0"],
+    ["StepCodeBench", "49.0", "43.9", "40.2", "61.0", "63.9"],
+    ["ProgramBench", "80.5", "77.8", "72.0", "85.4", "82.3"],
+    ["Terminal-Bench v4", "33.3", "12.6", "41.9", "57.9", "52.3"],
+    ["Agents' Last Exam (ALE-CLI)", "29.5", "27.6", "28.6", "33.3", "28.6"],
+    ["GDPval-AA v2.1 (Elo)", "1566", "1524", "1645", "1542", "1708"],
+    ["FrontierFinance", "66.4", "62.6", "64.1", "55.0", "69.7"],
+    ["DRACO", "83.3", "78.5", "82.3", "76.8", "87.6"]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "anthropic-claude-opus-5-5",
+  "model": "Claude Opus 5.5",
+  "lab": "Anthropic",
+  "release_date": "2026-09-22",
+  "tier": "official",
+  "source_url": "https://www.anthropic.com/claude-opus-5-5",
+  "source_type": "Official launch post (HTML table; screenshot taken by us)",
+  "accessed": "2026-11-29",
+  "modelPage": { "path": "/models/claude-opus-5-5", "label": "Claude Opus 5.5" },
+  "columns": ["Opus 5.5", "Fable 5.1", "Opus 5", "GPT-6 Astra", "GPT-5.6 Sol"],
+  "rows": [
+    ["Terminal-Bench 4.0¹", "66.4%", "55.8%", "52.3%", "57.9%", "37.3%"],
+    ["FrontierCode v1.1 (Main)", "54.4%", "50.3%", "48.0%", "53.3%", "47.5%"],
+    ["CursorBench 4.0", "57.8%", "51.8%", "46.6%", "—", "41.7%"],
+    ["GDPval-AA v2.1 (Elo)", "1846", "1735", "1708", "1542", "1588"],
+    ["AutomationBench²", "40.0%", "31.4%", "26.9%", "41.4%", "28.8%"],
+    ["Humanity's Last Exam (with tools)", "67.7%", "65.6%", "63.6%", "57.2%", "—"],
+    ["Terminal-Bench-Science 0.1³", "58.7%", "52.6%", "29.0%", "64.6%", "22.4%"],
+    ["OSWorld 2.1 (partial)", "81.8%", "80.7%", "74.0%", "—", "—"],
+    ["Chartography (with tools)", "89.0%", "88.4%", "83.4%", "—", "—"]
+  ]
+}

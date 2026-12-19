@@ -1,0 +1,102 @@
+{
+  "id": "arete-27b",
+  "name": "Arete-27B",
+  "lab": "Nous Research",
+  "use": "Values-tuned Qwen3.8-27B fine-tune for 24 GB machines",
+  "size": "desktop",
+  "minGB": 14.5,
+  "released": "2026-11-06",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 27.4,
+  "activeB": 27.4,
+  "arch": "Dense hybrid attention (fine-tune of Qwen3.8-27B)",
+  "inputs": ["text", "image"],
+  "ctx": 262144,
+  "tasks": ["chat", "documents", "vision"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/NousResearch/Arete-27B",
+  "card": "https://huggingface.co/NousResearch/Arete-27B",
+  "aa": null,
+  "kvPer8k": 0.5,
+  "watch": "No independent index yet. Nous fine-tuned it at 64K context; the 262K window is inherited from the base model.",
+  "ev": {
+    "released": {
+      "src": ["hf-arete"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf-arete"],
+      "status": "confirmed",
+      "note": "27.36B from the safetensors index."
+    },
+    "ctx": {
+      "src": ["hf-arete"],
+      "status": "snapshot",
+      "note": "From config.json; training context was 64K."
+    },
+    "license": {
+      "src": ["hf-arete"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-arete"],
+      "status": "estimate",
+      "note": "Computed from config.json: 16 full-attention layers × 4 KV heads × 256 dims; fp16 cache at 8K tokens. An estimate, not a measured figure."
+    }
+  },
+  "sources": ["hf-arete", "gguf-arete"],
+  "benchmarkTable": "card-arete-27b",
+  "builds": [
+    {
+      "id": "arete-27b--q4-k-m-bartowski",
+      "label": "Q4_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF",
+      "downloadGB": 17.2,
+      "runtimes": ["llamacpp", "lmstudio"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-arete"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026."
+      }
+    },
+    {
+      "id": "arete-27b--q3-k-m-bartowski",
+      "label": "Q3_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q3_K_M",
+      "tag": "Q3_K_M",
+      "repo": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF",
+      "downloadGB": 13.2,
+      "runtimes": ["llamacpp", "lmstudio"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-arete"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026."
+      }
+    },
+    {
+      "id": "arete-27b--q8-0-bartowski",
+      "label": "Q8_0 · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF",
+      "downloadGB": 28.7,
+      "runtimes": ["llamacpp", "lmstudio"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-arete"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026."
+      }
+    }
+  ]
+}

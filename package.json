@@ -1,0 +1,36 @@
+{
+  "name": "ai-toolbelt",
+  "private": true,
+  "type": "module",
+  "description": "Free, independent guide to AI apps, API models and running AI on your own computer. Built in Rust.",
+  "scripts": {
+    "build": "cargo run --quiet -p generate",
+    "dev": "npm run build && npm run preview",
+    "preview": "cargo run --quiet -p tasks -- serve",
+    "fresh": "cargo run --quiet -p tasks -- fresh",
+    "budget": "cargo run --quiet -p tasks -- budget",
+    "icons": "cargo run --quiet -p tasks -- icons",
+    "art": "cargo run --quiet -p tasks -- art",
+    "og": "node scripts/og.mjs",
+    "lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets --quiet -- -D warnings && cargo run --quiet -p tasks -- lines && biome check",
+    "starter": "cd docs/starter && cmp ../../rust-toolchain.toml rust-toolchain.toml && cargo fmt --all --check && cargo clippy --workspace --all-targets --quiet -- -D warnings && cargo test --quiet --workspace && cargo run --quiet -p generate",
+    "test": "playwright test",
+    "test:smoke": "playwright test --config=playwright.smoke.config.ts --workers=2",
+    "check": "npm run lint && npm run build && npm run budget && cargo test --quiet --workspace && npm run starter && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.5",
+    "@fontsource-variable/inter": "^5.2.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.12",
+    "binaryen": "^132.0.0",
+    "lucide-static": "1.94.0"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}

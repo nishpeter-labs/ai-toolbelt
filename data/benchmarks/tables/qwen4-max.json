@@ -1,0 +1,31 @@
+{
+  "id": "qwen4-max",
+  "model": "Qwen4-Max",
+  "lab": "Alibaba Qwen",
+  "release_date": "2026-11-16",
+  "tier": "official",
+  "source_url": "https://qwen.ai/blog?id=qwen4-max",
+  "source_type": "Official blog (benchmark bar-chart image)",
+  "accessed": "2026-11-29",
+  "notes": "Read from bar labels. ALE v1.1 here appears to be a pass-rate style metric (Opus 5.5 43.4) not the rubric score Google/OpenAI publish (Opus 5.5 71.6). AgentArena row has 5 bars; mapping assumed Qwen4-Max, Opus5.5, GPT6.1-Sol, GPT6-Astra, Kimi K3.1. Params: 2.4T total / 71B active MoE (+328B N-gram embedding); 1M context; API-only (open-weight smaller Qwen4 models promised).",
+  "modelPage": { "path": "/models/qwen4-max", "label": "Qwen4-Max" },
+  "columns": ["Qwen4-Max", "Qwen3.8-Max-0902", "Opus 5.5", "GPT-6.1 Sol", "GPT-6 Astra", "Kimi K3.1"],
+  "rows": [
+    ["DeepSWE v1.1", "75.7", "69.3", "74.2", "75.2", "74.1", "75.5"],
+    ["CodeArena (Elo)", "1750", "1676", "1816", "1742", "1763", "1686"],
+    ["Terminal-Bench 4.0", "48.5", "38.9", "59.6", "56.1", "59.1", "67.2"],
+    ["ProgramBench", "31.5", "28.0", "65.0", "52.5", "55.0", "25.0"],
+    ["AA-Briefcase v1.1 (Elo)", "1686", "1605", "1801", "1555", "1569", "1674"],
+    ["Agents' Last Exam v1.1", "46.7", "27.9", "43.4", "42.6", "43.4", "—"],
+    ["JobBench", "68.5", "65.3", "75.4", "66.2", "66.1", "61.2"],
+    ["APEX-Agents v1.1", "72.1", "63.3", "73.5", "60.0", "64.7", "65.5"],
+    ["HLAB-Vals-1.1", "21.3", "15.4", "9.2", "6.3", "7.1", "11.7"],
+    ["AutomationBench-AA", "72.5", "56.2", "69.5", "64.9", "68.5", "73.3"],
+    ["AgentArena (net improvement)", "7.5", "—", "18.2", "11.8", "13.9", "3.9"],
+    ["BioMysteryBench", "85.0", "84.1", "81.9", "84.4", "78.9", "80.6"],
+    ["HealthBench Professional", "60.0", "39.6", "59.9", "65.1", "66.0", "57.2"],
+    ["Humanity's Last Exam", "51.7", "43.9", "59.8", "54.0", "53.6", "51.1"],
+    ["Chartography", "54.2", "42.0", "66.3", "67.8", "71.1", "50.0"],
+    ["Video-Index", "68.1", "63.2", "74.8", "73.8", "76.7", "63.2"]
+  ]
+}

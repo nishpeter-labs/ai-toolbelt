@@ -1,0 +1,2485 @@
+[
+  {
+    "area": "API models & apps",
+    "title": "Google · Introducing Gemini Titanium",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "type": "Vendor announcement",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google DeepMind · Fairwind Program",
+    "url": "https://deepmind.google/fairwind-program/",
+    "type": "Official access rules",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Gemini 4 caching and pricing changes from 12 January 2027",
+    "url": "https://aistudio.google.com/docs/caching",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  { "area": "API models & apps", "title": "Meta · Meta One plans", "url": "https://www.meta.com/meta-one-plans/", "type": "Official pricing", "checked": "2026-12-17" },
+  {
+    "area": "API models & apps",
+    "title": "Meta · Introducing Meta One",
+    "url": "https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/",
+    "type": "Vendor announcement",
+    "checked": "2026-12-17"
+  },
+  { "area": "API models & apps", "title": "Meta · Meta AI assistant", "url": "https://ai.meta.com/meta-ai/assistant/", "type": "Official product page", "checked": "2026-12-17" },
+  {
+    "area": "API models & apps",
+    "title": "Meta · Meta AI on the App Store",
+    "url": "https://apps.apple.com/us/app/meta-ai/id1558240027",
+    "type": "Official product page",
+    "checked": "2026-12-17"
+  },
+  { "area": "API models & apps", "title": "Perplexity · Pro and Max", "url": "https://www.perplexity.ai/pro", "type": "Official pricing", "checked": "2026-12-17" },
+  {
+    "area": "API models & apps",
+    "title": "Perplexity Help · Which plan is right for you?",
+    "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+    "type": "Official help",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Perplexity Help · Perplexity Max",
+    "url": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max",
+    "type": "Official help",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Perplexity Help · Models by plan",
+    "url": "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription",
+    "type": "Official help",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Perplexity · App Store listing",
+    "url": "https://apps.apple.com/us/app/perplexity-ask-anything/id1668000334",
+    "type": "Official product page",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Perplexity Help · File uploads",
+    "url": "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads",
+    "type": "Official help",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Perplexity Help · Voice mode",
+    "url": "https://www.perplexity.ai/help-center/en/articles/2026110501-how-to-use-voice-mode-on-the-web-and-mac-app",
+    "type": "Official help",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Perplexity Help · Memory",
+    "url": "https://www.perplexity.ai/help-center/en/articles/10968016-memory",
+    "type": "Official help",
+    "checked": "2026-12-17"
+  },
+  { "area": "API models & apps", "title": "Google · Antigravity", "url": "https://antigravity.google/", "type": "Official product page", "checked": "2026-12-17" },
+  { "area": "API models & apps", "title": "Google · Antigravity pricing", "url": "https://antigravity.google/pricing", "type": "Official pricing", "checked": "2026-12-17" },
+  {
+    "area": "API models & apps",
+    "title": "Google · Antigravity plans and limits",
+    "url": "https://antigravity.google/docs/plans",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Antigravity models",
+    "url": "https://antigravity.google/docs/models",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Microsoft · MAI Cyber 2 Flash",
+    "url": "https://microsoft.ai/news/introducing-mai-cyber-2-flash/",
+    "type": "Vendor announcement",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Microsoft · MAI Realtime 1",
+    "url": "https://microsoft.ai/news/introducing-mai-realtime-1/",
+    "type": "Vendor announcement",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Microsoft · MAI Transcribe 2.5",
+    "url": "https://microsoft.ai/models/mai-transcribe-2-5/",
+    "type": "Vendor model page",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · GPT-6.3 Astra specifications",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "DeepSeek · DeepSeek V4.1 Flash 1214",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "type": "Official model card",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · Introducing GPT-6.3 Astra",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "type": "Launch announcement and official benchmarks",
+    "checked": "2026-12-11"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · GPT-6.3 Astra by reasoning effort",
+    "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "type": "Independent benchmark",
+    "checked": "2026-12-11"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · Terra specifications",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · Sol specifications",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · GPT-6.2 Astra specifications",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · Luna specifications",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · API pricing (Ultrafast, background)",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Anthropic · API pricing",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Anthropic · models overview",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "type": "Official documentation",
+    "checked": "2026-11-21"
+  },
+  { "area": "API models & apps", "title": "Anthropic · Claude plans", "url": "https://claude.com/pricing", "type": "Official pricing", "checked": "2026-12-09" },
+  {
+    "area": "API models & apps",
+    "title": "Anthropic · Haiku 5.5 announcement",
+    "url": "https://anthropic.com/claude-haiku-5-5",
+    "type": "Vendor announcement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Gemini API pricing",
+    "url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Neon model card",
+    "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+    "type": "Official model card",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Hydrogen model card",
+    "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+    "type": "Official model card",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Introducing Gemini 4 Neon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "type": "Vendor announcement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Gemini 4 Argon launch (1M output)",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+    "type": "Vendor announcement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Carbon model card",
+    "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    "type": "Official model card",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Microsoft · Ignite model lineup",
+    "url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+    "type": "Vendor announcement",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Microsoft · Code 2 evaluation footnotes",
+    "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+    "type": "Vendor evaluation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Microsoft · MAI Thinking 1",
+    "url": "https://microsoft.ai/news/introducing-mai-thinking-1/",
+    "type": "Vendor announcement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · model leaderboard",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "type": "Independent measurement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · Google endpoints",
+    "url": "https://artificialanalysis.ai/providers/google",
+    "type": "Independent measurement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "xAI · Grok 4.7 model page",
+    "url": "https://docs.x.ai/developers/models/grok-4.7",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · Grok 4.7",
+    "url": "https://artificialanalysis.ai/models/grok-4-7",
+    "type": "Independent benchmark",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Gemini 4 Carbon model page (token limits)",
+    "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+    "type": "Official documentation",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Microsoft Azure · Foundry Models pricing",
+    "url": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "GitHub Docs · Models and pricing for GitHub Copilot",
+    "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · GPT-6 Astra specifications",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenAI · GPT-6.1 Sol specifications",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Gemini 3.8 Flash model page",
+    "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "type": "Official documentation",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · GPT-6 Astra",
+    "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+    "type": "Independent measurement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · GPT-6.1 Sol",
+    "url": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+    "type": "Independent measurement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · Gemini 3.8 Flash",
+    "url": "https://artificialanalysis.ai/models/gemini-3-8-flash",
+    "type": "Independent measurement",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Qwen · Qwen4-Max release post (benchmarks)",
+    "url": "https://qwen.ai/blog?id=qwen4-max",
+    "type": "Official announcement",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Alibaba Cloud Model Studio · model pricing (International)",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Kimi · K3.1 Pro release post (benchmarks)",
+    "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+    "type": "Official announcement",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Kimi API Platform · model pricing",
+    "url": "https://platform.kimi.ai/docs/pricing/chat",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "DeepSeek · V4.1 Flash 1214 release note",
+    "url": "https://api-docs.deepseek.com/news/news261214",
+    "type": "Official announcement",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · model pages, with cost at each effort level",
+    "url": "https://artificialanalysis.ai/models",
+    "type": "Independent benchmark",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "DeepSeek · V4.1 Flash 1017 release note (benchmarks)",
+    "url": "https://api-docs.deepseek.com/news/news261017",
+    "type": "Official announcement",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "DeepSeek API · models and pricing",
+    "url": "https://api-docs.deepseek.com/quick_start/pricing",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · Intelligence Index v5.0.2 leaderboard (snapshot 29 Nov 2026)",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "type": "Independent benchmark",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "AI Toolbelt · official lab benchmark tables (transcribed)",
+    "url": "https://aitoolbelt.site/benchmarks",
+    "type": "Official lab results, transcribed",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Amazon · Introducing Amazon Ergo (announcement, benchmarks, Bedrock price)",
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "type": "Official announcement",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "AWS · Amazon Bedrock model card: Amazon Ergo-1.0 (price, context, output, regions)",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Hugging Face · Amazon-FMR/Ergo model card (architecture, licence, weights)",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo",
+    "type": "Official model card",
+    "checked": "2026-12-09"
+  },
+  { "area": "API models & apps", "title": "MiniMax · MiniMax M4 announcement", "url": "https://www.minimax.io/blog/m4", "type": "Official announcement", "checked": "2026-12-09" },
+  {
+    "area": "API models & apps",
+    "title": "MiniMax API Platform · pricing",
+    "url": "https://platform.minimax.io/docs/pricing/overview",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "MiniMax · M4 technical report (Table 2, benchmarks)",
+    "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+    "type": "Official technical report",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Z.ai · GLM-5.4 developer guide",
+    "url": "https://docs.z.ai/guides/llm/glm-5.4",
+    "type": "Official documentation",
+    "checked": "2026-12-09"
+  },
+  { "area": "API models & apps", "title": "Z.ai · API pricing", "url": "https://docs.z.ai/guides/overview/pricing", "type": "Official pricing", "checked": "2026-12-17" },
+  {
+    "area": "API models & apps",
+    "title": "AWS · Amazon Bedrock model card: GLM 5.4",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
+    "type": "Official documentation",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Meta · Build with Muse Ember 1.1 (announcement)",
+    "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+    "type": "Official announcement",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Meta Model API · pricing and rate limits",
+    "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Meta · Muse Ember model page (benchmarks)",
+    "url": "https://dev.meta.ai/models/muse-ember",
+    "type": "Official model page",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Meta Model API docs · Muse Ember (context window, max output)",
+    "url": "https://dev.meta.ai/docs/muse-ember",
+    "type": "Official documentation",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "StepFun · Step 5 model guide",
+    "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+    "type": "Official documentation",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "API models & apps",
+    "title": "StepFun · pricing details",
+    "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+    "type": "Official pricing",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Gemini API deprecations (Argon routes to Carbon from 15 Dec 2026)",
+    "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "type": "Official documentation",
+    "checked": "2026-12-17"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · Intelligence Index v5.0.2 leaderboard and model pages (snapshot 9 Dec 2026)",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "type": "Independent benchmark",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Artificial Analysis — open-weights models, Intelligence Index v5.0.1 (primary, embedded page data)",
+    "url": "https://artificialanalysis.ai/models/open-source",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face model API + config.json for Qwen3.8-27B (params, licence, created date, context, experts)",
+    "url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo for Qwen3.8-27B — file sizes from HF tree API",
+    "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Unsloth docs — Qwen3.8-Flash-Next run guide", "url": "https://unsloth.ai/docs/models/qwen3.8-next", "type": "", "checked": "2026-11-22" },
+  {
+    "area": "Local AI",
+    "title": "isdept.ai open-weight model tracker (AA 21 Nov, licences, sizes)",
+    "url": "https://isdept.ai/insights/open-weight-models/",
+    "type": "",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "Local AI",
+    "title": "gpuwerk open-weight leaderboard (AA, LMArena, Epoch)",
+    "url": "https://gpuwerk.com/blog/open-weight-model-leaderboard/",
+    "type": "",
+    "checked": "2026-11-07"
+  },
+  {
+    "area": "Local AI",
+    "title": "gpuwerk — Radeon AI PRO R9700 vs RTX 5090",
+    "url": "https://gpuwerk.com/blog/radeon-ai-pro-r9700-vs-rtx-5090/",
+    "type": "",
+    "checked": "2026-11-07"
+  },
+  { "area": "Local AI", "title": "localllmrig — Qwen3.8-27B memory page", "url": "https://localllmrig.com/models/qwen3.8-27b/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Kimi K3.1 Pro", "url": "https://localllmrig.com/models/kimi-k3.1-pro/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — DeepSeek V4.1 Flash 1017", "url": "https://localllmrig.com/models/deepseek-v4.1-flash-1017/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — GLM-5.3", "url": "https://localllmrig.com/models/glm-5.3/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — GLM-5.3-Flash", "url": "https://localllmrig.com/models/glm-5.3-flash/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — MiniMax M3.1 Flash", "url": "https://localllmrig.com/models/minimax-m3.1-flash/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Mistral Large 4", "url": "https://localllmrig.com/models/mistral-large-4/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Muse Spark Open", "url": "https://localllmrig.com/models/muse-spark-open/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Inkling 2 Mini", "url": "https://localllmrig.com/models/inkling-2-mini/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Reflection Beam 1.0", "url": "https://localllmrig.com/models/beam-1.0/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Nemotron 3.5 Super VL", "url": "https://localllmrig.com/models/nemotron-3.5-super-vl/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Gemma 4 31B", "url": "https://localllmrig.com/models/gemma-4-31b/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Gemma 4 26B-A4B", "url": "https://localllmrig.com/models/gemma-4-26b-a4b/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Muse Glimmer 30B", "url": "https://localllmrig.com/models/muse-glimmer-30b/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Hy4-flash", "url": "https://localllmrig.com/models/hy4-flash/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Laguna S 2.1", "url": "https://localllmrig.com/models/laguna-s-2.1/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Nemotron 3.5 Bolt 74B", "url": "https://localllmrig.com/models/nemotron-3-5-bolt-74b/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Nemotron 3.5 Bolt E4B", "url": "https://localllmrig.com/models/nemotron-3-5-bolt-e4b/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Nemotron 3.5 Lightning", "url": "https://localllmrig.com/models/nemotron-3.5-lightning/", "type": "", "checked": "2026-11-22" },
+  { "area": "Local AI", "title": "localllmrig — Qwen3.5-9B", "url": "https://localllmrig.com/models/qwen3.5-9b/", "type": "", "checked": "2026-11-22" },
+  {
+    "area": "Local AI",
+    "title": "llm-speed.com — measured runs (Qwen3.8-27B Q4_K_M, llama.cpp b12158, 4K ctx)",
+    "url": "https://llm-speed.com/can-run/qwen3-8-27b/rtx-4090",
+    "type": "",
+    "checked": "2026-11-16"
+  },
+  {
+    "area": "Local AI",
+    "title": "RigBase community benchmark dataset (CC BY 4.0) — medians computed by us",
+    "url": "https://getrigbase.com/data/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "localaiprices.com — machine/GPU price + tok/s SKU feed",
+    "url": "https://localaiprices.com/api/v1/skus.json",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Petronella Tech — DGX Spark vs Strix Halo vs Gorgon Halo benchmarks",
+    "url": "https://petronellatech.com/blog/dgx-spark-vs-strix-halo-vs-gorgon-halo-local-llm-benchmarks/",
+    "type": "",
+    "checked": "2026-09-27"
+  },
+  {
+    "area": "Local AI",
+    "title": "StorageReview — Surface Laptop Ultra (RTX Spark N1X) review",
+    "url": "https://www.storagereview.com/review/microsoft-surface-laptop-ultra-for-business-review-rtx-spark-n1x",
+    "type": "",
+    "checked": "2026-11"
+  },
+  {
+    "area": "Local AI",
+    "title": "StorageReview — RTX Spark pre-orders, N1X TDPs",
+    "url": "https://www.storagereview.com/news/nvidia-rtx-spark-pre-orders-n1x-laptop-desktop-tdp-mxc-dgx-station-for-windows",
+    "type": "",
+    "checked": "2026-10"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — RTX Spark PCs available (press release)",
+    "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-RTX-Spark-PCs-Available-Today--A-New-Beginning-for-Windows-PCs/default.aspx",
+    "type": "",
+    "checked": "2026-10-16"
+  },
+  {
+    "area": "Local AI",
+    "title": "Canada Computers — GPU search results (CAD)",
+    "url": "https://www.canadacomputers.com/en/search?s=rtx+pro+6000",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Canada Computers — machine search results (CAD)",
+    "url": "https://www.canadacomputers.com/en/search?s=dgx+spark",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "ComputingForGeeks — best GPU for LLMs (street prices Nov 11)",
+    "url": "https://computingforgeeks.com/best-gpu-for-llm/",
+    "type": "",
+    "checked": "2026-11-14"
+  },
+  {
+    "area": "Local AI",
+    "title": "Puget Systems — Intel Arc Pro B70 review",
+    "url": "https://www.pugetsystems.com/labs/articles/intel-arc-pro-b70-review/",
+    "type": "",
+    "checked": "2026"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — GeForce compare (5090/5080/5070 Ti/5070 specs)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — RTX PRO 5000 Blackwell",
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — RTX PRO 4500 Blackwell",
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-4500/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "AMD — Radeon RX 9070 XT",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "AMD — Radeon RX 7900 XTX",
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Intel — Arc Pro B70 specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Intel — Arc Pro B60 data sheet",
+    "url": "https://download.intel.com/newsroom/2025/client-computing/Intel-Arc-Pro-B60-Data-Sheet.pdf",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — XiaomiMiMo/MiMo-V2.6-Pro-RL (+ Flash-RL) model API + config.json (MIT, 1,048,576 ctx)",
+    "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Framework blog — What 192GB changes for local AI",
+    "url": "https://frame.work/blog/what-192gb-changes-for-local-ai-on-the-framework-desktop",
+    "type": "",
+    "checked": "2026"
+  },
+  { "area": "Local AI", "title": "BetterClaw — DGX Station price Nov 2026", "url": "https://www.betterclaw.io/blog/dgx-station-alternative", "type": "", "checked": "2026-11" },
+  {
+    "area": "Local AI",
+    "title": "Technetbook — HP ZGX Fury G1n (GB300)",
+    "url": "https://www.technetbooks.com/2026/11/hp-zgx-fury-g1n-workstation-launches.html",
+    "type": "",
+    "checked": "2026-11"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — RTX PRO 6000 Blackwell specs (96 GB GDDR7 ECC, 1,792 GB/s, 600 W)",
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — RTX 6000 Ada datasheet (48 GB GDDR6 ECC, 384-bit, 960 GB/s, 300 W)",
+    "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — GeForce RTX 3060 family specs (12 GB GDDR6, 192-bit, 170 W)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "ure.us — M5 Ultra vs RTX PRO 6000 (Qwen3.6-35B-A3B NVFP4 ~261 tok/s, vLLM b12x FP4 MoE)",
+    "url": "https://ure.us/articles/m5-ultra-vs-rtx-pro-6000/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "AshyIsMe gist — RX 7900 XTX Qwen3.6-35B-A3B llama.cpp ROCm (79.6 tok/s @ ~16K, 135.2 with MTP)",
+    "url": "https://gist.github.com/AshyIsMe/ef9dc0e57d7af5626f3935f55c38543a",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 model card (8B / 4B effective, 64K context, OpenMDW-1.1, released 10/23/2026)",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — google/gemma-4-12b-it + gemma-4-E4B-it model cards (params, context, modalities)",
+    "url": "https://huggingface.co/google/gemma-4-12b-it",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Apple — Mac Studio tech specs (M5 Max 460/614 GB/s, M5 Ultra 1.2 TB/s, 480 W max)",
+    "url": "https://www.apple.com/mac-studio/specs/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — GeForce RTX 4090 specs (24 GB GDDR6X, 384-bit, 450 W TGP)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — GeForce RTX 3090/3090 Ti specs (24 GB GDDR6X, 384-bit, 350 W)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — DGX Spark specs (128 GB LPDDR5x, 256-bit, 273 GB/s, ConnectX-7 200 Gbps)",
+    "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — stepfun-ai/Step-5-Preview (FP8) + -BF16/-NVFP4 repos: model card, LICENSE.txt (StepFun Model License 1.0), config.json, tree sizes; community GGUF sizes from vcruz305/StepFun-5-Preview-GGUF",
+    "url": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — Hy4 GGUF repos: AngelSlim/Hy4-GGUF (Tencent, linked from tencent/Hy4 card) + Xylolabs/Hy4-GGUF (community Q4_K_M/Q8_0) — tree API sizes",
+    "url": "https://huggingface.co/AngelSlim/Hy4-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — bartowski/Ling-3.1-flash-1019-GGUF (tree API sizes)",
+    "url": "https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Apple Canada — Mac mini tech specs (M5 Pro 307 GB/s, up to 64GB)",
+    "url": "https://www.apple.com/ca/mac-mini/specs/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "GMKtec — EVO-X2 (Ryzen AI Max+ 395) product page, variant prices",
+    "url": "https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "RigBase — Mac Studio M5 Ultra 96GB 64-core (Ollama, r/LocalLLM)",
+    "url": "https://getrigbase.com/builds/mac-studio-m5-ultra-96gb-64c-ollama-qwen38-gptoss-reddit/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "RigBase — Mac Studio M5 Ultra 80-core 256GB builds (gpt-oss-120b MLX 121.4; Flash-Next Q4_K_XL 46.1)",
+    "url": "https://getrigbase.com/builds/mac-studio-m5-ultra-256gb-qwen3-30b-gpt-oss-120b-llama33-70b-mlx-bohemiansilicon/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "RigBase — Mac Studio M5 Max 36GB (Rapid-MLX / oMLX / LM Studio)",
+    "url": "https://getrigbase.com/builds/mac-studio-m5-max-36gb-rapid-mlx-oct-2026/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "RigBase — MacBook Pro M5 Max 128GB MoE servers (baobab)",
+    "url": "https://getrigbase.com/builds/macbook-pro-m5-max-128gb-moe-servers-baobab/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "RigBase — MacBook Pro M5 Max 128GB Qwen3.8-Flash-Next (llama.cpp / oMLX)",
+    "url": "https://getrigbase.com/builds/macbook-pro-m5-max-128gb-qwen38-flash-next-mtp/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — meta-models/Muse-Spark-Open-816B-A42B (card: 816B/42B, 1M ctx, Muse Model License; API 822.0B BF16)",
+    "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Muse Spark Open GGUFs — Unsloth (UD-IQ1_S…UD-Q4_K_XL) + ggml-org (Q2_K/Q4_K_S/Q8_0/BF16), HF tree sizes",
+    "url": "https://huggingface.co/unsloth/Muse-Spark-Open-816B-A42B-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — reflection/Beam-1.0-501B-A23B (card: 501.3B/23.4B, 1M ctx, 256 experts, Apache-2.0)",
+    "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth — Beam 1.0 GGUF (HF tree sizes; bartowski also checked)",
+    "url": "https://huggingface.co/unsloth/Beam-1.0-501B-A23B-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA — DGX Station product page + spec table (748 GB coherent: 252 GB HBM3e + 496 GB LPDDR5X)",
+    "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth — Mistral Large 4 GGUF (HF tree sizes; ggml-org GGUF also checked)",
+    "url": "https://huggingface.co/unsloth/Mistral-Large-4-1T-A52B-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Dell US / Dell Canada — Dell Pro Precision with GB10 (FCM1253) product page, default 128GB/2TB config (US$7,901 / C$10,140)",
+    "url": "https://www.dell.com/en-ca/shop/desktop-computers/spd/dellpromaxwithgb10fcm1253",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Beelink — GTR9 Pro (Ryzen AI Max+ 395) store product data (global US$4,199; US store US$4,099)",
+    "url": "https://www.bee-link.com/products/beelink-gtr9-pro-amd-ryzen-ai-max-395",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "ggml-org — MiMo-V2.6-Pro-RL / Flash-RL GGUF (MXFP4 554.21 / 167.37 GB; Q2_K 418.77 / 126.37 GB, HF tree sums)",
+    "url": "https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "lmstudio-community — Nemotron 3.5 Bolt E4B GGUF (Q4_K_M 6.18 / Q6_K 6.22 / Q8_0 8.03 GB)",
+    "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "RigBase — Surface Laptop Ultra (RTX Spark N1X, 128 GB): 8 models on llama.cpp b12110 (maruhana)",
+    "url": "https://getrigbase.com/builds/surface-laptop-ultra-rtx-spark-n1x-8-models-llamacpp-maruhana",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Microsoft Store US — Surface Laptop Ultra configurator (128GB/1TB US$5,899.99, out of stock)",
+    "url": "https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Minisforum US store — MS-S1 MAX (US$3,959) / MS-S1 MAX-P495 (US$7,399) product data",
+    "url": "https://store.minisforum.com/products/minisforum-ms-s1-max-mini-pc",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "poolside — official Laguna S 2.1 GGUF (Q4_K_M 96.03 / Q8_0 128.75 / F16 235.2 GB, HF tree)",
+    "url": "https://huggingface.co/poolside/Laguna-S-2.1-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "ggml-org — Nemotron 3.5 Lightning 30B-A3B GGUF (Q4_0 18.90 / NVFP4 19.79 / Q8_0 33.59 GB, HF tree)",
+    "url": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA Marketplace — ASUS Ascent GX10 1TB (US$5,999)",
+    "url": "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/asus-ascent-gx10-1tb/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Vadi Taslim — Qwen3.8-27B on RTX PRO 6000 vs R9700 (R9700 Ollama Q4_K_M 30 tok/s; llama.cpp Vulkan + MTP 57)",
+    "url": "https://www.vaditaslim.com/blog/ai/qwen3.8-27b-two-rigs",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "AMDai R9700 lab notes — Qwen3.6-35B-A3B on one R9700 (Q4_K_M 117.69; UD-Q5_K_XL 102.39 / 90.52 @32K)",
+    "url": "https://amdai.net/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "GEARVN AI Lab — Arc Pro B70 vs R9700 vs RTX 5070 Ti, llama.cpp b12128 (measured Nov 6)",
+    "url": "https://gearvn.com/blogs/danh-gia-tu-van/so-sanh-gpu-ai-local-b70-r9700-rtx-5070-ti",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "JESVS — llama.cpp dual-GPU (RTX 5060 Ti + RTX 3060) Qwen3.8-27B optimisation",
+    "url": "https://jesvs.com/posts/llama-cpp-dual-gpu-optimization/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "ComponentPrices — GeForce RTX 5090 US price history (Newegg, lowest new US$6,449.99, Nov 23)",
+    "url": "https://componentprices.com/gpu/geforce-rtx-5090",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Strix Halo Guide — benchmarks.csv (Beelink GTR9 Pro llama-bench; Qwen3.6-35B-A3B Q4_K_M 76.94, gpt-oss-120b 55.57 tok/s)",
+    "url": "https://github.com/hogeheer499-commits/strix-halo-guide/blob/HEAD/data/benchmarks.csv",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "llama.cpp Discussion #27950 — Qwen3.8-Flash-Next on Strix Halo (gfx1151): 17 → 47 tok/s with MTP on ROCm (drluoto)",
+    "url": "https://github.com/ggml-org/llama.cpp/discussions/27950",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "llama.cpp Discussion #30282 — Qwen3.8-Flash-Next at 1M context on Strix Halo (Vulkan fork; stock llama.cpp ~24–27 t/s)",
+    "url": "https://github.com/ggml-org/llama.cpp/discussions/30282",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "AMD — Ryzen AI Max+ 395 spec page (256-bit LPDDR5x-8000 → 256 GB/s)",
+    "url": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Valerian — AMD Strix Halo LLM benchmark follow-up (Framework Desktop; Qwen3.8-27B UD-Q4_K_M tg128 12.82)",
+    "url": "https://valerian.dtdg.fr/blog/2026/amd-strix-halo-llm-benchmark-follow-up/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Google: Gemma 4 launch (31B, 26B-A4B, E4B), 2 Apr 2026",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Google: Gemma 4 12B launch, 3 Jun 2026",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12B/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  { "area": "Local AI", "title": "Google: gemma-4-31B-it model card", "url": "https://huggingface.co/google/gemma-4-31B-it", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Google: gemma-4-26B-A4B-it model card", "url": "https://huggingface.co/google/gemma-4-26B-A4B-it", "type": "", "checked": "2026-11-23" },
+  {
+    "area": "Local AI",
+    "title": "NVIDIA: Nemotron 3.5 Bolt 74B-A9B 24GB model card",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  { "area": "Local AI", "title": "Moonshot AI: Kimi K3.1 Pro model card", "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Qwen: Qwen3.8-27B model card", "url": "https://huggingface.co/Qwen/Qwen3.8-27B", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Qwen: Qwen3.8-Flash-Next model card", "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Unsloth: Qwen3.8-Flash-Next GGUF builds", "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "OpenAI: introducing gpt-oss", "url": "https://openai.com/index/introducing-gpt-oss/", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Ollama library: gpt-oss", "url": "https://ollama.com/library/gpt-oss", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Qwen: Qwen3.5-4B model card", "url": "https://huggingface.co/Qwen/Qwen3.5-4B", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Ollama library: qwen3.5:4b (3.4 GB)", "url": "https://ollama.com/library/qwen3.5:4b", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "bartowski: Qwen3.5-4B GGUF builds", "url": "https://huggingface.co/bartowski/Qwen_Qwen3.5-4B-GGUF", "type": "", "checked": "2026-11-23" },
+  {
+    "area": "Local AI",
+    "title": "Thinking Machines: Inkling 2 Mini model card",
+    "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  { "area": "Local AI", "title": "Ollama v0.40.17 release notes", "url": "https://github.com/ollama/ollama/releases/tag/v0.40.17", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Poolside: Laguna S 2.1 GGUF builds", "url": "https://huggingface.co/poolside/Laguna-S-2.1-GGUF", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Unsloth: Laguna S 2.1 GGUF builds", "url": "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Poolside: Laguna S 2.1 model card", "url": "https://huggingface.co/poolside/Laguna-S-2.1", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "DeepSeek: V4.1 Flash 1017 model card", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017", "type": "", "checked": "2026-11-23" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth: DeepSeek V4.1 Flash 1017 GGUF builds",
+    "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  { "area": "Local AI", "title": "Z.ai: GLM-5.3 model card", "url": "https://huggingface.co/zai-org/GLM-5.3", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "Z.ai: GLM-5.3-Flash model card", "url": "https://huggingface.co/zai-org/GLM-5.3-Flash", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "MiniMax: M3.1 Flash model card", "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash", "type": "", "checked": "2026-11-23" },
+  {
+    "area": "Local AI",
+    "title": "Artificial Analysis: Intelligence Index methodology (v5.0.1)",
+    "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Corsair: AI Workstation 300, 128 GB, up to 96 GB graphics memory",
+    "url": "https://www.corsair.com/ca/en/p/ai-workstations/CS-9080002-NA/corsair-ai-workstation-300-amd-ryzen-ai-max-395-processor-amd-radeon-8060s-igpu-up-to-96gb-vram-128gb-lpddr5x-memory-1tb-m2-ssd-win11-home-cs-9080002-na",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Bank of Canada: USD/CAD 1.4369 on 23 Nov 2026",
+    "url": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "EIA Short-Term Energy Outlook (10 Nov 2026): 2026 US average residential price 18.2 ¢/kWh",
+    "url": "https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php",
+    "type": "",
+    "checked": "2026-11-10"
+  },
+  { "area": "Local AI", "title": "OpenRouter: models and prices API", "url": "https://openrouter.ai/docs/api/api-reference/models/get-models", "type": "", "checked": "2026-11-23" },
+  {
+    "area": "Local AI",
+    "title": "Apple US store: Mac Studio (from $2,499; M5 Max 40-core from $3,099; M5 Ultra from $5,499)",
+    "url": "https://www.apple.com/shop/buy-mac/mac-studio",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "AppleInsider price guide: Mac Studio M5 Max / M5 Ultra configurations",
+    "url": "https://prices.appleinsider.com/mac-studio-m5-max",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "AppleInsider price guide: MacBook Pro 16-inch M5 Max",
+    "url": "https://prices.appleinsider.com/macbook-pro-16-inch-m5-pro",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "rtx.live — RTX PRO 4500 Blackwell US listings (Micro Center $3,500)",
+    "url": "https://rtx.live/gpus/rtx-pro-4500-blackwell",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "OpenClawDC: DGX Spark price after NVIDIA’s October raise",
+    "url": "https://openclawdc.com/blog/dgx-spark-price-every-gb10-box/",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Microsoft Store US: Surface Laptop Ultra",
+    "url": "https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Minisforum US store: MS-S1 MAX",
+    "url": "https://store.minisforum.com/products/minisforum-ms-s1-max-mini-pc",
+    "type": "",
+    "checked": "2026-11-23"
+  },
+  {
+    "area": "Local AI",
+    "title": "Beelink US store: GTR9 Pro",
+    "url": "https://us.bee-link.com/products/beelink-gtr9-pro-amd-ryzen-ai-max-395",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Dell US: Dell Pro Precision with GB10",
+    "url": "https://www.dell.com/en-us/shop/desktop-computers/spd/dellpromaxwithgb10fcm1253",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "ComponentPrices — RTX 5070 Ti US prices (Newegg)",
+    "url": "https://componentprices.com/gpu/geforce-rtx-5070-ti",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "ComponentPrices — RTX 5060 Ti 16GB US prices (Newegg)",
+    "url": "https://componentprices.com/gpu/geforce-rtx-5060-ti-16gb",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  { "area": "Local AI", "title": "ComponentPrices — RTX 5070 US prices (Newegg)", "url": "https://componentprices.com/gpu/geforce-rtx-5070", "type": "", "checked": "2026-11-24" },
+  { "area": "Local AI", "title": "ComponentPrices — RTX 5080 US prices (Newegg)", "url": "https://componentprices.com/gpu/geforce-rtx-5080", "type": "", "checked": "2026-11-24" },
+  {
+    "area": "Local AI",
+    "title": "ComponentPrices — Radeon RX 9070 XT US prices (Newegg)",
+    "url": "https://componentprices.com/gpu/radeon-rx-9070-xt",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "ComponentPrices — RTX 3060 12GB US prices (Newegg)",
+    "url": "https://componentprices.com/gpu/geforce-rtx-3060-12gb",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "OpenClawDC — Arc Pro B70 for local LLMs (Nov 2026 update)",
+    "url": "https://openclawdc.com/blog/intel-arc-pro-b70-local-llm/",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "gHacks — NVIDIA raises RTX PRO 6000 Blackwell to $16,000",
+    "url": "https://www.ghacks.net/2026/08/14/nvidia-raises-rtx-pro-6000-blackwell-price-to-16000-more-than-double-its-launch-price/",
+    "type": "",
+    "checked": "2026-08-14"
+  },
+  {
+    "area": "Local AI",
+    "title": "rtx.live — RTX PRO 6000 Blackwell US listings",
+    "url": "https://rtx.live/gpus/rtx-pro-6000-blackwell-workstation-edition",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  { "area": "Local AI", "title": "rtx.live — RTX PRO 5000 Blackwell 48GB US listings", "url": "https://rtx.live/gpus/rtx-pro-5000-blackwell", "type": "", "checked": "2026-11-24" },
+  {
+    "area": "Local AI",
+    "title": "rtx.live — RTX PRO 5000 Blackwell 72GB US listings",
+    "url": "https://rtx.live/gpus/rtx-pro-5000-blackwell-72gb",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  { "area": "Local AI", "title": "rtx.live — RTX 6000 Ada US listings", "url": "https://rtx.live/gpus/rtx-6000-ada", "type": "", "checked": "2026-11-24" },
+  {
+    "area": "Local AI",
+    "title": "Corsair US store — AI Workstation 300 (128 GB / 1 TB)",
+    "url": "https://www.corsair.com/us/en/p/ai-workstations/CS-9080002-NA/corsair-ai-workstation-300-amd-ryzen-ai-max-395-processor-amd-radeon-8060s-igpu-up-to-96gb-vram-128gb-lpddr5x-memory-1tb-m2-ssd-win11-home-cs-9080002-na",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Phoronix — Framework Desktop with Ryzen AI Max+ PRO 495 ($3,449 for 128 GB DIY)",
+    "url": "https://www.phoronix.com/news/Framework-Desktop-Gorgon-Halo",
+    "type": "",
+    "checked": "2026-09-30"
+  },
+  {
+    "area": "Local AI",
+    "title": "Average Tech Nerds — Framework Desktop 192 GB price and batches",
+    "url": "https://averagetechnerds.com/framework-desktop-ryzen-ai-max-pro-495-192gb/",
+    "type": "",
+    "checked": "2026-11-05"
+  },
+  {
+    "area": "Local AI",
+    "title": "Minisforum US store — MS-S1 MAX-P495",
+    "url": "https://store.minisforum.com/products/minisforum-ms-s1-max-p495-ai-workstation",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Best Buy — ASUS ProArt P14 RTX Spark 128GB/1TB",
+    "url": "https://www.bestbuy.com/product/asus-proart-p14-14-3k-oled-touchscreen-laptop-nvidia-rtx-spark-n1x-2026-128gb-memory-1tb-storage-copilot-pc-neo-white/JJGHGSZW7G/sku/6692366",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Best Buy — ASUS ProArt P16 RTX Spark 128GB/2TB",
+    "url": "https://www.bestbuy.com/product/asus-proart-p16-16-4k-oled-touchscreen-laptop-nvidia-rtx-spark-n1x-2026-128gb-memory-2tb-storage-copilot-pc-nano-black/JJGHGSKKQ9",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Back2Gaming — MSI Prestige N16 Flip AI+ review (MSI US store $6,799)",
+    "url": "https://www.back2gaming.com/review/msi-prestige-n16-flip-ai-plus-rtx-spark-n1x-128gb-laptop/",
+    "type": "",
+    "checked": "2026-11-21"
+  },
+  {
+    "area": "Local AI",
+    "title": "StorageReview — ASUS ProArt GR1X review (ASUS US store price)",
+    "url": "https://www.storagereview.com/review/asus-proart-gr1x-review",
+    "type": "",
+    "checked": "2026-11-18"
+  },
+  {
+    "area": "Local AI",
+    "title": "Daring Fireball — Mac mini and Mac Studio configuration pricing",
+    "url": "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios",
+    "type": "",
+    "checked": "2026-08"
+  },
+  {
+    "area": "Local AI",
+    "title": "ServeTheHome — NVIDIA DGX Station systems available (partner prices)",
+    "url": "https://www.servethehome.com/nvidia-dgx-station-systems-available-at-last-gb300-gb200-workstations-for-your-desktop",
+    "type": "",
+    "checked": "2026-10"
+  },
+  {
+    "area": "Local AI",
+    "title": "Artificial Analysis — AutomationBench-AA (Zapier business-workflow automation), read 24 Nov 2026",
+    "url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Artificial Analysis — Terminal-Bench 4.0 (agentic terminal tasks), read 24 Nov 2026",
+    "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face — chat templates and tool use (how a model declares tool calling)",
+    "url": "https://huggingface.co/docs/transformers/chat_extras",
+    "type": "",
+    "checked": "2026-11-24"
+  },
+  {
+    "area": "Local AI",
+    "title": "Artificial Analysis — Intelligence Index v5.0.2 leaderboard (snapshot)",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  { "area": "Local AI", "title": "Nous Research — Arete-27B model card", "url": "https://huggingface.co/NousResearch/Arete-27B", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "bartowski — Arete-27B GGUF files", "url": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "Sber AI — GigaChat 4 37B-A4B model card", "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "Sber AI — GigaChat 4 37B-A4B official GGUF", "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "Sber AI — GigaChat 4 708B-A41B model card", "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Sber AI — GigaChat 4 708B-A41B official GGUF",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-GGUF",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  { "area": "Local AI", "title": "Sarvam AI — Sarvam-105B-1711 model card", "url": "https://huggingface.co/sarvamai/sarvam-105b-1711", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Do0rMaMu — Sarvam-105B-1711 GGUF (community)",
+    "url": "https://huggingface.co/Do0rMaMu/sarvam-105b-1711-GGUF",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  { "area": "Local AI", "title": "Baidu — ERNIE 5.5 Flash Preview model card", "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Xylolabs — ERNIE 5.5 Flash Preview GGUF (community)",
+    "url": "https://huggingface.co/Xylolabs/ERNIE-5.5-Flash-Preview-GGUF",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Local AI",
+    "title": "China Telecom XingChen — Xing4.1-Preview model card",
+    "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  { "area": "Local AI", "title": "Official model card (Kimi K3.1 Pro)", "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "Official model card (Tencent Hy4)", "url": "https://huggingface.co/tencent/Hy4", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Official model card (DeepSeek V4.1 Flash 1017)",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (DeepSeek V4.1 Flash 1017)",
+    "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (GLM-5.3)", "url": "https://huggingface.co/zai-org/GLM-5.3", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (GLM-5.3)",
+    "url": "https://huggingface.co/unsloth/GLM-5.3-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Inkling 2 Small)", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Inkling 2 Small)",
+    "url": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Ling 3.1 Flash 1019)", "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "Official model card (MiniMax M3.1 Flash)", "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (MiniMax M3.1 Flash)",
+    "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Qwen3.8-Flash-Next)", "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Qwen3.8-Flash-Next)",
+    "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (GLM-5.3-Flash)", "url": "https://huggingface.co/zai-org/GLM-5.3-Flash", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (GLM-5.3-Flash)",
+    "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Mistral Large 4)", "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "Official model card (Inkling 2 Mini)", "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Inkling 2 Mini)",
+    "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Official model card (Nemotron 3.5 Super VL)",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Nemotron 3.5 Super VL)",
+    "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (gpt-oss-120b)", "url": "https://huggingface.co/openai/gpt-oss-120b", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (gpt-oss-120b)",
+    "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Qwen3.6-35B-A3B)", "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Qwen3.6-35B-A3B)",
+    "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Gemma 4 31B)", "url": "https://huggingface.co/google/gemma-4-31B-it", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 31B)",
+    "url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Muse Glimmer 30B)", "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Muse Glimmer 30B)",
+    "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Hy4-flash)", "url": "https://huggingface.co/tencent/Hy4-flash", "type": "", "checked": "2026-11-29" },
+  { "area": "Local AI", "title": "Official model card (Gemma 4 26B-A4B)", "url": "https://huggingface.co/google/gemma-4-26B-A4B-it", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 26B-A4B)",
+    "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (gpt-oss-20b)", "url": "https://huggingface.co/openai/gpt-oss-20b", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (gpt-oss-20b)",
+    "url": "https://huggingface.co/unsloth/gpt-oss-20b-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  { "area": "Local AI", "title": "Official model card (Laguna S 2.1)", "url": "https://huggingface.co/poolside/Laguna-S-2.1", "type": "", "checked": "2026-11-29" },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Laguna S 2.1)",
+    "url": "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Official model card (Nemotron 3.5 Bolt 74B-A9B (24GB pack))",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Local AI",
+    "title": "Official model card (Nemotron 3.5 Lightning 30B-A3B)",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+    "type": "",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Nemotron 3.5 Lightning 30B-A3B)",
+    "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 12B)",
+    "url": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Qwen3.5-9B)",
+    "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 E4B)",
+    "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+    "type": "",
+    "checked": "2026-11-22"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Amazon-FMR/Ergo (card, licence, safetensors parameter count, MXFP4 weights)",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Amazon-FMR/Ergo-bf16 (BF16 weights, file sizes)",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo-bf16",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  { "area": "Local AI", "title": "Amazon · Introducing Amazon Ergo", "url": "https://www.aboutamazon.com/amazon-ergo", "type": "", "checked": "2026-12-09" },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Ergo GGUF builds (ggml-org, magnitudedev, antirez, Firworks), file sizes",
+    "url": "https://huggingface.co/ggml-org/Ergo-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Qwen/Qwen4-35B-A3B (card, config.json, safetensors)",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Qwen4-35B-A3B GGUF (ggml-org, Unsloth, LM Studio), file sizes",
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  { "area": "Local AI", "title": "Ollama library · qwen4", "url": "https://ollama.com/library/qwen4", "type": "", "checked": "2026-12-09" },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · inclusionAI/Ling-3.2-flash (card, config.json, FP8 weights)",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Ling-3.2-flash GGUF (Xylolabs, community), file sizes",
+    "url": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · inclusionAI/Ling-3.2-air (card, config.json, FP8 weights)",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · bartowski/Ling-3.2-air-GGUF, file sizes",
+    "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Nanbeige/Nanbeige4.3-3B (card, config.json)",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Nanbeige/Nanbeige4.3-3B-GGUF (official), file sizes",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · openbmb/MiniCPM5-15B-A2.5B (card, config.json)",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · MiniCPM5-15B-A2.5B GGUF (openbmb official, bartowski), file sizes",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Qwen/Qwen3.6-27B (card, config.json, safetensors)",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · unsloth/Qwen3.6-27B-GGUF and bartowski/Qwen_Qwen3.6-27B-GGUF, file sizes",
+    "url": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · Nanbeige/Nanbeige4.3-33B (card, config.json, safetensors)",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Hugging Face · bartowski/Nanbeige_Nanbeige4.3-33B-GGUF, file sizes",
+    "url": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Local AI",
+    "title": "Artificial Analysis — Intelligence Index v5.0.2 leaderboard and model pages (embedded page data), snapshot 9 Dec 2026",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "type": "",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemini 4 Hydrogen",
+    "url": "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen",
+    "type": "Official eval methodology (PDF, results table p.4)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemini 4 Neon",
+    "url": "https://deepmind.google/models/evals-methodology/gemini-4-neon",
+    "type": "Official eval methodology (PDF, results table p.6)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemini 4 Carbon (also Gemini 4 Argon column)",
+    "url": "https://deepmind.google/models/evals-methodology/gemini-4-carbon",
+    "type": "Official eval methodology (PDF, results table p.5)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemini 4 Argon",
+    "url": "https://deepmind.google/models/evals-methodology/gemini-4-argon",
+    "type": "Official eval methodology (PDF, results table p.5)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemini 3.8 Flash",
+    "url": "https://deepmind.google/models/evals-methodology/gemini-3-8-flash",
+    "type": "Official eval methodology (PDF, results table p.4)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Anthropic · Claude Fable 5.2",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "type": "Official launch post (HTML table; screenshot taken by us)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Anthropic · Claude Opus 5.5",
+    "url": "https://www.anthropic.com/claude-opus-5-5",
+    "type": "Official launch post (HTML table; screenshot taken by us)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Anthropic · Claude Sonnet 5.5",
+    "url": "https://www.anthropic.com/claude-sonnet-5-5",
+    "type": "Official launch post (HTML table; screenshot taken by us)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Anthropic · Claude Haiku 5.5",
+    "url": "https://www.anthropic.com/claude-haiku-5-5",
+    "type": "Official launch post (HTML table; screenshot taken by us)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6.2 Astra / GPT-6.2 Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "type": "Official launch post (interactive charts; numbers read from the chart data embedded in the page, max effort unless noted)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6.1 Terra",
+    "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+    "type": "Official launch post (interactive charts; chart titles inferred from surrounding text, max effort)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6.1 Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "type": "Official launch post (embedded chart data, max effort)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Sol / GPT-6 Luna",
+    "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "type": "Official launch post (embedded chart data, max effort)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "xAI (SpaceXSI) · Grok 4.7",
+    "url": "https://x.ai/news/grok-4-7",
+    "type": "Official launch post (HTML benchmark grid)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Thinking 1",
+    "url": "https://microsoft.ai/news/introducing-mai-thinking-1/",
+    "type": "Official launch post (embedded HTML table 1)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "DeepSeek · DeepSeek V4.1 Flash 1017",
+    "url": "https://api-docs.deepseek.com/news/news261017",
+    "type": "Official API-docs news post (benchmark table image)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen4-Max",
+    "url": "https://qwen.ai/blog?id=qwen4-max",
+    "type": "Official blog (benchmark bar-chart image)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Moonshot AI · Kimi K3.1 Pro",
+    "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+    "type": "Official blog (benchmark chart image)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Mistral AI · Mistral Large 4 (preview)",
+    "url": "https://mistral.ai/news/mistral-large-4",
+    "type": "Official launch post (benchmark chart images)",
+    "checked": "2026-11-29"
+  },
+  { "area": "Official benchmarks", "title": "Z.ai · GLM-5.4", "url": "https://z.ai/blog/glm-5.4", "type": "Official blog (ablation table image only)", "checked": "2026-11-29" },
+  {
+    "area": "Official benchmarks",
+    "title": "MiniMax · MiniMax M3.1 Flash",
+    "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Nous Research · Arete-27B",
+    "url": "https://huggingface.co/NousResearch/Arete-27B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.8-27B",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.8-27B",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.8-Flash-Next",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.8-Flash-Next",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Xiaomi · MiMo-V2.6 Pro and Flash",
+    "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "China Telecom · Xing4.1-Preview",
+    "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Reasoning › Code",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Reasoning › General",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Reasoning › STEM",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Reasoning › Agentic",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Instant › Code",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Instant › General",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Instant › STEM",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 37B-A4B — Evaluation Results › Instant › Agentic",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Reasoning › Code",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Reasoning › General",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Reasoning › STEM",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Reasoning › Agentic",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Instant › Code",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Instant › General",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Instant › STEM",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sber AI · GigaChat 4 708B-A41B — Evaluation Results › Instant › Agentic",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Baidu · ERNIE 5.5 Flash Preview",
+    "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "DeepSeek · DeepSeek V4.1 Flash 1017",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemma 4 (12B card, family table)",
+    "url": "https://huggingface.co/google/gemma-4-12b-it",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Meta · Muse Glimmer 30B — Benchmarks",
+    "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Meta · Muse Glimmer 30B — Trust and Safety › Preparedness",
+    "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Meta · Muse Spark Open",
+    "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Moonshot AI · Kimi K3.1 Pro",
+    "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "NVIDIA · Nemotron 3.5 Bolt 74B",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "NVIDIA · Nemotron 3.5 Bolt E4B",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "NVIDIA · Nemotron 3.5 Lightning 30B",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "NVIDIA · Nemotron 3.5 Super VL",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Poolside · Laguna S 2.1",
+    "url": "https://huggingface.co/poolside/Laguna-S-2.1",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Reflection AI · Beam 1.0",
+    "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Reflection AI · Beam 1.0",
+    "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Sarvam AI · Sarvam-105B-1711",
+    "url": "https://huggingface.co/sarvamai/sarvam-105b-1711",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Tencent · Hy4-flash (base model)",
+    "url": "https://huggingface.co/tencent/Hy4-flash",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Tencent · Tencent Hy4 — Pretrained model capability",
+    "url": "https://huggingface.co/tencent/Hy4",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Tencent · Tencent Hy4 — Capabilities and Use Cases › Finance and office workflows",
+    "url": "https://huggingface.co/tencent/Hy4",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Thinking Machines · Inkling 2 Small",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Z.ai · GLM-5.3",
+    "url": "https://huggingface.co/zai-org/GLM-5.3",
+    "type": "Official model card (Hugging Face README table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Z.ai · GLM-5.3-Flash",
+    "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+    "type": "Official model card benchmark image (bench_53.png)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "StepFun · Step 5 Preview",
+    "url": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+    "type": "Official model card benchmark image",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "inclusionAI (Ant Group) · Ling 3.1 Flash 1019",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
+    "type": "Official model card benchmark table image",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Thinking Machines · Inkling 2 Mini",
+    "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+    "type": "Official model card (Thinking Machines site, HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Meta · Muse Ember",
+    "url": "https://research.meta.ai/blog/muse-ember",
+    "type": "Official launch post (HTML evaluation table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Computer Use HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Professional HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Coding HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Academic HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Science and Health HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Cybersecurity HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Alignment HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Long Context HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Astra",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "type": "Official launch post (Abstract reasoning HTML table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Code 2 / MAI Code 2 Flash",
+    "url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+    "type": "Official model card PDF (Quality and performance evaluation table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Code 2 / MAI Code 2 Flash",
+    "url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+    "type": "Official model card PDF (section 3.2.5.1 advanced autonomy table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemma 4 31B / Gemma 4 12B / Gemma 4 E4B / Gemma 4 E2B",
+    "url": "https://huggingface.co/google/gemma-4-31B",
+    "type": "Official model card (Hugging Face README, Dense Models property table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Google DeepMind · Gemma 4 26B-A4B",
+    "url": "https://huggingface.co/google/gemma-4-31B",
+    "type": "Official model card (Hugging Face README, MoE property table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.6-35B-A3B",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+    "type": "Official model card (Hugging Face README, Language benchmark table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.6-35B-A3B",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+    "type": "Official model card (Hugging Face README, Vision Language benchmark table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.6-27B",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+    "type": "Official model card (Hugging Face README, Language benchmark table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen3.6-27B",
+    "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+    "type": "Official model card (Hugging Face README, Vision Language benchmark table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · Decision 1.1",
+    "url": "https://commandline.microsoft.com/microsoft-decision-model-ga/",
+    "type": "Official general-availability post (published figures and Foundry pricing)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · Decision 1.1",
+    "url": "https://ai.azure.com/catalog/models/Microsoft-Decision-1.1",
+    "type": "Official Microsoft Foundry model catalog entry",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Realtime 1",
+    "url": "https://microsoft.ai/models/mai-realtime-1/",
+    "type": "Official model page (published figures and pricing)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Cyber 2 Flash",
+    "url": "https://microsoft.ai/models/mai-cyber-2-flash/",
+    "type": "Official model page (published figures)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Transcribe 2 / Dragon Copilot Transcribe",
+    "url": "https://microsoft.ai/news/mai-transcribe-2-is-the-fastest-most-accurate-and-cheapest-speech-recognition-model-in-the-world/",
+    "type": "Official announcement (published figures and pricing)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Transcribe 2 / Dragon Copilot Transcribe (Streaming card)",
+    "url": "https://microsoft.ai/pdf/MAI-Transcribe-2-Streaming-Model-Card-Memo.pdf",
+    "type": "Official model card PDF (AA WER table and pricing)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "inclusionAI (Ant Group) · Ling-3.2-air",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+    "type": "Official model card (Hugging Face README, architecture/specs table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "inclusionAI (Ant Group) · Ling-3.2-air",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+    "type": "Official model card (Hugging Face README, published evaluation figures)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Image 2.7 / MAI Image 2.7 Flash",
+    "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+    "type": "Official model card PDF (property/specs table)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Image 2.7 / MAI Image 2.7 Flash",
+    "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+    "type": "Official announcement (published approximate prices and cited independent rank)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Image 2.7 / MAI Image 2.7 Flash",
+    "url": "https://ai.azure.com/catalog/models/MAI-Image-2.7-Flash",
+    "type": "Official Microsoft Foundry catalog (published context and output limits)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Cyber",
+    "url": "https://openai.com/index/introducing-gpt-6-cyber/",
+    "type": "Official release post (eval results)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenAI · GPT-6 Cyber",
+    "url": "https://openai.com/index/introducing-gpt-6-cyber/",
+    "type": "Official release post (real-world campaign results)",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Microsoft AI · MAI Work Flash",
+    "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+    "type": "Official announcement",
+    "checked": "2026-11-29"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Amazon (Frontier Model Research) · Amazon Ergo",
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "type": "Official launch post (full results table)",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "MiniMax · MiniMax-M4",
+    "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+    "type": "Official technical report (Table 2)",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Meta · Muse Ember 1.1",
+    "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+    "type": "Official developer blog (benchmark image \"Muse Ember 1.1 benchmarks\")",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Z.ai · GLM-5.4",
+    "url": "https://docs.z.ai/guides/llm/glm-5.4",
+    "type": "Official model doc (image \"GLM-5.4 Win Rate\")",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Alibaba Qwen · Qwen4-35B-A3B",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "type": "Official Hugging Face model card (benchmark image score.png)",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Nanbeige · Nanbeige4.3-3B",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+    "type": "Official Hugging Face model card (3.1 Main Results)",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "inclusionAI (Ant Group) · Ling-3.2-flash",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    "type": "Official Hugging Face model card (image \"Ling-3.2-flash language benchmark results\")",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "OpenBMB · MiniCPM5-15B-A2.5B",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "type": "Official Hugging Face model card (inline SVG \"MiniCPM5-15B-A2.5B Benchmark Comparison\")",
+    "checked": "2026-12-09"
+  },
+  {
+    "area": "Official benchmarks",
+    "title": "Nanbeige · Nanbeige4.3-33B",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+    "type": "Official Hugging Face model card (benchmark table)",
+    "checked": "2026-12-09"
+  }
+]

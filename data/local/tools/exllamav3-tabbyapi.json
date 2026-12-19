@@ -1,0 +1,10 @@
+{
+  "id": "exllamav3-tabbyapi",
+  "name": "ExLlamaV3 + TabbyAPI",
+  "kind": "Engine (NVIDIA)",
+  "platforms": "NVIDIA CUDA",
+  "license": "MIT / AGPL-3.0 (TabbyAPI)",
+  "version": "exllamav3 1.7.2 (Dec 9)",
+  "url": "https://github.com/turboderp-org/exllamav3",
+  "what": "EXL3 quants give the best quality for their size when a model fits entirely in NVIDIA VRAM, and it can split a model across mismatched cards."
+}

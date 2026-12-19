@@ -1,0 +1,27 @@
+{
+  "id": "decision",
+  "name": "Decision 1.1",
+  "lab": "Microsoft",
+  "kind": "Specialist",
+  "released": "2026-11-17",
+  "role": "Choosing between options",
+  "summary": "Scores a fixed list of answers, for sorting requests or sending each one to the right model.",
+  "cost": "$0.042 in per 1M tokens, and output is free. EU and Asia-Pacific hosting costs $0.05.",
+  "caution": "It can only score the options you give it. Artificial Analysis rates it 68 on its Decision Index.",
+  "prices": [
+    { "from": "2026-11-29", "input": 0.042, "output": 0, "cached": null, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": null,
+  "context": 32767,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Text → score",
+  "access": "Microsoft Foundry. Check that your account includes it.",
+  "tasks": ["Routing"],
+  "sources": ["M1"],
+  "priceSource": "M1",
+  "longContext": null,
+  "benchmarkTable": "microsoft-decision-1-1-ga"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "site"
+description = "Every page, as functions that return HTML"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+[dependencies]
+facts.workspace = true
+rules.workspace = true
+maud.workspace = true
+[build-dependencies]
+sha2 = "0.10"
+[lints]
+workspace = true

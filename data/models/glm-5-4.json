@@ -1,0 +1,37 @@
+{
+  "tier": null,
+  "maxInput": null,
+  "longDecode": false,
+  "longContext": null,
+  "speedTiers": [],
+  "speedSource": null,
+  "id": "glm54",
+  "name": "GLM-5.4",
+  "lab": "Z.ai",
+  "kind": "General",
+  "released": "2026-12-02",
+  "role": "Loop Transformer with three effort levels",
+  "summary": "Z.ai’s first Loop Transformer model: about 750B parameters, reusing 28 GLM-5 layers over two passes, with Low, High and Max reasoning, a 1M-token window and up to 128K output.",
+  "caution": "It costs about $5.08 a benchmark task at Max, more than Amazon Ergo or MiniMax-M4. High effort costs $3.30 and scores 35.9. You can’t download it.",
+  "prices": [
+    { "from": "2026-12-02", "input": 1.4, "output": 4.4, "cached": 0.26, "batchOut": null }
+  ],
+  "aa": { "index": 41.7, "effort": "Max", "taskCost": 5.082, "taskMinutes": 13.5 },
+  "context": 1000000,
+  "maxOutput": 128000,
+  "modalities": "Text + image + video → text",
+  "access": "Z.ai’s API (glm-5.4) and Amazon Bedrock, where keeping requests in the US costs 10% more.",
+  "tasks": ["Coding"],
+  "sources": ["Z1", "Z2", "Z3", "B9"],
+  "priceSource": "Z2",
+  "efforts": [
+    { "level": "max", "index": 41.7, "taskCost": 5.082, "reasoningTokens": 47321, "outputTokens": 79373, "taskMinutes": 13.5, "tps": 98 },
+    { "level": "high", "index": 35.9, "taskCost": 3.302, "reasoningTokens": null, "outputTokens": null, "taskMinutes": 10.9, "tps": 86 },
+    { "level": "low", "index": 31, "taskCost": 2.714, "reasoningTokens": null, "outputTokens": null, "taskMinutes": 9.6, "tps": 77 }
+  ],
+  "speed": { "tps": 98, "ttfa": 40.1 },
+  "discounts": { "cacheRead": 0.186, "batch": null },
+  "caps": { "tools": true, "structured": true, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/glm-5-4",
+  "benchmarkTable": "zai-glm-5-4-winrate"
+}

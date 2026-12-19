@@ -1,0 +1,19 @@
+{
+  "id": "mistral-large-4",
+  "model": "Mistral Large 4 (preview)",
+  "lab": "Mistral AI",
+  "release_date": "2026-10-06",
+  "tier": "official",
+  "source_url": "https://mistral.ai/news/mistral-large-4",
+  "source_type": "Official launch post (benchmark chart images)",
+  "accessed": "2026-11-29",
+  "notes": "Params: 1T total / 52B active, natively multimodal (stated). Preview API price shown on page: $0.7 input / $0.07 cached / $2.1 output per 1M (verify on mistral.ai/pricing). Small chart labels transcribed only where legible at full resolution; remaining charts saved but not transcribed.",
+  "localPage": { "path": "/local/models/mistral-large-4", "label": "Mistral Large 4" },
+  "columns": ["Mistral Large 4 Preview", "others (as labelled)"],
+  "rows": [
+    ["AA DeepSWE 1.1", "62", "Beam (self-reported) 44; Qwen3.8 Max w/ Claude Code 51; DeepSeek V4-Pro-0813 w/ Codex 57; GLM-5.3 w/ OpenCode 61; Kimi K3 w/ Kimi Code CLI 69"],
+    ["AA AutomationBench (objectives completed w/o violations %)", "59.8", "Mistral Medium 3.5 6.3; GLM-5.2 28.4; DeepSeek V4-Pro-0813 56.1; Qwen3.8 57.2; Kimi K3 58.3; GLM-5.3 62.2"],
+    ["Vals.ai Finance Agent v2", "54.7", "Mistral Medium 3.5 32.1; GLM-5.2 49.7; DeepSeek V4-Pro-0813 50.4; Qwen3.8 Max 50.6; Kimi K3 53.1; GPT-6 Astra 53.5; GLM-5.3 55.8"],
+    ["SciCode-Verified pass@1 (n=6)", "91.8", "Mistral Medium 3.5 79; GPT-6 Astra 94.2 (top); other bars between 88 and 94 (small labels, not transcribed)"]
+  ]
+}

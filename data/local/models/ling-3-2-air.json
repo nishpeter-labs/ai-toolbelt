@@ -1,0 +1,130 @@
+{
+  "watch": "The official table says 124B total / 5.5B active; the safetensors hold 127.9B including the MTP layer. 1M context uses YaRN ×4 over a native 262,144 tokens.",
+  "agentic": { "automationBench": 60.8, "terminalBench": 26.8 },
+  "id": "ling-3-2-air",
+  "name": "Ling-3.2-air",
+  "lab": "inclusionAI",
+  "use": "MIT multimodal MoE for 96–128 GB machines",
+  "size": "workstation",
+  "released": "2026-11-23",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 124,
+  "activeB": 5.5,
+  "arch": "Hybrid-linear MoE (KDA linear attention + gated MLA every 6th layer; 512 experts, 8 active + 1 shared)",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "documents", "vision", "agents", "automation"],
+  "license": "MIT",
+  "licenseUrl": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+  "card": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+  "aa": { "effort": null, "status": "confirmed", "score": 23 },
+  "kvPer8k": 0.1,
+  "ev": {
+    "released": {
+      "src": ["hf-ling32a"],
+      "status": "confirmed",
+      "note": "Repository created 23 Nov 2026."
+    },
+    "params": {
+      "src": ["hf-ling32a"],
+      "status": "confirmed",
+      "note": "Card table 124B / 5.5B; safetensors 127.92B incl. MTP (conflict #44)."
+    },
+    "ctx": {
+      "src": ["hf-ling32a"],
+      "status": "confirmed",
+      "note": "config.json: max_position_embeddings 1,048,576 with YaRN factor 4 over original 262,144; Artificial Analysis also lists 1,048,576."
+    },
+    "license": {
+      "src": ["hf-ling32a"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa-dec9"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-ling32a"],
+      "status": "estimate",
+      "note": "Only 7 of 42 layers keep a growing cache (MLA, 512+64 dims): about 0.07 GB at 8K; linear-attention state is fixed size."
+    },
+    "tools": {
+      "src": ["hf-ling32a", "aa-dec9"],
+      "status": "confirmed",
+      "note": "Tool calling in the chat template; AutomationBench-AA 60.8%, Terminal-Bench 4.0 26.8%."
+    }
+  },
+  "sources": ["hf-ling32a", "gguf-ling32a", "aa-dec9"],
+  "minGB": 51.8,
+  "benchmarkTable": "card-ling-3-2-air-evals",
+  "builds": [
+    {
+      "id": "ling-3-2-air--q4-k-m-bartowski",
+      "label": "Q4_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF",
+      "downloadGB": 80.39,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-ling32a"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "ling-3-2-air--q3-k-m-bartowski",
+      "label": "Q3_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q3_K_M",
+      "tag": "Q3_K_M",
+      "repo": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF",
+      "downloadGB": 61.5,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-ling32a"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "ling-3-2-air--iq2-m-bartowski",
+      "label": "IQ2_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "IQ2_M",
+      "tag": "IQ2_M",
+      "repo": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF",
+      "downloadGB": 47.05,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-ling32a"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "ling-3-2-air--q8-0-bartowski",
+      "label": "Q8_0 · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF",
+      "downloadGB": 135.63,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 3,
+      "ev": {
+        "src": ["gguf-ling32a"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    }
+  ]
+}

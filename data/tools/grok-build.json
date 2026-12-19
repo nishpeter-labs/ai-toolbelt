@@ -1,0 +1,30 @@
+{
+  "id": "grok-build",
+  "name": "Grok Build (was Cursor)",
+  "maker": "xAI (SpaceXSI)",
+  "surface": "both",
+  "surfaces": [
+    "Desktop app and editor",
+    "Terminal",
+    "Web",
+    "iOS",
+    "Cloud agents",
+    "Slack",
+    "Teams",
+    "GitHub",
+    "Linear",
+    "Jira"
+  ],
+  "pricing": [
+    { "name": "Free", "monthlyUSD": 0, "yearlyUSD": null, "note": "Limited agent requests." },
+    { "name": "Plus", "monthlyUSD": 8, "yearlyUSD": 80, "note": "The smallest shared usage pool. Grok models only." },
+    { "name": "Premium", "monthlyUSD": 30, "yearlyUSD": 300, "note": "4x Plus usage, cloud agents, code hosting and Bugbot code review." },
+    { "name": "Super", "monthlyUSD": 100, "yearlyUSD": 1000, "note": "15x Plus usage." },
+    { "name": "Ultra", "monthlyUSD": 200, "yearlyUSD": 2000, "note": "50x Plus usage." },
+    { "name": "Teams", "monthlyUSD": 30, "yearlyUSD": null, "note": "From $30 a seat each month. Super and Ultra seats cost $100 and $200." }
+  ],
+  "models": ["Grok 4.7", "Claude, GPT, Gemini and open models (Premium and above, at API prices)"],
+  "limits": "Usage refreshes every week and is shared with Grok. Prices exclude tax.",
+  "note": "Cursor was renamed Grok Build on 30 November 2026.",
+  "sources": ["XAI_BUILD", "XAI_PRICING", "XSUB_PLANS", "CURSOR"]
+}

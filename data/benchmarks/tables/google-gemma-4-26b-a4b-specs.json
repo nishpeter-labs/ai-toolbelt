@@ -1,0 +1,25 @@
+{
+  "id": "google-gemma-4-26b-a4b-specs",
+  "model": "Gemma 4 26B-A4B",
+  "lab": "Google DeepMind",
+  "release_date": "2026-04-02",
+  "tier": "official",
+  "source_url": "https://huggingface.co/google/gemma-4-31B",
+  "source_type": "Official model card (Hugging Face README, MoE property table)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-29",
+  "notes": "MoE property table from the same official Gemma 4 family card as google-gemma-4-dense-specs. Official figures: 25.2B total, 3.8B active, 256K context, 8 active / 128 total experts and 1 shared, ~550M vision encoder.",
+  "localPage": { "path": "/local/models/gemma-4-26b-a4b", "label": "Gemma 4 26B-A4B" },
+  "columns": ["26B A4B MoE"],
+  "rows": [
+    ["Total Parameters", "25.2B"],
+    ["Active Parameters", "3.8B"],
+    ["Layers", "30"],
+    ["Sliding Window", "1024 tokens"],
+    ["Context Length", "256K tokens"],
+    ["Vocabulary Size", "262K"],
+    ["Expert Count", "8 active / 128 total and 1 shared"],
+    ["Supported Modalities", "Text, Image"],
+    ["Vision Encoder Parameters", "~550M"]
+  ]
+}

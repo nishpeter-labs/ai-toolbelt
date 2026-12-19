@@ -1,0 +1,30 @@
+{
+  "id": "kimi-k3-1-pro",
+  "model": "Kimi K3.1 Pro",
+  "lab": "Moonshot AI",
+  "release_date": "2026-10-24",
+  "tier": "official",
+  "source_url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+  "source_type": "Official blog (benchmark chart image)",
+  "accessed": "2026-11-29",
+  "notes": "All models at max thinking; Claude may include fallbacks, GPT may include cyberguards. Params (site + release tracker): 2.8T total / 104B active MoE, 1M context.",
+  "modelPage": { "path": "/models/kimi-k3-1-pro", "label": "Kimi K3.1 Pro" },
+  "localPage": { "path": "/local/models/kimi-k3-1-pro", "label": "Kimi K3.1 Pro" },
+  "columns": ["Kimi K3.1 Pro", "Opus 5.5", "GPT-6 Astra", "Fable 5.1", "DS-V4.1-Flash-1017", "GLM-5.3"],
+  "rows": [
+    ["Terminal-Bench 4.0", "65.7", "66.4", "58.2", "57.9", "42.3", "41.8"],
+    ["SWE Marathon", "51.7", "46.3", "42.5", "45.6", "40.0", "42.5"],
+    ["Terminal-Bench-Science 0.1", "38.1", "63.3", "68.1", "40.0", "15.7", "8.1"],
+    ["Kimi Code Bench 3.0 Long-horizon (internal)", "61.2", "58.5", "66.5", "58.8", "51.5", "45.5"],
+    ["Agents' Last Exam", "43.2", "42.6", "41.8", "—", "37.7", "26.2"],
+    ["BenchCAD w/ tools", "92.7", "96.2", "95.9", "92.6", "81.6", "—"],
+    ["OfficeQA Pro v2", "64.4", "62.2", "54.4", "54.5", "40.4", "31.1"],
+    ["Frontier Finance", "58.6", "56.7", "45.0", "60.8", "54.5", "57.5"],
+    ["GDPVal-AA v2.1", "1846", "1866", "1573", "1754", "1746", "1650"],
+    ["OSWorld V2.1", "79.6", "81.8", "75.8", "80.7", "69.3", "—"],
+    ["Humanity's Last Exam Full w/ tools", "70.0", "67.7", "57.2", "65.6", "58.8", "62.5"],
+    ["GDP.pdf", "34.6", "30.6", "34.2", "27.6", "17.2", "11.2"],
+    ["Chartography w/ tools", "90.2", "89.0", "91.0", "88.4", "83.0", "—"],
+    ["ZeroBench_main w/ tools (pass@5)", "63.0", "61.0", "58.0", "59.0", "51.0", "—"]
+  ]
+}

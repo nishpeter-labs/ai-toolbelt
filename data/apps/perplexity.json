@@ -1,0 +1,93 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity",
+  "lab": "Perplexity",
+  "freeTier": {
+    "includes": [
+      "Basic web searches with sources",
+      "3 Pro Searches a day",
+      "1 research report a month",
+      "File uploads, up to 25 MB each"
+    ],
+    "models": [],
+    "limits": "Basic searches are practically unlimited. Pro Searches stop at 3 a day and research reports at 1 a month. Perplexity picks the model.",
+    "sources": ["PPLX_COMPARE", "PPLX_FILES"],
+    "allowance": {
+      "usage": "regular",
+      "limit": "Basic searches are practically unlimited. You get 3 Pro Searches a day and 1 research report a month.",
+      "access": { "webSearch": "heavy", "fileUploads": "occasional", "deepResearch": "occasional", "memory": "none" },
+      "monthlyReports": 1,
+      "sources": ["PPLX_COMPARE", "PPLX_FILES", "PPLX_MEMORY"]
+    }
+  },
+  "paidTiers": [
+    {
+      "name": "Pro",
+      "monthlyUSD": 20,
+      "yearlyUSD": 200,
+      "includes": [
+        "More Pro Searches and research reports",
+        "Choose the AI model",
+        "Image and video creation",
+        "Voice mode",
+        "Saved memories",
+        "File uploads, up to 50 MB each",
+        "Perplexity Computer, with credits"
+      ],
+      "models": [
+        "GPT-6.2 Sol",
+        "Claude Sonnet 5.5",
+        "Gemini 4 Neon",
+        "Gemini 4 Hydrogen",
+        "Grok 4.7",
+        "Kimi K3",
+        "GLM 5.3",
+        "Nemotron 3.5 Super VL"
+      ],
+      "note": "About $17 a month billed yearly. Verified students and teachers pay $10 a month.",
+      "sources": ["PPLX_PRO", "PPLX_APP", "PPLX_COMPARE", "PPLX_MODELS"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "Weekly limits on Pro Searches and uploads, and monthly limits on research. Perplexity doesn’t publish the numbers.",
+        "access": { "webSearch": "regular", "fileUploads": "regular", "imageGeneration": "regular", "voice": "regular", "deepResearch": "regular", "memory": "regular" },
+        "sources": ["PPLX_COMPARE", "PPLX_VOICE", "PPLX_MEMORY"]
+      }
+    },
+    {
+      "name": "Max",
+      "monthlyUSD": 200,
+      "yearlyUSD": 2000,
+      "includes": [
+        "Everything in Pro",
+        "The highest limits",
+        "The newest and largest models",
+        "10,000 Computer credits a month",
+        "Priority support"
+      ],
+      "models": [
+        "GPT-6.3 Astra",
+        "Claude Opus 5.5",
+        "Claude Fable 5.2",
+        "GPT-6.2 Sol",
+        "Claude Sonnet 5.5",
+        "Gemini 4 Neon",
+        "Gemini 4 Hydrogen",
+        "Grok 4.7",
+        "Kimi K3",
+        "GLM 5.3",
+        "Nemotron 3.5 Super VL"
+      ],
+      "note": "About $167 a month billed yearly.",
+      "sources": ["PPLX_PRO", "PPLX_MAX", "PPLX_MODELS"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "The highest weekly and monthly limits. Perplexity doesn’t publish the numbers.",
+        "access": { "webSearch": "heavy", "fileUploads": "heavy", "imageGeneration": "heavy", "voice": "heavy", "deepResearch": "heavy", "memory": "heavy" },
+        "sources": ["PPLX_COMPARE", "PPLX_MAX"]
+      }
+    }
+  ],
+  "features": { "imageGeneration": true, "voice": true, "deepResearch": true, "fileUploads": true, "webSearch": true, "memory": true },
+  "featureNote": "Voice mode and saved memories need Pro or Max. Perplexity’s own pages disagree on whether Free can create images.",
+  "sources": ["PPLX_PRO", "PPLX_COMPARE", "PPLX_MAX", "PPLX_MODELS"]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "sol61",
+  "name": "GPT-6.1 Sol",
+  "lab": "OpenAI",
+  "kind": "General",
+  "released": "2026-09-29",
+  "role": "Previous generalist",
+  "summary": "September’s everyday model, still sold at the same price as GPT-6.2 Sol.",
+  "caution": "GPT-6.2 Sol costs the same per token and scores higher at every effort. Artificial Analysis has taken this one off its main leaderboard, but still lists its score.",
+  "prices": [
+    { "from": "2026-11-20", "input": 2, "output": 10, "cached": 0.1, "batchOut": 5 }
+  ],
+  "tier": null,
+  "context": 1050000,
+  "maxInput": 922000,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "OpenAI’s API.",
+  "tasks": [],
+  "sources": ["O7", "O5", "B4", "B10"],
+  "priceSource": "O5",
+  "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
+  "speed": { "tps": 50, "ttfa": 163.7 },
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+  "superseded": "sol",
+  "efforts": [
+    { "level": "max", "index": 54.7, "taskCost": 1.458, "reasoningTokens": 49213, "outputTokens": 67824, "taskMinutes": 22.4, "tps": 50 },
+    { "level": "xhigh", "index": 52.4, "taskCost": 0.852, "reasoningTokens": 15527, "outputTokens": 30241, "taskMinutes": null, "tps": 49 },
+    { "level": "high", "index": 50.3, "taskCost": 0.641, "reasoningTokens": 10135, "outputTokens": 22606, "taskMinutes": null, "tps": 52 },
+    { "level": "medium", "index": 46.3, "taskCost": 0.38, "reasoningTokens": 4805, "outputTokens": 13518, "taskMinutes": null, "tps": 53 },
+    { "level": "low", "index": 34.8, "taskCost": 0.173, "reasoningTokens": 1585, "outputTokens": 5838, "taskMinutes": null, "tps": 53 }
+  ],
+  "aa": { "index": 54.7, "effort": "Max", "taskCost": 1.458, "taskMinutes": 22.4 },
+  "speedTiers": [
+    { "name": "Fast", "mult": 2, "what": "Faster output for 2× the token price." },
+    { "name": "Ultrafast", "mult": 6, "what": "Fastest output for 6× the token price." }
+  ],
+  "speedSource": "O5",
+  "benchmarkTable": "openai-gpt-6-1-sol"
+}

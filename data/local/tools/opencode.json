@@ -1,0 +1,10 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "kind": "Coding agent CLI",
+  "platforms": "All",
+  "license": "MIT",
+  "version": "v2.5.1 (Dec 9)",
+  "url": "https://github.com/anomalyco/opencode",
+  "what": "An open-source coding agent for the terminal, with built-in support for local providers."
+}

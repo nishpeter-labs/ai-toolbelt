@@ -1,0 +1,20 @@
+{
+  "id": "microsoft-mai-image-2-7-foundry",
+  "model": "MAI Image 2.7 / MAI Image 2.7 Flash",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://ai.azure.com/catalog/models/MAI-Image-2.7-Flash",
+  "source_type": "Official Microsoft Foundry catalog (published context and output limits)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-29",
+  "notes": "Transcribed from the official Foundry catalog pages https://ai.azure.com/catalog/models/MAI-Image-2.7 and https://ai.azure.com/catalog/models/MAI-Image-2.7-Flash, checked 29 Nov 2026. Both pages list context window 32000 and token limits 4096 output, lifecycle Preview. The official model card says '32K tokens'; Foundry gives the exact 32000 figure used here. No per-1M-token prices were visible on either catalog page as fetched.",
+  "modelPage": { "path": "/models/specialist-models#image", "label": "MAI Image 2.7" },
+  "columns": ["MAI-Image-2.7", "MAI-Image-2.7-Flash"],
+  "rows": [
+    ["Context window (tokens)", "32000", "32000"],
+    ["Output token limit", "4096", "4096"],
+    ["Lifecycle", "Preview", "Preview"],
+    ["Type", "Text to image", "Text to image"]
+  ]
+}

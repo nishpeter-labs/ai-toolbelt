@@ -1,0 +1,29 @@
+{
+  "id": "openai-gpt-6-2-astra-sol",
+  "model": "GPT-6.2 Astra / GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+  "source_type": "Official launch post (interactive charts; numbers read from the chart data embedded in the page, max effort unless noted)",
+  "accessed": "2026-11-29",
+  "notes": "Cost-per-task values for each point are also embedded (e.g. ALE: Astra $4.47, Sol $1.32, Fable 5.2 $60.05). Fable 5.2 ALE leaderboard result excludes nine tasks that used a fallback model.",
+  "modelPage": { "path": "/models/gpt-6-2-astra", "label": "GPT-6.2 Astra" },
+  "columns": ["GPT-6.2 Astra", "GPT-6.2 Sol", "GPT-6 Astra", "GPT-6.1 Sol", "Claude Opus 5.5", "Claude Fable 5.2", "Gemini 4 Carbon (High)"],
+  "rows": [
+    ["Agents' Last Exam v1.1", "77.6%", "73.0%", "73.1%", "72.5%", "71.6%", "72.8%", "77.4%"],
+    ["Terminal-Bench-Science 0.1", "77.1%", "68.0%", "68.1%", "57.0%", "63.3%", "73.3% (mini-swe-agent harness)", "—"],
+    ["AA Intelligence Index v5.0.1", "62.1", "57.3", "56.9", "54.6", "59.1", "64.6", "60"],
+    ["FrontierCode 2.0", "44.2%", "43.8%", "42.8%", "39.0%", "45.5%", "45.65%", "38.4%"],
+    ["LifeVal", "86.1%", "83.8%", "79.8%", "79.5%", "—", "—", "—"],
+    ["Harvey-LAB-AA v1.1 (hallucination-gated all-pass)", "15.0%", "11.1%", "8.6%", "6.9%", "4.2%", "7.2%", "—"],
+    ["GDPval v2 (internal)", "50.4%", "46.9%", "44.2%", "41.5%", "43.5%", "44.8%", "48.8%"],
+    ["SecureSWE (internal)", "65.7%", "55.6%", "46.5%", "49.7%", "—", "—", "—"],
+    ["Vals Science Index v1", "68.4%", "57.8%", "65.1%", "59.6%", "58.7%", "63.74% (High)", "—"],
+    ["BenchCAD 2.1 Core", "82.5%", "73.1%", "62.6%", "52.6%", "65.3%", "83.5%", "—"],
+    ["AutomationBench 1.0.6", "52.4%", "41.1%", "41.4%", "36.1%", "42.5%", "51.4%", "53.9%"],
+    ["PatchBench", "79.7%", "75.6%", "70.9%", "71.0%", "—", "—", "—"],
+    ["ExploitBench internal port (Jun–Aug 2026)", "53.5%", "50.5%", "31.5%", "21.5%", "—", "—", "—"],
+    ["AA-AnalystAgent (text)", "62.5%", "—", "—", "—", "—", "—", "—"]
+  ]
+}

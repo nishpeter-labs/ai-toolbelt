@@ -1,0 +1,111 @@
+{
+  "id": "nemotron-3-5-super-vl",
+  "name": "Nemotron 3.5 Super VL",
+  "lab": "NVIDIA",
+  "use": "Vision and long documents on 96–128 GB",
+  "size": "workstation",
+  "minGB": 72.3,
+  "released": "2026-10-15",
+  "releasedBasis": "model card",
+  "totalB": 120,
+  "activeB": 12,
+  "arch": "Hybrid Mamba-Transformer MoE (512 experts, 22 active), vision",
+  "inputs": ["text", "image", "video"],
+  "ctx": 1048576,
+  "tasks": ["chat", "documents", "vision"],
+  "license": "OpenMDW-1.1",
+  "licenseUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "aa": { "score": 14, "effort": null, "status": "snapshot" },
+  "kvPer8k": 0.1,
+  "speedNote": "DGX Spark NVFP4 19.1; RTX Spark UD-Q3_K_XL 26.6",
+  "ev": {
+    "released": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "license": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16), checked 24 Nov 2026. Artificial Analysis measured 14.8% on AutomationBench-AA and 0.0% on Terminal-Bench 4.0, so it is not listed for agents or automation."
+    }
+  },
+  "sources": ["aa", "hf-nemotron-3-5-super-vl", "unsloth-nemotron-3-5-super-vl", "llr-nemo-super", "rigbase"],
+  "agentic": { "automationBench": 14.8, "terminalBench": 0 },
+  "benchmarkTable": "card-nemotron-3-5-super-vl",
+  "builds": [
+    {
+      "id": "nemotron-3-5-super-vl--q4-k-xl",
+      "label": "Q4_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_XL",
+      "tag": "UD-Q4_K_XL",
+      "repo": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+      "downloadGB": 86.91,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "nemotron-3-5-super-vl--nvfp4-3-shards",
+      "label": "NVFP4 · NVIDIA",
+      "publisher": "NVIDIA",
+      "format": "NVFP4",
+      "quant": "NVFP4",
+      "tag": "NVFP4",
+      "repo": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "downloadGB": 75.01,
+      "runtimes": ["vllm"],
+      "onlyOn": ["gpu", "shared"],
+      "pref": 1,
+      "ev": {
+        "src": ["hf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "nemotron-3-5-super-vl--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+      "downloadGB": 65.76,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

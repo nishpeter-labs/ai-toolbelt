@@ -1,0 +1,23 @@
+{
+  "id": "rtx-pro-6000",
+  "name": "RTX PRO 6000 Blackwell (96 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 96 }
+  ],
+  "bandwidthGBs": 1792,
+  "watts": { "value": 600, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 16000,
+    "kind": "store",
+    "label": "NVIDIA US Marketplace, after its August increase",
+    "src": "ghacks-pro6000",
+    "checked": "2026-11-24",
+    "note": "The cheapest store-sold card on 23 Nov was $16,300 at Micro Center."
+  },
+  "note": "Only single card that runs gpt-oss-120b / Qwen3.8-Flash-Next IQ3 fully in VRAM. Max-Q (300 W) same price at CC.",
+  "sources": ["cc", "cfg", "localaiprices", "rigbase", "nv-pro6000", "ure-m5u-pro6000", "rtxlive-pro6000"]
+}

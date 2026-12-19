@@ -1,0 +1,16 @@
+{
+  "id": "rtx-pro-5000-72",
+  "name": "RTX PRO 5000 Blackwell (72 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 72 }
+  ],
+  "bandwidthGBs": 1344,
+  "watts": { "value": 300, "type": "board power (vendor)" },
+  "offer": { "usd": 8869, "kind": "retailer", "label": "Lowest store-sold listing (Saitech)", "src": "rtxlive-pro5000-72", "checked": "2026-11-24", "note": "Micro Center listed $8,900." },
+  "note": "72 GB fits gpt-oss-120b (64.5 GB) in one card.",
+  "sources": ["cc", "nv-pro5000"]
+}

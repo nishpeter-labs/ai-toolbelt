@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/facts", "crates/generate", "crates/rules", "crates/shapes", "crates/site", "crates/tasks", "crates/tools/*"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/nishpeter-labs/ai-toolbelt"
+
+[workspace.dependencies]
+shapes = { path = "crates/shapes" }
+facts = { path = "crates/facts" }
+rules = { path = "crates/rules" }
+site = { path = "crates/site" }
+maud = "0.28"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "=0.2.130"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused = { level = "warn", priority = -1 }
+
+# Clippy's pedantic set, with these exceptions. GitHub fails on any warning (cargo clippy -- -D warnings).
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Most functions here return a value worth using; marking each one adds noise, not safety.
+must_use_candidate = "allow"
+# Templates are long because pages are: splitting one would only move its markup around.
+too_many_lines = "allow"
+# Counts, prices and pixel positions are converted on purpose, within ranges the data checks guarantee.
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_precision_loss = "allow"
+cast_possible_wrap = "allow"
+# Drawing and price formulas use the short names their maths does: x, y, w, h.
+many_single_char_names = "allow"
+# Settings read from an address are mostly on/off switches.
+struct_excessive_bools = "allow"
+# Text is built once, at build time: format! reads more plainly than write! with its unused Result.
+format_push_string = "allow"
+format_collect = "allow"
+# Prices, sizes and scores are exact figures from data/, compared exactly as given.
+float_cmp = "allow"
+# The build is a program, not a library: its errors are described where they happen.
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+# The browser's copy: as small as it can be. Nothing in it prints or unwinds.
+[profile.browser]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

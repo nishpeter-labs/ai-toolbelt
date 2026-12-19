@@ -1,0 +1,510 @@
+{
+  "aa": {
+    "title": "Artificial Analysis — open-weights models, Intelligence Index v5.0.1 (primary, embedded page data)",
+    "url": "https://artificialanalysis.ai/models/open-source",
+    "date": "2026-11-22"
+  },
+  "hf": {
+    "title": "Hugging Face model API + config.json for Qwen3.8-27B (params, licence, created date, context, experts)",
+    "url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
+    "date": "2026-11-22"
+  },
+  "unsloth-gguf": { "title": "Unsloth GGUF repo for Qwen3.8-27B — file sizes from HF tree API", "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF", "date": "2026-11-22" },
+  "unsloth-docs": { "title": "Unsloth docs — Qwen3.8-Flash-Next run guide", "url": "https://unsloth.ai/docs/models/qwen3.8-next", "date": "2026-11-22" },
+  "isdept": { "title": "isdept.ai open-weight model tracker (AA 21 Nov, licences, sizes)", "url": "https://isdept.ai/insights/open-weight-models/", "date": "2026-11-21" },
+  "gpuwerk": { "title": "gpuwerk open-weight leaderboard (AA, LMArena, Epoch)", "url": "https://gpuwerk.com/blog/open-weight-model-leaderboard/", "date": "2026-11-07" },
+  "gpuwerk-r9700": { "title": "gpuwerk — Radeon AI PRO R9700 vs RTX 5090", "url": "https://gpuwerk.com/blog/radeon-ai-pro-r9700-vs-rtx-5090/", "date": "2026-11-07" },
+  "llr-qwen27": { "title": "localllmrig — Qwen3.8-27B memory page", "url": "https://localllmrig.com/models/qwen3.8-27b/", "date": "2026-11-22" },
+  "llr-kimi": { "title": "localllmrig — Kimi K3.1 Pro", "url": "https://localllmrig.com/models/kimi-k3.1-pro/", "date": "2026-11-22" },
+  "llr-dsv41": { "title": "localllmrig — DeepSeek V4.1 Flash 1017", "url": "https://localllmrig.com/models/deepseek-v4.1-flash-1017/", "date": "2026-11-22" },
+  "llr-glm53": { "title": "localllmrig — GLM-5.3", "url": "https://localllmrig.com/models/glm-5.3/", "date": "2026-11-22" },
+  "llr-glm53f": { "title": "localllmrig — GLM-5.3-Flash", "url": "https://localllmrig.com/models/glm-5.3-flash/", "date": "2026-11-22" },
+  "llr-minimax": { "title": "localllmrig — MiniMax M3.1 Flash", "url": "https://localllmrig.com/models/minimax-m3.1-flash/", "date": "2026-11-22" },
+  "llr-mistral": { "title": "localllmrig — Mistral Large 4", "url": "https://localllmrig.com/models/mistral-large-4/", "date": "2026-11-22" },
+  "llr-muse": { "title": "localllmrig — Muse Spark Open", "url": "https://localllmrig.com/models/muse-spark-open/", "date": "2026-11-22" },
+  "llr-inkling": { "title": "localllmrig — Inkling 2 Mini", "url": "https://localllmrig.com/models/inkling-2-mini/", "date": "2026-11-22" },
+  "llr-beam": { "title": "localllmrig — Reflection Beam 1.0", "url": "https://localllmrig.com/models/beam-1.0/", "date": "2026-11-22" },
+  "llr-nemo-super": { "title": "localllmrig — Nemotron 3.5 Super VL", "url": "https://localllmrig.com/models/nemotron-3.5-super-vl/", "date": "2026-11-22" },
+  "llr-gemma31": { "title": "localllmrig — Gemma 4 31B", "url": "https://localllmrig.com/models/gemma-4-31b/", "date": "2026-11-22" },
+  "llr-gemma26": { "title": "localllmrig — Gemma 4 26B-A4B", "url": "https://localllmrig.com/models/gemma-4-26b-a4b/", "date": "2026-11-22" },
+  "llr-glimmer": { "title": "localllmrig — Muse Glimmer 30B", "url": "https://localllmrig.com/models/muse-glimmer-30b/", "date": "2026-11-22" },
+  "llr-hy4f": { "title": "localllmrig — Hy4-flash", "url": "https://localllmrig.com/models/hy4-flash/", "date": "2026-11-22" },
+  "llr-laguna": { "title": "localllmrig — Laguna S 2.1", "url": "https://localllmrig.com/models/laguna-s-2.1/", "date": "2026-11-22" },
+  "llr-bolt": { "title": "localllmrig — Nemotron 3.5 Bolt 74B", "url": "https://localllmrig.com/models/nemotron-3-5-bolt-74b/", "date": "2026-11-22" },
+  "llr-bolt-e4b": { "title": "localllmrig — Nemotron 3.5 Bolt E4B", "url": "https://localllmrig.com/models/nemotron-3-5-bolt-e4b/", "date": "2026-11-22" },
+  "llr-lightning": { "title": "localllmrig — Nemotron 3.5 Lightning", "url": "https://localllmrig.com/models/nemotron-3.5-lightning/", "date": "2026-11-22" },
+  "llr-qwen9": { "title": "localllmrig — Qwen3.5-9B", "url": "https://localllmrig.com/models/qwen3.5-9b/", "date": "2026-11-22" },
+  "llm-speed": { "title": "llm-speed.com — measured runs (Qwen3.8-27B Q4_K_M, llama.cpp b12158, 4K ctx)", "url": "https://llm-speed.com/can-run/qwen3-8-27b/rtx-4090", "date": "2026-11-16" },
+  "rigbase": { "title": "RigBase community benchmark dataset (CC BY 4.0) — medians computed by us", "url": "https://getrigbase.com/data/", "date": "2026-11-22" },
+  "localaiprices": { "title": "localaiprices.com — machine/GPU price + tok/s SKU feed", "url": "https://localaiprices.com/api/v1/skus.json", "date": "2026-11-22" },
+  "petronella": {
+    "title": "Petronella Tech — DGX Spark vs Strix Halo vs Gorgon Halo benchmarks",
+    "url": "https://petronellatech.com/blog/dgx-spark-vs-strix-halo-vs-gorgon-halo-local-llm-benchmarks/",
+    "date": "2026-09-27"
+  },
+  "storagereview-surface": {
+    "title": "StorageReview — Surface Laptop Ultra (RTX Spark N1X) review",
+    "url": "https://www.storagereview.com/review/microsoft-surface-laptop-ultra-for-business-review-rtx-spark-n1x",
+    "date": "2026-11"
+  },
+  "storagereview-rtxspark": {
+    "title": "StorageReview — RTX Spark pre-orders, N1X TDPs",
+    "url": "https://www.storagereview.com/news/nvidia-rtx-spark-pre-orders-n1x-laptop-desktop-tdp-mxc-dgx-station-for-windows",
+    "date": "2026-10"
+  },
+  "nv-rtxspark": {
+    "title": "NVIDIA — RTX Spark PCs available (press release)",
+    "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-RTX-Spark-PCs-Available-Today--A-New-Beginning-for-Windows-PCs/default.aspx",
+    "date": "2026-10-16"
+  },
+  "cc": { "title": "Canada Computers — GPU search results (CAD)", "url": "https://www.canadacomputers.com/en/search?s=rtx+pro+6000", "date": "2026-11-22" },
+  "cc-mach": { "title": "Canada Computers — machine search results (CAD)", "url": "https://www.canadacomputers.com/en/search?s=dgx+spark", "date": "2026-11-22" },
+  "cfg": { "title": "ComputingForGeeks — best GPU for LLMs (street prices Nov 11)", "url": "https://computingforgeeks.com/best-gpu-for-llm/", "date": "2026-11-14" },
+  "puget-b70": { "title": "Puget Systems — Intel Arc Pro B70 review", "url": "https://www.pugetsystems.com/labs/articles/intel-arc-pro-b70-review/", "date": "2026" },
+  "nv-compare": { "title": "NVIDIA — GeForce compare (5090/5080/5070 Ti/5070 specs)", "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/", "date": "2026-11-22" },
+  "nv-pro5000": { "title": "NVIDIA — RTX PRO 5000 Blackwell", "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/", "date": "2026-11-22" },
+  "nv-pro4500": { "title": "NVIDIA — RTX PRO 4500 Blackwell", "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-4500/", "date": "2026-11-22" },
+  "amd-9070xt": { "title": "AMD — Radeon RX 9070 XT", "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html", "date": "2026-11-22" },
+  "amd-7900xtx": { "title": "AMD — Radeon RX 7900 XTX", "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html", "date": "2026-11-22" },
+  "intel-b70": {
+    "title": "Intel — Arc Pro B70 specifications",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html",
+    "date": "2026-11-22"
+  },
+  "intel-b60": { "title": "Intel — Arc Pro B60 data sheet", "url": "https://download.intel.com/newsroom/2025/client-computing/Intel-Arc-Pro-B60-Data-Sheet.pdf", "date": "2026-11-22" },
+  "hf-mimo": {
+    "title": "Hugging Face — XiaomiMiMo/MiMo-V2.6-Pro-RL (+ Flash-RL) model API + config.json (MIT, 1,048,576 ctx)",
+    "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "date": "2026-11-22"
+  },
+  "framework-ai": { "title": "Framework blog — What 192GB changes for local AI", "url": "https://frame.work/blog/what-192gb-changes-for-local-ai-on-the-framework-desktop", "date": "2026" },
+  "betterclaw-dgxs": { "title": "BetterClaw — DGX Station price Nov 2026", "url": "https://www.betterclaw.io/blog/dgx-station-alternative", "date": "2026-11" },
+  "technetbooks-hp": { "title": "Technetbook — HP ZGX Fury G1n (GB300)", "url": "https://www.technetbooks.com/2026/11/hp-zgx-fury-g1n-workstation-launches.html", "date": "2026-11" },
+  "nv-pro6000": {
+    "title": "NVIDIA — RTX PRO 6000 Blackwell specs (96 GB GDDR7 ECC, 1,792 GB/s, 600 W)",
+    "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+    "date": "2026-11-23"
+  },
+  "nv-rtx6000ada": {
+    "title": "NVIDIA — RTX 6000 Ada datasheet (48 GB GDDR6 ECC, 384-bit, 960 GB/s, 300 W)",
+    "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/rtx-6000/proviz-print-rtx6000-datasheet-web-2504660.pdf",
+    "date": "2026-11-23"
+  },
+  "nv-3060": {
+    "title": "NVIDIA — GeForce RTX 3060 family specs (12 GB GDDR6, 192-bit, 170 W)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+    "date": "2026-11-23"
+  },
+  "ure-m5u-pro6000": {
+    "title": "ure.us — M5 Ultra vs RTX PRO 6000 (Qwen3.6-35B-A3B NVFP4 ~261 tok/s, vLLM b12x FP4 MoE)",
+    "url": "https://ure.us/articles/m5-ultra-vs-rtx-pro-6000/",
+    "date": "2026-11-23"
+  },
+  "gist-7900xtx": {
+    "title": "AshyIsMe gist — RX 7900 XTX Qwen3.6-35B-A3B llama.cpp ROCm (79.6 tok/s @ ~16K, 135.2 with MTP)",
+    "url": "https://gist.github.com/AshyIsMe/ef9dc0e57d7af5626f3935f55c38543a",
+    "date": "2026-11-23"
+  },
+  "hf-bolt-e4b": {
+    "title": "Hugging Face — nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 model card (8B / 4B effective, 64K context, OpenMDW-1.1, released 10/23/2026)",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+    "date": "2026-11-22"
+  },
+  "hf-gemma4": {
+    "title": "Hugging Face — google/gemma-4-12b-it + gemma-4-E4B-it model cards (params, context, modalities)",
+    "url": "https://huggingface.co/google/gemma-4-12b-it",
+    "date": "2026-11-22"
+  },
+  "apple-studio-specs": { "title": "Apple — Mac Studio tech specs (M5 Max 460/614 GB/s, M5 Ultra 1.2 TB/s, 480 W max)", "url": "https://www.apple.com/mac-studio/specs/", "date": "2026-11-22" },
+  "nv-4090": {
+    "title": "NVIDIA — GeForce RTX 4090 specs (24 GB GDDR6X, 384-bit, 450 W TGP)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+    "date": "2026-11-22"
+  },
+  "nv-3090": {
+    "title": "NVIDIA — GeForce RTX 3090/3090 Ti specs (24 GB GDDR6X, 384-bit, 350 W)",
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/",
+    "date": "2026-11-22"
+  },
+  "nv-dgx-spark": {
+    "title": "NVIDIA — DGX Spark specs (128 GB LPDDR5x, 256-bit, 273 GB/s, ConnectX-7 200 Gbps)",
+    "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+    "date": "2026-11-22"
+  },
+  "hf-step5": {
+    "title": "Hugging Face — stepfun-ai/Step-5-Preview (FP8) + -BF16/-NVFP4 repos: model card, LICENSE.txt (StepFun Model License 1.0), config.json, tree sizes; community GGUF sizes from vcruz305/StepFun-5-Preview-GGUF",
+    "url": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+    "date": "2026-11-22"
+  },
+  "hf-hy4-gguf": {
+    "title": "Hugging Face — Hy4 GGUF repos: AngelSlim/Hy4-GGUF (Tencent, linked from tencent/Hy4 card) + Xylolabs/Hy4-GGUF (community Q4_K_M/Q8_0) — tree API sizes",
+    "url": "https://huggingface.co/AngelSlim/Hy4-GGUF",
+    "date": "2026-11-22"
+  },
+  "bartowski-ling": { "title": "Hugging Face — bartowski/Ling-3.1-flash-1019-GGUF (tree API sizes)", "url": "https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF", "date": "2026-11-22" },
+  "apple-mini-specs": { "title": "Apple Canada — Mac mini tech specs (M5 Pro 307 GB/s, up to 64GB)", "url": "https://www.apple.com/ca/mac-mini/specs/", "date": "2026-11-23" },
+  "gmktec-evo-x2": {
+    "title": "GMKtec — EVO-X2 (Ryzen AI Max+ 395) product page, variant prices",
+    "url": "https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc",
+    "date": "2026-11-23"
+  },
+  "rigbase-m5u96": {
+    "title": "RigBase — Mac Studio M5 Ultra 96GB 64-core (Ollama, r/LocalLLM)",
+    "url": "https://getrigbase.com/builds/mac-studio-m5-ultra-96gb-64c-ollama-qwen38-gptoss-reddit/",
+    "date": "2026-11-23"
+  },
+  "rigbase-m5u256": {
+    "title": "RigBase — Mac Studio M5 Ultra 80-core 256GB builds (gpt-oss-120b MLX 121.4; Flash-Next Q4_K_XL 46.1)",
+    "url": "https://getrigbase.com/builds/mac-studio-m5-ultra-256gb-qwen3-30b-gpt-oss-120b-llama33-70b-mlx-bohemiansilicon/",
+    "date": "2026-11-23"
+  },
+  "rigbase-m5max36": {
+    "title": "RigBase — Mac Studio M5 Max 36GB (Rapid-MLX / oMLX / LM Studio)",
+    "url": "https://getrigbase.com/builds/mac-studio-m5-max-36gb-rapid-mlx-oct-2026/",
+    "date": "2026-11-23"
+  },
+  "rigbase-mbp-moe": { "title": "RigBase — MacBook Pro M5 Max 128GB MoE servers (baobab)", "url": "https://getrigbase.com/builds/macbook-pro-m5-max-128gb-moe-servers-baobab/", "date": "2026-11-23" },
+  "rigbase-mbp-flashnext": {
+    "title": "RigBase — MacBook Pro M5 Max 128GB Qwen3.8-Flash-Next (llama.cpp / oMLX)",
+    "url": "https://getrigbase.com/builds/macbook-pro-m5-max-128gb-qwen38-flash-next-mtp/",
+    "date": "2026-11-23"
+  },
+  "hf-muse": {
+    "title": "Hugging Face — meta-models/Muse-Spark-Open-816B-A42B (card: 816B/42B, 1M ctx, Muse Model License; API 822.0B BF16)",
+    "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "date": "2026-11-23"
+  },
+  "gguf-muse": {
+    "title": "Muse Spark Open GGUFs — Unsloth (UD-IQ1_S…UD-Q4_K_XL) + ggml-org (Q2_K/Q4_K_S/Q8_0/BF16), HF tree sizes",
+    "url": "https://huggingface.co/unsloth/Muse-Spark-Open-816B-A42B-GGUF",
+    "date": "2026-11-23"
+  },
+  "hf-beam": {
+    "title": "Hugging Face — reflection/Beam-1.0-501B-A23B (card: 501.3B/23.4B, 1M ctx, 256 experts, Apache-2.0)",
+    "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+    "date": "2026-11-23"
+  },
+  "unsloth-beam": { "title": "Unsloth — Beam 1.0 GGUF (HF tree sizes; bartowski also checked)", "url": "https://huggingface.co/unsloth/Beam-1.0-501B-A23B-GGUF", "date": "2026-11-23" },
+  "nv-dgx-station": {
+    "title": "NVIDIA — DGX Station product page + spec table (748 GB coherent: 252 GB HBM3e + 496 GB LPDDR5X)",
+    "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
+    "date": "2026-11-23"
+  },
+  "unsloth-mistral-l4": {
+    "title": "Unsloth — Mistral Large 4 GGUF (HF tree sizes; ggml-org GGUF also checked)",
+    "url": "https://huggingface.co/unsloth/Mistral-Large-4-1T-A52B-GGUF",
+    "date": "2026-11-23"
+  },
+  "dell-gb10": {
+    "title": "Dell US / Dell Canada — Dell Pro Precision with GB10 (FCM1253) product page, default 128GB/2TB config (US$7,901 / C$10,140)",
+    "url": "https://www.dell.com/en-ca/shop/desktop-computers/spd/dellpromaxwithgb10fcm1253",
+    "date": "2026-11-23"
+  },
+  "beelink-gtr9": {
+    "title": "Beelink — GTR9 Pro (Ryzen AI Max+ 395) store product data (global US$4,199; US store US$4,099)",
+    "url": "https://www.bee-link.com/products/beelink-gtr9-pro-amd-ryzen-ai-max-395",
+    "date": "2026-11-23"
+  },
+  "ggml-mimo": {
+    "title": "ggml-org — MiMo-V2.6-Pro-RL / Flash-RL GGUF (MXFP4 554.21 / 167.37 GB; Q2_K 418.77 / 126.37 GB, HF tree sums)",
+    "url": "https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF",
+    "date": "2026-11-23"
+  },
+  "lmstudio-bolt-e4b": {
+    "title": "lmstudio-community — Nemotron 3.5 Bolt E4B GGUF (Q4_K_M 6.18 / Q6_K 6.22 / Q8_0 8.03 GB)",
+    "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+    "date": "2026-11-23"
+  },
+  "rigbase-surface-n1x": {
+    "title": "RigBase — Surface Laptop Ultra (RTX Spark N1X, 128 GB): 8 models on llama.cpp b12110 (maruhana)",
+    "url": "https://getrigbase.com/builds/surface-laptop-ultra-rtx-spark-n1x-8-models-llamacpp-maruhana",
+    "date": "2026-11-23"
+  },
+  "ms-surface-store": {
+    "title": "Microsoft Store US — Surface Laptop Ultra configurator (128GB/1TB US$5,899.99, out of stock)",
+    "url": "https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8",
+    "date": "2026-11-23"
+  },
+  "minisforum-store": {
+    "title": "Minisforum US store — MS-S1 MAX (US$3,959) / MS-S1 MAX-P495 (US$7,399) product data",
+    "url": "https://store.minisforum.com/products/minisforum-ms-s1-max-mini-pc",
+    "date": "2026-11-23"
+  },
+  "poolside-laguna-gguf": {
+    "title": "poolside — official Laguna S 2.1 GGUF (Q4_K_M 96.03 / Q8_0 128.75 / F16 235.2 GB, HF tree)",
+    "url": "https://huggingface.co/poolside/Laguna-S-2.1-GGUF",
+    "date": "2026-11-23"
+  },
+  "ggml-lightning": {
+    "title": "ggml-org — Nemotron 3.5 Lightning 30B-A3B GGUF (Q4_0 18.90 / NVFP4 19.79 / Q8_0 33.59 GB, HF tree)",
+    "url": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+    "date": "2026-11-23"
+  },
+  "nv-gx10": {
+    "title": "NVIDIA Marketplace — ASUS Ascent GX10 1TB (US$5,999)",
+    "url": "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/asus-ascent-gx10-1tb/",
+    "date": "2026-11-23"
+  },
+  "vaditaslim-r9700": {
+    "title": "Vadi Taslim — Qwen3.8-27B on RTX PRO 6000 vs R9700 (R9700 Ollama Q4_K_M 30 tok/s; llama.cpp Vulkan + MTP 57)",
+    "url": "https://www.vaditaslim.com/blog/ai/qwen3.8-27b-two-rigs",
+    "date": "2026-11-23"
+  },
+  "amdai-r9700": { "title": "AMDai R9700 lab notes — Qwen3.6-35B-A3B on one R9700 (Q4_K_M 117.69; UD-Q5_K_XL 102.39 / 90.52 @32K)", "url": "https://amdai.net/", "date": "2026-11-23" },
+  "gearvn-b70-r9700": {
+    "title": "GEARVN AI Lab — Arc Pro B70 vs R9700 vs RTX 5070 Ti, llama.cpp b12128 (measured Nov 6)",
+    "url": "https://gearvn.com/blogs/danh-gia-tu-van/so-sanh-gpu-ai-local-b70-r9700-rtx-5070-ti",
+    "date": "2026-11-23"
+  },
+  "jesvs-dualgpu": {
+    "title": "JESVS — llama.cpp dual-GPU (RTX 5060 Ti + RTX 3060) Qwen3.8-27B optimisation",
+    "url": "https://jesvs.com/posts/llama-cpp-dual-gpu-optimization/",
+    "date": "2026-11-23"
+  },
+  "componentprices-5090": {
+    "title": "ComponentPrices — GeForce RTX 5090 US price history (Newegg, lowest new US$6,449.99, Nov 23)",
+    "url": "https://componentprices.com/gpu/geforce-rtx-5090",
+    "date": "2026-11-23"
+  },
+  "strixguide-bench": {
+    "title": "Strix Halo Guide — benchmarks.csv (Beelink GTR9 Pro llama-bench; Qwen3.6-35B-A3B Q4_K_M 76.94, gpt-oss-120b 55.57 tok/s)",
+    "url": "https://github.com/hogeheer499-commits/strix-halo-guide/blob/HEAD/data/benchmarks.csv",
+    "date": "2026-11-23"
+  },
+  "llamacpp-strix-mtp": {
+    "title": "llama.cpp Discussion #27950 — Qwen3.8-Flash-Next on Strix Halo (gfx1151): 17 → 47 tok/s with MTP on ROCm (drluoto)",
+    "url": "https://github.com/ggml-org/llama.cpp/discussions/27950",
+    "date": "2026-11-23"
+  },
+  "llamacpp-strix-1m": {
+    "title": "llama.cpp Discussion #30282 — Qwen3.8-Flash-Next at 1M context on Strix Halo (Vulkan fork; stock llama.cpp ~24–27 t/s)",
+    "url": "https://github.com/ggml-org/llama.cpp/discussions/30282",
+    "date": "2026-11-23"
+  },
+  "amd-395": {
+    "title": "AMD — Ryzen AI Max+ 395 spec page (256-bit LPDDR5x-8000 → 256 GB/s)",
+    "url": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html",
+    "date": "2026-11-23"
+  },
+  "valerian-strix": {
+    "title": "Valerian — AMD Strix Halo LLM benchmark follow-up (Framework Desktop; Qwen3.8-27B UD-Q4_K_M tg128 12.82)",
+    "url": "https://valerian.dtdg.fr/blog/2026/amd-strix-halo-llm-benchmark-follow-up/",
+    "date": "2026-11-23"
+  },
+  "gemma4-launch": { "title": "Google: Gemma 4 launch (31B, 26B-A4B, E4B), 2 Apr 2026", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/", "date": "2026-11-23" },
+  "gemma4-12b-launch": { "title": "Google: Gemma 4 12B launch, 3 Jun 2026", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12B/", "date": "2026-11-23" },
+  "gemma4-31b-it": { "title": "Google: gemma-4-31B-it model card", "url": "https://huggingface.co/google/gemma-4-31B-it", "date": "2026-11-23" },
+  "gemma4-26b-it": { "title": "Google: gemma-4-26B-A4B-it model card", "url": "https://huggingface.co/google/gemma-4-26B-A4B-it", "date": "2026-11-23" },
+  "bolt-24gb-card": { "title": "NVIDIA: Nemotron 3.5 Bolt 74B-A9B 24GB model card", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB", "date": "2026-11-23" },
+  "kimi-card": { "title": "Moonshot AI: Kimi K3.1 Pro model card", "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "date": "2026-11-23" },
+  "qwen27-card": { "title": "Qwen: Qwen3.8-27B model card", "url": "https://huggingface.co/Qwen/Qwen3.8-27B", "date": "2026-11-23" },
+  "qwenfn-card": { "title": "Qwen: Qwen3.8-Flash-Next model card", "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next", "date": "2026-11-23" },
+  "qwenfn-gguf": { "title": "Unsloth: Qwen3.8-Flash-Next GGUF builds", "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF", "date": "2026-11-23" },
+  "gptoss-openai": { "title": "OpenAI: introducing gpt-oss", "url": "https://openai.com/index/introducing-gpt-oss/", "date": "2026-11-23" },
+  "ollama-gptoss": { "title": "Ollama library: gpt-oss", "url": "https://ollama.com/library/gpt-oss", "date": "2026-11-23" },
+  "qwen4b-card": { "title": "Qwen: Qwen3.5-4B model card", "url": "https://huggingface.co/Qwen/Qwen3.5-4B", "date": "2026-11-23" },
+  "ollama-qwen4b": { "title": "Ollama library: qwen3.5:4b (3.4 GB)", "url": "https://ollama.com/library/qwen3.5:4b", "date": "2026-11-23" },
+  "bartowski-qwen4b": { "title": "bartowski: Qwen3.5-4B GGUF builds", "url": "https://huggingface.co/bartowski/Qwen_Qwen3.5-4B-GGUF", "date": "2026-11-23" },
+  "inkling-mini-card": { "title": "Thinking Machines: Inkling 2 Mini model card", "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/", "date": "2026-11-23" },
+  "ollama-04017": { "title": "Ollama v0.40.17 release notes", "url": "https://github.com/ollama/ollama/releases/tag/v0.40.17", "date": "2026-11-23" },
+  "laguna-poolside": { "title": "Poolside: Laguna S 2.1 GGUF builds", "url": "https://huggingface.co/poolside/Laguna-S-2.1-GGUF", "date": "2026-11-23" },
+  "laguna-unsloth": { "title": "Unsloth: Laguna S 2.1 GGUF builds", "url": "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF", "date": "2026-11-23" },
+  "laguna-card": { "title": "Poolside: Laguna S 2.1 model card", "url": "https://huggingface.co/poolside/Laguna-S-2.1", "date": "2026-11-23" },
+  "dsv41-card": { "title": "DeepSeek: V4.1 Flash 1017 model card", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017", "date": "2026-11-23" },
+  "dsv41-gguf": { "title": "Unsloth: DeepSeek V4.1 Flash 1017 GGUF builds", "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "date": "2026-11-23" },
+  "glm53-card": { "title": "Z.ai: GLM-5.3 model card", "url": "https://huggingface.co/zai-org/GLM-5.3", "date": "2026-11-23" },
+  "glm53f-card": { "title": "Z.ai: GLM-5.3-Flash model card", "url": "https://huggingface.co/zai-org/GLM-5.3-Flash", "date": "2026-11-23" },
+  "minimax-card": { "title": "MiniMax: M3.1 Flash model card", "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash", "date": "2026-11-23" },
+  "aa-method": { "title": "Artificial Analysis: Intelligence Index methodology (v5.0.1)", "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking", "date": "2026-11-23" },
+  "corsair-300": {
+    "title": "Corsair: AI Workstation 300, 128 GB, up to 96 GB graphics memory",
+    "url": "https://www.corsair.com/ca/en/p/ai-workstations/CS-9080002-NA/corsair-ai-workstation-300-amd-ryzen-ai-max-395-processor-amd-radeon-8060s-igpu-up-to-96gb-vram-128gb-lpddr5x-memory-1tb-m2-ssd-win11-home-cs-9080002-na",
+    "date": "2026-11-23"
+  },
+  "boc-fx": { "title": "Bank of Canada: USD/CAD 1.4369 on 23 Nov 2026", "url": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/", "date": "2026-11-23" },
+  "eia-steo": {
+    "title": "EIA Short-Term Energy Outlook (10 Nov 2026): 2026 US average residential price 18.2 ¢/kWh",
+    "url": "https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php",
+    "date": "2026-11-10"
+  },
+  "openrouter-models": { "title": "OpenRouter: models and prices API", "url": "https://openrouter.ai/docs/api/api-reference/models/get-models", "date": "2026-11-23" },
+  "apple-us-studio": {
+    "title": "Apple US store: Mac Studio (from $2,499; M5 Max 40-core from $3,099; M5 Ultra from $5,499)",
+    "url": "https://www.apple.com/shop/buy-mac/mac-studio",
+    "date": "2026-11-23"
+  },
+  "ai-studio-prices": { "title": "AppleInsider price guide: Mac Studio M5 Max / M5 Ultra configurations", "url": "https://prices.appleinsider.com/mac-studio-m5-max", "date": "2026-11-23" },
+  "ai-mbp16-prices": { "title": "AppleInsider price guide: MacBook Pro 16-inch M5 Max", "url": "https://prices.appleinsider.com/macbook-pro-16-inch-m5-pro", "date": "2026-11-23" },
+  "vga-pro4500": { "title": "rtx.live — RTX PRO 4500 Blackwell US listings (Micro Center $3,500)", "url": "https://rtx.live/gpus/rtx-pro-4500-blackwell", "date": "2026-11-24" },
+  "ocdc-gb10": { "title": "OpenClawDC: DGX Spark price after NVIDIA’s October raise", "url": "https://openclawdc.com/blog/dgx-spark-price-every-gb10-box/", "date": "2026-11-23" },
+  "ms-surface-us": { "title": "Microsoft Store US: Surface Laptop Ultra", "url": "https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8", "date": "2026-11-23" },
+  "minisforum-us": { "title": "Minisforum US store: MS-S1 MAX", "url": "https://store.minisforum.com/products/minisforum-ms-s1-max-mini-pc", "date": "2026-11-23" },
+  "beelink-us": { "title": "Beelink US store: GTR9 Pro", "url": "https://us.bee-link.com/products/beelink-gtr9-pro-amd-ryzen-ai-max-395", "date": "2026-11-24" },
+  "dell-us-gb10": { "title": "Dell US: Dell Pro Precision with GB10", "url": "https://www.dell.com/en-us/shop/desktop-computers/spd/dellpromaxwithgb10fcm1253", "date": "2026-11-24" },
+  "cp-5070ti": { "title": "ComponentPrices — RTX 5070 Ti US prices (Newegg)", "url": "https://componentprices.com/gpu/geforce-rtx-5070-ti", "date": "2026-11-24" },
+  "cp-5060ti": { "title": "ComponentPrices — RTX 5060 Ti 16GB US prices (Newegg)", "url": "https://componentprices.com/gpu/geforce-rtx-5060-ti-16gb", "date": "2026-11-24" },
+  "cp-5070": { "title": "ComponentPrices — RTX 5070 US prices (Newegg)", "url": "https://componentprices.com/gpu/geforce-rtx-5070", "date": "2026-11-24" },
+  "cp-5080": { "title": "ComponentPrices — RTX 5080 US prices (Newegg)", "url": "https://componentprices.com/gpu/geforce-rtx-5080", "date": "2026-11-24" },
+  "cp-9070xt": { "title": "ComponentPrices — Radeon RX 9070 XT US prices (Newegg)", "url": "https://componentprices.com/gpu/radeon-rx-9070-xt", "date": "2026-11-24" },
+  "cp-3060": { "title": "ComponentPrices — RTX 3060 12GB US prices (Newegg)", "url": "https://componentprices.com/gpu/geforce-rtx-3060-12gb", "date": "2026-11-24" },
+  "ocdc-b70": { "title": "OpenClawDC — Arc Pro B70 for local LLMs (Nov 2026 update)", "url": "https://openclawdc.com/blog/intel-arc-pro-b70-local-llm/", "date": "2026-11-24" },
+  "ghacks-pro6000": {
+    "title": "gHacks — NVIDIA raises RTX PRO 6000 Blackwell to $16,000",
+    "url": "https://www.ghacks.net/2026/08/14/nvidia-raises-rtx-pro-6000-blackwell-price-to-16000-more-than-double-its-launch-price/",
+    "date": "2026-08-14"
+  },
+  "rtxlive-pro6000": { "title": "rtx.live — RTX PRO 6000 Blackwell US listings", "url": "https://rtx.live/gpus/rtx-pro-6000-blackwell-workstation-edition", "date": "2026-11-24" },
+  "rtxlive-pro5000": { "title": "rtx.live — RTX PRO 5000 Blackwell 48GB US listings", "url": "https://rtx.live/gpus/rtx-pro-5000-blackwell", "date": "2026-11-24" },
+  "rtxlive-pro5000-72": { "title": "rtx.live — RTX PRO 5000 Blackwell 72GB US listings", "url": "https://rtx.live/gpus/rtx-pro-5000-blackwell-72gb", "date": "2026-11-24" },
+  "rtxlive-6000ada": { "title": "rtx.live — RTX 6000 Ada US listings", "url": "https://rtx.live/gpus/rtx-6000-ada", "date": "2026-11-24" },
+  "corsair-us-300": {
+    "title": "Corsair US store — AI Workstation 300 (128 GB / 1 TB)",
+    "url": "https://www.corsair.com/us/en/p/ai-workstations/CS-9080002-NA/corsair-ai-workstation-300-amd-ryzen-ai-max-395-processor-amd-radeon-8060s-igpu-up-to-96gb-vram-128gb-lpddr5x-memory-1tb-m2-ssd-win11-home-cs-9080002-na",
+    "date": "2026-11-24"
+  },
+  "phoronix-fw495": {
+    "title": "Phoronix — Framework Desktop with Ryzen AI Max+ PRO 495 ($3,449 for 128 GB DIY)",
+    "url": "https://www.phoronix.com/news/Framework-Desktop-Gorgon-Halo",
+    "date": "2026-09-30"
+  },
+  "atn-fw192": {
+    "title": "Average Tech Nerds — Framework Desktop 192 GB price and batches",
+    "url": "https://averagetechnerds.com/framework-desktop-ryzen-ai-max-pro-495-192gb/",
+    "date": "2026-11-05"
+  },
+  "minisforum-p495": { "title": "Minisforum US store — MS-S1 MAX-P495", "url": "https://store.minisforum.com/products/minisforum-ms-s1-max-p495-ai-workstation", "date": "2026-11-24" },
+  "bestbuy-p14": {
+    "title": "Best Buy — ASUS ProArt P14 RTX Spark 128GB/1TB",
+    "url": "https://www.bestbuy.com/product/asus-proart-p14-14-3k-oled-touchscreen-laptop-nvidia-rtx-spark-n1x-2026-128gb-memory-1tb-storage-copilot-pc-neo-white/JJGHGSZW7G/sku/6692366",
+    "date": "2026-11-24"
+  },
+  "bestbuy-p16": {
+    "title": "Best Buy — ASUS ProArt P16 RTX Spark 128GB/2TB",
+    "url": "https://www.bestbuy.com/product/asus-proart-p16-16-4k-oled-touchscreen-laptop-nvidia-rtx-spark-n1x-2026-128gb-memory-2tb-storage-copilot-pc-nano-black/JJGHGSKKQ9",
+    "date": "2026-11-24"
+  },
+  "b2g-n16": {
+    "title": "Back2Gaming — MSI Prestige N16 Flip AI+ review (MSI US store $6,799)",
+    "url": "https://www.back2gaming.com/review/msi-prestige-n16-flip-ai-plus-rtx-spark-n1x-128gb-laptop/",
+    "date": "2026-11-21"
+  },
+  "sr-gr1x": { "title": "StorageReview — ASUS ProArt GR1X review (ASUS US store price)", "url": "https://www.storagereview.com/review/asus-proart-gr1x-review", "date": "2026-11-18" },
+  "df-mac-2026": {
+    "title": "Daring Fireball — Mac mini and Mac Studio configuration pricing",
+    "url": "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios",
+    "date": "2026-08"
+  },
+  "sth-dgx-station": {
+    "title": "ServeTheHome — NVIDIA DGX Station systems available (partner prices)",
+    "url": "https://www.servethehome.com/nvidia-dgx-station-systems-available-at-last-gb300-gb200-workstations-for-your-desktop",
+    "date": "2026-10"
+  },
+  "aa-automationbench": {
+    "title": "Artificial Analysis — AutomationBench-AA (Zapier business-workflow automation), read 24 Nov 2026",
+    "url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+    "date": "2026-11-24"
+  },
+  "aa-terminalbench": {
+    "title": "Artificial Analysis — Terminal-Bench 4.0 (agentic terminal tasks), read 24 Nov 2026",
+    "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+    "date": "2026-11-24"
+  },
+  "hf-chat-templates": { "title": "Hugging Face — chat templates and tool use (how a model declares tool calling)", "url": "https://huggingface.co/docs/transformers/chat_extras", "date": "2026-11-24" },
+  "aa-1129": { "title": "Artificial Analysis — Intelligence Index v5.0.2 leaderboard (snapshot)", "url": "https://artificialanalysis.ai/leaderboards/models", "date": "2026-11-29" },
+  "hf-arete": { "title": "Nous Research — Arete-27B model card", "url": "https://huggingface.co/NousResearch/Arete-27B", "date": "2026-11-29" },
+  "gguf-arete": { "title": "bartowski — Arete-27B GGUF files", "url": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF", "date": "2026-11-29" },
+  "hf-gigachat4-37b": { "title": "Sber AI — GigaChat 4 37B-A4B model card", "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B", "date": "2026-11-29" },
+  "gguf-gigachat4-37b": { "title": "Sber AI — GigaChat 4 37B-A4B official GGUF", "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF", "date": "2026-11-29" },
+  "hf-gigachat4-708b": { "title": "Sber AI — GigaChat 4 708B-A41B model card", "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B", "date": "2026-11-29" },
+  "gguf-gigachat4-708b": { "title": "Sber AI — GigaChat 4 708B-A41B official GGUF", "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-GGUF", "date": "2026-11-29" },
+  "hf-sarvam-1711": { "title": "Sarvam AI — Sarvam-105B-1711 model card", "url": "https://huggingface.co/sarvamai/sarvam-105b-1711", "date": "2026-11-29" },
+  "gguf-sarvam-1711": { "title": "Do0rMaMu — Sarvam-105B-1711 GGUF (community)", "url": "https://huggingface.co/Do0rMaMu/sarvam-105b-1711-GGUF", "date": "2026-11-29" },
+  "hf-ernie55f": { "title": "Baidu — ERNIE 5.5 Flash Preview model card", "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview", "date": "2026-11-29" },
+  "gguf-ernie55f": { "title": "Xylolabs — ERNIE 5.5 Flash Preview GGUF (community)", "url": "https://huggingface.co/Xylolabs/ERNIE-5.5-Flash-Preview-GGUF", "date": "2026-11-29" },
+  "hf-xing41": { "title": "China Telecom XingChen — Xing4.1-Preview model card", "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview", "date": "2026-11-29" },
+  "hf-kimi-k3-1-pro": { "title": "Official model card (Kimi K3.1 Pro)", "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "date": "2026-11-29" },
+  "hf-tencent-hy4": { "title": "Official model card (Tencent Hy4)", "url": "https://huggingface.co/tencent/Hy4", "date": "2026-11-29" },
+  "hf-deepseek-v4-1-flash-1017": { "title": "Official model card (DeepSeek V4.1 Flash 1017)", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017", "date": "2026-11-29" },
+  "unsloth-deepseek-v4-1-flash-1017": {
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (DeepSeek V4.1 Flash 1017)",
+    "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "date": "2026-11-22"
+  },
+  "hf-glm-5-3": { "title": "Official model card (GLM-5.3)", "url": "https://huggingface.co/zai-org/GLM-5.3", "date": "2026-11-29" },
+  "unsloth-glm-5-3": { "title": "Unsloth GGUF repo — file sizes from HF tree API (GLM-5.3)", "url": "https://huggingface.co/unsloth/GLM-5.3-GGUF", "date": "2026-11-22" },
+  "hf-inkling-2-small": { "title": "Official model card (Inkling 2 Small)", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small", "date": "2026-11-29" },
+  "unsloth-inkling-2-small": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Inkling 2 Small)", "url": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF", "date": "2026-11-22" },
+  "hf-ling-3-1-flash-1019": { "title": "Official model card (Ling 3.1 Flash 1019)", "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019", "date": "2026-11-29" },
+  "hf-minimax-m3-1-flash": { "title": "Official model card (MiniMax M3.1 Flash)", "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash", "date": "2026-11-29" },
+  "unsloth-minimax-m3-1-flash": { "title": "Unsloth GGUF repo — file sizes from HF tree API (MiniMax M3.1 Flash)", "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF", "date": "2026-11-22" },
+  "hf-qwen3-8-flash-next": { "title": "Official model card (Qwen3.8-Flash-Next)", "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next", "date": "2026-11-29" },
+  "unsloth-qwen3-8-flash-next": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Qwen3.8-Flash-Next)", "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF", "date": "2026-11-22" },
+  "hf-glm-5-3-flash": { "title": "Official model card (GLM-5.3-Flash)", "url": "https://huggingface.co/zai-org/GLM-5.3-Flash", "date": "2026-11-29" },
+  "unsloth-glm-5-3-flash": { "title": "Unsloth GGUF repo — file sizes from HF tree API (GLM-5.3-Flash)", "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF", "date": "2026-11-22" },
+  "hf-mistral-large-4": { "title": "Official model card (Mistral Large 4)", "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B", "date": "2026-11-29" },
+  "hf-inkling-2-mini": { "title": "Official model card (Inkling 2 Mini)", "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/", "date": "2026-11-29" },
+  "unsloth-inkling-2-mini": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Inkling 2 Mini)", "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF", "date": "2026-11-22" },
+  "hf-nemotron-3-5-super-vl": { "title": "Official model card (Nemotron 3.5 Super VL)", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16", "date": "2026-11-29" },
+  "unsloth-nemotron-3-5-super-vl": {
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Nemotron 3.5 Super VL)",
+    "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+    "date": "2026-11-22"
+  },
+  "hf-gpt-oss-120b": { "title": "Official model card (gpt-oss-120b)", "url": "https://huggingface.co/openai/gpt-oss-120b", "date": "2026-11-29" },
+  "unsloth-gpt-oss-120b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (gpt-oss-120b)", "url": "https://huggingface.co/unsloth/gpt-oss-120b-GGUF", "date": "2026-11-22" },
+  "hf-qwen3-6-35b-a3b": { "title": "Official model card (Qwen3.6-35B-A3B)", "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B", "date": "2026-11-29" },
+  "unsloth-qwen3-6-35b-a3b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Qwen3.6-35B-A3B)", "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF", "date": "2026-11-22" },
+  "hf-gemma-4-31b": { "title": "Official model card (Gemma 4 31B)", "url": "https://huggingface.co/google/gemma-4-31B-it", "date": "2026-11-29" },
+  "unsloth-gemma-4-31b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 31B)", "url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF", "date": "2026-11-22" },
+  "hf-muse-glimmer-30b": { "title": "Official model card (Muse Glimmer 30B)", "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B", "date": "2026-11-29" },
+  "unsloth-muse-glimmer-30b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Muse Glimmer 30B)", "url": "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF", "date": "2026-11-22" },
+  "hf-hy4-flash": { "title": "Official model card (Hy4-flash)", "url": "https://huggingface.co/tencent/Hy4-flash", "date": "2026-11-29" },
+  "hf-gemma-4-26b-a4b": { "title": "Official model card (Gemma 4 26B-A4B)", "url": "https://huggingface.co/google/gemma-4-26B-A4B-it", "date": "2026-11-29" },
+  "unsloth-gemma-4-26b-a4b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 26B-A4B)", "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF", "date": "2026-11-22" },
+  "hf-gpt-oss-20b": { "title": "Official model card (gpt-oss-20b)", "url": "https://huggingface.co/openai/gpt-oss-20b", "date": "2026-11-29" },
+  "unsloth-gpt-oss-20b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (gpt-oss-20b)", "url": "https://huggingface.co/unsloth/gpt-oss-20b-GGUF", "date": "2026-11-22" },
+  "hf-laguna-s-2-1": { "title": "Official model card (Laguna S 2.1)", "url": "https://huggingface.co/poolside/Laguna-S-2.1", "date": "2026-11-29" },
+  "unsloth-laguna-s-2-1": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Laguna S 2.1)", "url": "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF", "date": "2026-11-22" },
+  "hf-nemotron-3-5-bolt-74b": { "title": "Official model card (Nemotron 3.5 Bolt 74B-A9B (24GB pack))", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB", "date": "2026-11-29" },
+  "hf-nemotron-3-5-lightning-30b": { "title": "Official model card (Nemotron 3.5 Lightning 30B-A3B)", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4", "date": "2026-11-29" },
+  "unsloth-nemotron-3-5-lightning-30b": {
+    "title": "Unsloth GGUF repo — file sizes from HF tree API (Nemotron 3.5 Lightning 30B-A3B)",
+    "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+    "date": "2026-11-22"
+  },
+  "unsloth-gemma-4-12b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 12B)", "url": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF", "date": "2026-11-22" },
+  "unsloth-qwen3-5-9b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Qwen3.5-9B)", "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF", "date": "2026-11-22" },
+  "unsloth-gemma-4-e4b": { "title": "Unsloth GGUF repo — file sizes from HF tree API (Gemma 4 E4B)", "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF", "date": "2026-11-22" },
+  "hf-ergo": { "title": "Hugging Face · Amazon-FMR/Ergo (card, licence, safetensors parameter count, MXFP4 weights)", "url": "https://huggingface.co/Amazon-FMR/Ergo", "date": "2026-12-09" },
+  "hf-ergo-bf16": { "title": "Hugging Face · Amazon-FMR/Ergo-bf16 (BF16 weights, file sizes)", "url": "https://huggingface.co/Amazon-FMR/Ergo-bf16", "date": "2026-12-09" },
+  "amz-ergo": { "title": "Amazon · Introducing Amazon Ergo", "url": "https://www.aboutamazon.com/amazon-ergo", "date": "2026-12-09" },
+  "gguf-ergo": { "title": "Hugging Face · Ergo GGUF builds (ggml-org, magnitudedev, antirez, Firworks), file sizes", "url": "https://huggingface.co/ggml-org/Ergo-GGUF", "date": "2026-12-09" },
+  "hf-qwen4-35b": { "title": "Hugging Face · Qwen/Qwen4-35B-A3B (card, config.json, safetensors)", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B", "date": "2026-12-09" },
+  "gguf-qwen4-35b": { "title": "Hugging Face · Qwen4-35B-A3B GGUF (ggml-org, Unsloth, LM Studio), file sizes", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF", "date": "2026-12-09" },
+  "ollama-qwen4": { "title": "Ollama library · qwen4", "url": "https://ollama.com/library/qwen4", "date": "2026-12-09" },
+  "hf-ling32f": { "title": "Hugging Face · inclusionAI/Ling-3.2-flash (card, config.json, FP8 weights)", "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash", "date": "2026-12-09" },
+  "gguf-ling32f": { "title": "Hugging Face · Ling-3.2-flash GGUF (Xylolabs, community), file sizes", "url": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF", "date": "2026-12-09" },
+  "hf-ling32a": { "title": "Hugging Face · inclusionAI/Ling-3.2-air (card, config.json, FP8 weights)", "url": "https://huggingface.co/inclusionAI/Ling-3.2-air", "date": "2026-12-09" },
+  "gguf-ling32a": { "title": "Hugging Face · bartowski/Ling-3.2-air-GGUF, file sizes", "url": "https://huggingface.co/bartowski/Ling-3.2-air-GGUF", "date": "2026-12-09" },
+  "hf-nanbeige43": { "title": "Hugging Face · Nanbeige/Nanbeige4.3-3B (card, config.json)", "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B", "date": "2026-12-09" },
+  "gguf-nanbeige43": { "title": "Hugging Face · Nanbeige/Nanbeige4.3-3B-GGUF (official), file sizes", "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF", "date": "2026-12-09" },
+  "hf-minicpm5": { "title": "Hugging Face · openbmb/MiniCPM5-15B-A2.5B (card, config.json)", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B", "date": "2026-12-09" },
+  "gguf-minicpm5": {
+    "title": "Hugging Face · MiniCPM5-15B-A2.5B GGUF (openbmb official, bartowski), file sizes",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "date": "2026-12-09"
+  },
+  "hf-qwen36-27b": { "title": "Hugging Face · Qwen/Qwen3.6-27B (card, config.json, safetensors)", "url": "https://huggingface.co/Qwen/Qwen3.6-27B", "date": "2026-12-09" },
+  "gguf-qwen36-27b": {
+    "title": "Hugging Face · unsloth/Qwen3.6-27B-GGUF and bartowski/Qwen_Qwen3.6-27B-GGUF, file sizes",
+    "url": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+    "date": "2026-12-09"
+  },
+  "hf-nanbeige43-33b": { "title": "Hugging Face · Nanbeige/Nanbeige4.3-33B (card, config.json, safetensors)", "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B", "date": "2026-12-09" },
+  "gguf-nanbeige43-33b": { "title": "Hugging Face · bartowski/Nanbeige_Nanbeige4.3-33B-GGUF, file sizes", "url": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF", "date": "2026-12-09" },
+  "aa-dec9": {
+    "title": "Artificial Analysis — Intelligence Index v5.0.2 leaderboard and model pages (embedded page data), snapshot 9 Dec 2026",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "date": "2026-12-09"
+  }
+}

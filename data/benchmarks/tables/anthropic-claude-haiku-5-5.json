@@ -1,0 +1,22 @@
+{
+  "id": "anthropic-claude-haiku-5-5",
+  "model": "Claude Haiku 5.5",
+  "lab": "Anthropic",
+  "release_date": "2026-10-07",
+  "tier": "official",
+  "source_url": "https://www.anthropic.com/claude-haiku-5-5",
+  "source_type": "Official launch post (HTML table; screenshot taken by us)",
+  "accessed": "2026-11-29",
+  "modelPage": { "path": "/models/claude-haiku-5-5", "label": "Claude Haiku 5.5" },
+  "columns": ["Haiku 5.5", "Haiku 4.5", "GPT-6 Luna", "Sonnet 5.5 (reference)"],
+  "rows": [
+    ["GDPval-AA v2.1 (Elo)", "1620", "735", "1437", "1840"],
+    ["AA-Briefcase v1.1 (Elo)", "1578", "614", "1336", "1824"],
+    ["OSWorld 2.1 (offline subset)", "72.4%", "15.7%", "48.9%", "83.9%"],
+    ["Humanity's Last Exam (no tools)", "45.9%", "10.2%", "—", "56.9%"],
+    ["Humanity's Last Exam (with tools)", "57.4%", "18.7%", "—", "64.5%"],
+    ["Terminal-Bench 4.0", "39.2%", "0.0%", "16.4%", "70.6%"],
+    ["FrontierCode 1.1 (Main)", "46.4%", "—", "42.4%", "52.1% (Xhigh)"],
+    ["Chartography (no tools)", "46.4%", "6.4%", "29.1%", "61.6%"]
+  ]
+}

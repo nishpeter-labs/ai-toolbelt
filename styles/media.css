@@ -1,0 +1,21 @@
+/* The widths where the layout changes, named once so every stylesheet breaks at the same places.
+   Five bands: phone up to 760px, tablet up to 1000px, laptop up to 1180px (the header folds its links
+   into the section menu), desktop up to 1299px, then wide. A name alone means that band and narrower;
+   "-up" means that band and wider. Big screens from 1600px get larger type and a wider page.
+
+   The build writes these into every sheet (crates/generate/src/css.rs), and Lightning CSS turns each name
+   back into its width, so browsers see plain media queries. A part that only needs to fit its own box
+   uses a container query instead. The loader asks for laptop-up by its width too (crates/site/boot/). */
+@custom-media --narrow (max-width: 374px);
+@custom-media --phone (max-width: 760px);
+@custom-media --tablet-up (min-width: 761px);
+@custom-media --tablet (max-width: 1000px);
+@custom-media --laptop-up (min-width: 1001px);
+@custom-media --laptop (max-width: 1180px);
+@custom-media --desktop-up (min-width: 1181px);
+@custom-media --desktop (max-width: 1299px);
+@custom-media --wide-up (min-width: 1300px);
+@custom-media --big-up (min-width: 1600px);
+
+/* The header's own: just above laptop width it lists every link, so its spacing tightens until there's room. */
+@custom-media --header-tight (min-width: 1181px) and (max-width: 1260px);

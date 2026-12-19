@@ -1,0 +1,15 @@
+{
+  "id": "radeon-rx-9070-xt",
+  "name": "Radeon RX 9070 XT (16 GB)",
+  "maker": "AMD",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 16 }
+  ],
+  "bandwidthGBs": 640,
+  "watts": { "value": 304, "type": "board power (vendor)" },
+  "offer": { "usd": 979.99, "kind": "retailer", "label": "Lowest new Newegg listing", "src": "cp-9070xt", "checked": "2026-11-24" },
+  "sources": ["cc", "amd-9070xt"]
+}

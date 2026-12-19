@@ -1,0 +1,10 @@
+{
+  "id": "unsloth",
+  "name": "Unsloth (Studio)",
+  "kind": "Quants / fine-tune",
+  "platforms": "All",
+  "license": "Apache-2.0 (core); Studio UI AGPL-3.0",
+  "version": "v0.1.931-beta (Dec 8)",
+  "url": "https://github.com/unslothai/unsloth",
+  "what": "Dynamic GGUF quants for nearly every model here, plus local fine-tuning."
+}

@@ -1,0 +1,108 @@
+{
+  "id": "glm-5-3-flash",
+  "name": "GLM-5.3-Flash",
+  "lab": "Z.ai",
+  "use": "Best all-rounder for 192–256 GB",
+  "size": "workstation",
+  "minGB": 162.3,
+  "released": "2026-08-26",
+  "releasedBasis": "model release",
+  "totalB": 320,
+  "activeB": 18,
+  "arch": "MoE (288 experts, 8 active)",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "MIT",
+  "licenseUrl": "https://opensource.org/license/mit",
+  "card": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+  "aa": { "score": 28, "effort": null, "status": "snapshot" },
+  "kvPer8k": 0.2,
+  "ev": {
+    "released": {
+      "src": ["glm53f-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["glm53f-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["glm53f-card"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (zai-org/GLM-5.3-Flash), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-glm-5-3-flash", "unsloth-glm-5-3-flash", "llr-glm53f", "gpuwerk", "glm53f-card"],
+  "benchmarkTable": "card-glm-5-3-flash",
+  "builds": [
+    {
+      "id": "glm-5-3-flash--q4-k-xl",
+      "label": "Q4_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_XL",
+      "tag": "UD-Q4_K_XL",
+      "repo": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+      "downloadGB": 199.71,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "glm-5-3-flash--iq4-xs",
+      "label": "IQ4_XS · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "IQ4_XS",
+      "tag": "UD-IQ4_XS",
+      "repo": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+      "downloadGB": 156.82,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "glm-5-3-flash--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+      "downloadGB": 147.54,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

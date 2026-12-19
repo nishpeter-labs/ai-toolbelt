@@ -1,0 +1,64 @@
+{
+  "id": "meta-ai",
+  "name": "Meta AI",
+  "lab": "Meta",
+  "freeTier": {
+    "includes": [
+      "Chat by text, or by voice in 13 languages",
+      "Image creation and editing",
+      "Deep research reports with sources",
+      "Uploads for documents, spreadsheets and photos",
+      "Instant and Thinking modes",
+      "Incognito chats",
+      "Works inside WhatsApp, Instagram, Messenger and Facebook"
+    ],
+    "models": ["Muse Spark"],
+    "limits": "Some features are only available in certain countries and languages.",
+    "sources": ["META_AI", "META_APP", "META_ONE"],
+    "allowance": {
+      "usage": "occasional",
+      "limit": "Free for everyday use. Meta doesn’t publish the limits.",
+      "access": { "fileUploads": "occasional", "imageGeneration": "occasional", "voice": "occasional", "deepResearch": "occasional" },
+      "sources": ["META_AI", "META_ONE"]
+    }
+  },
+  "paidTiers": [
+    {
+      "name": "Meta One Core",
+      "monthlyUSD": 7.99,
+      "yearlyUSD": null,
+      "includes": [
+        "More image and video creation with Meta AI",
+        "Voice and sound effects",
+        "Instagram Plus, WhatsApp Plus and Facebook Plus"
+      ],
+      "models": [],
+      "note": "Features and prices vary by region, app and account.",
+      "sources": ["META_PLANS", "META_ONE"],
+      "allowance": {
+        "usage": "occasional",
+        "limit": "More image and video creation than Free. Meta doesn’t say whether chat limits change.",
+        "access": { "fileUploads": "occasional", "imageGeneration": "regular", "voice": "occasional", "deepResearch": "occasional" },
+        "sources": ["META_PLANS", "META_ONE"]
+      }
+    },
+    {
+      "name": "Meta One Premium",
+      "monthlyUSD": 19.99,
+      "yearlyUSD": null,
+      "includes": ["Everything in Core", "The most image and video creation"],
+      "models": [],
+      "note": null,
+      "sources": ["META_PLANS", "META_ONE"],
+      "allowance": {
+        "usage": "occasional",
+        "limit": "The most image and video creation. Meta doesn’t say whether chat limits change.",
+        "access": { "fileUploads": "occasional", "imageGeneration": "heavy", "voice": "occasional", "deepResearch": "occasional" },
+        "sources": ["META_PLANS", "META_ONE"]
+      }
+    }
+  ],
+  "features": { "imageGeneration": true, "voice": true, "deepResearch": true, "fileUploads": true, "webSearch": null, "memory": null },
+  "featureNote": "Meta doesn’t list web search or memory as features of their own. Muse, Meta’s separate personal agent, also has free and paid plans, but Meta hasn’t published those prices.",
+  "sources": ["META_PLANS", "META_AI", "META_APP", "META_ONE"]
+}

@@ -1,0 +1,55 @@
+/* One open model: will it run, what to run it on, and the exact downloads. */
+.model-title .local-mark-img { width:54%; height:54% }
+.model-title .is-wide .local-mark-img { width:78% }
+.hw-caption { margin:2px 0 0; font-size:var(--t3); font-weight:560; color:var(--ink-2) }
+.directory-order.is-fit { width:fit-content; max-width:100% }
+.local-ladder { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:8px; margin:14px 0 0; padding:0; list-style:none }
+.local-rung { display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:14px 15px; border-radius:18px; background:var(--surface); box-shadow:var(--shadow-sm) }
+.local-rung b { font-size:var(--t7); font-weight:670; letter-spacing:-.04em }
+.local-rung .mem-track { margin:0 0 3px }
+.local-rung small { font-size:var(--t1); color:var(--muted); overflow-wrap:anywhere }
+.local-rung:is(.is-setup,.is-unknown,.is-exceeds) { background:var(--surface-2); box-shadow:none }
+@media (--laptop-up) { .local-ladder { grid-template-columns:repeat(6,minmax(0,1fr)) } }
+.local-rung .fit-badge { max-width:100%; white-space:normal; line-height:1.35 }
+.local-rung.is-setup .fit-badge { padding-inline:0; background:none }
+.local-rung:is(.is-setup,.is-unknown,.is-exceeds) b { color:var(--muted) }
+.local-rung.is-setup .mem-track,.local-rung small:empty { display:none }
+.local-hw-picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.local-hw-picks h3 { margin:0 0 9px; font-size:var(--t4); font-weight:620; color:var(--ink-2) }
+.local-hw-picks ul { margin:0; padding:4px 20px 4px 12px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm); list-style:none }
+.local-hw-picks li { display:flex; align-items:center; gap:12px; padding:10px 0 }
+.local-hw-picks li+li { border-top:1px solid var(--border) }
+.device-mark { flex:none; width:88px; margin:-8px 0 -10px }
+.local-hw-pick-name { display:grid; flex:1; gap:5px; min-width:0; font-size:var(--t4); letter-spacing:-.015em }
+.local-hw-pick-name>span { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-size:var(--t2) }
+.local-alts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px }
+.local-alt { display:flex; flex-direction:column; gap:5px; padding:17px 20px; border-radius:var(--r-lg); background:var(--stone-field); box-shadow:var(--shadow-sm); transition:translate var(--t-med),box-shadow var(--t-med) }
+.local-alt-label { display:flex; align-items:center; gap:6px; font-size:var(--t3); color:var(--muted) }
+.local-alt strong { font-size:var(--t6); font-weight:650; letter-spacing:-.03em }
+.local-alt-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; font-size:var(--t3); color:var(--muted) }
+.local-alt-use { font-size:var(--t3); color:var(--ink-2) }
+.local-mine { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:16px; padding:13px 17px; border-radius:18px; background:var(--surface); box-shadow:var(--shadow-sm); font-size:var(--t3); color:var(--ink-2) }
+.local-mine>svg { flex:none; color:var(--emerald) }
+.local-mine a { font-weight:600; color:var(--ink); text-decoration:underline; text-underline-offset:2px }
+.local-mine .local-mine-change { margin-left:auto; font-weight:500; color:var(--muted) }
+.local-mine-why { flex-basis:100%; font-size:var(--t2); color:var(--muted) }
+.fold-stack { display:grid; gap:10px }
+.fold-stack .local-hint { margin-bottom:12px }
+.fold-stack .table-shell+.local-hint { margin:14px 0 0 }
+.fold-stack .spec-card { padding:0; background:none; box-shadow:none }
+.local-row-use { display:block; margin-top:2px; max-width:460px; font-size:var(--t2); color:var(--muted) }
+.local-break { overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:2px }
+.local-src-link { font-size:var(--t1); text-decoration:underline }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .local-alt:hover { translate:0 -3px; box-shadow:var(--shadow-card-hover) } }
+@media (--phone) {
+  .directory-order.is-fit { width:100% }
+  .local-ladder { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  .local-rung { gap:6px; padding:11px 10px; border-radius:15px }
+  .local-rung b { font-size:var(--t5) }
+  .local-rung .fit-badge { padding-inline:6px; white-space:normal; line-height:1.25 }
+  .local-rung small { display:none }
+  .local-hw-picks,.local-alts { grid-template-columns:minmax(0,1fr) }
+  .local-hw-picks ul { padding-inline:8px 15px }
+  .device-mark { width:72px }
+  .local-hw-picks .offer-cell small { max-width:96px }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "rtx-pro-4500",
+  "name": "RTX PRO 4500 Blackwell (32 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 32 }
+  ],
+  "bandwidthGBs": 896,
+  "watts": { "value": 200, "type": "board power (vendor)" },
+  "offer": { "usd": 3500, "kind": "retailer", "label": "Micro Center listing", "src": "vga-pro4500", "checked": "2026-11-24" },
+  "note": "200 W blower card, easy to stack 2–4 of them.",
+  "sources": ["cc", "nv-pro4500"]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "nemotron-3-5-bolt-e4b",
+  "name": "Nemotron 3.5 Bolt E4B",
+  "lab": "NVIDIA",
+  "use": "Tiny text model for 8 GB laptops",
+  "size": "small",
+  "minGB": 6.8,
+  "released": "2026-10-23",
+  "releasedBasis": "model card",
+  "totalB": 8,
+  "activeB": 4,
+  "arch": "Dense (Gemma-4-E4B post-train, 4B effective), text-only",
+  "inputs": ["text"],
+  "ctx": 65536,
+  "tasks": ["chat", "automation"],
+  "license": "OpenMDW-1.1",
+  "licenseUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+  "card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+  "aa": null,
+  "kvPer8k": 0.3,
+  "ev": {
+    "released": {
+      "src": ["hf-bolt-e4b"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf-bolt-e4b", "llr-bolt-e4b"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["hf-bolt-e4b"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-bolt-e4b"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["hf-bolt-e4b", "llr-bolt-e4b"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["hf-bolt-e4b", "llr-bolt-e4b", "lmstudio-bolt-e4b"],
+  "benchmarkTable": "card-nemotron-3-5-bolt-e4b",
+  "builds": [
+    {
+      "id": "nemotron-3-5-bolt-e4b--q4-k-m-lmstudio-community",
+      "label": "Q4_K_M · lmstudio-community",
+      "publisher": "lmstudio-community",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+      "downloadGB": 6.18,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["lmstudio-bolt-e4b"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "nemotron-3-5-bolt-e4b--q8-0-lmstudio-community",
+      "label": "Q8_0 · lmstudio-community",
+      "publisher": "lmstudio-community",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+      "downloadGB": 8.03,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["lmstudio-bolt-e4b"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

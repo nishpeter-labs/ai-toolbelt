@@ -1,0 +1,30 @@
+/* Layered objects in the style of the logo (crates/site/src/bits.rs). Sizes are relative to the box they sit in. */
+.tool-art { position:relative; display:grid; place-items:center; flex:none; aspect-ratio:1; container-type:inline-size }
+.facets { position:relative; width:60%; aspect-ratio:1; transform:rotate(-30deg) skew(10deg,7deg) scaleY(.88) translateY(-9%) }
+.layer { position:absolute; inset:0; border-radius:24% }
+.layer:nth-child(1) { transform:translate(-12%,21%) }
+.layer:nth-child(2) { transform:translate(-6%,10.5%) }
+.layer.stone {
+  background:linear-gradient(132deg,#fffefb 10%,#afaea7 24%,#eeeee9 32%,#cfcec5 58%,#f8f8f3 75%,#a5a49e);
+  box-shadow:inset 0 0 0 .4cqw #ffffff77,-.4cqw .6cqw 0 #b4b2ad,-1cqw 2cqw 0 #84827e,-3cqw 5cqw 7cqw #0003;
+}
+.layer.jade {
+  background:linear-gradient(140deg,#3ee7ab,#067350 38%,#1ca980 52%,#00583d 74%,#0b9269);
+  box-shadow:inset 0 0 0 .35cqw #77ffbf80,-.6cqw 1cqw 0 #195d46,-1.5cqw 2.4cqw 0 #0b3c2c,-2cqw 3cqw 4cqw #00150d66;
+}
+.layer.carbon {
+  background:linear-gradient(135deg,#fff2,transparent 33%,#fff1 47%,transparent 64%),linear-gradient(150deg,#4c4d4a,#222321 38%,#101010 77%,#181a18);
+  box-shadow:inset .18cqw .25cqw .4cqw #ffffff70,inset -.2cqw -.24cqw .4cqw #ffffff33,-.6cqw 1cqw 0 #1c1c1b,-1.2cqw 2.1cqw 0 #0e0e0d,-2cqw 3.4cqw 4cqw #0007;
+}
+.layer>svg { position:absolute; inset:24%; width:52%; height:52%; color:#fff; filter:drop-shadow(-.8cqw 1.1cqw .6cqw #0009) }
+.layer>svg.turned { rotate:42deg }
+.layer.stone>svg { color:#1b1b1a; filter:drop-shadow(0 .6cqw 0 #ffffffb3) }
+.stamp { position:absolute; inset:0; filter:drop-shadow(-.45cqw .7cqw .3cqw #0008) }
+.stamp::before,.stamp::after { content:''; position:absolute; inset:29% 16% 38%; background:linear-gradient(140deg,#fff,#f0efe9); border-radius:10%/20% }
+.stamp::after { inset:68% 28% 26%; border-radius:100px }
+.stamp i { position:absolute; inset:37% 44.5% 46%; border-radius:25%; background:#1b1b1a; box-shadow:-10cqw 0 #1b1b1a,10cqw 0 #1b1b1a }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .layer { transition:translate .45s var(--ease) }
+  a:hover>.tool-art .layer:nth-child(3) { translate:3.5% -7% }
+  a:hover>.tool-art .layer:nth-child(2) { translate:1.5% -3% }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "kimi-k3-1-pro",
+  "name": "Kimi K3.1 Pro",
+  "lab": "Moonshot AI",
+  "use": "The strongest open model, but it needs a datacenter",
+  "size": "server",
+  "minGB": null,
+  "released": "2026-11-02",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 2780,
+  "activeB": 104,
+  "arch": "MoE (896 experts, 16 active)",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "Kimi K3.1 Pro licence",
+  "licenseUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+  "card": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+  "aa": { "effort": null, "status": "confirmed", "score": 47 },
+  "kvPer8k": 0.5,
+  "watch": "Too big for any single desktop. The report’s 1.6–1.7 TB figure is a planning estimate, not a tested requirement.",
+  "ev": {
+    "released": {
+      "src": ["kimi-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["kimi-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["kimi-card"],
+      "status": "snapshot"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Weights not released yet; tool use is shown by Artificial Analysis’s agentic scores."
+    }
+  },
+  "sources": ["aa", "hf-kimi-k3-1-pro", "llr-kimi", "isdept", "gpuwerk", "kimi-card", "aa-1129"],
+  "agentic": { "automationBench": 73.3, "terminalBench": 67.2 },
+  "benchmarkTable": "kimi-k3-1-pro",
+  "builds": []
+}

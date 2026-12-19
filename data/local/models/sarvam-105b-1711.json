@@ -1,0 +1,101 @@
+{
+  "id": "sarvam-105b-1711",
+  "name": "Sarvam-105B-1711",
+  "lab": "Sarvam AI",
+  "use": "Multilingual MoE tuned for Indian languages, for 64 GB machines",
+  "size": "workstation",
+  "minGB": 51.4,
+  "released": "2026-11-22",
+  "releasedBasis": "Sarvam announcement",
+  "totalB": 105,
+  "activeB": 10.3,
+  "arch": "MoE with MLA attention",
+  "inputs": ["text"],
+  "ctx": 131072,
+  "tasks": ["chat", "documents"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/sarvamai/sarvam-105b-1711",
+  "card": "https://huggingface.co/sarvamai/sarvam-105b-1711",
+  "aa": null,
+  "kvPer8k": 0.3,
+  "watch": "No independent index yet. Hugging Face’s safetensors count (56.1B) does not match the stated 105B; treat the size as unverified until Sarvam clarifies. GGUF builds are community-made.",
+  "ev": {
+    "released": {
+      "src": ["hf-sarvam-1711"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["hf-sarvam-1711"],
+      "status": "snapshot",
+      "note": "Card: 105B total, 10.3B active. Hugging Face metadata shows 56.1B (conflict)."
+    },
+    "ctx": {
+      "src": ["hf-sarvam-1711"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-sarvam-1711"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-sarvam-1711"],
+      "status": "estimate",
+      "note": "Computed from config.json: 32 MLA layers, 512+64-dim latent; fp16 cache at 8K tokens. An estimate, not a measured figure."
+    }
+  },
+  "sources": ["hf-sarvam-1711", "gguf-sarvam-1711"],
+  "benchmarkTable": "card-sarvam-105b-1711",
+  "builds": [
+    {
+      "id": "sarvam-105b-1711--iq3-m-do0rmamu",
+      "label": "IQ3_M · Do0rMaMu (community)",
+      "publisher": "Do0rMaMu (community)",
+      "format": "GGUF",
+      "quant": "IQ3_M",
+      "tag": "IQ3_M",
+      "repo": "https://huggingface.co/Do0rMaMu/sarvam-105b-1711-GGUF",
+      "downloadGB": 46.7,
+      "runtimes": ["llamacpp"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-sarvam-1711"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026."
+      }
+    },
+    {
+      "id": "sarvam-105b-1711--q4-k-m-do0rmamu",
+      "label": "Q4_K_M · Do0rMaMu (community)",
+      "publisher": "Do0rMaMu (community)",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/Do0rMaMu/sarvam-105b-1711-GGUF",
+      "downloadGB": 64.2,
+      "runtimes": ["llamacpp"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-sarvam-1711"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026."
+      }
+    },
+    {
+      "id": "sarvam-105b-1711--q8-0-do0rmamu",
+      "label": "Q8_0 · Do0rMaMu (community)",
+      "publisher": "Do0rMaMu (community)",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/Do0rMaMu/sarvam-105b-1711-GGUF",
+      "downloadGB": 112.7,
+      "runtimes": ["llamacpp"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-sarvam-1711"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026."
+      }
+    }
+  ]
+}

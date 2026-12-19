@@ -1,0 +1,13 @@
+[package]
+name = "dinner"
+description = "The page's tool, for the browser"
+version = "0.1.0"
+edition = "2024"
+[lib]
+crate-type = ["cdylib"]
+[dependencies]
+site = { path = "../site" }
+# Exactly the version generate/ uses: the two read each other's format.
+wasm-bindgen = "=0.2.130"
+[lints]
+workspace = true

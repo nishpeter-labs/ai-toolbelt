@@ -1,0 +1,104 @@
+{
+  "id": "inkling-2-mini",
+  "name": "Inkling 2 Mini",
+  "lab": "Thinking Machines",
+  "use": "Fast small model with a 1M context",
+  "size": "desktop",
+  "minGB": 22,
+  "released": "2026-11-20",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 26.4,
+  "activeB": 3.4,
+  "arch": "Looped MoE (128 experts, 8 active; 3 loop passes ≈5.4B effective active), text+image",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "vision", "agents", "automation"],
+  "license": "Apache-2.0 + Thinking Machines Model AUP",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "aupUrl": "https://thinkingmachines.ai/model-acceptable-use-policy/",
+  "card": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+  "aa": { "score": 20, "effort": null, "status": "snapshot" },
+  "kvPer8k": 0.4,
+  "status": "new",
+  "speedNote": "M3 Ultra oMLX 38.7; M5 Pro IQ4_NL 26.7 (llama.cpp PR); RTX 4090 59.7 (XQ custom quant)",
+  "watch": "Thinking Machines recommends 32 GB+ on Apple silicon. Ollama v0.40.17 supports it on Apple silicon only. Community 4-bit builds exist but haven’t been tested for 24 GB or Windows/Linux.",
+  "ev": {
+    "released": {
+      "src": ["inkling-mini-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["inkling-mini-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["inkling-mini-card"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (thinkingmachines/Inkling-2-Mini), checked 24 Nov 2026."
+    }
+  },
+  "sources": [
+    "aa",
+    "hf-inkling-2-mini",
+    "unsloth-inkling-2-mini",
+    "llr-inkling",
+    "isdept",
+    "rigbase",
+    "inkling-mini-card"
+  ],
+  "benchmarkTable": "card-inkling-2-mini",
+  "builds": [
+    {
+      "id": "inkling-2-mini--vendor",
+      "label": "Vendor checkpoint (NVFP4/MXFP8) · Ollama",
+      "publisher": "Thinking Machines",
+      "format": "Ollama",
+      "quant": "NVFP4/MXFP8 mix",
+      "repo": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "downloadGB": 20,
+      "runtimes": ["ollama"],
+      "onlyOn": ["mac"],
+      "vendorMin": { "gb": 32, "text": "Thinking Machines recommends 32 GB+ on Apple silicon" },
+      "pref": 0,
+      "ev": {
+        "src": ["inkling-mini-card", "ollama-04017"],
+        "status": "vendor",
+        "note": "Roughly 20 GB checkpoint; Ollama v0.40.17 runs it on Apple silicon only."
+      }
+    },
+    {
+      "id": "inkling-2-mini--q4-k-m",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "UD-Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "downloadGB": 16.61,
+      "runtimes": [],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "snapshot",
+        "note": "Community build. Runtime support and 24 GB fit not yet tested."
+      }
+    }
+  ]
+}

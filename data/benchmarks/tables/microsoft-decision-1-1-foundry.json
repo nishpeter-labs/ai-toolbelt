@@ -1,0 +1,19 @@
+{
+  "id": "microsoft-decision-1-1-foundry",
+  "model": "Decision 1.1",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://ai.azure.com/catalog/models/Microsoft-Decision-1.1",
+  "source_type": "Official Microsoft Foundry model catalog entry",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-29",
+  "notes": "Official Foundry catalog: decision-scoring model (calibrated probabilities over fixed options, not generated text). Built on Google open-weight Gemma 4 26B-A4B and post-trained by Microsoft. Context window listed as 32767. Pricing is on the official GA post (microsoft-decision-1-1-ga), not this catalog page.",
+  "modelPage": { "path": "/models/specialist-models#decision", "label": "Decision 1.1" },
+  "columns": ["Microsoft-Decision-1.1"],
+  "rows": [
+    ["Context window (tokens)", "32767"],
+    ["Maximum images per API call", "8"],
+    ["Output type", "json"]
+  ]
+}

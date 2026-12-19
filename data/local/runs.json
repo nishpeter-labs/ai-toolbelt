@@ -1,0 +1,43 @@
+[
+  {
+    "id": "bolt24-surface",
+    "build": "nemotron-3-5-bolt-74b--nvidia-24gb",
+    "hardware": "surface-laptop-ultra-128",
+    "runtime": "llama.cpp b12110",
+    "decodeTps": 42.7,
+    "ctx": null,
+    "status": "community",
+    "src": "rigbase-surface-n1x",
+    "note": "Context and prompt length not stated in the run."
+  },
+  {
+    "id": "q27-5090",
+    "build": "qwen3-8-27b--q4-k-m",
+    "hardware": "rtx-5090",
+    "runtime": "llama.cpp b12158",
+    "decodeTps": 71.3,
+    "ctx": 4096,
+    "status": "snapshot",
+    "src": "llm-speed"
+  },
+  {
+    "id": "q27-4090",
+    "build": "qwen3-8-27b--q4-k-m",
+    "hardware": "rtx-4090",
+    "runtime": "llama.cpp b12158",
+    "decodeTps": 43.8,
+    "ctx": 4096,
+    "status": "snapshot",
+    "src": "llm-speed"
+  },
+  {
+    "id": "q27-3090",
+    "build": "qwen3-8-27b--q4-k-m",
+    "hardware": "rtx-3090",
+    "runtime": "llama.cpp b12158",
+    "decodeTps": 39,
+    "ctx": 4096,
+    "status": "snapshot",
+    "src": "llm-speed"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "id": "microsoft-mai-image-2-7-announce",
+  "model": "MAI Image 2.7 / MAI Image 2.7 Flash",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+  "source_type": "Official announcement (published approximate prices and cited independent rank)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "Transcribed from the official 17 Nov 2026 announcement, checked 29 Nov 2026. Prices are published as approximate ('~') USD per 1,000 images in public preview on Microsoft Foundry, not as per-1M-token rates, so they were not written into the API price_usd_per_1m field. The #1 Artificial Analysis image-editing claim is Microsoft citing an independent leaderboard; footnote 1 dates that comparison as of 16 Nov 2026. Token-level Foundry prices were not on this page.",
+  "modelPage": { "path": "/models/specialist-models#image", "label": "MAI Image 2.7" },
+  "columns": ["MAI Image 2.7", "MAI Image 2.7 Flash"],
+  "rows": [
+    ["Approximate price, USD per 1,000 images (official, with tilde as published)", "~35", "~10"],
+    ["Availability", "Public preview on Microsoft Foundry", "Public preview on Microsoft Foundry"],
+    ["Artificial Analysis image-editing rank (cited by Microsoft; independent; as of 16 Nov 2026)", "#1", "—"]
+  ]
+}

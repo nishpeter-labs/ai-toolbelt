@@ -1,0 +1,20 @@
+{
+  "id": "deepseek-v4-1-flash-1214",
+  "model": "DeepSeek V4.1 Flash 1214",
+  "lab": "DeepSeek",
+  "release_date": "2026-12-14",
+  "tier": "official",
+  "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "source_type": "Official model card",
+  "accessed": "2026-12-17",
+  "notes": "DeepSeek ran the coding-agent tests for its own model in the Claude Code harness. * = the offline subset of OSWorld (82 tasks without internet access). THU-ResearchMath is a private test set from Tsinghua University.",
+  "modelPage": { "path": "/models/deepseek-v4-1-flash-1214", "label": "DeepSeek V4.1 Flash 1214" },
+  "columns": ["DeepSeek V4.1 Flash 1214", "DeepSeek V4.1 Flash 1017", "MiniMax M4", "Kimi K3.1 Pro", "GPT-6.2 Sol", "Claude Opus 5.5"],
+  "rows": [
+    ["Terminal-Bench 4.1", "61.1", "39.2", "56.6", "68.2", "61.5", "66.4"],
+    ["Terminal-Bench Science 0.1", "46.5", "11.3", "42.9", "38.1", "67.1", "63.3"],
+    ["SWE-sweep", "13.1", "4.9", "3.9", "2.9", "11.6", "10.1"],
+    ["OSWorld V2.1", "83.3*", "74.9*", "80.0", "79.6", "75.5*", "87.2*"],
+    ["THU-ResearchMath", "65.7", "42.7", "44.3", "53.9", "86.2", "81.3"]
+  ]
+}

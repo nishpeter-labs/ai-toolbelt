@@ -1,0 +1,105 @@
+{
+  "id": "laguna-s-2-1",
+  "name": "Laguna S 2.1",
+  "lab": "Poolside",
+  "use": "Coding specialist for 96–128 GB",
+  "size": "workstation",
+  "minGB": 59.5,
+  "released": "2026-07-21",
+  "releasedBasis": "model release",
+  "totalB": 117.6,
+  "activeB": 8,
+  "arch": "MoE (256 experts, 10 active)",
+  "inputs": ["text"],
+  "ctx": 1048576,
+  "tasks": ["coding", "chat", "agents", "automation"],
+  "license": "OpenMDW-1.1",
+  "licenseUrl": "https://huggingface.co/poolside/Laguna-S-2.1",
+  "card": "https://huggingface.co/poolside/Laguna-S-2.1",
+  "aa": null,
+  "kvPer8k": 0.5,
+  "watch": "Poolside and Unsloth publish different 4-bit builds. The report’s ~97 GB running-memory figure isn’t tied to a specific build yet.",
+  "ev": {
+    "released": {
+      "src": ["laguna-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf", "unsloth-gguf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["laguna-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["laguna-card"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["hf", "unsloth-gguf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (poolside/Laguna-S-2.1), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["hf-laguna-s-2-1", "unsloth-laguna-s-2-1", "llr-laguna", "poolside-laguna-gguf", "laguna-card"],
+  "benchmarkTable": "card-laguna-s-2-1",
+  "builds": [
+    {
+      "id": "laguna-s-2-1--q4-k-m",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "UD-Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF",
+      "downloadGB": 73.12,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["laguna-unsloth"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "laguna-s-2-1--q4-k-m-poolside-official",
+      "label": "Q4_K_M · Poolside (official)",
+      "publisher": "Poolside (official)",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/poolside/Laguna-S-2.1-GGUF",
+      "downloadGB": 96.03,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["laguna-poolside"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "laguna-s-2-1--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF",
+      "downloadGB": 54.09,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["laguna-unsloth"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

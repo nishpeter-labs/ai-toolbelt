@@ -1,0 +1,88 @@
+{
+  "id": "gpt-oss-20b",
+  "name": "gpt-oss-20b",
+  "lab": "OpenAI",
+  "use": "A great first model for 16 GB graphics cards",
+  "size": "small",
+  "minGB": 15.2,
+  "released": "2025-08-05",
+  "releasedBasis": "model release",
+  "totalB": 20.9,
+  "activeB": 3.6,
+  "arch": "MoE (32 experts, 4 active), MXFP4",
+  "inputs": ["text"],
+  "ctx": 131072,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "card": "https://huggingface.co/openai/gpt-oss-20b",
+  "aa": null,
+  "kvPer8k": 0.2,
+  "speedNote": "RTX 5090 313; PRO 6000 287; 4090 238; 3090 207; R9700 163; Arc B70 134; 5060 Ti 111.5; M3 Ultra 115.5; DGX Spark 96; RTX Spark 80; Strix Halo 67",
+  "ev": {
+    "released": {
+      "src": ["gptoss-openai"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf", "unsloth-gguf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["gptoss-openai"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["gptoss-openai"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf", "unsloth-gguf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (openai/gpt-oss-20b), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["hf-gpt-oss-20b", "unsloth-gpt-oss-20b", "rigbase", "gptoss-openai"],
+  "builds": [
+    {
+      "id": "gpt-oss-20b--ollama",
+      "label": "Ollama gpt-oss:20b",
+      "publisher": "Ollama",
+      "format": "Ollama",
+      "quant": "MXFP4 (native)",
+      "repo": "https://ollama.com/library/gpt-oss",
+      "downloadGB": 14,
+      "runtimes": ["ollama"],
+      "ollamaTag": "gpt-oss:20b",
+      "vendorMin": { "gb": 16, "text": "OpenAI says it runs within 16 GB of memory" },
+      "pref": 0,
+      "ev": {
+        "src": ["ollama-gptoss", "gptoss-openai"],
+        "status": "confirmed",
+        "note": "Ollama lists its package at about 14 GB. The 16 GB figure is OpenAI’s."
+      }
+    },
+    {
+      "id": "gpt-oss-20b--f16",
+      "label": "F16 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "F16",
+      "tag": "F16",
+      "repo": "https://huggingface.co/unsloth/gpt-oss-20b-GGUF",
+      "downloadGB": 13.79,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "snapshot",
+        "note": "Labelled F16, but it is a mixed-precision export of the native MXFP4 weights."
+      }
+    }
+  ]
+}

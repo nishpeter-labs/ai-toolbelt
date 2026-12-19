@@ -1,0 +1,111 @@
+name: CI
+
+# Every push and pull request, in parallel: the code and its tests, the built site, then the browser tests against
+# that site, split between machines. `npm run check` does the same on one computer.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Code (format, lints, Rust tests, starter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check tracked files against repository ignore rules
+        run: |
+          tracked=$(git ls-files --cached --ignored --exclude-per-directory=.gitignore)
+          if [ -n "$tracked" ]; then
+            echo "These tracked paths match .gitignore. Check them before publishing."
+            printf '%s\n' "$tracked"
+            exit 1
+          fi
+
+      - uses: ./.github/actions/setup
+        with:
+          rust: code
+      - run: npm run lint
+      - run: cargo test --quiet --workspace
+      - run: npm run starter
+
+  site:
+    name: Site (facts checked, every page written, sizes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          rust: site
+      - run: npm run build
+      - run: npm run budget
+
+      # The browser tests need the site, its preview server and the rules' answers, but not Rust.
+      - name: Prepare the browser tests
+        run: |
+          cargo build --quiet -p tasks
+          cargo run --quiet -p rules --example for_tests > rules.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: |
+            dist/
+            target/debug/tasks
+            rules.json
+          retention-days: 1
+
+  browser:
+    name: Browser tests (${{ matrix.part }} of 4)
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/browsers
+        with:
+          browsers: chromium
+      - run: npx playwright test --shard=${{ matrix.part }}/4
+      - uses: ./.github/actions/traces
+        if: failure()
+        with:
+          name: traces-${{ matrix.part }}
+
+  journeys:
+    name: Safari and Firefox journeys
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/browsers
+        with:
+          browsers: webkit firefox
+      - run: npm run test:smoke
+      - uses: ./.github/actions/traces
+        if: failure()
+        with:
+          name: traces-journeys
+
+  # One result for everything above, so a rule that protects main needs to name only this.
+  check:
+    needs: [code, site, browser, journeys]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Everything passed
+        run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = false

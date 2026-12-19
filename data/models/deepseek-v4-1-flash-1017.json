@@ -1,0 +1,37 @@
+{
+  "id": "dsflash",
+  "name": "DeepSeek V4.1 Flash 1017",
+  "lab": "DeepSeek",
+  "kind": "General",
+  "released": "2026-10-17",
+  "role": "Retired 14 December",
+  "summary": "DeepSeek’s MIT-licensed open-weights MoE (552B total, 16B active) with a 1M-token window and 384K output, at very low token prices.",
+  "caution": "DeepSeek’s API switched to V4.1 Flash 1214 on 14 December 2026, so you can’t call this version there. You can still download it from Hugging Face.",
+  "prices": [
+    { "from": "2026-11-29", "input": 0.3, "output": 1.2, "cached": 0.006, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": { "index": 32.4, "effort": "Max", "taskCost": 0.602, "taskMinutes": 10.7 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": 384000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Open weights on Hugging Face (MIT).",
+  "tasks": ["High-volume", "Coding"],
+  "sources": ["D1", "D2", "B6"],
+  "priceSource": "D2",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 32.4, "taskCost": 0.602, "reasoningTokens": 90615, "outputTokens": 138962, "taskMinutes": 10.7, "tps": 219 },
+    { "level": "high", "index": 28.7, "taskCost": 0.456, "reasoningTokens": null, "outputTokens": null, "taskMinutes": 8.3, "tps": null },
+    { "level": "non-reasoning", "index": 18.5, "taskCost": 0.425, "reasoningTokens": null, "outputTokens": null, "taskMinutes": 5, "tps": null }
+  ],
+  "speed": { "tps": 219, "ttfa": 30.3 },
+  "discounts": { "cacheRead": 0.02, "batch": null },
+  "caps": { "tools": true, "structured": true, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+  "superseded": "dsflash1214",
+  "retired": "2026-12-14",
+  "benchmarkTable": "deepseek-v4-1-flash-1017"
+}

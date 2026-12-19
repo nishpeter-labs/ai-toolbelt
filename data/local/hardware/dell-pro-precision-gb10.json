@@ -1,0 +1,15 @@
+{
+  "id": "dell-pro-precision-gb10",
+  "name": "Dell Pro Precision with GB10 (128 GB / 2 TB)",
+  "maker": "Dell",
+  "kind": "system",
+  "category": "GB10 mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 273,
+  "watts": null,
+  "offer": { "usd": 7901, "kind": "store", "label": "Dell US store", "src": "dell-us-gb10", "checked": "2026-11-24" },
+  "sources": ["dell-gb10", "localaiprices"]
+}

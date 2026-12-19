@@ -1,0 +1,26 @@
+{
+  "id": "google-gemini-4-hydrogen",
+  "model": "Gemini 4 Hydrogen",
+  "lab": "Google DeepMind",
+  "release_date": "2026-11-12",
+  "tier": "official",
+  "source_url": "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen",
+  "source_type": "Official eval methodology (PDF, results table p.4)",
+  "accessed": "2026-11-29",
+  "as_of": "November 2026",
+  "notes": "Verified against the official Google DeepMind evaluation methodology PDF. Competitor numbers are vendor-reported or taken from public leaderboards per the methodology; AutomationBench and HLE-Diamond come from Artificial Analysis.",
+  "modelPage": { "path": "/models/gemini-4-hydrogen", "label": "Gemini 4 Hydrogen" },
+  "columns": ["Gemini 4 Hydrogen", "Claude Sonnet 5.5", "GPT-6.1 Terra"],
+  "rows": [
+    ["SWE-sweep", "13.5%", "3.1%", "5.8%"],
+    ["Terminal-Bench 4.1 (cheating-adjusted)", "57.0%", "63.9%", "—"],
+    ["Agents' Last Exam v1.1 (score)", "71.6%", "60.4%", "69.8%"],
+    ["AutomationBench-AA", "76.1%", "71.8%", "60.2%"],
+    ["Vending-Bench 2 (bank balance $)", "$14,549", "$11,165", "$9,107"],
+    ["OSWorld-2.1 (offline subset)", "77.6%", "83.9%", "74.2%"],
+    ["MKA (Climb WSR accuracy)", "53.4%", "52.0%", "43.8%"],
+    ["Chartography", "66.6%", "61.6%", "63.2%"],
+    ["Terminal-Bench-Science 0.1", "51.4%", "59.9%", "58.3%"],
+    ["HLE-Diamond", "58.8%", "53.3%", "47.3%"]
+  ]
+}

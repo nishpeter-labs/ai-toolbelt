@@ -1,0 +1,121 @@
+/* Compare apps: the filters on the left, one pick on the right, then everything else that fits. */
+.picker-head { padding-bottom:0 }
+.picker.workbench-wrap { padding-inline:clamp(16px,3vw,36px) }
+.picker .split-workbench { grid-template-columns:300px minmax(0,1fr); gap:clamp(24px,3vw,44px) }
+.picker .criteria-rail { position:static; padding:22px; gap:26px }
+.pick-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:10px }
+.pick-grid.prices { grid-template-columns:repeat(4,1fr) }
+.pick-grid.frequency { grid-template-columns:1.2fr 1fr 1fr; text-transform:capitalize }
+.pick-grid button {
+  min-height:42px; padding:4px; border:0; border-radius:12px; background:var(--surface-2); color:var(--ink);
+  font:560 var(--t2) var(--font-sans); letter-spacing:-.01em; text-transform:inherit; transition:background var(--t-fast),color var(--t-fast);
+}
+.pick-grid button:hover { background:var(--surface-3) }
+.pick-grid button[aria-pressed=true] { background:var(--jade-field); color:#fff; font-weight:640; box-shadow:inset 0 1px 0 #7ff0bd52 }
+.pick-check { display:flex; align-items:center; gap:11px; min-height:42px; font-size:var(--t3); cursor:pointer }
+.pick-check small { margin-left:auto; color:var(--muted) }
+.pick-hint { margin:11px 0 0; font-size:var(--t2); line-height:1.5; color:var(--muted) }
+.report-field { display:block; margin-top:10px; font-size:var(--t2) }
+.picker .select-pill { width:100%; min-height:42px; margin-top:6px; border-radius:12px }
+
+.pick-results { display:grid; gap:14px; min-width:0 }
+.pick-results :is(h2,h3) { margin:0 }
+.pick-results p { margin:0; font-size:var(--t4); line-height:1.5; color:var(--ink-2) }
+.pick-top { margin-bottom:4px }
+.pick-top h2 { font-size:clamp(27px, 2.7vw, calc(38px * var(--grow))); font-weight:690; letter-spacing:-.045em; line-height:1.08 }
+.pick-top p { margin-top:9px; font-size:var(--t5); color:var(--muted) }
+
+/* ---------- One app ---------- */
+.pick-item { padding:20px 22px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm) }
+.pick-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px }
+.pick-row .brand-tile { width:48px; height:48px; border-radius:14px }
+.pick-row .brand-tile svg { width:26px; height:26px }
+.pick-item h3 { font-size:var(--t7); font-weight:660; letter-spacing:-.035em; line-height:1.15 }
+.pick-item h3 a:hover { color:var(--emerald) }
+.pick-row div>span,.pick-cost { font-size:var(--t3); color:var(--muted) }
+.pick-cost { white-space:nowrap }
+.pick-cost strong { margin-right:3px; font-size:var(--t7); font-weight:660; letter-spacing:-.03em; color:var(--ink) }
+.pick-item.lowest .pick-cost strong { color:var(--emerald) }
+.pick-item>p { margin-top:14px }
+.pick-tags { display:flex; flex-wrap:wrap; gap:5px 14px; margin-top:10px; font-size:var(--t3); font-weight:560; color:var(--emerald) }
+.pick-tags span { display:flex; align-items:center; gap:5px }
+.pick-item>.pick-next { margin-top:12px; font-size:var(--t3); color:var(--muted) }
+.pick-next strong { color:var(--ink); font-weight:620 }
+.pick-actions { container-type:inline-size; display:flex; flex-wrap:wrap; align-items:flex-start; gap:0 22px; margin-top:8px }
+.pick-actions>a:not(.btn) { min-height:44px; margin:0; font-size:var(--t3); color:var(--emerald) }
+.pick-actions details { flex:1 0 118px; min-width:0 }
+.pick-actions summary { width:fit-content; min-height:44px; line-height:44px; font-weight:580; font-size:var(--t3); color:var(--ink-2); cursor:pointer; list-style:none }
+.pick-actions summary::-webkit-details-marker { display:none }
+.pick-actions summary::after { content:'+'; display:inline-block; margin-left:7px; font-size:var(--t6); vertical-align:bottom }
+.pick-actions details[open] summary { color:var(--emerald) }
+.pick-actions details[open] summary::after { transform:rotate(45deg) }
+.pick-actions details>div { display:grid; gap:8px; width:100cqi; margin-left:calc(100% - 100cqi); padding:4px 0 6px }
+.pick-actions details p { font-size:var(--t3) }
+.pick-actions details a { display:inline-block; margin-right:10px; text-decoration:underline; text-underline-offset:3px }
+/* The pick is the same card, larger. */
+.pick-item[data-recommended] { padding:clamp(22px,2.5vw,34px); border-radius:30px; box-shadow:var(--shadow-card) }
+[data-recommended] .pick-row { gap:18px }
+[data-recommended] .pick-row .brand-tile { width:72px; height:72px; border-radius:21px; box-shadow:0 0 0 .5px #0000001f,0 10px 22px -10px #0006 }
+[data-recommended] .pick-row .brand-tile svg { width:40px; height:40px }
+[data-recommended] h3,[data-recommended] .pick-cost strong { font-size:clamp(26px, 2.5vw, calc(34px * var(--grow))); font-weight:690; letter-spacing:-.045em; line-height:1.05 }
+[data-recommended]>p:not(.pick-next) { margin-top:20px; font-size:clamp(16px, 1.3vw, calc(18px * var(--grow))) }
+[data-recommended] .pick-actions { margin-top:18px }
+[data-recommended] .pick-actions .btn { min-height:50px; padding-inline:22px; border-radius:15px; font-size:var(--t4); gap:11px }
+[data-recommended] .pick-actions summary { min-height:50px; line-height:50px }
+.pick-results .pick-more { margin-top:18px; font:660 var(--t7)/1.2 var(--font-display); letter-spacing:-.035em }
+
+.quick-needs { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.quick-needs>span { flex-basis:100%; font-size:var(--t3); font-weight:560; color:var(--ink-2) }
+.quick-needs button { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:5px 15px; border:0; border-radius:14px; background:var(--stone-field); box-shadow:var(--shadow-xs); font:600 var(--t3) var(--font-sans); letter-spacing:-.01em; color:var(--ink); transition:color var(--t-fast) }
+.quick-needs button:hover { color:var(--emerald) }
+.quick-needs button[aria-pressed=true] { background:var(--jade-field); color:#fff }
+.quick-needs b { font-weight:480; color:var(--muted) }
+.pick-recovery .btn { margin-top:14px }
+.pick-recovery p { margin-top:6px }
+.pick-other { display:flex; justify-content:space-between; align-items:center; gap:20px; min-height:54px; font-size:var(--t3) }
+.pick-other+.pick-other { border-top:1px solid var(--border) }
+.pick-other span { text-align:right; color:var(--muted) }
+.pick-other:hover { color:var(--emerald) }
+.pick-foot { display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; margin-top:12px }
+.pick-foot .text-link { min-height:44px; font-size:var(--t3) }
+.pick-foot .btn { margin-left:auto; min-height:44px; padding-inline:16px }
+.pick-evidence { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; font-size:var(--t2); color:var(--muted) }
+.pick-evidence summary { cursor:pointer; font-weight:560; color:var(--ink-2) }
+.pick-evidence p { margin:6px 0; font-size:var(--t2) }
+.pick-evidence a { display:block; padding-block:5px; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px }
+
+@media (--tablet) and (--tablet-up) {
+  .picker .split-workbench { grid-template-columns:250px minmax(0,1fr); gap:20px }
+  .picker .criteria-rail { padding:16px }
+}
+@media (--phone) {
+  .picker-head .page-lead { margin-top:6px }
+  .picker.workbench-wrap { padding-top:14px }
+  .picker .split-workbench { grid-template-columns:minmax(0,1fr) }
+  .picker .criteria-rail { position:fixed; padding-block:0 }
+  .picker .mobile-sum-bar { margin-bottom:20px; padding:9px 9px 9px 15px; gap:10px; border:0; border-radius:20px; box-shadow:var(--shadow-card) }
+  .picker .mobile-sum-bar label { flex:1; min-width:0; font-size:var(--t1); font-weight:500; color:var(--muted) }
+  .picker .mobile-sum-bar label+label { padding-left:13px; border-left:1px solid var(--border) }
+  .picker .mobile-sum-bar select { display:block; width:100%; min-height:26px; margin:0; padding:0; border:0; background-color:var(--surface); background-position:right 6px top 50%; font:640 var(--t4) var(--font-sans); letter-spacing:-.015em; color:var(--ink) }
+  .picker .mobile-sum-bar .btn { min-height:46px; padding:0 14px; border-radius:14px; background:var(--surface-2); box-shadow:none; border:0 }
+  .pick-grid button,.picker .select-pill { min-height:46px }
+  .pick-results { gap:11px }
+  .pick-top p { font-size:var(--t4) }
+  .pick-item { padding:16px }
+  .pick-item[data-recommended] { padding:18px; border-radius:var(--r-xl) }
+  [data-recommended] .pick-row { gap:13px }
+  [data-recommended] .pick-row .brand-tile { width:54px; height:54px; border-radius:16px }
+  [data-recommended] .pick-row .brand-tile svg { width:30px; height:30px }
+  [data-recommended] h3,[data-recommended] .pick-cost strong { font-size:25px }
+  [data-recommended]>p:not(.pick-next) { margin-top:13px; font-size:var(--t4) }
+  [data-recommended] .pick-actions { margin-top:14px; column-gap:14px }
+  [data-recommended] .pick-actions .btn { padding-inline:15px; font-size:var(--t3); gap:8px }
+  [data-recommended] .pick-actions :is(summary,.btn) { min-height:48px; line-height:48px; padding-block:0 }
+  [data-recommended] .pick-actions summary { font-size:var(--t2) }
+  [data-recommended] .pick-actions details { flex-basis:106px }
+  .picker .rail-mobile-apply button { width:100%; min-height:50px; border-radius:15px; font-size:var(--t4) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pick-grid button:active { transform:scale(.98) }
+  .pick-actions summary::after { transition:transform var(--t-med) }
+}

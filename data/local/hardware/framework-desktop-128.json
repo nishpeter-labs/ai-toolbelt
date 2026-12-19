@@ -1,0 +1,32 @@
+{
+  "id": "framework-desktop-128",
+  "name": "Framework Desktop (128 GB, DIY)",
+  "maker": "Framework",
+  "kind": "system",
+  "category": "Strix Halo mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 256,
+  "watts": null,
+  "offer": {
+    "usd": 3449,
+    "kind": "store",
+    "label": "Framework US store (out of stock 23 Nov)",
+    "src": "phoronix-fw495",
+    "checked": "2026-11-24",
+    "note": "DIY edition: add an SSD and an operating system."
+  },
+  "note": "DIY: add SSD/OS. EU €3,889. Qwen3.6/gpt-oss-120b speeds are the Strix Halo Guide llama-bench run (b9049, May 7) on a Beelink GTR9 Pro, as used by localaiprices for all 395 machines; Qwen3.8-27B 12.82 tok/s is Valerian's Framework Desktop llama-bench.",
+  "sources": [
+    "localaiprices",
+    "strixguide-bench",
+    "valerian-strix",
+    "framework-ai",
+    "llamacpp-strix-mtp",
+    "llamacpp-strix-1m",
+    "amd-395"
+  ],
+  "usableGB": { "gb": 96, "text": "Up to 96 GB can be assigned to graphics", "src": "corsair-300" }
+}

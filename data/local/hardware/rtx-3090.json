@@ -1,0 +1,16 @@
+{
+  "id": "rtx-3090",
+  "name": "GeForce RTX 3090 (24 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 24 }
+  ],
+  "bandwidthGBs": 936,
+  "watts": { "value": 350, "type": "board power (vendor)" },
+  "offer": { "usd": null, "kind": "none", "label": "Discontinued: no current new price", "src": null, "checked": "2026-11-23", "note": "Used prices vary and our sources disagree." },
+  "note": "Still the best $/GB of fast VRAM; multi-3090 rigs remain popular. No FP8/FP4.",
+  "sources": ["cfg", "nv-3090", "localaiprices", "llm-speed", "rigbase"]
+}

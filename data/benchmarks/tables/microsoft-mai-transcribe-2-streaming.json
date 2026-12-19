@@ -1,0 +1,24 @@
+{
+  "id": "microsoft-mai-transcribe-2-streaming",
+  "model": "MAI Transcribe 2 / Dragon Copilot Transcribe (Streaming card)",
+  "lab": "Microsoft AI",
+  "release_date": "2026-10-01",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/pdf/MAI-Transcribe-2-Streaming-Model-Card-Memo.pdf",
+  "source_type": "Official model card PDF (AA WER table and pricing)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-10-01",
+  "notes": "Transcribed from the official MAI-Transcribe-2-Streaming model card, last updated 1 Oct 2026 (text extract: raw/mai-transcribe-2-streaming-model-card-memo.txt). Table title: 'Artificial Analysis - Word-Error-Rate Leaderboard to final transcription.' Pricing on the same card: $0.54 per hour of audio through December 31, 2026. This is a distinct streaming model from batch MAI Transcribe 2. Catalog row on the site is 'MAI Transcribe 2 / Dragon Copilot Transcribe'.",
+  "modelPage": { "path": "/models/specialist-models#transcribe", "label": "MAI Transcribe 2 / Dragon Copilot Transcribe" },
+  "columns": ["Avg. Word Error Rate"],
+  "rows": [
+    ["MAI-Transcribe-2-Streaming", "2.5%"],
+    ["Grok Transcribe 2.0", "2.7%"],
+    ["Muse Voice Transcribe", "3.1%"],
+    ["Cartesia Ink 2", "3.1%"],
+    ["Eleven Labs Scribe V2 Realtime", "3.6%"],
+    ["GPT-live Transcribe", "3.9%"],
+    ["Alebex STT", "4.0%"],
+    ["Price, USD per hour of audio (through 2026-12-31)", "0.54"]
+  ]
+}

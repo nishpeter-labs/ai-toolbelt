@@ -1,0 +1,19 @@
+{
+  "id": "card-gigachat4-37b-a4b-t8",
+  "model": "GigaChat 4 37B-A4B — Evaluation Results › Instant › Agentic",
+  "lab": "Sber AI",
+  "release_date": "2026-11-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Evaluation Results › Instant › Agentic. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/gigachat4-37b-a4b", "label": "GigaChat 4 37B-A4B" },
+  "columns": ["GigaChat 4 37B", "GigaChat 3.5 37B", "Qwen3.5-35B-A3B", "Qwen3.6-35B-A3B", "GigaChat 3.5 Ultra 432B"],
+  "rows": [
+    ["BFCL (overall accuracy)", "49.00", "37.00", "57.80", "55.00", "51.57"],
+    ["τ³-Bench (mean@3)", "47.30", "40.80", "60.20", "59.40", "50.04"],
+    ["τ²-Bench (mean@3)", "60.00", "54.00", "78.50", "78.00", "68.71"],
+    ["τ³-Bench Banking (mean@3)", "10.00", "2.10*", "5.50", "3.80", "5.15"]
+  ]
+}

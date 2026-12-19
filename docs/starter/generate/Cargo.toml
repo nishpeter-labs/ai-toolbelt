@@ -1,0 +1,10 @@
+[package]
+name = "generate"
+description = "Writes the finished site to dist/"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+site = { path = "../site" }
+wasm-bindgen-cli-support = "=0.2.130"
+[lints]
+workspace = true

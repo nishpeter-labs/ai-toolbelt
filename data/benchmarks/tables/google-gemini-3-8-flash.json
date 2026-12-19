@@ -1,0 +1,32 @@
+{
+  "id": "google-gemini-3-8-flash",
+  "model": "Gemini 3.8 Flash",
+  "lab": "Google DeepMind",
+  "release_date": "2026-09-02",
+  "tier": "official",
+  "source_url": "https://deepmind.google/models/evals-methodology/gemini-3-8-flash",
+  "source_type": "Official eval methodology (PDF, results table p.4)",
+  "accessed": "2026-11-29",
+  "as_of": "September 2026",
+  "notes": "Footnote: introductory price for 3.7 and 3.8 Flash expires Dec 31, 2026; from Jan 1, 2027 $1.50/$7.50 per 1M tokens.",
+  "modelPage": { "path": "/models/gemini-3-8-flash", "label": "Gemini 3.8 Flash" },
+  "columns": ["Gemini 3.8 Flash", "Gemini 3.7 Flash", "Claude Opus 5", "Claude Sonnet 5", "GPT-5.6 Sol", "GPT-5.6 Terra"],
+  "rows": [
+    ["Input price $/1M (no caching)", "$0.75 ($1.50 regular)", "$0.75 ($1.50 regular)", "$5.00", "$2.00", "$4.00", "$2.00"],
+    ["Output price $/1M", "$3.75 ($7.50 regular)", "$3.75 ($7.50 regular)", "$25.00", "$10.00", "$20.00", "$12.00"],
+    ["DeepSWE v1.1", "73.7%", "65.3%", "74.0%", "53.8%", "72.7%", "69.6%"],
+    ["GDPVal-AA v2 (Elo)", "1545", "1482", "1824", "1584", "1710", "1528"],
+    ["Vals Finance Agent v2", "61.4%", "59.0%", "58.6%", "53.9%", "53.8%", "54.4%"],
+    ["Harvey's Legal Agent Benchmark (all pass rate)", "10.0%", "8.8%", "6.7%", "5.0%", "2.5%", "0.8%"],
+    ["Terminal-bench 2.1", "89.4%", "85.8%", "89.1%", "80.4%", "88.8%", "87.4%"],
+    ["Terminal-bench 4.0", "19.1%", "11.2%", "51.8%", "12.4%", "37.3%", "23.6%"],
+    ["GDP.PDF (all pass rate)", "35.0%", "34.0%", "37.0%", "28.0%", "40.0%", "29.0%"],
+    ["CharXiv Reasoning (no tools)", "86.2%", "84.5%", "83.7%", "70.1%", "85.8%", "85.9%"],
+    ["LVBench", "87.8% agentic / 87.1% static", "85.4%", "75.4%", "68.5%", "82.1%", "78.9%"],
+    ["HLE-Verified", "54.9%", "53.6%", "54.4%", "31.0%", "54.5%", "51.1%"],
+    ["OSWorld-2.0 (partial score, batch tool enabled)", "59.0%", "50.6%", "75.4%", "42.6%", "62.6%", "50.2%"],
+    ["BioMysteryBench (human solvable)", "88.8%", "87.1%", "90.1%", "87.5%", "79.5%", "83.8%"],
+    ["BioMysteryBench (human difficult)", "56.5%", "43.5%", "49.4%", "34.1%", "44.7%", "49.4%"],
+    ["LABBench2", "86.2%", "82.1%", "84.2%", "80.1%", "82.1%", "81.2%"]
+  ]
+}

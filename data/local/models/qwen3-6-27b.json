@@ -1,0 +1,103 @@
+{
+  "watch": "Older than Qwen3.8-27B (August) and not scored by Artificial Analysis. Vision needs the 1.8 GB projector file.",
+  "id": "qwen3-6-27b",
+  "name": "Qwen3.6-27B",
+  "lab": "Qwen",
+  "use": "Dense vision model for 24–32 GB, a step below Qwen3.8-27B",
+  "size": "desktop",
+  "released": "2026-04-21",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 27.8,
+  "activeB": 27.8,
+  "arch": "Dense hybrid attention (48 linear + 16 full-attention layers)",
+  "inputs": ["text", "image", "video"],
+  "ctx": 262144,
+  "tasks": ["chat", "coding", "documents", "vision"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/Qwen/Qwen3.6-27B",
+  "card": "https://huggingface.co/Qwen/Qwen3.6-27B",
+  "aa": null,
+  "kvPer8k": 0.5,
+  "ev": {
+    "released": {
+      "src": ["hf-qwen36-27b"],
+      "status": "confirmed",
+      "note": "Repository created 21 Apr 2026."
+    },
+    "params": {
+      "src": ["hf-qwen36-27b"],
+      "status": "confirmed",
+      "note": "27.78B from the safetensors index (55.56 GB BF16)."
+    },
+    "ctx": {
+      "src": ["hf-qwen36-27b"],
+      "status": "snapshot",
+      "note": "config.json max_position_embeddings 262,144; card describes YaRN scaling beyond that."
+    },
+    "license": {
+      "src": ["hf-qwen36-27b"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-qwen36-27b"],
+      "status": "estimate",
+      "note": "Computed from config.json: 16 full-attention layers × 4 KV heads × 256 dims, fp16 at 8K tokens."
+    }
+  },
+  "sources": ["hf-qwen36-27b", "gguf-qwen36-27b"],
+  "minGB": 14.9,
+  "benchmarkTable": "card-qwen3-6-27b-language",
+  "builds": [
+    {
+      "id": "qwen3-6-27b--q4-k-m-unsloth",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+      "downloadGB": 16.82,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-qwen36-27b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-6-27b--q3-k-m-unsloth",
+      "label": "Q3_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_M",
+      "tag": "Q3_K_M",
+      "repo": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+      "downloadGB": 13.59,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-qwen36-27b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-6-27b--q8-0-unsloth",
+      "label": "Q8_0 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+      "downloadGB": 28.6,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-qwen36-27b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    }
+  ]
+}

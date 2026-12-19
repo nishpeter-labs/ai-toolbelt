@@ -1,0 +1,29 @@
+/* Menus the browser opens and closes by itself (the popover attribute). */
+:is(.sheet-backdrop,.modal-backdrop)[popover] { border:0; margin:0; padding:0; width:100%; height:100%; max-width:none; max-height:none; color:inherit }
+:is(.sheet-backdrop,.modal-backdrop)[popover]:not(:popover-open) { display:none }
+body:has([popover]:popover-open) { overflow:hidden }
+
+/* A list's reset button shows only while something narrows it. */
+body:not(:has([data-filter]:not(:placeholder-shown))):not(:has([data-pick][aria-pressed='true']:not([data-pick$='=all']))) .filter-reset { display: none; }
+/* "Matching rows only" shows while there is something to match. */
+body:not(:has([data-filter='benchmarks']:not(:placeholder-shown))) .bm-matching { display: none; }
+/* Hidden means hidden, whatever display a part's own style gives it. */
+[hidden] { display: none !important; }
+/* Why the first pick on Local AI comes first. */
+.local-fit-why { margin: 4px 0 0; font-size: var(--t2); color: var(--ink-2); }
+/* Credit for the independent scores. */
+.score-credit a, .vm-axis a, .door-models p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* "Shared with you": above the tool, only when a link would replace saved settings. */
+.shared-bar { padding-top: 18px; }
+.task-preview-link { margin-left: auto; font-weight: 600; }
+/* Nothing animates from the starting answer to the one an address asks for. */
+html:not([data-ready]) *, html:not([data-ready]) *::before, html:not([data-ready]) *::after { transition: none !important; }
+/* Whatever takes focus or is linked to stops below the fixed header, never under it. On the page, not the header itself. */
+main :is(a,button,input,select,textarea,summary,[tabindex]),:target { scroll-margin-top:76px }
+/* While a tool draws the settings in the address, only the heading shows (crates/site/src/frame.rs). Never for long. */
+html[data-wait] [data-tool] :not(h1, h1 *, :has(h1)) { visibility:hidden; animation:tb-unwait 0s 3s forwards }
+@keyframes tb-unwait { to { visibility:visible } }
+/* Meanwhile the page is at least a screen tall, so the footer never shows and is then pushed away. */
+html[data-wait] .app-shell>main { min-height:100dvh }
+/* A part the tool fills in only for some visitors (data-part, see crates/site/boot/tool.js) takes no room while it's empty. */
+[data-part]:empty { display:none }

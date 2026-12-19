@@ -1,0 +1,125 @@
+{
+  "id": "qwen3-6-35b-a3b",
+  "name": "Qwen3.6-35B-A3B",
+  "lab": "Qwen",
+  "use": "Fast all-rounder for 24–32 GB, great for chat",
+  "size": "desktop",
+  "minGB": 12.7,
+  "released": "2026-04-15",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 35,
+  "activeB": 3,
+  "arch": "MoE (256 experts, 8 routed + 1 shared), vision",
+  "inputs": ["text", "image", "video"],
+  "ctx": 262144,
+  "ctxNote": "Extends to 1,010,000 tokens under the configurations on the official model card.",
+  "tasks": ["chat", "coding", "documents", "vision", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "card": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+  "aa": null,
+  "kvPer8k": 0.2,
+  "speedNote": "RTX PRO 6000 261 (NVFP4 vLLM); RTX 5090 220–258; RTX 4090 160.6; RTX 3090 162; M5 Ultra 142; M5 Max 124.5; R9700 117.7 (Q4_K_M Vulkan); Arc B70 120 (GPTQ vLLM); M5 Pro 100; Surface Laptop Ultra 89 (Ollama); DGX Spark 78.1; RTX Spark 75.7; Strix Halo 54–77",
+  "ev": {
+    "released": {
+      "src": ["hf"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["hf", "hf-qwen3-6-35b-a3b"],
+      "status": "confirmed",
+      "note": "Official Qwen3.6-35B-A3B model card (checked 29 Nov 2026): 35B total and 3B activated. The previous 36B total is withdrawn."
+    },
+    "ctx": {
+      "src": ["hf", "hf-qwen3-6-35b-a3b"],
+      "status": "confirmed",
+      "note": "Official card: 262,144 tokens natively, extensible up to 1,010,000."
+    },
+    "license": {
+      "src": ["hf"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf", "unsloth-gguf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (Qwen/Qwen3.6-35B-A3B), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["hf-qwen3-6-35b-a3b", "unsloth-qwen3-6-35b-a3b", "rigbase", "storagereview-surface"],
+  "benchmarkTable": "card-qwen3-6-35b-a3b-language",
+  "builds": [
+    {
+      "id": "qwen3-6-35b-a3b--q4-k-xl",
+      "label": "Q4_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_XL",
+      "tag": "UD-Q4_K_XL",
+      "repo": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "downloadGB": 22.36,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-6-35b-a3b--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "downloadGB": 16.85,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-6-35b-a3b--iq2-m",
+      "label": "IQ2_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "IQ2_M",
+      "tag": "UD-IQ2_M",
+      "repo": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "downloadGB": 11.52,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-6-35b-a3b--q8-0",
+      "label": "Q8_0 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "downloadGB": 36.9,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 3,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

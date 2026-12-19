@@ -1,0 +1,37 @@
+{
+  "id": "haiku",
+  "name": "Claude Haiku 5.5",
+  "lab": "Anthropic",
+  "kind": "General",
+  "released": "2026-10-07",
+  "role": "High-volume & subagents",
+  "summary": "Classification, extraction, routing, summaries, subagents and browser use at very low cost.",
+  "caution": "Scores much lower than the larger Claude models. Prompts over 100K tokens cost 5× for the whole request.",
+  "prices": [
+    { "from": "2026-11-20", "input": 0.1, "output": 0.5, "cached": 0.01, "batchOut": 0.25 }
+  ],
+  "tier": { "over": 100000, "input": 0.5, "output": 2.5 },
+  "aa": { "index": 36.5, "effort": "Max", "taskCost": 1.865, "taskMinutes": 14.7 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Anthropic’s API, AWS, Google Cloud and Azure.",
+  "tasks": ["High-volume", "Automation"],
+  "sources": ["A1", "A2", "A4", "B1", "B6", "B7", "B10"],
+  "priceSource": "A1",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 36.5, "taskCost": 1.865, "reasoningTokens": 172814, "outputTokens": 225966, "taskMinutes": 14.7, "tps": 257 },
+    { "level": "xhigh", "index": 34.6, "taskCost": 1.092, "reasoningTokens": 97261, "outputTokens": 136177, "taskMinutes": 9.6, "tps": 238 },
+    { "level": "high", "index": 30, "taskCost": 0.661, "reasoningTokens": 57529, "outputTokens": 88064, "taskMinutes": 6.5, "tps": 227 },
+    { "level": "medium", "index": 24.6, "taskCost": 0.344, "reasoningTokens": 32091, "outputTokens": 53335, "taskMinutes": 4.1, "tps": 223 },
+    { "level": "low", "index": 18.6, "taskCost": 0.125, "reasoningTokens": 15280, "outputTokens": 28161, "taskMinutes": 2.2, "tps": 218 }
+  ],
+  "speed": { "tps": 257, "ttfa": 177.1 },
+  "discounts": { "cacheRead": 0.1, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+  "benchmarkTable": "anthropic-claude-haiku-5-5"
+}

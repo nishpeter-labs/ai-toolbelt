@@ -1,0 +1,121 @@
+{
+  "id": "deepseek-v4-1-flash-1017",
+  "name": "DeepSeek V4.1 Flash 1017",
+  "lab": "DeepSeek",
+  "use": "MIT-licensed reasoning and coding at frontier level",
+  "size": "server",
+  "minGB": null,
+  "watch": "DeepSeek released V4.1 Flash 1214 on 14 December under the same licence and at the same size. We haven’t traced its downloadable builds yet.",
+  "released": "2026-10-17",
+  "releasedBasis": "model release",
+  "totalB": 552,
+  "activeB": 16,
+  "arch": "MoE (384 experts, 6 active) + Engram table (763B incl. Engram)",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "MIT",
+  "licenseUrl": "https://opensource.org/license/mit",
+  "card": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "aa": { "score": 32, "effort": null, "status": "snapshot" },
+  "kvPer8k": null,
+  "speedNote": "M3 Ultra ~19.9 tok/s (llama.cpp, community); 4090+RAM offload claims unverified",
+  "recipe": {
+    "text": "Framework runs a ~163 GB 2-bit build on its 192 GB desktop with a DwarfStar Linux recipe that keeps the Engram tables on disk. It only applies to that recipe.",
+    "src": "framework-ai"
+  },
+  "ev": {
+    "released": {
+      "src": ["dsv41-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["dsv41-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["dsv41-card"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (deepseek-ai/DeepSeek-V4.1-Flash-1017), checked 24 Nov 2026."
+    }
+  },
+  "sources": [
+    "aa",
+    "hf-deepseek-v4-1-flash-1017",
+    "unsloth-deepseek-v4-1-flash-1017",
+    "llr-dsv41",
+    "framework-ai",
+    "dsv41-card",
+    "aa-1129"
+  ],
+  "agentic": { "automationBench": 66.6, "terminalBench": 33.8, "effort": "max" },
+  "benchmarkTable": "deepseek-v4-1-flash-1017",
+  "builds": [
+    {
+      "id": "deepseek-v4-1-flash-1017--q4-k-xl",
+      "label": "Q4_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_XL",
+      "tag": "UD-Q4_K_XL",
+      "repo": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+      "downloadGB": 500.71,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "needs": "a non-mainline llama.cpp build (pull request not merged)",
+      "pref": 0,
+      "ev": {
+        "src": ["dsv41-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017--q2-k-xl",
+      "label": "Q2_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q2_K_XL",
+      "tag": "UD-Q2_K_XL",
+      "repo": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+      "downloadGB": 334.79,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "needs": "a non-mainline llama.cpp build (pull request not merged)",
+      "pref": 1,
+      "ev": {
+        "src": ["dsv41-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017--iq1-s",
+      "label": "IQ1_S · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "IQ1_S",
+      "tag": "UD-IQ1_S",
+      "repo": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+      "downloadGB": 232.98,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "needs": "a non-mainline llama.cpp build (pull request not merged)",
+      "pref": 2,
+      "ev": {
+        "src": ["dsv41-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

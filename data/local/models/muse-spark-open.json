@@ -1,0 +1,110 @@
+{
+  "id": "muse-spark-open",
+  "name": "Muse Spark Open",
+  "lab": "Meta",
+  "use": "Computer-use and multimodal agents, 1M context",
+  "size": "server",
+  "minGB": 334.5,
+  "released": "2026-10-15",
+  "releasedBasis": "model release",
+  "totalB": 816,
+  "activeB": 42,
+  "arch": "MoE (256 experts, 8 active) + perception encoder; text+image+video+audio in, text out",
+  "inputs": ["text", "image", "video", "audio"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "vision"],
+  "license": "Muse Model License",
+  "licenseUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+  "card": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+  "aa": { "score": 25, "effort": null, "status": "snapshot" },
+  "kvPer8k": 0.9,
+  "speedNote": "M3 Ultra 512 GB 2-bit 18 tok/s; oQ3e MLX ~21 (vendor/HF)",
+  "watch": "The report’s 4-bit file (505.5 GB) and running memory (471.8 GB) come from different builds.",
+  "ev": {
+    "released": {
+      "src": ["hf-muse"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "llr-muse"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["hf-muse"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-muse"],
+      "status": "snapshot"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "llr-muse"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "unresolved",
+      "note": "Tool calling could not be confirmed: the model’s chat template was not available."
+    }
+  },
+  "sources": ["aa", "llr-muse", "isdept", "hf-muse", "gguf-muse"],
+  "benchmarkTable": "card-muse-spark-open",
+  "builds": [
+    {
+      "id": "muse-spark-open--q4-k-s-ggml-org",
+      "label": "Q4_K_S · ggml-org",
+      "publisher": "ggml-org",
+      "format": "GGUF",
+      "quant": "Q4_K_S",
+      "tag": "Q4_K_S",
+      "repo": "https://huggingface.co/ggml-org/Muse-Spark-Open-816B-A42B-GGUF",
+      "downloadGB": 470.07,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-muse"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "muse-spark-open--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Muse-Spark-Open-816B-A42B-GGUF",
+      "downloadGB": 401.48,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-muse"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "muse-spark-open--q2-k-ggml-org",
+      "label": "Q2_K · ggml-org",
+      "publisher": "ggml-org",
+      "format": "GGUF",
+      "quant": "Q2_K",
+      "tag": "Q2_K",
+      "repo": "https://huggingface.co/ggml-org/Muse-Spark-Open-816B-A42B-GGUF",
+      "downloadGB": 304.08,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-muse"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

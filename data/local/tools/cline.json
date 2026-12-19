@@ -1,0 +1,10 @@
+{
+  "id": "cline",
+  "name": "Cline",
+  "kind": "Coding agent (VS Code)",
+  "platforms": "VS Code / JetBrains",
+  "license": "Apache-2.0",
+  "version": "v4.1.28 (Nov 26)",
+  "url": "https://github.com/cline/cline",
+  "what": "An agent in your IDE that plans, then acts. Works with Ollama and LM Studio."
+}

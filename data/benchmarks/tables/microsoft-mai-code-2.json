@@ -1,0 +1,19 @@
+{
+  "id": "microsoft-mai-code-2",
+  "model": "MAI Code 2 / MAI Code 2 Flash",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+  "source_type": "Official model card PDF (Quality and performance evaluation table)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "Transcribed from the official MAI Code 2 and MAI Code 2 Flash model card (last updated 17 November 2026). Related announcement: https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/. Section 3 says cells are pass rate at max reasoning; all coding benchmarks were run on MSBench with the GitHub Copilot CLI (version 1.0.102) as the harness, subagents disabled, averaged over three independent runs per task (mean single-attempt pass rate, not pass@k); infrastructure errors counted as failures. PDF column order is MAI Code 2 Flash, then MAI Code 2 (labelled 'Code-2'). A later 'advanced autonomy' table on the same card reports different DeepSWE 1.1 and SWE Atlas figures (see microsoft-mai-code-2-autonomy and conflicts.json); those figures are not mixed into this table. The card states parameter figures in two places that do not fully match (header: Code 2 50B-100B / 80B active and Flash 5B-15B / 12B active; section 1: Code 2 77B active, 3B embedded, ~2.8T total and Flash 12B active / ~398B total). Quoted only; not entered as scores. Text extract: raw/mai-code-2-model-card.txt.",
+  "modelPage": { "path": "/models/specialist-models#code", "label": "MAI Code 2" },
+  "columns": ["MAI Code 2 Flash", "MAI Code 2"],
+  "rows": [
+    ["DeepSWE 1.1", "59.9%", "73.2%"],
+    ["TerminalBench 2.1", "78.3%", "84.6%"],
+    ["SWE Atlas", "44.8%", "43.1%"]
+  ]
+}

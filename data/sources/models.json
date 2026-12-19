@@ -1,0 +1,110 @@
+{
+  "O1": { "title": "OpenAI · Terra specifications", "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra", "covers": "Official documentation" },
+  "O2": { "title": "OpenAI · Sol specifications", "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol", "covers": "Official documentation" },
+  "O3": { "title": "OpenAI · GPT-6.2 Astra specifications", "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra", "covers": "Official documentation" },
+  "O4": { "title": "OpenAI · Luna specifications", "url": "https://developers.openai.com/api/docs/models/gpt-6-luna", "covers": "Official documentation" },
+  "O5": { "title": "OpenAI · API pricing (Ultrafast, background)", "url": "https://developers.openai.com/api/docs/pricing", "covers": "Official pricing" },
+  "A1": { "title": "Anthropic · API pricing", "url": "https://platform.claude.com/docs/en/about-claude/pricing", "covers": "Official pricing" },
+  "A2": { "title": "Anthropic · models overview", "url": "https://platform.claude.com/docs/en/models/overview", "covers": "Official documentation" },
+  "A3": { "title": "Anthropic · Claude plans", "url": "https://claude.com/pricing", "covers": "Official pricing" },
+  "A4": { "title": "Anthropic · Haiku 5.5 announcement", "url": "https://anthropic.com/claude-haiku-5-5", "covers": "Vendor announcement" },
+  "G1": { "title": "Google · Gemini API pricing", "url": "https://ai.google.dev/gemini-api/docs/pricing", "covers": "Official pricing" },
+  "G2": { "title": "Google · Neon model card", "url": "https://deepmind.google/models/model-cards/gemini-4-neon/", "covers": "Official model card" },
+  "G3": { "title": "Google · Hydrogen model card", "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/", "covers": "Official model card" },
+  "G4": {
+    "title": "Google · Introducing Gemini 4 Neon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "covers": "Vendor announcement"
+  },
+  "G5": {
+    "title": "Google · Gemini 4 Argon launch (1M output)",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+    "covers": "Vendor announcement"
+  },
+  "G6": { "title": "Google · Carbon model card", "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/", "covers": "Official model card" },
+  "M1": { "title": "Microsoft · Ignite model lineup", "url": "https://microsoft.ai/news/microsoft-ignite-2026/", "covers": "Vendor announcement" },
+  "M2": { "title": "Microsoft · Code 2 evaluation footnotes", "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/", "covers": "Vendor evaluation" },
+  "M3": { "title": "Microsoft · MAI Thinking 1", "url": "https://microsoft.ai/news/introducing-mai-thinking-1/", "covers": "Vendor announcement" },
+  "B1": { "title": "Artificial Analysis · model leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models", "covers": "Independent measurement" },
+  "B2": { "title": "Artificial Analysis · Google endpoints", "url": "https://artificialanalysis.ai/providers/google", "covers": "Independent measurement" },
+  "X1": { "title": "xAI · Grok 4.7 model page", "url": "https://docs.x.ai/developers/models/grok-4.7", "covers": "Official documentation" },
+  "X2": { "title": "Artificial Analysis · Grok 4.7", "url": "https://artificialanalysis.ai/models/grok-4-7", "covers": "Independent benchmark" },
+  "G7": { "title": "Google · Gemini 4 Carbon model page (token limits)", "url": "https://aistudio.google.com/docs/models/gemini-4-carbon", "covers": "Official documentation" },
+  "GT1": {
+    "title": "Google · Introducing Gemini Titanium",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "covers": "Vendor announcement"
+  },
+  "GT2": { "title": "Google DeepMind · Fairwind Program", "url": "https://deepmind.google/fairwind-program/", "covers": "Official access rules" },
+  "G10": { "title": "Google · Gemini 4 caching and pricing changes from 12 January 2027", "url": "https://aistudio.google.com/docs/caching", "covers": "Official documentation" },
+  "M5": { "title": "Microsoft · MAI Cyber 2 Flash", "url": "https://microsoft.ai/news/introducing-mai-cyber-2-flash/", "covers": "Vendor announcement" },
+  "M6": { "title": "Microsoft · MAI Image 2.7", "url": "https://microsoft.ai/news/introducing-mai-image-2-7/", "covers": "Vendor announcement" },
+  "M7": { "title": "Microsoft · MAI Realtime 1", "url": "https://microsoft.ai/news/introducing-mai-realtime-1/", "covers": "Vendor announcement" },
+  "M8": { "title": "Microsoft · MAI Transcribe 2.5", "url": "https://microsoft.ai/models/mai-transcribe-2-5/", "covers": "Vendor model page" },
+  "M4": { "title": "Microsoft Azure · Foundry Models pricing", "url": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/", "covers": "Official pricing" },
+  "H1": {
+    "title": "GitHub Docs · Models and pricing for GitHub Copilot",
+    "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+    "covers": "Official documentation"
+  },
+  "O6": { "title": "OpenAI · GPT-6 Astra specifications", "url": "https://developers.openai.com/api/docs/models/gpt-6-astra", "covers": "Official documentation" },
+  "O7": { "title": "OpenAI · GPT-6.1 Sol specifications", "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol", "covers": "Official documentation" },
+  "G8": { "title": "Google · Gemini 3.8 Flash model page", "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash", "covers": "Official documentation" },
+  "B3": { "title": "Artificial Analysis · GPT-6 Astra", "url": "https://artificialanalysis.ai/models/gpt-6-astra", "covers": "Independent measurement" },
+  "B4": { "title": "Artificial Analysis · GPT-6.1 Sol", "url": "https://artificialanalysis.ai/models/gpt-6-1-sol", "covers": "Independent measurement" },
+  "B5": { "title": "Artificial Analysis · Gemini 3.8 Flash", "url": "https://artificialanalysis.ai/models/gemini-3-8-flash", "covers": "Independent measurement" },
+  "Q1": { "title": "Qwen · Qwen4-Max release post (benchmarks)", "url": "https://qwen.ai/blog?id=qwen4-max", "covers": "Official announcement" },
+  "Q2": { "title": "Alibaba Cloud Model Studio · model pricing (International)", "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing", "covers": "Official pricing" },
+  "K1": { "title": "Kimi · K3.1 Pro release post (benchmarks)", "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro", "covers": "Official announcement" },
+  "K2": { "title": "Kimi API Platform · model pricing", "url": "https://platform.kimi.ai/docs/pricing/chat", "covers": "Official pricing" },
+  "D1": { "title": "DeepSeek · V4.1 Flash 1017 release note (benchmarks)", "url": "https://api-docs.deepseek.com/news/news261017", "covers": "Official announcement" },
+  "D3": { "title": "DeepSeek · V4.1 Flash 1214 release note", "url": "https://api-docs.deepseek.com/news/news261214", "covers": "Official announcement" },
+  "D2": { "title": "DeepSeek API · models and pricing", "url": "https://api-docs.deepseek.com/quick_start/pricing", "covers": "Official pricing" },
+  "B6": {
+    "title": "Artificial Analysis · Intelligence Index v5.0.2 leaderboard (snapshot 29 Nov 2026)",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "covers": "Independent benchmark"
+  },
+  "B7": { "title": "AI Toolbelt · official lab benchmark tables (transcribed)", "url": "https://aitoolbelt.site/benchmarks", "covers": "Official lab results, transcribed" },
+  "AMZ1": { "title": "Amazon · Introducing Amazon Ergo (announcement, benchmarks, Bedrock price)", "url": "https://www.aboutamazon.com/amazon-ergo", "covers": "Official announcement" },
+  "AMZ2": {
+    "title": "AWS · Amazon Bedrock model card: Amazon Ergo-1.0 (price, context, output, regions)",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    "covers": "Official pricing"
+  },
+  "AMZ3": { "title": "Hugging Face · Amazon-FMR/Ergo model card (architecture, licence, weights)", "url": "https://huggingface.co/Amazon-FMR/Ergo", "covers": "Official model card" },
+  "MM1": { "title": "MiniMax · MiniMax M4 announcement", "url": "https://www.minimax.io/blog/m4", "covers": "Official announcement" },
+  "MM2": { "title": "MiniMax API Platform · pricing", "url": "https://platform.minimax.io/docs/pricing/overview", "covers": "Official pricing" },
+  "MM3": { "title": "MiniMax · M4 technical report (Table 2, benchmarks)", "url": "https://github.com/MiniMax-AI/MiniMax-M4", "covers": "Official technical report" },
+  "Z1": { "title": "Z.ai · GLM-5.4 developer guide", "url": "https://docs.z.ai/guides/llm/glm-5.4", "covers": "Official documentation" },
+  "Z2": { "title": "Z.ai · API pricing", "url": "https://docs.z.ai/guides/overview/pricing", "covers": "Official pricing" },
+  "Z3": {
+    "title": "AWS · Amazon Bedrock model card: GLM 5.4",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
+    "covers": "Official documentation"
+  },
+  "ME1": { "title": "Meta · Build with Muse Ember 1.1 (announcement)", "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1", "covers": "Official announcement" },
+  "ME2": { "title": "Meta Model API · pricing and rate limits", "url": "https://dev.meta.ai/docs/pricing-rate-limits", "covers": "Official pricing" },
+  "ME3": { "title": "Meta · Muse Ember model page (benchmarks)", "url": "https://dev.meta.ai/models/muse-ember", "covers": "Official model page" },
+  "ME4": { "title": "Meta Model API docs · Muse Ember (context window, max output)", "url": "https://dev.meta.ai/docs/muse-ember", "covers": "Official documentation" },
+  "SF1": { "title": "StepFun · Step 5 model guide", "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5", "covers": "Official documentation" },
+  "SF2": { "title": "StepFun · pricing details", "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details", "covers": "Official pricing" },
+  "G9": {
+    "title": "Google · Gemini API deprecations (Argon routes to Carbon from 15 Dec 2026)",
+    "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "covers": "Official documentation"
+  },
+  "B10": {
+    "title": "Artificial Analysis · model pages, with cost at each effort level (read 17 Dec 2026)",
+    "url": "https://artificialanalysis.ai/models",
+    "covers": "Independent benchmark"
+  },
+  "B9": {
+    "title": "Artificial Analysis · Intelligence Index v5.0.2 leaderboard and model pages (snapshot 9 Dec 2026)",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "covers": "Independent benchmark"
+  },
+  "O63": { "title": "OpenAI · GPT-6.3 Astra specifications", "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra", "covers": "Official documentation" },
+  "OAI_63": { "title": "OpenAI · Introducing GPT-6.3 Astra", "url": "https://openai.com/index/introducing-gpt-6-3-astra/", "covers": "Launch announcement and official benchmarks" },
+  "B63": { "title": "Artificial Analysis · GPT-6.3 Astra by reasoning effort", "url": "https://artificialanalysis.ai/models/gpt-6-3-astra", "covers": "Independent benchmark" }
+}

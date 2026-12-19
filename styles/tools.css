@@ -1,0 +1,42 @@
+/* Coding tools: what each one costs, where it works and which models it uses. */
+.tool-filter { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px }
+.tool-filter .chip[aria-pressed=false] { background:var(--surface); box-shadow:var(--shadow-xs) }
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr)); gap:16px }
+/* Cards in a row match, with their last lines level. Opening one lets the others keep their own height. */
+.tool-grid:has(details[open]) { align-items:start }
+.tool-card { display:flex; flex-direction:column; padding:26px 26px 14px; border-radius:30px; background:var(--surface); box-shadow:var(--shadow-card); scroll-margin-top:80px }
+.tool-top { display:flex; align-items:center; gap:16px }
+.tool-top .brand-tile { width:64px; height:64px; border-radius:19px; box-shadow:0 0 0 .5px #0000001f,0 10px 20px -10px #0006 }
+.tool-top .brand-tile svg { width:35px; height:35px }
+.tool-top h2 { margin:0; font-size:23px; font-weight:690; letter-spacing:-.045em; line-height:1.1 }
+.tool-top p { margin:4px 0 0; font-size:var(--t3); color:var(--muted) }
+.tool-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 9px; margin:20px 0 0; font-size:var(--t3); color:var(--muted) }
+.tool-price strong { font-size:30px; font-weight:690; letter-spacing:-.05em; line-height:1.1; color:var(--emerald) }
+.tool-billing { margin:10px 0 0; font-size:var(--t3); color:var(--ink-2) }
+.tool-card .tool-sunset-banner { margin-top:14px; border-radius:13px; font-size:var(--t3); font-weight:560 }
+.tool-card dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 18px; margin:18px 0 auto; padding:17px 0; border-top:1px solid var(--border); font-size:var(--t3); line-height:1.5 }
+.tool-card details { border-top:1px solid var(--border) }
+.tool-card dt { color:var(--muted) }
+.tool-card dd { margin:0; color:var(--ink-2) }
+.tool-card dd a { padding-block:4px; white-space:nowrap; font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--border-strong); text-underline-offset:3px }
+.tool-card summary { display:flex; align-items:center; justify-content:space-between; min-height:52px; font-size:var(--t4); font-weight:600; letter-spacing:-.015em; cursor:pointer; list-style:none }
+.tool-card summary::-webkit-details-marker { display:none }
+.tool-card summary::after { content:'+'; font-size:var(--t7); font-weight:450; color:var(--muted); transition:transform var(--t-med) }
+.tool-card [open] summary::after { transform:rotate(45deg) }
+.tool-card ul { margin:0 0 12px; padding:0; list-style:none }
+.tool-card li { display:grid; grid-template-columns:1fr auto; gap:1px 12px; padding:10px 0; font-size:var(--t3) }
+.tool-card li+li { border-top:1px solid var(--border) }
+.tool-card li strong { font-weight:600 }
+.tool-card li b { font-weight:640; font-variant-numeric:tabular-nums }
+.tool-card li span { grid-column:1/-1; font-size:var(--t2); line-height:1.5; color:var(--muted) }
+.tool-card details p { margin:0 0 12px; font-size:var(--t2); line-height:1.6; color:var(--muted) }
+.tool-card details p a { padding-block:4px; text-decoration:underline; text-underline-offset:3px }
+.tool-card>.text-link { align-self:flex-start; min-height:46px; font-size:var(--t3); color:var(--emerald) }
+@media (--phone) {
+  .tool-grid { gap:12px }
+  .tool-card { padding:18px 18px 8px; border-radius:var(--r-xl) }
+  .tool-top .brand-tile { width:54px; height:54px; border-radius:16px }
+  .tool-top .brand-tile svg { width:30px; height:30px }
+  .tool-top h2 { font-size:var(--t7) }
+  .tool-price strong { font-size:26px }
+}

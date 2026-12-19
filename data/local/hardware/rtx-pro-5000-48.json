@@ -1,0 +1,22 @@
+{
+  "id": "rtx-pro-5000-48",
+  "name": "RTX PRO 5000 Blackwell (48 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 48 }
+  ],
+  "bandwidthGBs": 1344,
+  "watts": { "value": 300, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 7100,
+    "kind": "retailer",
+    "label": "Micro Center listing",
+    "src": "rtxlive-pro5000",
+    "checked": "2026-11-24",
+    "note": "The $4,199.99 US list price from December 2025 is no longer available."
+  },
+  "sources": ["cc", "nv-pro5000"]
+}

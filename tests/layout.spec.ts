@@ -1,0 +1,85 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { RULES } from './rules';
+
+/**
+ * Layout that went wrong once, on phones and desktops. Each page loads only the stylesheets it names, so a page
+ * that forgot one drew its pictures, bars or charts broken (the build now refuses that: crates/generate/src/styles.rs).
+ * These tests look at the result the way a visitor would.
+ */
+
+const ready = (page: Page) => page.waitForSelector('html[data-ready]');
+const top = async (l: Locator) => Math.round((await l.boundingBox())!.y);
+
+test('3D icons keep their shape on every page that draws them', async ({ page }) => {
+  for (const path of ['/', '/guide', '/apps', '/apps/claude']) {
+    await page.goto(path);
+    const art = page.locator('.tool-art').first();
+    await expect(art, path).toHaveCSS('display', 'grid');
+    expect((await art.locator('.layer').first().boundingBox())!.height, path).toBeGreaterThan(10);
+  }
+});
+
+test('action buttons stay in their rows', async ({ page, isMobile }) => {
+  // An empty place the finder may fill used to take a slot and push Share onto a line of its own.
+  await page.goto('/apps/claude');
+  await ready(page);
+  const actions = page.locator('.model-actions').first();
+  expect(await top(actions.getByRole('button', { name: 'Share' }))).toBe(
+    await top(actions.getByRole('link', { name: 'Compare every app' })),
+  );
+
+  // On phones the first action spans the row; the wrapper around it used to squeeze it into half.
+  await page.goto('/local/models/gpt-oss-20b');
+  await ready(page);
+  const row = page.locator('.model-actions').first();
+  const check = await row.getByRole('link', { name: 'Check my computer' }).boundingBox();
+  if (isMobile) expect(check!.width).toBeGreaterThan((await row.boundingBox())!.width - 2);
+  expect(await top(row.getByRole('button', { name: 'Share' }))).toBe(
+    await top(row.getByRole('link', { name: 'Set it up' })),
+  );
+});
+
+test('drawn computers in lists keep their size', async ({ page }) => {
+  await page.goto('/local/models/gpt-oss-20b');
+  const mark = page.locator('.device-mark').first();
+  await mark.scrollIntoViewIfNeeded();
+  expect((await mark.boundingBox())!.height).toBeLessThan(100);
+});
+
+test('the open models list shows its memory bars', async ({ page }) => {
+  await page.goto('/local/models');
+  const bar = page.locator('.mem-track').first();
+  await expect(bar).toHaveCSS('height', '5px');
+  expect((await bar.locator('i').boundingBox())!.width).toBeGreaterThan(0);
+});
+
+test('local against cloud draws its lines over time', async ({ page }) => {
+  await page.goto('/local/cost');
+  await ready(page);
+  const field = page.locator('.over-field').first();
+  expect((await field.boundingBox())!.height).toBeGreaterThan(150);
+  await expect(field.locator('svg')).toHaveCSS('position', 'absolute');
+  await expect(field.locator('path').first()).toHaveCSS('fill', 'none');
+});
+
+test('the hardware menus sit side by side', async ({ page }) => {
+  await page.goto('/local/hardware');
+  const menus = page.locator('.hw-controls select');
+  expect(await top(menus.nth(1))).toBe(await top(menus.nth(0)));
+});
+
+test('a comparison opened from a link draws without moving the page', async ({ page }) => {
+  // The footer used to show under the empty page, then jump away once the comparison drew.
+  await page.addInitScript(() => {
+    (globalThis as unknown as { moved: number }).moved = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
+        if (!e.hadRecentInput) (globalThis as unknown as { moved: number }).moved += e.value;
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto(`/compare?m=${RULES.comparisons[0].ids.join(',')}`);
+  await ready(page);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => (globalThis as unknown as { moved: number }).moved)).toBeLessThan(0.01);
+});

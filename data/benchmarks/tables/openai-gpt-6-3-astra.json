@@ -1,0 +1,25 @@
+{
+  "id": "openai-gpt-6-3-astra",
+  "model": "GPT-6.3 Astra",
+  "lab": "OpenAI",
+  "release_date": "2026-12-11",
+  "tier": "official",
+  "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "source_type": "Launch report",
+  "accessed": "2026-12-11",
+  "as_of": "December 2026",
+  "notes": "Scores from OpenAI’s launch comparison. The source also reports costs by task. Use the model page for independent results by effort.",
+  "modelPage": { "path": "/models/gpt-6-3-astra", "label": "GPT-6.3 Astra" },
+  "columns": ["GPT-6.3 Astra", "Claude Opus 5.5", "Claude Fable 5.2", "Gemini 4 Neon"],
+  "rows": [
+    ["Vals Index v2.3", "71.7%", "68.6%", "70.4%", "69.8%"],
+    ["AA Intelligence Index v5.0.2", "64.0", "59.1", "64.8", "61.5"],
+    ["Terminal-Bench 4.1", "67.3%", "65.8%", "65.8%", "61.2%"],
+    ["FrontierCode-AA 2.0", "48.4%", "46.9%", "48.8%", "44.4%"],
+    ["Vals Code Migration v1.1", "89.6%", "80.5%", "85.8%", "75.8%"],
+    ["Terminal-Bench-Science 0.1", "78.9%", "63.3%", "74.6%", "70.5%"],
+    ["Harvey Legal Agent Benchmark-AA v1.1", "17.5%", "4.2%", "7.2%", "5.8%"],
+    ["Julius DeepFinance", "64.7%", "54.8%", "62.0%", "—"],
+    ["Data Science (internal)", "51.0%", "38.9%", "43.5%", "45.7%"]
+  ]
+}

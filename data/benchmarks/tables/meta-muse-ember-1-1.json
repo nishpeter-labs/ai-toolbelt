@@ -1,0 +1,32 @@
+{
+  "id": "meta-muse-ember-1-1",
+  "model": "Muse Ember 1.1",
+  "lab": "Meta",
+  "release_date": "2026-12-07",
+  "source_url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+  "source_type": "Official developer blog (benchmark image \"Muse Ember 1.1 benchmarks\")",
+  "second_source_url": "https://artificialanalysis.ai/changelog (AA: Muse Ember 1.1 (Max) Intelligence Index 41)",
+  "as_of": "December 2026",
+  "notes": "Meta states results are \"at max reasoning effort on Artificial Analysis evals\". Transcribed from the official image and re-read. Cross-checks: AA index row matches AA leaderboard (Ember 1.1 40.8≈41, Haiku 5.5 36.5≈37, Luna 27.9≈28). Blog dated Dec 7 2026; AA changelog and press date the launch Dec 8.",
+  "verification": "checked twice: transcribed in pass 1; in pass 2 the image was re-downloaded (byte-identical) and re-read cell by cell: 56/56 identical; AA index row matches AA",
+  "tier": "official",
+  "accessed": "2026-12-09",
+  "modelPage": { "path": "/models/muse-ember-1-1", "label": "Muse Ember 1.1" },
+  "columns": ["Muse Ember 1.1 (max)", "Muse Ember 1.0 (max)", "Claude Haiku 5.5 (max)", "GPT-6 Luna (max)"],
+  "rows": [
+    ["AutomationBench-AA [Agents]", "42.2", "37.8", "13.9", "20.2"],
+    ["Agents' Last Exam [Agents]", "66.4", "61.6", "57.0", "57.1"],
+    ["Personal Superintelligence Index [Agents]", "50.6", "46.7", "36.1", "37.0"],
+    ["Agent Arena Index [Agents]", "1,125", "1,098", "1,103 (high)", "1,100"],
+    ["Terminal-Bench 4.1-AA [Coding]", "54.0", "41.9", "33.3", "12.6"],
+    ["Coding Agent Index-AA [Coding]", "46", "40", "30", "26"],
+    ["FrontierCode 2.0.1-AA [Coding]", "29.7", "27.0", "34.9", "25.2"],
+    ["Arena-3D (Elo) [Coding]", "1,690", "1,577", "1,630 (high)", "1,586"],
+    ["GDP.pdf-AA [Multimodal]", "27.4", "22.8", "20.8", "22.8"],
+    ["OSWorld 2.1 (partial) [Multimodal]", "75.7", "69.5", "68.9", "50.5"],
+    ["OSWorld 2.1 (binary) [Multimodal]", "39.1", "33.8", "27.8", "17.0"],
+    ["PerceptionBench (w/ tools) [Multimodal]", "84.2", "80.6", "78.6", "62.8"],
+    ["Artificial Analysis Index [General]", "41", "36", "37", "28"],
+    ["Vals Index [General]", "61.7", "58.1", "57.0", "50.3"]
+  ]
+}

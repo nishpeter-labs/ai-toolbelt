@@ -1,0 +1,27 @@
+{
+  "id": "thinking",
+  "name": "MAI Thinking 1",
+  "lab": "Microsoft",
+  "kind": "General",
+  "released": "2026-06-02",
+  "role": "Microsoft reasoning (preview)",
+  "summary": "Microsoft’s in-house general reasoning model for enterprise tasks on Foundry.",
+  "caution": "In public preview, with no independent score yet. Microsoft compares it with older Claude 4.6 models.",
+  "prices": [
+    { "from": "2026-11-20", "input": 2, "output": 8, "cached": 0.2, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": null,
+  "context": 256000,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Text → text",
+  "access": "Microsoft Foundry, in public preview, and the MAI Playground.",
+  "tasks": [],
+  "sources": ["M3", "M4"],
+  "priceSource": "M4",
+  "longContext": null,
+  "discounts": { "cacheRead": 0.1, "batch": null },
+  "benchmarkTable": "microsoft-mai-thinking-1"
+}

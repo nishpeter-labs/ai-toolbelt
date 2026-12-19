@@ -1,0 +1,15 @@
+{
+  "id": "surface-laptop-ultra-128",
+  "name": "Surface Laptop Ultra 15\" (128 GB)",
+  "maker": "Microsoft",
+  "kind": "system",
+  "category": "RTX Spark laptop",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 300,
+  "watts": null,
+  "offer": { "usd": 5899.99, "kind": "store", "label": "Microsoft Store US", "src": "ms-surface-us", "checked": "2026-11-23" },
+  "sources": ["storagereview-surface", "rigbase", "rigbase-surface-n1x", "nv-rtxspark", "ms-surface-store"]
+}

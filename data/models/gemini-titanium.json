@@ -1,0 +1,27 @@
+{
+  "id": "titanium",
+  "name": "Gemini Titanium",
+  "lab": "Google",
+  "kind": "Specialist",
+  "released": "2026-12-16",
+  "role": "Cyber defense",
+  "summary": "Finds security holes in software, tests whether they’re dangerous and helps fix them.",
+  "cost": "$6 in and $30 out per 1M tokens.",
+  "restricted": true,
+  "caution": "Google says it found 140 unknown holes in Chromium, the code behind Chrome. Nobody outside Google has published a score yet.",
+  "prices": [
+    { "from": "2026-12-16", "input": 6, "output": 30, "cached": null, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": null,
+  "context": null,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Not published",
+  "access": "Approved partners only, through Google’s Fairwind Program: critical infrastructure, allied governments and vetted security teams.",
+  "tasks": ["Security"],
+  "sources": ["GT1", "GT2"],
+  "priceSource": "GT1",
+  "longContext": null
+}

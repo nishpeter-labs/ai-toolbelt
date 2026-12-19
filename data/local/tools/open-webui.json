@@ -1,0 +1,10 @@
+{
+  "id": "open-webui",
+  "name": "Open WebUI",
+  "kind": "Web UI",
+  "platforms": "Docker/any",
+  "license": "Open WebUI licence (BSD-3 based, branding clause)",
+  "version": "v0.14.0 (Dec 7)",
+  "url": "https://github.com/open-webui/open-webui",
+  "what": "A ChatGPT-style interface for any OpenAI-compatible backend, with chat over your documents (RAG) and multiple users."
+}

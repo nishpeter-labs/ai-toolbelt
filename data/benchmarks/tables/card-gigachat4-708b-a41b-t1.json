@@ -1,0 +1,22 @@
+{
+  "id": "card-gigachat4-708b-a41b-t1",
+  "model": "GigaChat 4 708B-A41B — Evaluation Results › Reasoning › Code",
+  "lab": "Sber AI",
+  "release_date": "2026-11-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Evaluation Results › Reasoning › Code. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/gigachat4-708b-a41b", "label": "GigaChat 4 708B-A41B" },
+  "columns": ["GigaChat 4 708B", "GigaChat 3.5 Ultra 432B", "DeepSeek V4 Flash 0731", "GLM-5.3", "DeepSeek 4.1 1017", "Qwen 3.5 397B", "Mistral 4 Large"],
+  "rows": [
+    ["LiveCodeBench v6", "88.82", "85.40", "90.00", "82.67", "90.14", "86.64", "84.64"],
+    ["SWE-bench Verified (7-hour timeout)", "80.89", "64.70", "81.80", "86.67", "79.40", "73.00", "79.60"],
+    ["SWE-bench Multilingual (7-hour timeout)", "77.00", "—", "73.00", "80.33", "79.33", "66.33", "81.67"],
+    ["DeepSWE (7-hour timeout)", "35.40", "—", "53.10", "67.26", "74.34", "3.54", "61.95"],
+    ["NL2Repo (Cheating adjusted) (7-hour timeout)", "30.89", "5.00", "33.13", "28.69", "5.90", "18.59", "27.88"],
+    ["Terminal-Bench 2.0 (7-hour timeout)", "71.26", "30.30", "55.01", "71.67", "61.80", "56.18", "77.78"],
+    ["Terminal-Bench 2.1 (7-hour timeout)", "69.66", "—", "78.65", "88.70", "87.64", "57.30", "83.33"]
+  ]
+}

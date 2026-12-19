@@ -1,0 +1,106 @@
+{
+  "watch": "Artificial Analysis scores it 10.9 with 28.1% on AutomationBench-AA, under the 30% cut-off, so it is not listed for agents or automation.",
+  "id": "minicpm5-15b-a2-5b",
+  "name": "MiniCPM5-15B-A2.5B",
+  "lab": "OpenBMB",
+  "use": "Small, fast MoE for 16 GB laptops",
+  "size": "small",
+  "released": "2026-11-18",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 15,
+  "activeB": 2.5,
+  "arch": "MoE (160 routed experts, 16 active + 1 shared), gated attention",
+  "inputs": ["text"],
+  "ctx": 524288,
+  "tasks": ["chat", "documents"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+  "card": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+  "aa": { "effort": null, "status": "confirmed", "score": 11 },
+  "kvPer8k": 0.2,
+  "ev": {
+    "released": {
+      "src": ["hf-minicpm5"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf-minicpm5"],
+      "status": "confirmed",
+      "note": "15.00B from the safetensors index (30.01 GB BF16); 2.5B active per the model name and card."
+    },
+    "ctx": {
+      "src": ["hf-minicpm5"],
+      "status": "confirmed",
+      "note": "config.json and card: 524,288 tokens."
+    },
+    "license": {
+      "src": ["hf-minicpm5"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa-dec9"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-minicpm5"],
+      "status": "estimate",
+      "note": "Computed from config.json: 28 layers × 2 KV heads × 128 dims, fp16 at 8K tokens."
+    }
+  },
+  "sources": ["hf-minicpm5", "gguf-minicpm5", "aa-dec9"],
+  "minGB": 8.3,
+  "benchmarkTable": "card-minicpm5-15b-a2-5b",
+  "builds": [
+    {
+      "id": "minicpm5-15b-a2-5b--q4-k-m-openbmb",
+      "label": "Q4_K_M · OpenBMB",
+      "publisher": "OpenBMB",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "downloadGB": 9.12,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-minicpm5"],
+        "status": "snapshot",
+        "note": "Official GGUF, read 9 Dec 2026 (needs llama.cpp b12847 or later per the card)."
+      }
+    },
+    {
+      "id": "minicpm5-15b-a2-5b--q3-k-m-bartowski",
+      "label": "Q3_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q3_K_M",
+      "tag": "Q3_K_M",
+      "repo": "https://huggingface.co/bartowski/MiniCPM5-15B-A2.5B-GGUF",
+      "downloadGB": 7.51,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-minicpm5"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "minicpm5-15b-a2-5b--q8-0-openbmb",
+      "label": "Q8_0 · OpenBMB",
+      "publisher": "OpenBMB",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "downloadGB": 15.97,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-minicpm5"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    }
+  ]
+}

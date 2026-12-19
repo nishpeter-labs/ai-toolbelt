@@ -1,0 +1,23 @@
+{
+  "id": "rtx-5060-ti-16",
+  "name": "GeForce RTX 5060 Ti (16 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 16 }
+  ],
+  "bandwidthGBs": 448,
+  "watts": { "value": 180, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 799.99,
+    "kind": "retailer",
+    "label": "Lowest new Newegg listing",
+    "src": "cp-5060ti",
+    "checked": "2026-11-24",
+    "note": "Launch price $429. RTX 50 street prices are far above launch prices in the 2026 memory shortage."
+  },
+  "note": "Cheapest new 16 GB NVIDIA; 27B Q4 at 15.3 GiB only just fits (Strata write-up).",
+  "sources": ["cc", "cfg", "rigbase"]
+}

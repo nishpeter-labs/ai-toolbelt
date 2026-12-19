@@ -1,0 +1,37 @@
+{
+  "id": "kimik31",
+  "name": "Kimi K3.1 Pro",
+  "lab": "Moonshot AI",
+  "kind": "General",
+  "released": "2026-10-24",
+  "role": "Strongest open weights",
+  "summary": "Moonshot’s 2.78T-parameter open-weights MoE (104B active) for coding, agents and long documents, with a 1M-token window.",
+  "caution": "It’s slow: about 33 minutes a benchmark task. It has the best score of any model with open weights, but it’s far too big for a home computer.",
+  "prices": [
+    { "from": "2026-11-29", "input": 2, "output": 10, "cached": 0.2, "batchOut": 6 }
+  ],
+  "tier": null,
+  "aa": { "index": 46.6, "effort": "Default", "taskCost": 3.681, "taskMinutes": 35.7 },
+  "context": 1048576,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Kimi API Platform (kimi-k3.1-pro). Batch requests cost 40% less. Open weights on Hugging Face.",
+  "tasks": ["Coding", "Automation"],
+  "sources": ["K1", "K2", "B6"],
+  "priceSource": "K2",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 46.6, "taskCost": 3.681, "reasoningTokens": 44230, "outputTokens": 72239, "taskMinutes": 35.7, "tps": 34 }
+  ],
+  "speed": { "tps": 34, "ttfa": 148 },
+  "discounts": { "cacheRead": 0.1, "batch": 0.4 },
+  "caps": { "tools": true, "structured": null, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+  "speedTiers": [
+    { "name": "Highspeed", "mult": 2, "what": "kimi-k3.1-pro-highspeed: faster output for 2× the token price ($4 / $20)." }
+  ],
+  "speedSource": "K2",
+  "benchmarkTable": "kimi-k3-1-pro"
+}

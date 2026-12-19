@@ -1,0 +1,17 @@
+{
+  "id": "card-arete-27b",
+  "model": "Arete-27B",
+  "lab": "Nous Research",
+  "release_date": "2026-11-06",
+  "tier": "official",
+  "source_url": "https://huggingface.co/NousResearch/Arete-27B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Results › General and agentic capabilities. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/arete-27b", "label": "Arete-27B" },
+  "columns": ["Qwen3.8-27B", "Arete-27B"],
+  "rows": [
+    ["Hermes Bench (internal general-capability benchmark)", "65.77%", "65.60%"],
+    ["Terminal-Bench-2.1", "67%", "70%"]
+  ]
+}

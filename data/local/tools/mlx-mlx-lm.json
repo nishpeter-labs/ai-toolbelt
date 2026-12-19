@@ -1,0 +1,10 @@
+{
+  "id": "mlx-mlx-lm",
+  "name": "MLX / mlx-lm",
+  "kind": "Engine (Apple)",
+  "platforms": "Apple Silicon",
+  "license": "MIT",
+  "version": "mlx v0.32.5 (Nov 25) · mlx-lm v0.32.2 (Oct 15)",
+  "url": "https://github.com/ml-explore/mlx-lm",
+  "what": "The fastest native option on a Mac, and it can spread one model across several Macs."
+}

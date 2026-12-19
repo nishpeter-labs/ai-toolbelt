@@ -1,0 +1,186 @@
+{
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "lab": "OpenAI",
+  "freeTier": {
+    "includes": [
+      "Unlimited text chats with GPT-6 (subject to abuse guardrails)",
+      "Limited messages with uploads",
+      "Limited image creation",
+      "Limited voice chats",
+      "Limited deep research",
+      "Limited memory and context",
+      "Limited Codex access on desktop"
+    ],
+    "models": ["GPT-6 Luna", "GPT-5 Thinking Mini"],
+    "limits": "Text chats are unlimited, subject to abuse safeguards. Each chat holds up to 27K tokens.",
+    "sources": ["OAI_PRICING", "OAI_LEARN"],
+    "allowance": {
+      "usage": "heavy",
+      "limit": "Everyday text chats are unlimited, subject to abuse safeguards. Tools have separate limits.",
+      "access": { "webSearch": "occasional", "fileUploads": "occasional", "imageGeneration": "occasional", "voice": "occasional", "deepResearch": "occasional", "memory": "occasional" },
+      "sources": ["OAI_PRICING", "OAI_LEARN", "OAI_SEARCH"]
+    }
+  },
+  "paidTiers": [
+    {
+      "name": "Go",
+      "monthlyUSD": 8,
+      "yearlyUSD": null,
+      "includes": [
+        "More messages with tools",
+        "More uploads",
+        "More image creation",
+        "More voice chats",
+        "Longer memory",
+        "May include ads"
+      ],
+      "models": ["GPT-6 Luna", "GPT-5 Thinking Mini", "GPT-5.6 Terra (limited, on desktop)"],
+      "note": "No annual billing for Go, Plus or Pro.",
+      "sources": ["OAI_LEARN", "OAI_PRICING", "OAI_GO"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "More uploads, images and voice than Free. Research stays limited.",
+        "access": { "webSearch": "regular", "fileUploads": "regular", "imageGeneration": "regular", "voice": "regular", "deepResearch": "occasional", "memory": "regular" },
+        "sources": ["OAI_PRICING", "OAI_LEARN", "OAI_SEARCH", "OAI_GO"]
+      }
+    },
+    {
+      "name": "Plus",
+      "monthlyUSD": 20,
+      "yearlyUSD": null,
+      "includes": [
+        "GPT-6.3 Astra and GPT-6.2 Sol in ChatGPT and Codex",
+        "Dots, an assistant that works on tasks for you",
+        "Expanded messages and uploads",
+        "More complex and accurate image creation",
+        "Expanded deep research",
+        "Expanded memory and context",
+        "Expanded projects and scheduled tasks",
+        "Expanded Codex on desktop, web and mobile",
+        "Takes actions across your apps and files"
+      ],
+      "models": [
+        "GPT-6.3 Astra",
+        "GPT-6.2 Astra",
+        "GPT-6.2 Sol",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "GPT-6 Sol",
+        "GPT-6 Luna",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna",
+        "GPT-5 Thinking Mini",
+        "Legacy models"
+      ],
+      "note": "ChatGPT and Codex share one allowance, and text chats on Instant don’t count toward it. OpenAI estimates 18–150 messages with GPT-6.3 Astra per five hours. Chats hold 54K tokens on Instant and 256K with reasoning.",
+      "sources": ["OAI_63", "OAI_LEARN", "OAI_PRICING", "OAI_62"],
+      "allowance": {
+        "usage": "regular",
+        "limit": "Expanded research, uploads and image creation.",
+        "access": { "webSearch": "regular", "fileUploads": "regular", "imageGeneration": "regular", "voice": "regular", "deepResearch": "regular", "memory": "regular" },
+        "sources": ["OAI_PRICING", "OAI_LEARN", "OAI_SEARCH"]
+      }
+    },
+    {
+      "name": "Pro 100",
+      "monthlyUSD": 100,
+      "yearlyUSD": null,
+      "includes": [
+        "Everything in Plus",
+        "OpenAI’s most capable Pro model",
+        "Longer ChatGPT and Codex sessions",
+        "Dots that can take on more",
+        "Faster image creation",
+        "Maximum deep research",
+        "Maximum memory and context",
+        "Early access to new tools and models",
+        "Skydive, which uses your Mac’s apps for you (not in the EEA, UK or Switzerland)",
+        "$100 monthly API credits (eligibility rules apply)",
+        "No five-hour limit (weekly limits apply)"
+      ],
+      "models": [
+        "GPT-6.3 Astra",
+        "GPT-5.6 Sol Pro",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "GPT-6 Sol",
+        "GPT-6 Luna",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna"
+      ],
+      "note": "Chats hold 128K tokens on Instant and 400K with reasoning. Ultrafast isn’t included.",
+      "sources": ["OAI_63", "OAI_PRO", "OAI_LEARN", "OAI_PRICING"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "Maximum research access and higher usage. Some tools have separate limits.",
+        "access": { "webSearch": "heavy", "fileUploads": "heavy", "imageGeneration": "heavy", "voice": "heavy", "deepResearch": "heavy", "memory": "heavy" },
+        "sources": ["OAI_PRICING", "OAI_LEARN", "OAI_SEARCH"]
+      }
+    },
+    {
+      "name": "Pro 200",
+      "monthlyUSD": 200,
+      "yearlyUSD": null,
+      "includes": [
+        "Everything in Pro 100",
+        "More included usage than Pro 100",
+        "Ultrafast for GPT-6.2 Sol",
+        "$200 monthly API credits (eligibility rules apply)"
+      ],
+      "models": [
+        "GPT-6.3 Astra",
+        "GPT-5.6 Sol Pro",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "GPT-6 Sol",
+        "GPT-6 Luna",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna"
+      ],
+      "note": "To use Ultrafast in ChatGPT, open Older models and pick GPT-6.2 Sol Work.",
+      "sources": ["OAI_63", "OAI_PRO", "OAI_LEARN", "OAI_62"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "Maximum research access and higher usage. Some tools have separate limits.",
+        "access": { "webSearch": "heavy", "fileUploads": "heavy", "imageGeneration": "heavy", "voice": "heavy", "deepResearch": "heavy", "memory": "heavy" },
+        "sources": ["OAI_PRICING", "OAI_LEARN", "OAI_SEARCH"]
+      }
+    },
+    {
+      "name": "Pro 500",
+      "monthlyUSD": 500,
+      "yearlyUSD": null,
+      "includes": [
+        "Everything in Pro 200",
+        "Highest included usage of the Pro plans",
+        "Ultrafast for GPT-6.2 Sol, GPT-6.1 Sol, GPT-6.2 Astra and GPT-6 Astra",
+        "$500 monthly API credits (eligibility rules apply)"
+      ],
+      "models": [
+        "GPT-6.3 Astra",
+        "GPT-6 Astra Ultrafast",
+        "GPT-6.1 Sol Ultrafast",
+        "GPT-5.6 Sol Pro",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "GPT-6 Sol",
+        "GPT-6 Luna"
+      ],
+      "note": "Ultrafast uses your allowance 8 times as fast as Standard for GPT-6 Astra and GPT-6.1 Sol. GPT-6.3 Astra has a Fast mode but no Ultrafast.",
+      "sources": ["OAI_63", "OAI_PRO", "OAI_LEARN", "OAI_62"],
+      "allowance": {
+        "usage": "heavy",
+        "limit": "Maximum research access and higher usage. Some tools have separate limits.",
+        "access": { "webSearch": "heavy", "fileUploads": "heavy", "imageGeneration": "heavy", "voice": "heavy", "deepResearch": "heavy", "memory": "heavy" },
+        "sources": ["OAI_PRICING", "OAI_LEARN", "OAI_SEARCH"]
+      }
+    }
+  ],
+  "features": { "imageGeneration": true, "voice": true, "deepResearch": true, "fileUploads": true, "webSearch": true, "memory": true },
+  "featureNote": "All six are on the Free tier, several in limited form (image generation, deep research, uploads, memory).",
+  "sources": ["OAI_LEARN", "OAI_PRICING", "OAI_PRO", "OAI_GO"]
+}

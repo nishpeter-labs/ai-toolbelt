@@ -1,0 +1,105 @@
+{
+  "id": "ernie-5-5-flash-preview",
+  "name": "ERNIE 5.5 Flash Preview",
+  "lab": "Baidu",
+  "use": "1M-context MoE under Apache-2.0 for 192 GB machines",
+  "size": "workstation",
+  "minGB": 139.9,
+  "released": "2026-11-23",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 280,
+  "activeB": 14,
+  "arch": "MoE (512 experts, 10 active) with MLA + DSA",
+  "inputs": ["text"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/main/LICENSE",
+  "card": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+  "aa": { "score": 31, "effort": null, "status": "snapshot" },
+  "kvPer8k": 0.2,
+  "watch": "Preview release. Community GGUF needs llama.cpp built from PR #31925 and drops the DSpark draft head.",
+  "ev": {
+    "released": {
+      "src": ["hf-ernie55f"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf-ernie55f"],
+      "status": "confirmed",
+      "note": "Card: 280B total / 14B active (Hugging Face counts 299.6B, likely including the draft head and indexer)."
+    },
+    "ctx": {
+      "src": ["hf-ernie55f"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-ernie55f"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa-1129"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["hf-ernie55f"],
+      "status": "estimate",
+      "note": "Computed from config.json: 43 MLA layers, 576-dim latent, FP8 cache; fp16 cache at 8K tokens. An estimate, not a measured figure."
+    }
+  },
+  "sources": ["hf-ernie55f", "gguf-ernie55f", "aa-1129"],
+  "benchmarkTable": "card-ernie-5-5-flash-preview",
+  "builds": [
+    {
+      "id": "ernie-5-5-flash-preview--iq3-xxs-xylolabs",
+      "label": "IQ3_XXS · Xylolabs (community)",
+      "publisher": "Xylolabs (community)",
+      "format": "GGUF",
+      "quant": "IQ3_XXS",
+      "tag": "IQ3_XXS",
+      "repo": "https://huggingface.co/Xylolabs/ERNIE-5.5-Flash-Preview-GGUF",
+      "downloadGB": 127.2,
+      "runtimes": ["llamacpp"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-ernie55f"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026. Needs llama.cpp built from PR #31925."
+      }
+    },
+    {
+      "id": "ernie-5-5-flash-preview--q3-k-m-xylolabs",
+      "label": "Q3_K_M · Xylolabs (community)",
+      "publisher": "Xylolabs (community)",
+      "format": "GGUF",
+      "quant": "Q3_K_M",
+      "tag": "Q3_K_M",
+      "repo": "https://huggingface.co/Xylolabs/ERNIE-5.5-Flash-Preview-GGUF",
+      "downloadGB": 138.5,
+      "runtimes": ["llamacpp"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-ernie55f"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026. Needs llama.cpp built from PR #31925."
+      }
+    },
+    {
+      "id": "ernie-5-5-flash-preview--mxfp4-xylolabs",
+      "label": "MXFP4 · Xylolabs (community)",
+      "publisher": "Xylolabs (community)",
+      "format": "GGUF",
+      "quant": "MXFP4",
+      "tag": "MXFP4",
+      "repo": "https://huggingface.co/Xylolabs/ERNIE-5.5-Flash-Preview-GGUF",
+      "downloadGB": 162.2,
+      "runtimes": ["llamacpp"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-ernie55f"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 29 Nov 2026. Needs llama.cpp built from PR #31925."
+      }
+    }
+  ]
+}

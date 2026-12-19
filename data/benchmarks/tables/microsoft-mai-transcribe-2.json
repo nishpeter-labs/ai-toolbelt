@@ -1,0 +1,20 @@
+{
+  "id": "microsoft-mai-transcribe-2",
+  "model": "MAI Transcribe 2 / Dragon Copilot Transcribe",
+  "lab": "Microsoft AI",
+  "release_date": "2026-09-03",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/news/mai-transcribe-2-is-the-fastest-most-accurate-and-cheapest-speech-recognition-model-in-the-world/",
+  "source_type": "Official announcement (published figures and pricing)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-09-03",
+  "notes": "Transcribed from the official 3 Sep 2026 announcement, checked 29 Nov 2026. The official model card PDF (https://microsoft.ai/pdf/MAI-Transcribe-2-Model-Card.pdf, saved as raw/mai-transcribe-2-model-card.pdf) describes the same FLEURS 60-language evaluation qualitatively and includes a FLEURS results chart that was not reliably transcribed to digits, so no extra chart cells were invented. The official model page (https://microsoft.ai/models/mai-transcribe-2/) repeats a $0.10 promo price 'until end of year' without restating the unit on the hero block; the unit used here is the announcement's '$0.10 per hour of audio.' The announcement says the model ranks first on FLEURS and second on the Artificial Analysis Word-Error-Rate leaderboard, but it does not publish the AA WER percentage, so none was entered. This is the batch/offline Transcribe 2 model, not the later Streaming card. Catalog row on the site is 'MAI Transcribe 2 / Dragon Copilot Transcribe'.",
+  "modelPage": { "path": "/models/specialist-models#transcribe", "label": "MAI Transcribe 2 / Dragon Copilot Transcribe" },
+  "columns": ["MAI Transcribe 2"],
+  "rows": [
+    ["FLEURS average WER across 60 languages (%)", "5.2"],
+    ["FLEURS rank (60 languages, average WER)", "1"],
+    ["Artificial Analysis WER leaderboard rank", "2"],
+    ["Price, USD per hour of audio (announced)", "0.10"]
+  ]
+}

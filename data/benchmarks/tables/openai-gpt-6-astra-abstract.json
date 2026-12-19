@@ -1,0 +1,19 @@
+{
+  "lab": "OpenAI",
+  "model": "GPT-6 Astra",
+  "release_date": "2026-09-03",
+  "tier": "official",
+  "source_url": "https://openai.com/index/gpt-6-astra/",
+  "accessed": "2026-11-29",
+  "as_of": "2026-09-03",
+  "id": "openai-gpt-6-astra-abstract",
+  "source_type": "Official launch post (Abstract reasoning HTML table)",
+  "notes": "Abstract reasoning table from https://openai.com/index/gpt-6-astra/. Footnotes from the same official page: (1) ARC-AGI-3: Astra run with OpenAI's responses API harness (two settings changed to better match real-world performance; not targeted at ARC-AGI-3). (2) GPT-5.6 Sol refers to the API / ChatGPT Codex / ChatGPT Work version; the ChatGPT Chat version is slightly different. (3) OSWorld 2.0 scores are the v2026.08.08 offline (no-internet) subset; Claude scores use official settings, not the modified tasks/grading in the Fable 5.1 system card, and were reproduced from the official leaderboard. (5) BenchCAD Claude scores reflect 3 modifications detailed in the Fable 5.1 system card. (8) FrontierCode: Astra used a developer message similar to a Codex developer-message section (not optimized for the eval). (11) Claude HealthBench Professional scores were independently evaluated by OpenAI with GPT-5.4 grading and length-adjusted unclipped scores; Fable 5.1 used Opus 5 fallback for provider refusals. (12) Claude Fable 5 and 5.1 omitted from LifeSciBench Gold v1, GeneBench Pro v13, and MedChemBench because they refuse most questions. (13) ExploitGym: Astra and Sol tested without the 6-hour time limit. (17) For ScreenSpot-Pro and ExploitGym, the Fable scores reported come from Mythos, which is Fable with fewer safeguards. Prose on the page rounds FrontierMath Tier 4 to 98%; the table value is 97.6%. This is the GPT-6 Astra launch post (released 2026-09-03 per the site catalog), not GPT-6.2 Astra. Comparators are mid-2026 models. HTML saved at raw/openai-gpt-6-astra.html.",
+  "modelPage": { "path": "/models/gpt-6-astra", "label": "GPT-6 Astra" },
+  "columns": ["GPT-6 Astra", "GPT-5.6 Sol", "Claude Fable 5.1", "Claude Fable 5", "Claude Opus 5", "Gemini 3.8 Flash"],
+  "rows": [
+    ["ARC-AGI-3", "99.9% (fn 1)", "7.8%", "—", "—", "30.2%", "—"],
+    ["ARC-AGI-2", "95.0%", "92.5%", "90.0%", "89.2%", "90.4%", "—"],
+    ["ARC-AGI-1", "98.5%", "97.5%", "97.5%", "98.5%", "97.5%", "—"]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gmktec-evo-x2",
+  "name": "GMKtec EVO-X2 (128 GB / 1 TB)",
+  "maker": "GMKtec",
+  "kind": "system",
+  "category": "Strix Halo mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 256,
+  "watts": null,
+  "offer": { "usd": 3499.99, "kind": "store", "label": "GMKtec store", "src": "gmktec-evo-x2", "checked": "2026-11-23" },
+  "sources": ["localaiprices", "gmktec-evo-x2"],
+  "usableGB": { "gb": 96, "text": "Up to 96 GB can be assigned to graphics", "src": "corsair-300" }
+}

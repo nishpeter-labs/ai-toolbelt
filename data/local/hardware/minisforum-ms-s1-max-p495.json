@@ -1,0 +1,15 @@
+{
+  "id": "minisforum-ms-s1-max-p495",
+  "name": "Minisforum MS-S1 MAX-P495 (192 GB)",
+  "maker": "Minisforum",
+  "kind": "system",
+  "category": "Gorgon Halo mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 192 }
+  ],
+  "bandwidthGBs": 273,
+  "watts": null,
+  "offer": { "usd": 7399, "kind": "store", "label": "Minisforum US store (sold out 23 Nov)", "src": "minisforum-p495", "checked": "2026-11-24" },
+  "sources": ["localaiprices", "minisforum-store"]
+}

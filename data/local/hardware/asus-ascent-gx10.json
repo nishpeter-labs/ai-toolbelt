@@ -1,0 +1,15 @@
+{
+  "id": "asus-ascent-gx10",
+  "name": "ASUS Ascent GX10 (128 GB / 1 TB)",
+  "maker": "ASUS",
+  "kind": "system",
+  "category": "GB10 mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 273,
+  "watts": null,
+  "offer": { "usd": 5999, "kind": "store", "label": "NVIDIA Marketplace / B&H list", "src": "nv-gx10", "checked": "2026-11-23" },
+  "sources": ["localaiprices", "nv-gx10"]
+}

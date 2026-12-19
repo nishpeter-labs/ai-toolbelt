@@ -1,0 +1,23 @@
+{
+  "id": "rtx-5080",
+  "name": "GeForce RTX 5080 (16 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 16 }
+  ],
+  "bandwidthGBs": 960,
+  "watts": { "value": 360, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 2199.99,
+    "kind": "retailer",
+    "label": "Lowest new Newegg listing",
+    "src": "cp-5080",
+    "checked": "2026-11-24",
+    "note": "Launch price $999. RTX 50 street prices are far above launch prices in the 2026 memory shortage."
+  },
+  "note": "24 GB 5080 Super reportedly cancelled.",
+  "sources": ["cc", "localaiprices", "nv-compare", "rigbase"]
+}

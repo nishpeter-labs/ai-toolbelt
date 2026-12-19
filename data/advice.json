@@ -1,0 +1,66 @@
+{
+  "writing": {
+    "trial": "Give two apps the same email to shorten. Check which one keeps the names, dates and tone right.",
+    "limit": "Check how many drafts you can finish before messages run out.",
+    "pay": "If you regularly hit a message limit, compare allowances. If the tone is wrong, try another app first.",
+    "tip": "For a few emails a week, stick with a free plan. If you keep running out of messages mid-draft, check how many more you’d get by upgrading.",
+    "sources": ["OAI_PRICING", "ANT_PRICING"],
+    "updated": "2026-12-13"
+  },
+  "learning": {
+    "trial": "Upload a page of notes and ask for five practice questions. Check the answers against the page.",
+    "limit": "Check upload size and file count separately.",
+    "pay": "Try a full study session. If uploads stop you, check that the next tier accepts your largest PDF.",
+    "tip": "Start free with one set of notes. If you study from several PDFs a day, check how many files you can upload before you pay.",
+    "sources": ["ANT_FILES", "GOO_FILES"],
+    "updated": "2026-12-13"
+  },
+  "search": {
+    "trial": "Ask a question you can verify. Open the citations and check that they support the answer.",
+    "limit": "Web search and monthly research reports have different limits.",
+    "pay": "Try a report first. Pay for more reports only if the sources hold up and the provider confirms the allowance.",
+    "tip": "For quick fact checks, start with free web search. If you need a report that draws on dozens of sources, compare research limits.",
+    "sources": ["OAI_SEARCH", "GOO_RESEARCH"],
+    "updated": "2026-12-13"
+  },
+  "coding": {
+    "trial": "Give two apps the same error and a small code sample. Run your tests to check each fix.",
+    "limit": "Chat can explain an error. Need to edit project files or run tests?",
+    "pay": "Try a small bug fix in your project. Check whether tool access is included and whether API use costs extra.",
+    "tip": "A free chat app can explain an error or review a snippet. If you want it to edit files and run tests in your project, compare coding tools.",
+    "sources": ["OAI_63", "OAI_LEARN"],
+    "updated": "2026-12-13"
+  },
+  "images": {
+    "trial": "Ask for two edits to one image. Check whether the parts you wanted to keep stay the same.",
+    "limit": "Look for separate limits on image creation and editing.",
+    "pay": "Pay for more images only if you like the results and run out of edits before finishing.",
+    "tip": "Try a few edits to the same image. If you run out before you finish, compare image limits before choosing a subscription.",
+    "sources": ["GOO_LIMITS", "OAI_PRICING"],
+    "updated": "2026-12-13"
+  },
+  "work": {
+    "trial": "Try a representative file with private details removed. Ask for a total you can check.",
+    "limit": "Check the file format and size of your largest document.",
+    "pay": "If a file fails, check whether the paid tier accepts that format and size before upgrading.",
+    "tip": "Check the size and type of files you use most often. A plan that handles a brief PDF might struggle with your largest spreadsheet.",
+    "sources": ["GOO_FILES", "ANT_FILES"],
+    "updated": "2026-12-13"
+  },
+  "planning": {
+    "trial": "Plan one afternoon with a time limit and a budget. Verify travel times and opening hours.",
+    "limit": "For current prices and hours, choose a plan with web search.",
+    "pay": "Try free web search first. Consider paying if you repeatedly hit the search limit while planning.",
+    "tip": "For a one-off itinerary, start with a chat. Add web search if you need to check opening times or current prices.",
+    "sources": ["OAI_SEARCH"],
+    "updated": "2026-12-13"
+  },
+  "advice": {
+    "trial": "Give two apps the same decision and constraints. Ask what would change their suggestion.",
+    "limit": "Plans are matched on access. Compare the answers yourself.",
+    "pay": "If a suggestion misses a constraint, try a different app. More messages help only when you run out.",
+    "tip": "Try the same question in two free apps. Give each the same budget and constraints, then check which answer you can use.",
+    "sources": ["OAI_PRICING", "ANT_PRICING"],
+    "updated": "2026-12-13"
+  }
+}

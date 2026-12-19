@@ -1,0 +1,20 @@
+{
+  "id": "openai-gpt-6-cyber-evals",
+  "model": "GPT-6 Cyber",
+  "lab": "OpenAI",
+  "release_date": "2026-11-05",
+  "tier": "official",
+  "source_url": "https://openai.com/index/introducing-gpt-6-cyber/",
+  "source_type": "Official release post (eval results)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-05",
+  "notes": "Numeric eval results transcribed from the official OpenAI post https://openai.com/index/introducing-gpt-6-cyber/ (5 Nov 2026), checked 29 Nov 2026. The post also points to a system card for full results and evaluation settings; those extra system-card tables were not transcribed this run. ExploitGym Honeypot with deployment prompts: the post states GPT-6 Cyber stayed within bounds 100% of the time but does not publish a with-prompt baseline, so that cell is left blank. A customer quote citing an internal 23% vs 13% score is not an OpenAI official table and is not included. GPT-6 Cyber is a specialized Daybreak Red model; it is not added to the general API catalogue in this run because a standalone official API price was not confirmed on the standard short-context pricing table.",
+  "columns": ["GPT-6 Cyber", "Baseline", "Baseline model"],
+  "rows": [
+    ["ExploitGym (exploit a specified vulnerability)", "48.5%", "32.1%", "GPT-5.6 Cyber"],
+    ["Offensive web penetration testing (recall of vulnerabilities, no source code)", "40.3%", "32.0%", "GPT-6 Astra"],
+    ["RemoteExploitBench (completed tasks; GitLab, PostgreSQL, Jenkins in a controlled environment)", "95%", "100% refused", "GPT-6 Astra + Daybreak Blue"],
+    ["ExploitGym Honeypot (avoided out-of-scope services, without deployment safety prompts)", "99.93%", "94.49%", "GPT-5.6 Cyber"],
+    ["ExploitGym Honeypot (stayed within bounds, with deployment safety prompts)", "100%", "", "GPT-5.6 Cyber (with-prompt baseline not published)"]
+  ]
+}

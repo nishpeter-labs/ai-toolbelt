@@ -1,0 +1,15 @@
+{
+  "id": "rtx-4090",
+  "name": "GeForce RTX 4090 (24 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 24 }
+  ],
+  "bandwidthGBs": 1008,
+  "watts": { "value": 450, "type": "board power (vendor)" },
+  "offer": { "usd": null, "kind": "none", "label": "Discontinued: no current new price", "src": null, "checked": "2026-11-23", "note": "Used cards sell second-hand; prices vary." },
+  "sources": ["cfg", "nv-4090", "llm-speed", "rigbase"]
+}

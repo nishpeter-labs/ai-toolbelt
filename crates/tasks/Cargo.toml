@@ -1,0 +1,16 @@
+[package]
+name = "tasks"
+description = "The jobs around the site: a local preview, size limits, the review list, icons and drawings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+[dependencies]
+facts.workspace = true
+rules.workspace = true
+serde_json.workspace = true
+# Brotli for the preview, as Vercel compresses; gzip for the size limits.
+brotli = "8"
+flate2 = "1"
+[lints]
+workspace = true

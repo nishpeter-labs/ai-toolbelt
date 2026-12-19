@@ -1,0 +1,33 @@
+{
+  "id": "qwen4max",
+  "name": "Qwen4-Max",
+  "lab": "Alibaba",
+  "kind": "General",
+  "released": "2026-11-16",
+  "role": "Low-cost Alibaba flagship",
+  "summary": "Alibaba’s closed 2.4T-parameter MoE flagship (71B active) for coding, agents and visual reasoning, with a 1M-token window.",
+  "caution": "It’s slow, at about 17.5 minutes a benchmark task. Prices are for Alibaba Cloud’s international region and differ elsewhere. Alibaba discounts repeated prompts but doesn’t publish the price, so we leave it out.",
+  "prices": [
+    { "from": "2026-11-29", "input": 1.5, "output": 4.5, "cached": null, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": { "index": 42.8, "effort": "Default", "taskCost": 3.268, "taskMinutes": 19 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Alibaba Cloud Model Studio (qwen4-max), and Qwen Chat.",
+  "tasks": ["Coding", "Long context"],
+  "sources": ["Q1", "Q2", "B6"],
+  "priceSource": "Q2",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 42.8, "taskCost": 3.268, "reasoningTokens": 68914, "outputTokens": 104940, "taskMinutes": 19, "tps": 92 }
+  ],
+  "speed": { "tps": 92, "ttfa": 64.6 },
+  "discounts": { "cacheRead": null, "batch": null },
+  "caps": { "tools": true, "structured": null, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/qwen4-max",
+  "benchmarkTable": "qwen4-max"
+}

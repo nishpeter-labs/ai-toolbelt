@@ -1,0 +1,10 @@
+{
+  "id": "vllm",
+  "name": "vLLM",
+  "kind": "Server engine",
+  "platforms": "Linux (CUDA, ROCm, XPU)",
+  "license": "Apache-2.0",
+  "version": "v0.35.0 (Dec 8)",
+  "url": "https://github.com/vllm-project/vllm",
+  "what": "Built for serving many users at once, with tensor parallelism, NVFP4 and FP8. Version 0.34 adds Mistral Large 4 and MiniMax-M3.1-Flash and removes the old V1 runner."
+}

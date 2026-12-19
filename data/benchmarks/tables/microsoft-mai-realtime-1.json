@@ -1,0 +1,21 @@
+{
+  "id": "microsoft-mai-realtime-1",
+  "model": "MAI Realtime 1",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/models/mai-realtime-1/",
+  "source_type": "Official model page (published figures and pricing)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "Transcribed from the official Microsoft AI model page, checked 29 Nov 2026. Related announcement https://microsoft.ai/news/introducing-mai-realtime-1/ (17 Nov 2026) states the same $0.01 per audio minute base price and that reasoning is billed separately at $1 / $5 per 1M input / output tokens. The announcement also says the model sits on the performance-price Pareto frontier for Big Bench Audio and tau-Voice versus GPT Realtime 2.1, but it does not publish a tau-Voice numeric score, so none was entered. Audio-minute pricing is not a per-1M-token rate and was not written into the API price field.",
+  "modelPage": { "path": "/models/specialist-models#realtime", "label": "MAI Realtime 1" },
+  "columns": ["MAI Realtime 1"],
+  "rows": [
+    ["Big Bench Audio accuracy (%)", "98.9"],
+    ["Time to first audio, P50 on Big Bench Audio (ms)", "880"],
+    ["Base speech-to-speech price, USD per audio minute", "0.01"],
+    ["Reasoning input, USD per 1M tokens (billed separately)", "1"],
+    ["Reasoning output, USD per 1M tokens (billed separately)", "5"]
+  ]
+}

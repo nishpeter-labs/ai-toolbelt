@@ -1,0 +1,24 @@
+{
+  "id": "google-gemma-4-dense-specs",
+  "model": "Gemma 4 31B / Gemma 4 12B / Gemma 4 E4B / Gemma 4 E2B",
+  "lab": "Google DeepMind",
+  "release_date": "2026-04-02",
+  "tier": "official",
+  "source_url": "https://huggingface.co/google/gemma-4-31B",
+  "source_type": "Official model card (Hugging Face README, Dense Models property table)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-29",
+  "notes": "Transcribed from the official Gemma 4 31B Hugging Face card property table (also described on https://ai.google.dev/gemma/docs/core). This is the architecture/specs table, not the benchmark table already stored as card-gemma-4-12b. Official total parameters: E2B 2.3B effective (5.1B with embeddings); E4B 4.5B effective (8B with embeddings); 12B Unified 11.95B; 31B Dense 30.7B. The vision encoder is listed separately (~550M on 31B; 12B Unified has none). Context: 128K for E2B/E4B, 256K for 12B and 31B. Benchmark scores on this card were checked against card-gemma-4-12b and match (not re-added).",
+  "localPage": { "path": "/local/models/gemma-4-31b", "label": "Gemma 4 31B" },
+  "columns": ["E2B", "E4B", "12B Unified", "31B Dense"],
+  "rows": [
+    ["Total Parameters", "2.3B effective (5.1B with embeddings)", "4.5B effective (8B with embeddings)", "11.95B", "30.7B"],
+    ["Layers", "35", "42", "48", "60"],
+    ["Sliding Window", "512 tokens", "512 tokens", "1024 tokens", "1024 tokens"],
+    ["Context Length", "128K tokens", "128K tokens", "256K tokens", "256K tokens"],
+    ["Vocabulary Size", "262K", "262K", "262K", "262K"],
+    ["Supported Modalities", "Text, Image, Audio", "Text, Image, Audio", "Text, Image, Audio", "Text, Image"],
+    ["Vision Encoder Parameters", "~150M", "~150M", "-", "~550M"],
+    ["Audio Encoder Parameters", "~300M", "~300M", "-", "No Audio"]
+  ]
+}

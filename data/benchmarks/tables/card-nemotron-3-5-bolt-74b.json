@@ -1,0 +1,28 @@
+{
+  "id": "card-nemotron-3-5-bolt-74b",
+  "model": "Nemotron 3.5 Bolt 74B",
+  "lab": "NVIDIA",
+  "release_date": "2026-10-15",
+  "tier": "official",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Benchmarks. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/nemotron-3-5-bolt-74b", "label": "Nemotron 3.5 Bolt 74B-A9B (24GB pack)" },
+  "columns": ["Qwen3.6-35B-A3B BF16", "Gemma4 26B-A4B-IT-BF16", "Nemotron 3.5 Lightning 30B-A3B-BF16", "Nemotron 3.5 Bolt 74B-A9B-24GB (IQ2)"],
+  "rows": [
+    ["GDPVal-AA-V2", "25.75", "15.33", "18.26", "28.47"],
+    ["Terminal-Bench 2.1", "44.38", "37.22", "23.46", "50.98"],
+    ["Tau3 Banking", "10.52", "14.02", "9.48", "17.01"],
+    ["HLE (no tools)", "19.56", "17.42", "10.47", "25.30"],
+    ["AA-Omniscience accuracy", "19.47", "22.17", "16.63", "16.90"],
+    ["SciCode", "35.33", "40.28", "31.38", "41.02"],
+    ["GPQA Diamond", "83.40", "79.61", "75.57", "86.43"],
+    ["AA-LCR", "61.06", "57.56", "49.19", "64.06"],
+    ["AA-Omniscience non-hallucination", "65.85", "14.22", "68.81", "61.27"],
+    ["PinchBench", "88.07", "74.70", "83.43", "87.82"],
+    ["MCP-Atlas", "51.20*", "48.4", "46.4", "52.20"],
+    ["BrowseComp", "48.74", "26.30", "36.81", "66.75"],
+    ["WebArena (vision)", "36.60", "38.2", "—", "50.86"]
+  ]
+}

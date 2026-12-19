@@ -1,0 +1,20 @@
+{
+  "id": "openai-gpt-6-sol-luna",
+  "model": "GPT-6 Sol / GPT-6 Luna",
+  "lab": "OpenAI",
+  "release_date": "2026-09-22",
+  "tier": "official",
+  "source_url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+  "source_type": "Official launch post (embedded chart data, max effort)",
+  "accessed": "2026-11-29",
+  "modelPage": { "path": "/models/gpt-6-luna", "label": "GPT-6 Luna" },
+  "columns": ["GPT-6 Sol", "GPT-6 Luna", "GPT-6 Astra", "GPT-5.6 Sol", "GPT-5.6 Luna", "Claude Opus 5", "Claude Fable 5.1"],
+  "rows": [
+    ["AutomationBench", "32.0%", "20.7%", "41.4%", "28.8%", "17.0%", "26.9%", "31.4% (w/ Opus 5 fallback)"],
+    ["Agents' Last Exam", "56.4%", "50.9%", "59.3%", "52.8%", "50.4%", "52.7%", "48.7% (Fable 5, xhigh)"],
+    ["Factual error rate (lower better)", "4.6%", "7.6%", "3.9%", "8.5%", "12.0%", "—", "—"],
+    ["FrontierCode", "49.3%", "42.4%", "53.3%", "47.5%", "39.8%", "48.0%", "50.3%"],
+    ["DeepSWE", "68.8%", "66.6%", "73.2%", "72.7%", "62.2%", "73.7%", "69.7% (Fable 5)"],
+    ["OSWorld 2.0 (offline set)", "64.4%", "52.7%", "73.5%", "66.2%", "52.7%", "70.2%", "—"]
+  ]
+}

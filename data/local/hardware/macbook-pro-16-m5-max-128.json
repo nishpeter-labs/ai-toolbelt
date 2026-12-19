@@ -1,0 +1,16 @@
+{
+  "id": "macbook-pro-16-m5-max-128",
+  "name": "MacBook Pro 16\" M5 Max (128 GB / 2 TB)",
+  "maker": "Apple",
+  "kind": "system",
+  "category": "Apple laptop",
+  "device": "mac",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 614,
+  "watts": null,
+  "offer": { "usd": 6999, "kind": "reported", "label": "Apple configuration price as tracked", "src": "ai-mbp16-prices", "checked": "2026-11-23", "note": "B&H has listed it from $6,899." },
+  "note": "Best portable for 128 GB. Speeds measured on an M5 Max 128 GB MacBook Pro (Qwen3.8-27B ~12 tok/s on battery).",
+  "sources": ["localaiprices", "rigbase", "rigbase-mbp-moe", "rigbase-mbp-flashnext"]
+}

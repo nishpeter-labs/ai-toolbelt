@@ -1,0 +1,15 @@
+{
+  "id": "asus-proart-p14-rtx-spark",
+  "name": "ASUS ProArt P14 RTX Spark (128 GB)",
+  "maker": "ASUS",
+  "kind": "system",
+  "category": "RTX Spark laptop",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 300,
+  "watts": null,
+  "offer": { "usd": 6499.99, "kind": "retailer", "label": "Best Buy (128 GB / 1 TB)", "src": "bestbuy-p14", "checked": "2026-11-24" },
+  "sources": []
+}

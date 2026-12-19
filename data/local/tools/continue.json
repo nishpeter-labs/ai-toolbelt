@@ -1,0 +1,10 @@
+{
+  "id": "continue",
+  "name": "Continue",
+  "kind": "IDE assistant",
+  "platforms": "VS Code / JetBrains",
+  "license": "Apache-2.0",
+  "version": "v2.0.0 (Jun 18) — slow release cadence",
+  "url": "https://github.com/continuedev/continue",
+  "what": "Autocomplete and chat in your IDE, with local models."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "radeon-rx-7900-xtx",
+  "name": "Radeon RX 7900 XTX (24 GB)",
+  "maker": "AMD",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 24 }
+  ],
+  "bandwidthGBs": 960,
+  "watts": { "value": 355, "type": "board power (vendor)" },
+  "offer": { "usd": null, "kind": "none", "label": "Previous generation: no current new price", "src": null, "checked": "2026-11-23" },
+  "sources": ["amd-7900xtx", "rigbase", "gist-7900xtx"]
+}

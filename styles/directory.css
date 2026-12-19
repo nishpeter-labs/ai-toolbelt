@@ -1,0 +1,99 @@
+/* The model directory. Its controls are in controls.css, shared with the local model list. */
+.directory-head { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:24px 48px; align-items:start }
+.map-card { display:block; padding:16px 18px 12px; border-radius:var(--r-lg); background:var(--stone-field); box-shadow:var(--shadow-sm); transition:translate var(--t-med),box-shadow var(--t-med) }
+.map-card span { display:flex; align-items:center; justify-content:space-between; min-height:30px; font-size:var(--t3); font-weight:620 }
+.map-card .minimap { margin:0 }
+.column-check { display:inline-flex; align-items:center; gap:8px; min-height:38px; margin-right:10px; font-size:var(--t3); cursor:pointer }
+.model-exports {
+  position: relative;
+}
+
+#model-downloads {
+  position: absolute;
+  z-index: var(--z-menu);
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 192px;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  padding: 6px;
+}
+
+#model-downloads span { display: block; padding: 6px 10px; }
+#model-downloads button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 10px;
+  gap: 9px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font-size: var(--t2);
+  color: var(--ink);
+}
+
+#model-downloads button:hover, #model-downloads button:focus-visible { background: var(--surface-2); }
+
+.directory-table :is(th,td):not(:first-child) { white-space:nowrap }
+.directory-table td { padding-block:14px; transition:background-color var(--t-fast) }
+.directory-table th[aria-sort] { color:var(--emerald) }
+.directory-table th small { font-size:var(--t1); font-weight:450 }
+.directory-table th .is-idle { opacity:.35 }
+.directory-table th { vertical-align:middle }
+.directory-table td[data-column=role] { color:var(--ink-2); font-size:var(--t3); white-space:normal }
+.directory-table :is(.is-none,.is-specialist) { font-size:var(--t3); color:var(--muted); text-align:left; white-space:normal }
+.directory-table td.is-specialist:not(:first-child) { white-space:normal }
+.is-specialist.is-narrow { display:none }
+.is-specialist a { color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:3px }
+.role-name { display:none }
+.directory-table td[data-column=index] strong { font-size:var(--t5) }
+.directory-table tr:not(.selected-model):focus-within td { background:color-mix(in srgb,var(--emerald) 5%,var(--surface)) }
+.directory-table input[type=checkbox]:checked { background-color:var(--emerald) }
+.directory-table input[type=checkbox]:checked::before { background:var(--surface) }
+.directory-table .micro-bar-fill { background:linear-gradient(90deg,#0a6e4a,#2fae83) }
+.directory-table .bar-fill { min-width:2px; background:var(--faint) }
+.micro-dot { position:relative; flex:none; width:58px; height:11px }
+.micro-dot::before { content:''; position:absolute; inset:3px 0; border-radius:4px; background:linear-gradient(90deg,#0a6e4a,#8fb8a3 45%,#cfcabf 74%,#938570); opacity:.55 }
+.micro-dot i { position:absolute; top:0; width:3px; height:11px; margin-left:-1.5px; border-radius:2px; background:var(--ink); box-shadow:0 0 0 1.5px var(--surface) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .map-card:hover { translate:0 -3px; box-shadow:var(--shadow-card-hover) } }
+/* Laptops fit every column but the descriptions, which come back with the full table. */
+@media (--laptop) { .directory-table.compact [data-column=role] { display:none } }
+@media (--tablet) {
+  .directory-head { grid-template-columns:minmax(0,1fr) 210px; gap:20px 28px }
+  .directory-controls:not(.full-table)+.directory-filters .column-options,.wide-note { display:none }
+  .directory-table.compact [data-column]:not([data-column=name],[data-column=index],[data-column=req]) { display:none }
+  .directory-table.compact :is(td,th):first-child { position:static; min-width:0; box-shadow:none }
+  .directory-table.compact { table-layout:fixed }
+  .directory-table.compact .is-specialist { font-size:var(--t2) }
+  .directory-table.compact .is-specialist.is-wide { display:none }
+  .directory-table.compact .is-specialist.is-narrow { display:table-cell }
+  .directory-table.compact th small { display:none }
+  .directory-table.compact th[data-column=index] { width:70px }
+  .directory-table.compact th[data-column=req] { width:74px }
+  .directory-table.compact :is(td,th) { padding-inline:7px }
+  .directory-table.compact td:first-child { padding-left:13px }
+  .directory-table.compact :is(td,th):last-child { padding-right:14px }
+  .directory-table.compact .role-name { display:inline }
+  .directory-table.compact .lab-name { position:absolute; clip-path:inset(50%) }
+  .directory-table.compact .micro-bar { display:grid; justify-items:end; gap:6px }
+  .directory-table.compact :is(.micro-bar-track,.micro-dot) { display:block; width:50px }
+}
+@media (--phone) {
+  .directory-head { grid-template-columns:minmax(0,1fr); gap:4px }
+  .map-card { width:fit-content; padding:0; background:none; box-shadow:none }
+  .map-card .minimap { display:none }
+  .map-card span { gap:7px; min-height:36px }
+  .directory-table td { padding-block:12px }
+}
+@media (--narrow) {
+  .directory-name .brand-tile { display:none }
+  .directory-table.compact th[data-column=index] { width:58px }
+  .directory-table.compact th[data-column=req] { width:72px }
+  .directory-table.compact :is(td,th) { padding-inline:5px }
+}
+
+/* The asterisk hangs past the column, so every price still ends on the same line. */
+.directory-table sup { display:inline-block; width:0; font-size:var(--t1); line-height:0; vertical-align:.35em }

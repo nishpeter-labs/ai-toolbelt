@@ -1,0 +1,9 @@
+[package]
+name = "site"
+description = "The page, as functions that return HTML"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+maud = "0.28"
+[lints]
+workspace = true

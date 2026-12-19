@@ -1,0 +1,22 @@
+/* The opening of a model or app page: its maker's logo, its name, one plain sentence and what to do next. */
+.model-back { min-height:32px; margin-bottom:14px; color:var(--muted) }
+.model-back+.hero-split { align-items:start }
+.model-title { display:flex; align-items:center; gap:clamp(13px,1.7vw,22px) }
+.model-title .brand-tile { width:clamp(54px,6vw,78px); height:clamp(54px,6vw,78px); border-radius:28%; box-shadow:0 0 0 .5px #0000001f,0 10px 22px -10px #0006 }
+.model-title .brand-tile svg { width:55%; height:55% }
+.model-meta { display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px; margin-top:7px; font-size:var(--t3); color:var(--muted) }
+.model-meta a { min-height:24px; font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--border-strong); text-underline-offset:3px }
+.model-plain { margin:22px 0 0; max-width:30ch; font-size:clamp(19px, 2vw, calc(26px * var(--grow))); font-weight:560; letter-spacing:-.028em; line-height:1.28; text-wrap:balance }
+.model-plain + .page-lead { margin-top:10px }
+.model-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px }
+/* A part the tool may fill (data-part) puts its button straight into the row, so it lines up with the others. */
+.model-actions>[data-part] { display:contents }
+.model-actions .btn { min-height:46px; padding-inline:18px; border-radius:15px; font-size:var(--t3); gap:8px }
+@media (--phone) {
+  .model-back { margin-bottom:8px }
+  .model-title .page-title { font-size:clamp(27px, 7.6vw, calc(34px * var(--grow))) }
+  .model-plain { margin-top:16px }
+  .model-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px }
+  .model-actions .is-wide { grid-column:1/-1 }
+  .model-actions .btn { min-height:48px; padding-inline:8px; white-space:normal; line-height:1.2 }
+}

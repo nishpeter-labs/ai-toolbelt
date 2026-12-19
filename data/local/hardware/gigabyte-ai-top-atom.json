@@ -1,0 +1,22 @@
+{
+  "id": "gigabyte-ai-top-atom",
+  "name": "Gigabyte AI TOP ATOM (128 GB / 4 TB)",
+  "maker": "Gigabyte",
+  "kind": "system",
+  "category": "GB10 mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 273,
+  "watts": null,
+  "offer": {
+    "usd": 5999.99,
+    "kind": "reported",
+    "label": "Newegg listing (13 Sep)",
+    "src": "ocdc-gb10",
+    "checked": "2026-11-24",
+    "note": "Newegg showed the 4 TB model out of stock in November."
+  },
+  "sources": []
+}

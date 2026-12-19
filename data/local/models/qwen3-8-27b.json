@@ -1,0 +1,130 @@
+{
+  "id": "qwen3-8-27b",
+  "name": "Qwen3.8-27B",
+  "lab": "Qwen",
+  "use": "Default local coding and agent model for 24–32 GB",
+  "size": "desktop",
+  "minGB": 14.5,
+  "released": "2026-08-14",
+  "releasedBasis": "model release",
+  "totalB": 27.8,
+  "activeB": 27.8,
+  "arch": "Dense + MTP, vision (image+video)",
+  "inputs": ["text", "image", "video"],
+  "ctx": 262144,
+  "ctxNote": "Extends to 1M under the configurations on the model card.",
+  "tasks": ["chat", "coding", "documents", "vision", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "card": "https://huggingface.co/Qwen/Qwen3.8-27B",
+  "aa": { "effort": "Xhigh", "status": "confirmed", "score": 20 },
+  "kvPer8k": 0.5,
+  "speedNote": "RTX 5090 71.3; 4090 43.8; 3090 39.0 (Q4_K_M, llama.cpp b12158, 4K, llm-speed); R9700 30 (Ollama); Arc B70 27.8; 5060 Ti 25; M5 Ultra 47 (MXFP8); M5 Max 26; RTX Spark 15.2; Strix Halo 9.7–12.8; DGX Spark 11.0 (vLLM, 128K ctx)",
+  "ev": {
+    "released": {
+      "src": ["qwen27-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["qwen27-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["qwen27-card"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (Qwen/Qwen3.8-27B), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf", "unsloth-gguf", "llm-speed", "rigbase", "llr-qwen27", "qwen27-card"],
+  "agentic": { "automationBench": 48.2, "terminalBench": 5.6, "effort": "xhigh" },
+  "watch": "Artificial Analysis now lists Qwen4-35B-A3B as its successor and has archived this model’s score.",
+  "benchmarkTable": "card-qwen3-8-27b-t1",
+  "builds": [
+    {
+      "id": "qwen3-8-27b--ollama",
+      "label": "Ollama qwen3.8:27b",
+      "publisher": "Ollama",
+      "format": "Ollama",
+      "quant": "Q4 (Ollama default)",
+      "repo": "https://ollama.com/library/qwen3.8",
+      "downloadGB": 18,
+      "includesProjector": true,
+      "runtimes": ["ollama"],
+      "ollamaTag": "qwen3.8:27b",
+      "pref": 0,
+      "ev": {
+        "src": ["llr-qwen27"],
+        "status": "snapshot",
+        "note": "Package size read on 22 Nov 2026 (18 GB)."
+      }
+    },
+    {
+      "id": "qwen3-8-27b--q4-k-m",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "UD-Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "downloadGB": 16.56,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-8-27b--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "downloadGB": 13.15,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-8-27b--q8-0",
+      "label": "Q8_0 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "downloadGB": 29.05,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 3,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

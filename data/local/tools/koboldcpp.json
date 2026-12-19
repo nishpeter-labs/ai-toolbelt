@@ -1,0 +1,10 @@
+{
+  "id": "koboldcpp",
+  "name": "KoboldCpp",
+  "kind": "Runner",
+  "platforms": "All",
+  "license": "AGPL-3.0",
+  "version": "1.126.2 (Dec 4)",
+  "url": "https://github.com/LostRuins/koboldcpp",
+  "what": "A single-file version of llama.cpp, popular for roleplay and writing."
+}

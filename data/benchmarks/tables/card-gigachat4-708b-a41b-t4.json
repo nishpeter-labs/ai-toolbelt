@@ -1,0 +1,22 @@
+{
+  "id": "card-gigachat4-708b-a41b-t4",
+  "model": "GigaChat 4 708B-A41B — Evaluation Results › Reasoning › Agentic",
+  "lab": "Sber AI",
+  "release_date": "2026-11-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Evaluation Results › Reasoning › Agentic. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/gigachat4-708b-a41b", "label": "GigaChat 4 708B-A41B" },
+  "columns": ["GigaChat 4 708B", "GigaChat 3.5 Ultra 432B", "DeepSeek V4 Flash 0731", "GLM-5.3", "DeepSeek 4.1 1017", "Qwen 3.5 397B", "Mistral 4 Large"],
+  "rows": [
+    ["BFCL v4", "79.55", "58.59", "73.12", "68.29", "72.18", "69.10", "70.68"],
+    ["τ²-Bench (mean@3)", "83.31", "61.58", "83.30", "78.70", "79.43", "78.83", "80.60"],
+    ["τ³-Bench Banking (mean@3)", "18.03", "8.93", "20.90", "56.00", "21.65", "12.03", "24.74"],
+    ["CoworkBench", "83.00", "25.00", "78", "73.79", "77.82", "64.11", "59.27"],
+    ["SkillsBench (no skills)", "33.08", "—", "29.89", "45.47", "45.47", "42.06", "37.00"],
+    ["SkillsBench (skills)", "58.24", "—", "59.81", "61.54", "—", "42.06", "46.90"],
+    ["HealthAdminBench (success rate / mean)", "40.74 / 88.27", "—", "25.92 / 78.36", "45.93 / 88.37", "—", "41.48 / 86.12", "—"]
+  ]
+}

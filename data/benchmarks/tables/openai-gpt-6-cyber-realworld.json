@@ -1,0 +1,21 @@
+{
+  "id": "openai-gpt-6-cyber-realworld",
+  "model": "GPT-6 Cyber",
+  "lab": "OpenAI",
+  "release_date": "2026-11-05",
+  "tier": "official",
+  "source_url": "https://openai.com/index/introducing-gpt-6-cyber/",
+  "source_type": "Official release post (real-world campaign results)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-05",
+  "notes": "Campaign and preparedness figures transcribed from the same official OpenAI post https://openai.com/index/introducing-gpt-6-cyber/ (5 Nov 2026), checked 29 Nov 2026. These are official lab-reported research-campaign counts, not public leaderboard scores. Linux: reproduced 1,724 vulnerabilities and developed working exploits for 948, more than five times the 166 exploited by GPT-5.6 Sol using the same research harness; 304 critical findings disclosed to maintainers. Firefox: 81 novel vulnerabilities classified by Mozilla as high severity; an additional 30 known issues were more severe than previously reported. Preparedness Framework classification: Critical in cybersecurity, up from High for GPT-5.6 Cyber.",
+  "columns": ["GPT-6 Cyber", "Baseline", "Baseline model"],
+  "rows": [
+    ["Linux vulnerabilities reproduced", "1,724", "", ""],
+    ["Linux working exploits developed (same research harness)", "948", "166", "GPT-5.6 Sol"],
+    ["Linux critical findings disclosed to maintainers", "304", "", ""],
+    ["Novel high-severity Firefox vulnerabilities (Mozilla classification)", "81", "", ""],
+    ["Known Firefox issues found more severe than previously reported", "30", "", ""],
+    ["Preparedness Framework (cybersecurity)", "Critical", "High", "GPT-5.6 Cyber"]
+  ]
+}

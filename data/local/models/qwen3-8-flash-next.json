@@ -1,0 +1,116 @@
+{
+  "id": "qwen3-8-flash-next",
+  "name": "Qwen3.8-Flash-Next",
+  "lab": "Qwen",
+  "use": "The sweet spot for 96–128 GB machines",
+  "size": "workstation",
+  "minGB": 98.4,
+  "released": "2026-08-26",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 180,
+  "activeB": 6,
+  "arch": "MoE (512 experts, 10 active) + n-gram embedding table + MTP head (card: 125B + 51B n-gram + 4B MTP)",
+  "inputs": ["text", "image", "video"],
+  "ctx": 262144,
+  "ctxNote": "Extends to 1M under the configurations on the model card.",
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "Qwen Community 1.0",
+  "licenseUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+  "card": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+  "aa": { "score": 28, "effort": null, "status": "snapshot" },
+  "kvPer8k": null,
+  "status": "preview",
+  "speedNote": "DGX Spark NVFP4 48.7; M5 Max oMLX 50; M5 Ultra Q4_K_XL 46.1; RTX Spark IQ4_XS 31; Strix Halo 17–31 plain / 25–39 with MTP; RTX 3090/PRO 6000 IQ3_S 76.3 (tok/s)",
+  "recipe": { "text": "Unsloth documents a run where the embedding table is memory-mapped from disk, so a 4-bit build works in about 64 GB, slower.", "src": "unsloth-docs" },
+  "ev": {
+    "released": {
+      "src": ["qwenfn-card"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot",
+      "note": "125B MoE (~6B active) plus a 51B embedding table and a 4B MTP head."
+    },
+    "ctx": {
+      "src": ["qwenfn-card"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["qwenfn-card"],
+      "status": "snapshot"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (Qwen/Qwen3.8-Flash-Next), checked 24 Nov 2026."
+    }
+  },
+  "sources": [
+    "aa",
+    "hf-qwen3-8-flash-next",
+    "unsloth-qwen3-8-flash-next",
+    "unsloth-docs",
+    "rigbase",
+    "qwenfn-card",
+    "aa-1129"
+  ],
+  "benchmarkTable": "card-qwen3-8-flash-next-t1",
+  "builds": [
+    {
+      "id": "qwen3-8-flash-next--q4-k-xl",
+      "label": "Q4_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_XL",
+      "tag": "UD-Q4_K_XL",
+      "repo": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+      "downloadGB": 111.33,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["qwenfn-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-8-flash-next--iq4-xs",
+      "label": "IQ4_XS · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "IQ4_XS",
+      "tag": "UD-IQ4_XS",
+      "repo": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+      "downloadGB": 93.67,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["qwenfn-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-8-flash-next--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+      "downloadGB": 89.46,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["qwenfn-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

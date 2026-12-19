@@ -1,0 +1,21 @@
+{
+  "id": "openai-gpt-6-1-terra",
+  "model": "GPT-6.1 Terra",
+  "lab": "OpenAI",
+  "release_date": "2026-10-26",
+  "tier": "official",
+  "source_url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+  "source_type": "Official launch post (interactive charts; chart titles inferred from surrounding text, max effort)",
+  "accessed": "2026-11-29",
+  "notes": "Chart titles are not embedded in the data; matched to benchmarks by the paragraph order and stated numbers (e.g. text says Terra TB 4.0 = 50.3%, error rate 4.3%). Terra ALE here = 60.0% vs 69.8% in Google's Hydrogen table (ALE v1.1): treat as different versions.",
+  "modelPage": { "path": "/models/gpt-6-1-terra", "label": "GPT-6.1 Terra" },
+  "columns": ["GPT-6.1 Terra", "GPT-5.6 Terra", "GPT-6 Luna", "GPT-6.1 Sol", "GPT-6 Astra", "Claude (as labelled)"],
+  "rows": [
+    ["Agents' Last Exam (version not labelled)", "60.0%", "50.7%", "50.9%", "58.6%", "59.3%", "63.2% (Opus 5.5)"],
+    ["MMMU-Pro", "85.5%", "81.7%", "79.9%", "86.3%", "86.7%", "—"],
+    ["OSWorld 2.1", "74.2%", "57.1%", "55.5%", "78.0%", "80.9%", "83.9% (Sonnet 5.5)"],
+    ["Factual error rate on difficult prompts (lower better)", "4.3%", "22.3%", "18.4%", "4.4%", "4.2%", "—"],
+    ["Terminal-Bench 4.0", "50.3%", "21.5%", "—", "55.9%", "58.2%", "70.6% (Sonnet 5.5)"],
+    ["Terminal-Bench-Science 0.1", "58.3%", "—", "—", "57.0%", "68.1%", "63.3% (Opus 5.5 w/ fallbacks)"]
+  ]
+}

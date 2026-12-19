@@ -1,0 +1,35 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "maker": "Anthropic",
+  "surface": "both",
+  "surfaces": [
+    "Terminal",
+    "VS Code",
+    "JetBrains",
+    "Desktop app",
+    "Web",
+    "Slack",
+    "GitHub Actions",
+    "GitLab CI/CD",
+    "Chrome",
+    "iOS/Android (via Claude app)"
+  ],
+  "pricing": [
+    { "name": "Pro", "monthlyUSD": 20, "yearlyUSD": 200, "note": "$17/month billed annually." },
+    { "name": "Max", "monthlyUSD": 100, "yearlyUSD": null, "note": "5x Pro usage." },
+    { "name": "Ultra", "monthlyUSD": 200, "yearlyUSD": null, "note": "10x Pro weekly usage; no 5-hour limit for verified accounts." },
+    { "name": "Team (standard seat)", "monthlyUSD": 25, "yearlyUSD": 240, "note": "Per seat; $20/seat/month billed annually." },
+    { "name": "Team (premium seat)", "monthlyUSD": 125, "yearlyUSD": 1200, "note": "Per seat; $100/seat/month billed annually." },
+    { "name": "Enterprise", "monthlyUSD": 20, "yearlyUSD": 240, "note": "Per seat billed annually, 20-seat minimum, plus usage at API rates." },
+    { "name": "Claude Console (API key)", "monthlyUSD": null, "yearlyUSD": null, "note": "Pay as you go at standard API prices." }
+  ],
+  "models": [
+    "Claude Opus",
+    "Claude Sonnet",
+    "Claude Haiku",
+    "Claude Fable (usage credits on Pro; up to 50% of weekly limits on Max, Ultra and Team premium)"
+  ],
+  "limits": "Usage resets every 5 hours and every week. Pro 1x, Max 5x, Ultra 10x weekly. Not included on the Free plan. Anthropic doesn’t name a default model.",
+  "sources": ["CC_PRODUCT", "CC_DOCS", "ANT_PRICING"]
+}

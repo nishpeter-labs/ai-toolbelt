@@ -1,0 +1,43 @@
+{
+  "id": "github-copilot",
+  "name": "GitHub Copilot",
+  "maker": "GitHub (Microsoft)",
+  "surface": "both",
+  "surfaces": [
+    "VS Code",
+    "Visual Studio",
+    "JetBrains",
+    "Xcode",
+    "Vim/Neovim",
+    "Zed",
+    "Eclipse",
+    "Copilot CLI",
+    "Copilot app",
+    "GitHub.com",
+    "GitHub Mobile",
+    "Cloud agent",
+    "Slack",
+    "Teams"
+  ],
+  "pricing": [
+    { "name": "Free", "monthlyUSD": 0, "yearlyUSD": null, "note": "2,000 completions/month; limited chat and agent usage; Haiku 4.5, GPT-5 mini and Copilot Fusion Standard." },
+    { "name": "Pro", "monthlyUSD": 10, "yearlyUSD": null, "note": "1,500 AI Credits/month (1,000 base + 500 flex)." },
+    { "name": "Pro+", "monthlyUSD": 39, "yearlyUSD": null, "note": "7,000 AI Credits/month (3,900 + 3,100 flex)." },
+    { "name": "Max", "monthlyUSD": 100, "yearlyUSD": null, "note": "20,000 AI Credits/month (10,000 + 10,000 flex)." },
+    { "name": "Business", "monthlyUSD": 19, "yearlyUSD": null, "note": "Per seat; 1,900 credits per user/month, pooled." },
+    { "name": "Enterprise", "monthlyUSD": 39, "yearlyUSD": null, "note": "Per seat; 3,900 credits per user/month, pooled." }
+  ],
+  "models": [
+    "Claude Haiku 5.5",
+    "Claude Sonnet 5.5",
+    "Claude Opus 5.5 (Pro+ and above)",
+    "Claude Fable (Pro+ and above; admin must enable on Business/Enterprise)",
+    "GPT-5.3-Codex to GPT-6.3 Astra",
+    "Gemini 4 models",
+    "Grok 4.5 and 4.7",
+    "Kimi K3 and K3.1 Pro",
+    "MAI Code 2 and Code 2 Flash"
+  ],
+  "limits": "Usage is metered in GitHub AI Credits (1 credit = $0.01); overage $0.01/credit. Inline completions unlimited on paid plans. Cloud agent on Pro, Pro+ and Max, not Free. Pro and above can also run Claude Code and Codex as agents.",
+  "sources": ["GH_PLANS", "GH_DOCS"]
+}

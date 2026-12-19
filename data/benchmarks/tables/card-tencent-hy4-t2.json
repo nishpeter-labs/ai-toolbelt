@@ -1,0 +1,19 @@
+{
+  "id": "card-tencent-hy4-t2",
+  "model": "Tencent Hy4 — Capabilities and Use Cases › Finance and office workflows",
+  "lab": "Tencent",
+  "release_date": "2026-11-20",
+  "tier": "official",
+  "source_url": "https://huggingface.co/tencent/Hy4",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Capabilities and Use Cases › Finance and office workflows. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/tencent-hy4", "label": "Tencent Hy4" },
+  "columns": ["Average Score (out of 4)"],
+  "rows": [
+    ["Hy4", "3.04"],
+    ["DeepSeek-V4.1-Flash-1017", "2.97"],
+    ["Kimi K3.1 Pro", "2.68"],
+    ["GLM-5.3", "2.68"]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "opus",
+  "name": "Claude Opus 5.5",
+  "lab": "Anthropic",
+  "kind": "General",
+  "released": "2026-09-22",
+  "role": "Default starting point",
+  "summary": "Anthropic’s recommended default for most work, including long-running coding and knowledge work.",
+  "caution": "Costs twice as much per token as Sonnet. It starts at medium effort, so raise that only when you need to.",
+  "prices": [
+    { "from": "2026-11-20", "input": 4, "output": 20, "cached": 0.2, "batchOut": 10 }
+  ],
+  "tier": null,
+  "aa": { "index": 59.1, "effort": "Max · default fallback", "taskCost": 10.036, "taskMinutes": 24.5 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Anthropic’s API. Also in the Claude app, where limits depend on your plan.",
+  "tasks": ["Coding", "Documents", "Research"],
+  "sources": ["A1", "A2", "B1", "B6", "B7"],
+  "priceSource": "A1",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 59.1, "taskCost": 10.036, "reasoningTokens": 120460, "outputTokens": 173313, "taskMinutes": 24.5, "tps": 118 },
+    { "level": "xhigh", "index": 57.5, "taskCost": 6.047, "reasoningTokens": 63763, "outputTokens": 103395, "taskMinutes": 15.4, "tps": 108 },
+    { "level": "high", "index": 51.8, "taskCost": 3.465, "reasoningTokens": 31561, "outputTokens": 60071, "taskMinutes": 9, "tps": 107 },
+    { "level": "medium", "index": 48.3, "taskCost": 2.451, "reasoningTokens": 20676, "outputTokens": 43817, "taskMinutes": 6.5, "tps": 107 },
+    { "level": "low", "index": 34.8, "taskCost": 0.976, "reasoningTokens": 6864, "outputTokens": 19060, "taskMinutes": 2.9, "tps": 104 }
+  ],
+  "speed": { "tps": 118, "ttfa": 319.4 },
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+  "speedTiers": [
+    { "name": "Fast mode", "mult": 2, "what": "Faster output for 2× the token price. Not available with Batch." }
+  ],
+  "speedSource": "A1",
+  "benchmarkTable": "anthropic-claude-opus-5-5"
+}

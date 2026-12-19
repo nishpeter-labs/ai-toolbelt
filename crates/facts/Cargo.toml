@@ -1,0 +1,15 @@
+[package]
+name = "facts"
+description = "Everything in data/, compiled in"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+shapes.workspace = true
+[build-dependencies]
+shapes = { workspace = true, features = ["load"] }
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error = "0.1"
+[lints]
+workspace = true

@@ -1,0 +1,39 @@
+{
+  "id": "grok",
+  "name": "Grok 4.7",
+  "lab": "xAI",
+  "kind": "General",
+  "released": "2026-09-21",
+  "role": "Low token price, long context",
+  "summary": "Text and image reasoning with a 500K-token window, function calling and structured outputs.",
+  "caution": "Scores 35, and it’s slow and wordy: about 25 minutes for a benchmark task at its highest effort. Prompts of 200K tokens or more cost double for the whole request ($4 in, $12 out).",
+  "prices": [
+    { "from": "2026-11-20", "input": 2, "output": 6, "cached": 0.5, "batchOut": 4.8 }
+  ],
+  "tier": { "over": 200000, "atLeast": true, "input": 4, "output": 12 },
+  "aa": { "index": 35.4, "effort": "Xhigh", "taskCost": 12.425, "taskMinutes": 18.7 },
+  "context": 500000,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "xAI’s API, in three US regions. Batch requests cost 20% less.",
+  "tasks": ["Long context"],
+  "sources": ["X1", "X2", "B6", "B7", "B10"],
+  "priceSource": "X1",
+  "longContext": null,
+  "efforts": [
+    { "level": "xhigh", "index": 35.4, "taskCost": 12.425, "reasoningTokens": 69441, "outputTokens": 104531, "taskMinutes": 18.7, "tps": 93 },
+    { "level": "high", "index": 35.2, "taskCost": 9.391, "reasoningTokens": 58183, "outputTokens": 89127, "taskMinutes": 16.6, "tps": 73 },
+    { "level": "low", "index": 31.1, "taskCost": 3.719, "reasoningTokens": 21674, "outputTokens": 42670, "taskMinutes": 8, "tps": 69 }
+  ],
+  "speed": { "tps": 93, "ttfa": 45.2 },
+  "discounts": { "cacheRead": 0.25, "batch": 0.2 },
+  "caps": { "tools": true, "structured": true, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/grok-4-7",
+  "speedTiers": [
+    { "name": "Priority", "mult": 2, "what": "Served first at busy times, for 2× the token price." }
+  ],
+  "speedSource": "X1",
+  "benchmarkTable": "xai-grok-4-7"
+}

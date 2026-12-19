@@ -1,0 +1,13 @@
+/* Every score as a skyline (crates/site/src/model.rs). */
+.skyline { margin:0 }
+.sky-bars { display:flex; align-items:flex-end; gap:clamp(2px,1.1%,7px); height:var(--sky,112px); touch-action:pan-y }
+.sky-bars i { flex:1; min-width:0; border-radius:clamp(2px,20cqw,5px) clamp(2px,20cqw,5px) 2px 2px; background:linear-gradient(#5d605a,#2c2e2b) }
+.sky-bars i.is-over { background:linear-gradient(#f5f4f0,#8d8a82) }
+.sky-bars i.is-lit { background:linear-gradient(#a6ffdb,#1ca980); box-shadow:0 0 20px #34d39966 }
+.sky-ends { display:flex; justify-content:space-between; gap:14px; margin-top:10px; min-height:20px; font-size:var(--t1); line-height:20px; color:var(--panel-muted) }
+.sky-ends span:last-child { text-align:right }
+.sky-ends b { color:var(--panel-ink); font-weight:620 }
+@media (prefers-reduced-motion:no-preference) {
+  .sky-bars i { transform-origin:bottom; animation:rise .7s var(--ease) }
+  @keyframes rise { from { transform:scaleY(.55) } }
+}

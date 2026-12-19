@@ -1,0 +1,58 @@
+/* Shared by every Local AI page, and linked only from them. */
+.pill-sky { background:var(--sky-soft); color:var(--sky) }
+.local-answer { margin:12px 0 0; max-width:66ch; font-size:var(--t4); line-height:1.6; color:var(--ink-2) }
+:is(.local-answer,.local-faq,.local-notsure) code { font-family:var(--font-code); font-size:.92em; overflow-wrap:anywhere }
+.local-hint { margin:0; font-size:var(--t2); line-height:1.5; color:var(--muted) }
+.local-note { margin:0 0 12px; padding:13px 17px; border-radius:var(--r-md); background:var(--surface-2); font-size:var(--t3) }
+:is(.local-checked,.local-fresh,.local-sources) { font-size:var(--t2); line-height:1.6; color:var(--muted) }
+:is(.local-fresh,.local-sources) { max-width:var(--measure); margin:12px 0 0 }
+:is(.local-fresh,.local-tech,.local-sources,.local-hint) a { padding-block:4px; text-decoration:underline; text-underline-offset:2px }
+.local-unit { font-size:var(--t2); color:var(--muted); white-space:nowrap }
+.local-field { display:flex; flex-direction:column; gap:6px }
+.local-empty { padding:34px 24px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm); text-align:center }
+.local-empty h3 { margin:0 0 8px; font-size:var(--t7) }
+.local-empty p { margin:0 0 12px; font-size:var(--t4); color:var(--ink-2) }
+.fit-badge { flex-shrink:0; white-space:nowrap }
+.local-speed { font-weight:650 }
+.local-speed.is-fast { color:var(--emerald) }
+.local-speed.is-slow { color:var(--amber) }
+.link-btn { padding:0; border:0; background:none; font:600 var(--t3) var(--font-sans); color:var(--ink); text-decoration:underline; text-underline-offset:3px }
+
+/* ---------- What opens in place ---------- */
+:is(.local-tech,.local-faq,.local-notsure) summary { display:flex; align-items:center; gap:7px; min-height:44px; font-weight:600; color:var(--ink); cursor:pointer; list-style:none }
+:is(.local-tech,.local-faq,.local-notsure) summary::-webkit-details-marker { display:none }
+.local-tech summary { width:fit-content }
+:is(.local-tech,.local-faq) summary::after { content:'+'; font-size:var(--t6); font-weight:500; color:var(--muted); transition:transform var(--t-med) }
+.local-faq [open] summary::after,.local-tech[open] summary::after { transform:rotate(45deg) }
+.local-tech { flex:1 1 260px; font-size:var(--t3); color:var(--ink-2) }
+.local-tech dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:6px 14px; margin:8px 0 }
+.local-tech dt { color:var(--muted) }
+.local-tech dd { margin:0; line-height:1.5 }
+.local-tech ul { margin:0; padding-left:18px }
+.local-notsure dl { margin:6px 0 0; padding:13px 17px; border-radius:var(--r-md); background:var(--surface-2) }
+.local-notsure dt { font-weight:650 }
+.local-notsure dd { margin:0 0 8px; line-height:1.5 }
+.local-faq { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:start }
+.local-faq details { padding:4px 18px; border-radius:var(--r-md); background:var(--surface); box-shadow:var(--shadow-sm) }
+.local-faq summary { justify-content:space-between; gap:14px; min-height:52px; font-size:var(--t4); letter-spacing:-.015em }
+.local-faq p { margin:0 0 14px; font-size:var(--t3); line-height:1.6; color:var(--ink-2) }
+.local-faq p a { text-decoration:underline; text-underline-offset:3px }
+
+/* ---------- Logos painted in the page's own ink ---------- */
+.local-mark { color:var(--ink-2) }
+.local-mark-img { display:block; width:17px; height:17px; background:currentColor; mask:var(--mark) center/contain no-repeat }
+.local-mark.sm .local-mark-img { width:13px; height:13px }
+.local-mark.xs .local-mark-img { width:11px; height:11px }
+.local-mark.is-wide .local-mark-img { width:86%; height:72% }
+.local-mark.xs.is-wide { width:40px }
+.local-mark.xs { background:var(--accent-soft) }
+.local-mark-initials { font-size:var(--t1); font-weight:600; letter-spacing:-.02em; color:var(--muted) }
+.local-brand { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; white-space:nowrap; font-weight:500; color:var(--ink-2) }
+.local-cmd-inline { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px }
+.local-copy-cmd { display:grid; place-items:center; width:28px; height:28px; border:0; border-radius:9px; background:var(--surface-2); color:var(--muted) }
+.local-copy-cmd:hover { color:var(--ink) }
+@media (--phone) {
+  .local-faq,.local-tech dl { grid-template-columns:minmax(0,1fr) }
+  .local-tech dl { gap:2px }
+  .local-tech dd { margin-bottom:6px }
+}

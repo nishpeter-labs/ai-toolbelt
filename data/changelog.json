@@ -1,0 +1,304 @@
+[
+  {
+    "date": "2027-03-01",
+    "type": "upcoming",
+    "title": "Ultrafast on GPT-6.2 goes from 3× to 6×",
+    "body": "The launch promotion ends. Ultrafast on GPT-6.2 Astra becomes $48 / $240 per 1M tokens and on GPT-6.2 Sol $12 / $60.",
+    "models": ["astra", "sol"],
+    "source": "O5"
+  },
+  {
+    "date": "2027-01-12",
+    "type": "upcoming",
+    "title": "Gemini 4 starts charging to save a prompt",
+    "body": "Saving a prompt to the cache will cost 1.25× the input price on every Gemini 4 model. Reading it back stays 95% off. You can opt out before then.",
+    "models": ["neon", "carbon", "hydrogen"],
+    "source": "G10"
+  },
+  {
+    "date": "2027-01-01",
+    "type": "upcoming",
+    "title": "Gemini 3.8 Flash price doubles",
+    "body": "The introductory $0.75 / $3.75 per 1M tokens ends. Standard rates become $1.50 / $7.50.",
+    "models": ["flash38"],
+    "source": "G1"
+  },
+  {
+    "date": "2026-12-19",
+    "type": "atlas",
+    "title": "AI Toolbelt 1.0, rebuilt in Rust",
+    "body": "The whole site is now written in Rust. A typical page sends less than half the code it used to, and on a slow phone its main content appears in about half the time. Home now asks how often you’ll use AI and shows ties as ties, and plan prices no longer assume a budget you didn’t pick.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-17",
+    "type": "atlas",
+    "title": "Meta AI, Perplexity and Antigravity added",
+    "body": "Both apps are now in the app finder and the plan comparison, with limits from their makers’ own pages. Antigravity, Google’s coding tool, joins Coding tools next to Gemini CLI. Looking for Cursor? It’s now called Grok Build.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-17",
+    "type": "atlas",
+    "title": "Every price and plan read again",
+    "body": "All API prices and app plans match their makers’ pages, and 70 local downloads match Hugging Face. ChatGPT’s Dots are now listed on Plus, and Grok’s plans now show yearly prices. Cursor and Grok Build are one entry, and the specialist models have simpler descriptions.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-17",
+    "type": "atlas",
+    "title": "Every score compared with Artificial Analysis again",
+    "body": "Main scores haven’t moved. Its cost per benchmark task is now higher for models that charge more for long prompts: $1.87 for Haiku 5.5 and $0.20 for GPT-6 Luna at Max, and $12.43 for Grok 4.7 at Xhigh. We also corrected Gemini 3.8 Flash at medium effort: $2.61 per task, not $6.26. Token prices haven’t changed.",
+    "models": ["haiku", "luna", "grok", "flash38", "sol61", "astra6"],
+    "source": "B10"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "market",
+    "title": "Google launches Gemini Titanium",
+    "body": "A model for finding and fixing security holes, at $6 / $30 per 1M tokens. Only partners Google approves can use it, such as critical infrastructure and allied governments.",
+    "models": ["titanium"],
+    "source": "GT1"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "upcoming",
+    "title": "Gemini 4 Argon routes to Carbon",
+    "body": "Argon can no longer be selected in Google AI Studio. Existing projects’ calls to gemini-4-argon are served by Gemini 4 Carbon at Carbon rates, and new projects can’t call it.",
+    "models": ["argon", "carbon"],
+    "source": "G9"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "upcoming",
+    "title": "Muse Ember 1.1 free period ends",
+    "body": "Free on Meta Model API until 11:59 pm PT on 15 December; then $0.07 / $0.35 per 1M tokens ($0.002 cached).",
+    "models": ["ember11"],
+    "source": "ME2"
+  },
+  {
+    "date": "2026-12-14",
+    "type": "market",
+    "title": "DeepSeek V4.1 Flash 1214 replaces 1017",
+    "body": "DeepSeek’s API now serves the new version under the same name and price, $0.30 / $1.20 at peak and half that off-peak. Artificial Analysis scores it 40.6, up from 32.4. The weights are open under MIT.",
+    "models": ["dsflash1214", "dsflash"],
+    "source": "D3"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "market",
+    "title": "OpenAI releases GPT-6.3 Astra",
+    "body": "Astra adds audio input, video analysis and persistent reasoning. Standard API rates stay at $8 per million input tokens and $40 per million output tokens.",
+    "models": ["astra63", "astra"],
+    "source": "OAI_63"
+  },
+  {
+    "date": "2026-12-09",
+    "type": "atlas",
+    "title": "Five API models and eight local models added; prices and scores re-checked",
+    "body": "Added Amazon Ergo, MiniMax-M4, GLM-5.4, Muse Ember 1.1 and Step 5 to the API guide, and Amazon Ergo, Qwen4-35B-A3B, Ling-3.2-flash, Ling-3.2-air, MiniCPM5-15B-A2.5B, Nanbeige4.3-3B, Nanbeige4.3-33B and Qwen3.6-27B to Local AI. Every price was re-read on the lab’s own page on 9 December; Artificial Analysis is still Intelligence Index v5.0.2.",
+    "models": ["ergo", "minimaxm4", "glm54", "ember11", "step5"],
+    "source": "B9"
+  },
+  {
+    "date": "2026-12-08",
+    "type": "market",
+    "title": "Muse Ember 1.1",
+    "body": "Meta’s small Muse model: Artificial Analysis 40.8 at $0.07 / $0.35, the lowest cost per task above 40.",
+    "models": ["ember11"],
+    "source": "ME1"
+  },
+  {
+    "date": "2026-12-04",
+    "type": "market",
+    "title": "MiniMax-M4",
+    "body": "2.74T-parameter multimodal MoE (66B active); Artificial Analysis 46.7, the top non-US score, at $0.80 / $3.10. Weights promised “within the next few weeks”.",
+    "models": ["minimaxm4"],
+    "source": "MM1"
+  },
+  {
+    "date": "2026-12-02",
+    "type": "market",
+    "title": "GLM-5.4 API opens",
+    "body": "Z.ai’s Loop Transformer model is now on its API and Amazon Bedrock at $1.40 / $4.40; Artificial Analysis 41.7 at Max.",
+    "models": ["glm54"],
+    "source": "Z2"
+  },
+  {
+    "date": "2026-12-01",
+    "type": "market",
+    "title": "Amazon Ergo",
+    "body": "Amazon’s 1.1T open-weights MoE (55B active) for coding agents: $1 / $3 on Bedrock, Artificial Analysis 38.0, about 345 tokens a second.",
+    "models": ["ergo"],
+    "source": "AMZ1"
+  },
+  {
+    "date": "2026-12-01",
+    "type": "market",
+    "title": "Gemini 4 Carbon and Argon prices doubled",
+    "body": "The introductory $2 / $10 per 1M tokens ended on 30 November. Standard rates of $4 / $20 (cached $0.20) apply from 1 December, confirmed on Google’s pricing page on 9 December.",
+    "models": ["carbon", "argon"],
+    "source": "G1"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "market",
+    "title": "Cursor becomes Grok Build",
+    "body": "xAI’s coding tools now share one name. The editor, your sessions and other companies’ models work as before.",
+    "models": [],
+    "source": "CURSOR"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "market",
+    "title": "Step 5",
+    "body": "StepFun’s flagship replaces Step 5 Preview: Artificial Analysis 40.4 at $1.00 / $2.70.",
+    "models": ["step5"],
+    "source": "SF1"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "market",
+    "title": "GPT-5.6 Sol promotional price ended",
+    "body": "The $4 / $20 promotion ended on 30 November. OpenAI’s model page now lists $5 input, $0.50 cached and $30 output per 1M tokens (re-read 9 December).",
+    "models": [],
+    "source": "O5"
+  },
+  {
+    "date": "2026-11-29",
+    "type": "atlas",
+    "title": "Official lab benchmarks added, scores re-checked",
+    "body": "Transcribed the official benchmark tables and charts from OpenAI, Anthropic, Google, xAI, Microsoft, Alibaba, Moonshot, DeepSeek, Mistral and Z.ai release posts, plus the model cards of 25 open models, June–November 2026, with sources and conflicts, at /benchmarks. Artificial Analysis scores re-read against Intelligence Index v5.0.2; nine models moved by 0.1–0.2 points.",
+    "models": [],
+    "source": "B7"
+  },
+  {
+    "date": "2026-11-29",
+    "type": "atlas",
+    "title": "Added Qwen4-Max, Kimi K3.1 Pro and DeepSeek V4.1 Flash 1017",
+    "body": "Three non-US API models with official prices: Alibaba’s Qwen4-Max ($1.50 / $4.50), Moonshot’s Kimi K3.1 Pro ($2 / $10) and DeepSeek V4.1 Flash 1017 ($0.30 / $1.20 peak, half off-peak).",
+    "models": ["qwen4max", "kimik31", "dsflash"],
+    "source": "B6"
+  },
+  {
+    "date": "2026-11-26",
+    "type": "market",
+    "title": "Sber releases GigaChat 4 open weights",
+    "body": "GigaChat 4 708B-A41B (MIT) and 37B-A4B (non-commercial) with 1M-token context and official GGUF builds.",
+    "models": [],
+    "source": "B6"
+  },
+  {
+    "date": "2026-11-23",
+    "type": "market",
+    "title": "Baidu releases ERNIE 5.5 Flash Preview weights",
+    "body": "280B-parameter MoE (14B active), Apache-2.0, 1M context. Artificial Analysis index 31.3.",
+    "models": [],
+    "source": "B6"
+  },
+  {
+    "date": "2026-11-21",
+    "type": "atlas",
+    "title": "Grok plans now shown as The X Subscription",
+    "body": "Grok is now sold as The X Subscription, one plan for Grok, X and Cursor. Each plan page shows what it adds on X: a checkmark and creator tools on Plus, full X Premium+ benefits from Premium up. Existing X Premium plans keep their price unless you switch.",
+    "models": []
+  },
+  {
+    "date": "2026-11-21",
+    "type": "atlas",
+    "title": "Effort pricing: what each setting really costs",
+    "body": "Every model page now has an effort dial: pick a setting and see the score, the cost per task and how many thinking tokens it spends. The map and the models table can switch effort too. Added GPT-6 Astra, GPT-6.1 Sol and Gemini 3.8 Flash, and every model’s cached, batch and speed-tier prices. All API prices re-checked against each company’s page today.",
+    "models": []
+  },
+  {
+    "date": "2026-11-20",
+    "type": "atlas",
+    "title": "Fact check: every source re-read",
+    "body": "Prices and limits all matched. Artificial Analysis now lists Gemini 4 Argon at its $4 / $20 rate, doubling its cost per task to $9.95. Gemini 4 Carbon, Hydrogen, Neon and Argon share one output limit (65,536 tokens, or 1,048,576 with long decode). MAI Thinking 1 now shows Microsoft’s $2 / $8 price.",
+    "models": ["argon", "carbon", "thinking"],
+    "source": "B1"
+  },
+  {
+    "date": "2026-11-20",
+    "type": "atlas",
+    "title": "Added Grok 4.7 from xAI",
+    "body": "xAI is now covered alongside the other four labs. Grok 4.7 costs $2 / $6 per 1M tokens and scores 35 on the Intelligence Index.",
+    "models": ["grok"],
+    "source": "X1"
+  },
+  {
+    "date": "2026-11-18",
+    "type": "market",
+    "title": "Google releases Gemini 4 Neon",
+    "body": "$3 / $15 per 1M tokens. Scores 61 on the Artificial Analysis index, third overall.",
+    "models": ["neon"],
+    "source": "G4"
+  },
+  {
+    "date": "2026-11-17",
+    "type": "market",
+    "title": "OpenAI releases GPT-6.2 Astra and Sol",
+    "body": "Astra drops 20% to $8 / $40. Sol keeps GPT-6.1 Sol’s $2 / $10.",
+    "models": ["astra", "sol"],
+    "source": "O5"
+  },
+  {
+    "date": "2026-11-17",
+    "type": "market",
+    "title": "Microsoft announces seven MAI models at Ignite",
+    "body": "Code 2, Code 2 Flash, Image 2.7, Realtime 1, Cyber 2 Flash, Dragon Copilot Transcribe and Decision 1.1.",
+    "models": ["code", "codeflash", "image", "realtime", "cyber", "transcribe", "decision"],
+    "source": "M1"
+  },
+  {
+    "date": "2026-11-16",
+    "type": "market",
+    "title": "Alibaba releases Qwen4-Max",
+    "body": "Closed 2.4T-parameter MoE (71B active) with a 1M window, $1.50 / $4.50 per 1M tokens on Alibaba Cloud International.",
+    "models": ["qwen4max"],
+    "source": "Q1"
+  },
+  {
+    "date": "2026-11-12",
+    "type": "market",
+    "title": "Google releases Gemini 4 Hydrogen",
+    "body": "$1.50 / $7.50 per 1M tokens, and the only Gemini 4 model on the free API tier.",
+    "models": ["hydrogen"],
+    "source": "G3"
+  },
+  {
+    "date": "2026-11-10",
+    "type": "market",
+    "title": "Gemini 4 Carbon opens to paying API developers",
+    "body": "Introductory $2 / $10 per 1M tokens until November 30.",
+    "models": ["carbon"],
+    "source": "G6"
+  },
+  {
+    "date": "2026-11-09",
+    "type": "market",
+    "title": "Anthropic releases Claude Fable 5.2",
+    "body": "$8 / $40 per 1M tokens, 20% below Fable 5.1. Leads the Artificial Analysis index at 65.",
+    "models": ["fable"],
+    "source": "A1"
+  },
+  {
+    "date": "2026-10-07",
+    "type": "market",
+    "title": "Anthropic releases Claude Haiku 5.5",
+    "body": "From $0.10 / $0.50 per 1M tokens, with higher rates for prompts over 100K tokens.",
+    "models": ["haiku"],
+    "source": "A4"
+  },
+  {
+    "date": "2026-09-21",
+    "type": "market",
+    "title": "xAI releases Grok 4.7",
+    "body": "$2 / $6 per 1M tokens with a 500K-token context window. Prompts of 200K tokens or more cost $4 / $12.",
+    "models": ["grok"],
+    "source": "X1"
+  }
+]

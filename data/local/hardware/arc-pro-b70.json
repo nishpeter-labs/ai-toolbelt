@@ -1,0 +1,16 @@
+{
+  "id": "arc-pro-b70",
+  "name": "Intel Arc Pro B70 (32 GB)",
+  "maker": "Intel",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 32 }
+  ],
+  "bandwidthGBs": 608,
+  "watts": { "value": 230, "type": "board power (vendor)" },
+  "offer": { "usd": 1999.99, "kind": "retailer", "label": "B&H listing (23 Nov)", "src": "ocdc-b70", "checked": "2026-11-24", "note": "Launch price $949." },
+  "note": "Close to R9700 on 27B (27.8 tuned SYCL vs R9700 ~30; GEARVN same-build test 21.9 vs 32.7); strong vLLM XPU MoE numbers (35B 120 = GPTQ Int4, no MTP). TBP 230 W, launch MSRP ~US$949 (Puget).",
+  "sources": ["cc", "intel-b70", "puget-b70", "rigbase", "gearvn-b70-r9700"]
+}

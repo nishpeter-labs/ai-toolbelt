@@ -1,0 +1,20 @@
+{
+  "id": "openai-gpt-6-1-sol",
+  "model": "GPT-6.1 Sol",
+  "lab": "OpenAI",
+  "release_date": "2026-09-29",
+  "tier": "official",
+  "source_url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+  "source_type": "Official launch post (embedded chart data, max effort)",
+  "accessed": "2026-11-29",
+  "modelPage": { "path": "/models/gpt-6-1-sol", "label": "GPT-6.1 Sol" },
+  "columns": ["GPT-6.1 Sol", "GPT-6 Astra", "GPT-6 Sol", "Claude Opus 5.5 (w/ fallbacks)"],
+  "rows": [
+    ["DeepSWE", "71.9%", "73.2%", "68.8%", "—"],
+    ["GDP.pdf", "31.0%", "31.0%", "24.8%", "26.2%"],
+    ["AutomationBench", "36.1%", "41.4%", "32.0%", "42.5%"],
+    ["OSWorld 2.0 (offline set)", "71.4%", "73.5%", "64.4%", "—"],
+    ["Terminal-Bench Science 0.1", "57.0%", "68.1%", "27.6%", "63.3%"],
+    ["Factual error rate (lower better)", "4.6%", "3.9%", "4.6%", "—"]
+  ]
+}

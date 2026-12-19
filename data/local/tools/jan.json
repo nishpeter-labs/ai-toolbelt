@@ -1,0 +1,10 @@
+{
+  "id": "jan",
+  "name": "Jan",
+  "kind": "Desktop app",
+  "platforms": "macOS, Windows, Linux",
+  "license": "Apache-2.0",
+  "version": "0.8.8 (Oct 28)",
+  "url": "https://github.com/janhq/jan",
+  "what": "An open-source alternative to LM Studio."
+}

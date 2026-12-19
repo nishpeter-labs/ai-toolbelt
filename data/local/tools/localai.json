@@ -1,0 +1,10 @@
+{
+  "id": "localai",
+  "name": "LocalAI",
+  "kind": "Server",
+  "platforms": "All",
+  "license": "MIT",
+  "version": "v5.2.0 (Dec 5)",
+  "url": "https://github.com/mudler/LocalAI",
+  "what": "A drop-in replacement for the OpenAI API."
+}

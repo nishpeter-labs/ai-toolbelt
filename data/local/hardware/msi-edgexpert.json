@@ -1,0 +1,15 @@
+{
+  "id": "msi-edgexpert",
+  "name": "MSI EdgeXpert (128 GB / 4 TB)",
+  "maker": "MSI",
+  "kind": "system",
+  "category": "GB10 mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 273,
+  "watts": null,
+  "offer": { "usd": 8499.99, "kind": "reported", "label": "NVIDIA Marketplace listing (17 Nov)", "src": "ocdc-gb10", "checked": "2026-11-23" },
+  "sources": []
+}

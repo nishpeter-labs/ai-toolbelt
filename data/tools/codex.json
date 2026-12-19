@@ -1,0 +1,36 @@
+{
+  "id": "codex",
+  "name": "Codex (CLI, IDE, web, app)",
+  "maker": "OpenAI",
+  "surface": "both",
+  "surfaces": [
+    "Terminal (CLI)",
+    "IDE extension",
+    "Web and cloud tasks",
+    "Desktop app",
+    "iOS",
+    "SDK",
+    "GitHub code review and Slack (cloud integrations)"
+  ],
+  "pricing": [
+    { "name": "Free", "monthlyUSD": 0, "yearlyUSD": null, "note": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout." },
+    { "name": "Go", "monthlyUSD": 8, "yearlyUSD": null, "note": "GPT-6 Luna at Standard speed in the desktop app." },
+    { "name": "Plus", "monthlyUSD": 20, "yearlyUSD": null, "note": "Web, CLI, IDE extension, iOS; cloud integrations; credits to extend usage." },
+    { "name": "Pro 100", "monthlyUSD": 100, "yearlyUSD": null, "note": "No five-hour limit." },
+    { "name": "Pro 200", "monthlyUSD": 200, "yearlyUSD": null, "note": "More usage, and Ultrafast for GPT-6.2 Sol." },
+    { "name": "Pro 500", "monthlyUSD": 500, "yearlyUSD": null, "note": "The most usage, and Ultrafast for four models." },
+    { "name": "API key", "monthlyUSD": null, "yearlyUSD": null, "note": "CLI, SDK or IDE only, no cloud features; billed at API prices." }
+  ],
+  "models": [
+    "GPT-6.3 Astra",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "GPT-6 Astra",
+    "GPT-6.1 Sol",
+    "GPT-6.1 Terra",
+    "GPT-6 Sol",
+    "GPT-6 Luna"
+  ],
+  "limits": "Plus local messages per 5 hours (estimates): GPT-6.3 Astra 18-150, GPT-6.2 Astra 6-50, GPT-6.2 Sol 17-180, GPT-6.1 Sol 15-160, GPT-6.1 Terra 35-285, GPT-6 Luna 350-3,000. Weekly limits may also apply. Fast mode uses included usage at 2-2.5x. ChatGPT and Codex share the same allowance.",
+  "sources": ["OAI_LEARN", "OAI_PRO"]
+}

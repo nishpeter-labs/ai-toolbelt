@@ -1,0 +1,845 @@
+[
+  {
+    "benchmark": "FrontierCode 2.0",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "47.3%",
+        "source": "google-gemini-4-neon",
+        "source_ids_found": ["google-gemini-4-neon"]
+      },
+      {
+        "value": "45.5%",
+        "source": "anthropic / openai-gpt-6-2-astra-sol",
+        "source_ids_found": ["anthropic-claude-fable-5-2", "openai-gpt-6-2-astra-sol"]
+      }
+    ],
+    "likely_cause": "Different harness or run; Google table vs vendor-reported"
+  },
+  {
+    "benchmark": "FrontierCode 2.0",
+    "model": "Gemini 4 Carbon",
+    "values": [
+      {
+        "value": "41.1% (medium)",
+        "source": "anthropic-claude-fable-5-2",
+        "source_ids_found": ["anthropic-claude-fable-5-2"]
+      },
+      {
+        "value": "38.4% (high)",
+        "source": "openai-gpt-6-2-astra-sol",
+        "source_ids_found": ["openai-gpt-6-2-astra-sol"]
+      }
+    ],
+    "likely_cause": "Different effort settings"
+  },
+  {
+    "benchmark": "Terminal-Bench-Science 0.1",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "58.7%",
+        "source": "anthropic-claude-opus-5-5",
+        "source_ids_found": ["anthropic-claude-fable-5-2", "anthropic-claude-opus-5-5"]
+      },
+      {
+        "value": "63.3%",
+        "source": "google / openai / kimi tables",
+        "source_ids_found": [
+          "google-gemini-4-carbon",
+          "google-gemini-4-neon",
+          "kimi-k3-1-pro",
+          "openai-gpt-6-1-terra",
+          "openai-gpt-6-2-astra-sol"
+        ]
+      }
+    ],
+    "likely_cause": "Anthropic's own launch figure vs later leaderboard runs"
+  },
+  {
+    "benchmark": "Terminal-Bench-Science 0.1",
+    "model": "GPT-6 Astra",
+    "values": [
+      {
+        "value": "64.6%",
+        "source": "anthropic-claude-opus-5-5; official GPT-6 Astra launch post (openai-gpt-6-astra-academic)",
+        "source_ids_found": ["anthropic-claude-opus-5-5", "openai-gpt-6-astra-academic"]
+      },
+      {
+        "value": "68.1%",
+        "source": "anthropic-claude-fable-5-2, openai-gpt-6-2-astra-sol, google-gemini-4-argon",
+        "source_ids_found": ["anthropic-claude-fable-5-2", "kimi-k3-1-pro", "openai-gpt-6-1-terra", "openai-gpt-6-2-astra-sol"]
+      },
+      {
+        "value": "63.3%",
+        "source": "google-gemini-4-carbon",
+        "source_ids_found": [
+          "google-gemini-4-carbon",
+          "google-gemini-4-neon",
+          "kimi-k3-1-pro",
+          "openai-gpt-6-1-terra",
+          "openai-gpt-6-2-astra-sol"
+        ]
+      }
+    ],
+    "likely_cause": "Run date and harness differ"
+  },
+  {
+    "benchmark": "Terminal-Bench-Science 0.1",
+    "model": "Claude Fable 5.1",
+    "values": [
+      {
+        "value": "40.0%",
+        "source": "kimi-k3-1-pro",
+        "source_ids_found": ["kimi-k3-1-pro"]
+      },
+      {
+        "value": "52.6%",
+        "source": "other official tables",
+        "source_ids_found": ["anthropic-claude-fable-5-2", "anthropic-claude-opus-5-5"]
+      }
+    ],
+    "likely_cause": "Possible transcription or harness difference in Kimi's chart"
+  },
+  {
+    "benchmark": "AutomationBench",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "40.0%",
+        "source": "anthropic-claude-opus-5-5",
+        "source_ids_found": ["anthropic-claude-opus-5-5"]
+      },
+      {
+        "value": "42.5%",
+        "source": "other tables",
+        "source_ids_found": [
+          "anthropic-claude-fable-5-2",
+          "google-gemini-4-argon",
+          "google-gemini-4-carbon",
+          "google-gemini-4-neon",
+          "openai-gpt-6-1-sol",
+          "openai-gpt-6-2-astra-sol"
+        ]
+      }
+    ],
+    "likely_cause": "Benchmark version change"
+  },
+  {
+    "benchmark": "AutomationBench",
+    "model": "GPT-6.2 Sol",
+    "values": [
+      {
+        "value": "41.3%",
+        "source": "google-gemini-4-neon",
+        "source_ids_found": ["google-gemini-4-neon"]
+      },
+      {
+        "value": "41.1%",
+        "source": "openai-gpt-6-2-astra-sol",
+        "source_ids_found": ["openai-gpt-6-2-astra-sol"]
+      }
+    ],
+    "likely_cause": "Rounding / run"
+  },
+  {
+    "benchmark": "OSWorld 2.1",
+    "model": "Claude Sonnet 5.5",
+    "values": [
+      {
+        "value": "80.1% (partial)",
+        "source": "anthropic-claude-sonnet-5-5",
+        "source_ids_found": ["anthropic-claude-sonnet-5-5"]
+      },
+      {
+        "value": "83.9% (offline subset)",
+        "source": "anthropic-claude-haiku-5-5, google-gemini-4-hydrogen, openai",
+        "source_ids_found": ["anthropic-claude-haiku-5-5", "google-gemini-4-hydrogen", "openai-gpt-6-1-terra"]
+      }
+    ],
+    "likely_cause": "Different task subsets"
+  },
+  {
+    "benchmark": "OSWorld 2.1",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "81.8% (partial)",
+        "source": "anthropic-claude-opus-5-5",
+        "source_ids_found": ["anthropic-claude-opus-5-5", "anthropic-claude-sonnet-5-5", "kimi-k3-1-pro"]
+      },
+      {
+        "value": "87.2% (offline subset)",
+        "source": "later tables",
+        "source_ids_found": ["anthropic-claude-fable-5-2", "google-gemini-4-carbon"]
+      }
+    ],
+    "likely_cause": "Different task subsets"
+  },
+  {
+    "benchmark": "OSWorld 2.1",
+    "model": "GPT-6 Astra",
+    "values": [
+      {
+        "value": "79.5%",
+        "source": "anthropic-claude-fable-5-2",
+        "source_ids_found": ["anthropic-claude-fable-5-2"]
+      },
+      {
+        "value": "80.9%",
+        "source": "google-gemini-4-carbon, openai",
+        "source_ids_found": ["google-gemini-4-carbon", "openai-gpt-6-1-terra"]
+      }
+    ],
+    "likely_cause": "Run / subset"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "66.4%",
+        "source": "anthropic, google-gemini-4-argon, kimi-k3-1-pro",
+        "source_ids_found": ["anthropic-claude-opus-5-5", "anthropic-claude-sonnet-5-5", "google-gemini-4-argon", "kimi-k3-1-pro"]
+      },
+      {
+        "value": "59.6% (labelled AA)",
+        "source": "google-gemini-4-carbon",
+        "source_ids_found": ["google-gemini-4-carbon", "qwen4-max"]
+      }
+    ],
+    "likely_cause": "Vendor harness vs Artificial Analysis harness"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "Gemini 4 Argon",
+    "values": [
+      {
+        "value": "57.4%",
+        "source": "google-gemini-4-argon",
+        "source_ids_found": ["google-gemini-4-argon"]
+      },
+      {
+        "value": "57.1%",
+        "source": "other",
+        "source_ids_found": ["google-gemini-4-carbon"]
+      }
+    ],
+    "likely_cause": "Rounding / run"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "GPT-6 Astra",
+    "values": [
+      {
+        "value": "58.2%",
+        "source": "various",
+        "source_ids_found": ["google-gemini-4-argon", "kimi-k3-1-pro", "openai-gpt-6-1-terra"]
+      },
+      {
+        "value": "59.1%",
+        "source": "various",
+        "source_ids_found": ["google-gemini-4-carbon", "qwen4-max"]
+      },
+      {
+        "value": "57.9%",
+        "source": "various",
+        "source_ids_found": ["anthropic-claude-opus-5-5", "google-gemini-4-argon", "kimi-k3-1-pro", "xai-grok-4-7"]
+      }
+    ],
+    "likely_cause": "Run-to-run variance across vendors"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "GPT-5.6 Sol",
+    "values": [
+      {
+        "value": "39.9%",
+        "source": "deepseek-v4-1-flash-1017",
+        "source_ids_found": ["deepseek-v4-1-flash-1017"]
+      },
+      {
+        "value": "37.3%",
+        "source": "other tables",
+        "source_ids_found": ["anthropic-claude-opus-5-5", "google-gemini-3-8-flash", "xai-grok-4-7"]
+      }
+    ],
+    "likely_cause": "DeepSeek's own run"
+  },
+  {
+    "benchmark": "Vals Index",
+    "model": "Gemini 4 Argon",
+    "values": [
+      {
+        "value": "68.9%",
+        "source": "one table",
+        "source_ids_found": ["google-gemini-4-argon"]
+      },
+      {
+        "value": "69.2% (v2.2)",
+        "source": "another",
+        "source_ids_found": ["google-gemini-4-carbon"]
+      }
+    ],
+    "likely_cause": "Index version"
+  },
+  {
+    "benchmark": "Vals Index",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "67.0%",
+        "source": "one table",
+        "source_ids_found": ["google-gemini-4-argon"]
+      },
+      {
+        "value": "70.2%",
+        "source": "another",
+        "source_ids_found": ["google-gemini-4-carbon"]
+      },
+      {
+        "value": "70.1%",
+        "source": "another",
+        "source_ids_found": ["google-gemini-4-neon"]
+      }
+    ],
+    "likely_cause": "Index version"
+  },
+  {
+    "benchmark": "Artificial Analysis Intelligence Index",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "58 (v5.0)",
+        "source": "google-gemini-4-carbon",
+        "source_ids_found": []
+      },
+      {
+        "value": "59 (v5.0.1)",
+        "source": "artificialanalysis.ai",
+        "source_ids_found": []
+      }
+    ],
+    "likely_cause": "Index version"
+  },
+  {
+    "benchmark": "Chartography",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "64.4% (no tools)",
+        "source": "anthropic-claude-opus-5-5",
+        "source_ids_found": ["anthropic-claude-fable-5-2", "anthropic-claude-sonnet-5-5"]
+      },
+      {
+        "value": "66.3%",
+        "source": "google",
+        "source_ids_found": ["google-gemini-4-argon", "google-gemini-4-carbon", "google-gemini-4-neon", "qwen4-max"]
+      }
+    ],
+    "likely_cause": "Tools on/off"
+  },
+  {
+    "benchmark": "GDPval-AA v2.1 (Elo)",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "1846",
+        "source": "anthropic",
+        "source_ids_found": ["anthropic-claude-opus-5-5", "anthropic-claude-sonnet-5-5", "kimi-k3-1-pro"]
+      },
+      {
+        "value": "1866",
+        "source": "kimi-k3-1-pro",
+        "source_ids_found": ["kimi-k3-1-pro"]
+      }
+    ],
+    "likely_cause": "Elo leaderboards drift over time"
+  },
+  {
+    "benchmark": "GDPval-AA v2.1 (Elo)",
+    "model": "Claude Sonnet 5.5",
+    "values": [
+      {
+        "value": "1844",
+        "source": "anthropic",
+        "source_ids_found": ["anthropic-claude-sonnet-5-5"]
+      },
+      {
+        "value": "1840",
+        "source": "other",
+        "source_ids_found": ["anthropic-claude-haiku-5-5"]
+      }
+    ],
+    "likely_cause": "Elo drift"
+  },
+  {
+    "benchmark": "AA-Briefcase (Elo)",
+    "model": "Claude Sonnet 5.5",
+    "values": [
+      {
+        "value": "1811",
+        "source": "one table",
+        "source_ids_found": ["anthropic-claude-sonnet-5-5"]
+      },
+      {
+        "value": "1824",
+        "source": "another",
+        "source_ids_found": ["anthropic-claude-haiku-5-5"]
+      }
+    ],
+    "likely_cause": "Elo drift"
+  },
+  {
+    "benchmark": "DeepSWE",
+    "model": "GPT-5.6 Sol",
+    "values": [
+      {
+        "value": "72.7%",
+        "source": "one table",
+        "source_ids_found": ["google-gemini-3-8-flash", "openai-gpt-6-sol-luna", "xai-grok-4-7"]
+      },
+      {
+        "value": "73.0%",
+        "source": "another",
+        "source_ids_found": ["deepseek-v4-1-flash-1017"]
+      }
+    ],
+    "likely_cause": "Rounding / run"
+  },
+  {
+    "benchmark": "Agents' Last Exam",
+    "model": "GPT-6.1 Terra",
+    "values": [
+      {
+        "value": "69.8% (v1.1)",
+        "source": "google-gemini-4-hydrogen",
+        "source_ids_found": ["google-gemini-4-hydrogen"]
+      },
+      {
+        "value": "60.0%",
+        "source": "openai-gpt-6-1-terra",
+        "source_ids_found": ["openai-gpt-6-1-terra"]
+      }
+    ],
+    "likely_cause": "Benchmark version (v1.0 vs v1.1)"
+  },
+  {
+    "benchmark": "Agents' Last Exam",
+    "model": "Claude Opus 5.5",
+    "values": [
+      {
+        "value": "43.4 (pass rate)",
+        "source": "qwen4-max, kimi-k3-1-pro, deepseek",
+        "source_ids_found": ["qwen4-max"]
+      },
+      {
+        "value": "71.6 (rubric score)",
+        "source": "google / openai",
+        "source_ids_found": [
+          "google-gemini-4-carbon",
+          "google-gemini-4-hydrogen",
+          "google-gemini-4-neon",
+          "openai-gpt-6-2-astra-sol"
+        ]
+      }
+    ],
+    "likely_cause": "Different metric: pass rate vs rubric score; not comparable"
+  },
+  {
+    "benchmark": "Price",
+    "model": "Mistral Large 4",
+    "values": [
+      {
+        "value": "$0.70 / $0.07 cached / $2.10 per 1M",
+        "source": "docs.mistral.ai/inference/pricing (official inference pricing, accessed 2026-11-29); also mistral.ai/news/mistral-large-4 preview price"
+      },
+      { "value": "$0.50 / $1.50 per 1M ('Mistral Large')", "source": "Mistral marketing pricing FAQ example on mistral.ai/pricing (accessed 2026-11-29); does not name Large 4" }
+    ],
+    "likely_cause": "Official inference docs now list Mistral Large 4 at $0.70 / $0.07 cached / $2.10, matching the launch-post preview price. The marketing FAQ still uses $0.50 / $1.50 as an example for 'Mistral Large'. Left out of the API catalog until the FAQ example is reconciled or clearly retired."
+  },
+  {
+    "benchmark": "Parameters",
+    "model": "Sarvam-105B-1711",
+    "values": [
+      { "value": "105B total / 10.3B active", "source": "model card" },
+      { "value": "56.1B", "source": "Hugging Face safetensors metadata" }
+    ],
+    "likely_cause": "Metadata may count shards differently; unverified"
+  },
+  {
+    "benchmark": "Parameters",
+    "model": "ERNIE 5.5 Flash Preview",
+    "values": [
+      { "value": "280B", "source": "model card" },
+      { "value": "299.6B", "source": "Hugging Face metadata" }
+    ],
+    "likely_cause": "Metadata likely includes draft head and indexer"
+  },
+  {
+    "benchmark": "Active parameters",
+    "model": "GigaChat 4 37B-A4B",
+    "values": [
+      { "value": "4B", "source": "model card" },
+      { "value": "3.8B", "source": "Sber blog" }
+    ],
+    "likely_cause": "Rounding"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "Kimi K3.1 Pro",
+    "values": [
+      {
+        "value": "65.7%",
+        "source": "kimi-k3-1-pro, card-kimi-k3-1-pro",
+        "source_ids_found": ["kimi-k3-1-pro", "card-kimi-k3-1-pro"]
+      },
+      {
+        "value": "67.2%",
+        "source": "qwen4-max",
+        "source_ids_found": ["qwen4-max"]
+      }
+    ],
+    "likely_cause": "Qwen’s chart likely uses the Artificial Analysis run (AA also lists 67.2); Moonshot reports its own harness"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "DeepSeek V4.1 Flash 1017",
+    "values": [
+      {
+        "value": "42.3%",
+        "source": "card-deepseek-v4-1-flash-1017, card-kimi-k3-1-pro, card-ernie-5-5-flash-preview, card-minimax-m3-1-flash",
+        "source_ids_found": [
+          "card-deepseek-v4-1-flash-1017",
+          "card-kimi-k3-1-pro",
+          "card-ernie-5-5-flash-preview",
+          "card-minimax-m3-1-flash"
+        ]
+      },
+      {
+        "value": "33.8%",
+        "source": "card-xing4-1-preview",
+        "source_ids_found": ["card-xing4-1-preview"]
+      }
+    ],
+    "likely_cause": "Xing’s table matches the Artificial Analysis harness figure (33.8); DeepSeek’s own harness gives 42.3"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "GLM-5.3",
+    "values": [
+      {
+        "value": "37.9%",
+        "source": "card-deepseek-v4-1-flash-1017, card-minimax-m3-1-flash",
+        "source_ids_found": ["card-deepseek-v4-1-flash-1017", "card-minimax-m3-1-flash"]
+      },
+      {
+        "value": "41.8–41.9%",
+        "source": "card-kimi-k3-1-pro, card-ernie-5-5-flash-preview, card-ling-3-1-flash-1019, card-xing4-1-preview",
+        "source_ids_found": [
+          "card-kimi-k3-1-pro",
+          "card-ernie-5-5-flash-preview",
+          "card-ling-3-1-flash-1019",
+          "card-xing4-1-preview"
+        ]
+      }
+    ],
+    "likely_cause": "Harness / run differences"
+  },
+  {
+    "benchmark": "Terminal-Bench 4.0",
+    "model": "Claude Opus 5",
+    "values": [
+      {
+        "value": "49.0%",
+        "source": "card-ling-3-1-flash-1019, card-mimo-v2-6-pro",
+        "source_ids_found": ["card-ling-3-1-flash-1019", "card-mimo-v2-6-pro"]
+      },
+      {
+        "value": "51.8%",
+        "source": "deepseek-v4-1-flash-1017, card-minimax-m3-1-flash, google-gemini-3-8-flash",
+        "source_ids_found": ["deepseek-v4-1-flash-1017", "card-minimax-m3-1-flash", "google-gemini-3-8-flash"]
+      },
+      {
+        "value": "52.3%",
+        "source": "anthropic-claude-opus-5-5",
+        "source_ids_found": ["anthropic-claude-opus-5-5"]
+      }
+    ],
+    "likely_cause": "Harness / run differences"
+  },
+  {
+    "benchmark": "Terminal-Bench-Science 0.1",
+    "model": "Claude Fable 5.2",
+    "values": [
+      {
+        "value": "74.6%",
+        "source": "anthropic-claude-fable-5-2",
+        "source_ids_found": ["anthropic-claude-fable-5-2"]
+      },
+      {
+        "value": "73.3% (mini-swe-agent harness)",
+        "source": "openai-gpt-6-2-astra-sol",
+        "source_ids_found": ["openai-gpt-6-2-astra-sol"]
+      }
+    ],
+    "likely_cause": "Different harness, stated by OpenAI"
+  },
+  {
+    "benchmark": "Terminal-Bench-Science 0.1",
+    "model": "Gemini 4 Argon",
+    "values": [
+      {
+        "value": "57.6%",
+        "source": "google-gemini-4-argon",
+        "source_ids_found": ["google-gemini-4-argon"]
+      },
+      {
+        "value": "52.9%",
+        "source": "google-gemini-4-carbon",
+        "source_ids_found": ["google-gemini-4-carbon"]
+      }
+    ],
+    "likely_cause": "Two Google cards a month apart; likely re-run"
+  },
+  {
+    "benchmark": "ProgramBench",
+    "model": "Kimi K3.1 Pro",
+    "values": [
+      {
+        "value": "31.5%",
+        "source": "card-kimi-k3-1-pro",
+        "source_ids_found": ["card-kimi-k3-1-pro"]
+      },
+      {
+        "value": "25.0%",
+        "source": "qwen4-max",
+        "source_ids_found": ["qwen4-max"]
+      }
+    ],
+    "likely_cause": "Run / harness differences"
+  },
+  {
+    "benchmark": "ProgramBench",
+    "model": "GPT-6 Astra",
+    "values": [
+      {
+        "value": "50.0%",
+        "source": "card-kimi-k3-1-pro",
+        "source_ids_found": ["card-kimi-k3-1-pro"]
+      },
+      {
+        "value": "55.0%",
+        "source": "qwen4-max",
+        "source_ids_found": ["qwen4-max"]
+      },
+      {
+        "value": "85.4",
+        "source": "card-step-5-preview",
+        "source_ids_found": ["card-step-5-preview"]
+      }
+    ],
+    "likely_cause": "StepFun’s scale differs (likely a different metric); others are run differences"
+  },
+  {
+    "benchmark": "OSWorld 2.1",
+    "model": "GPT-6 Luna",
+    "values": [
+      {
+        "value": "48.9%",
+        "source": "anthropic-claude-haiku-5-5",
+        "source_ids_found": ["anthropic-claude-haiku-5-5"]
+      },
+      {
+        "value": "55.5%",
+        "source": "openai-gpt-6-1-terra",
+        "source_ids_found": ["openai-gpt-6-1-terra"]
+      }
+    ],
+    "likely_cause": "Task subset / harness"
+  },
+  {
+    "benchmark": "OSWorld 2.1",
+    "model": "Claude Fable 5.1",
+    "values": [
+      {
+        "value": "76.8%",
+        "source": "google-gemini-4-carbon",
+        "source_ids_found": ["google-gemini-4-carbon"]
+      },
+      {
+        "value": "80.7%",
+        "source": "anthropic-claude-opus-5-5",
+        "source_ids_found": ["anthropic-claude-opus-5-5"]
+      },
+      {
+        "value": "83.5%",
+        "source": "anthropic-claude-fable-5-2",
+        "source_ids_found": ["anthropic-claude-fable-5-2"]
+      }
+    ],
+    "likely_cause": "Task subset / harness"
+  },
+  {
+    "benchmark": "GDPval-AA v2.1 (Elo)",
+    "model": "GLM-5.3 / Claude Opus 5",
+    "values": [
+      {
+        "value": "GLM-5.3 1645, Opus 5 1708",
+        "source": "card-step-5-preview",
+        "source_ids_found": ["card-step-5-preview"]
+      },
+      {
+        "value": "GLM-5.3 1657, Opus 5 1730",
+        "source": "card-ling-3-1-flash-1019",
+        "source_ids_found": ["card-ling-3-1-flash-1019"]
+      }
+    ],
+    "likely_cause": "Elo ratings drift as the leaderboard grows"
+  },
+  {
+    "benchmark": "HLE / HLE-Diamond / ZeroBench (name collisions)",
+    "model": "DeepSeek V4.1 Flash 1017, GLM-5.3, Kimi K3",
+    "values": [
+      {
+        "value": "e.g. DeepSeek HLE-Diamond 21.6",
+        "source": "card-kimi-k3-1-pro",
+        "source_ids_found": ["card-kimi-k3-1-pro"]
+      },
+      {
+        "value": "70.0",
+        "source": "card-xing4-1-preview",
+        "source_ids_found": ["card-xing4-1-preview"]
+      }
+    ],
+    "likely_cause": "Labs use the same benchmark name for different variants (with/without tools, subsets). Not comparable; see xcheck-report.txt"
+  },
+  {
+    "benchmark": "DeepSWE 1.1",
+    "model": "MAI Code 2 / MAI Code 2 Flash",
+    "values": [
+      { "value": "Flash 59.9% / Code 2 73.2%", "source": "microsoft-mai-code-2 (quality table, max reasoning, MSBench + Copilot CLI, 3-run mean)" },
+      { "value": "Flash 27.4% / Code 2 60.2%", "source": "microsoft-mai-code-2-autonomy (section 3.2.5.1 advanced autonomy table; methodology not restated)" }
+    ],
+    "likely_cause": "Two official tables on the same model card; different sections and possibly different harness or settings. Not comparable until Microsoft states the autonomy-table methodology.",
+    "source_ids_found": ["microsoft-mai-code-2", "microsoft-mai-code-2-autonomy"]
+  },
+  {
+    "benchmark": "SWE Atlas",
+    "model": "MAI Code 2 / MAI Code 2 Flash",
+    "values": [
+      { "value": "Flash 44.8% / Code 2 43.1%", "source": "microsoft-mai-code-2 (quality table, max reasoning, MSBench + Copilot CLI, 3-run mean)" },
+      { "value": "Flash 65.2% / Code 2 80.9%", "source": "microsoft-mai-code-2-autonomy (section 3.2.5.1 advanced autonomy table; methodology not restated)" }
+    ],
+    "likely_cause": "Two official tables on the same model card; different sections and possibly different harness or settings. Not comparable until Microsoft states the autonomy-table methodology.",
+    "source_ids_found": ["microsoft-mai-code-2", "microsoft-mai-code-2-autonomy"]
+  },
+  {
+    "benchmark": "OmniDocBench 1.5",
+    "model": "Gemma 4 31B",
+    "values": [
+      {
+        "value": "0.131 (average edit distance, lower is better)",
+        "source": "card-gemma-4-12b (official Gemma 4 family benchmark table)",
+        "source_ids_found": ["card-gemma-4-12b"]
+      },
+      {
+        "value": "80.1 (scale not stated on the Qwen card)",
+        "source": "card-qwen3-6-35b-a3b-vision",
+        "source_ids_found": ["card-qwen3-6-35b-a3b-vision"]
+      }
+    ],
+    "likely_cause": "Same benchmark name, different reported scale. The official Gemma card states average edit distance (lower is better). Qwen Vision Language table lists 80.1 without saying it is edit distance; it sits among higher-is-better scores. Not comparable as published."
+  },
+  {
+    "benchmark": "Total parameters",
+    "model": "Ling-3.2-air",
+    "values": [
+      {
+        "value": "124B (official overview table: Total 124B, Activated 5.5B)",
+        "source": "card-ling-3-2-air-specs (official inclusionAI Hugging Face card overview table)",
+        "source_ids_found": ["card-ling-3-2-air-specs"]
+      },
+      {
+        "value": "128B (Hugging Face 'Model size' sidebar)",
+        "source": "https://huggingface.co/inclusionAI/Ling-3.2-air page chrome, checked 29 Nov 2026",
+        "source_ids_found": []
+      }
+    ],
+    "likely_cause": "The official architecture table on the same card says 124B total / 5.5B activated. The Hugging Face model-page sidebar reports 128B, a common rounded or file-size badge that does not match the table. The catalog and source record use the table value."
+  },
+  {
+    "benchmark": "Agent Arena",
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "values": [
+      {
+        "value": "1104",
+        "source": "minimax-m4 (Table 2)",
+        "source_ids_found": ["minimax-m4"]
+      },
+      {
+        "value": "1108",
+        "source": "MiniMax-M4 README figure",
+        "source_ids_found": ["minimax-m4"]
+      }
+    ],
+    "likely_cause": "Two places in the same MiniMax release disagree (table vs figure)"
+  },
+  {
+    "benchmark": "ProgramBench",
+    "model": "GLM-5.3",
+    "values": [
+      {
+        "value": "14.8 (almost resolved)",
+        "source": "amazon-ergo",
+        "source_ids_found": ["amazon-ergo"]
+      },
+      {
+        "value": "19.0",
+        "source": "card-glm-5-3 and others",
+        "source_ids_found": [
+          "card-glm-5-3",
+          "minimax-m4",
+          "card-ling-3-2-flash-language",
+          "card-kimi-k3-1-pro",
+          "deepseek-v4-1-flash-1017"
+        ]
+      }
+    ],
+    "likely_cause": "Different metric (Amazon reports “almost resolved”) or harness"
+  },
+  {
+    "benchmark": "Coding Agent Index-AA",
+    "model": "Claude Haiku 5.5",
+    "values": [
+      {
+        "value": "37",
+        "source": "meta-muse-ember",
+        "source_ids_found": ["meta-muse-ember"]
+      },
+      {
+        "value": "30",
+        "source": "meta-muse-ember-1-1",
+        "source_ids_found": ["meta-muse-ember-1-1"]
+      }
+    ],
+    "likely_cause": "Artificial Analysis re-scaled the index between Meta’s two posts (v5.0.1 → v5.0.2)"
+  },
+  {
+    "benchmark": "LiveCodeBench v6",
+    "model": "MiniCPM5-15B-A2.5B",
+    "values": [
+      {
+        "value": "82.1",
+        "source": "OpenBMB MiniCPM5-15B-A2.5B card (own table)",
+        "source_ids_found": ["card-minicpm5-15b-a2-5b"]
+      },
+      {
+        "value": "88.55",
+        "source": "Nanbeige4.3-3B card (comparison column)",
+        "source_ids_found": ["card-nanbeige4-3-3b"]
+      }
+    ],
+    "likely_cause": "Each vendor ran its own harness; the other rows that overlap differ too (SciCode 43.5 vs 39.58, AutomationBench 26.2 vs 24.67). Trust the model owner's own table."
+  }
+]

@@ -1,0 +1,25 @@
+name: Set up browsers
+description: Playwright with the browsers it needs, and the site another job built.
+inputs:
+  browsers:
+    description: Playwright browsers to install, separated by spaces.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - uses: actions/download-artifact@v8
+      with:
+        name: site
+    # A downloaded file can't be run until it's allowed to. Cargo isn't needed from here on (see playwright.config.ts).
+    - run: |
+        chmod +x target/debug/tasks
+        echo "PREBUILT=1" >> "$GITHUB_ENV"
+      shell: bash
+    - run: npx playwright install --with-deps ${{ inputs.browsers }}
+      shell: bash

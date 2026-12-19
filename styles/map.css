@@ -1,0 +1,117 @@
+/* The value map, on its own page and on model pages. */
+.map-layout { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(290px,.8fr); gap:18px; align-items:stretch }
+.map-inspector { display:flex; flex-direction:column; gap:18px; padding:26px; border-radius:30px; background:var(--surface); box-shadow:var(--shadow-card); min-width:0 }
+.map-inspector>p { margin:0; font-size:var(--t4); line-height:1.5; color:var(--ink-2) }
+.map-inspector>.map-why { padding:13px 15px; border-radius:15px; background:var(--emerald-soft); font-size:var(--t3) }
+.map-inspector>.map-untested { font-size:var(--t3); color:var(--amber) }
+.map-model { display:flex; align-items:center; gap:15px }
+.map-model .brand-tile { width:56px; height:56px; border-radius:17px }
+.map-model .brand-tile svg { width:30px; height:30px }
+.map-model h2 { margin:0; font-size:var(--t8); font-weight:690; letter-spacing:-.045em; line-height:1.08 }
+.map-model p { margin:4px 0 0; font-size:var(--t3); color:var(--muted) }
+.map-model .pill { margin-left:8px }
+.map-facts { display:grid; grid-template-columns:1fr 1fr; gap:15px 20px; margin:0; padding:17px 0; border-block:1px solid var(--border) }
+.map-facts dt { font-size:var(--t2); color:var(--muted) }
+.map-facts dd { margin:0; font-size:25px; font-weight:670; letter-spacing:-.045em; line-height:1.2; font-variant-numeric:tabular-nums }
+.map-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto }
+.map-actions .btn { min-height:46px; border-radius:14px; font-size:var(--t3) }
+.value-map { display:flex; flex-direction:column; padding:22px 28px 18px 48px; border-radius:30px }
+.vm-key { display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 14px -24px; font-size:var(--t1); color:var(--muted) }
+.vm-key span { display:flex; align-items:center; gap:8px }
+.vm-key path { stroke:var(--emerald); stroke-width:2 }
+.vm-key .vm-ghost { position:static; margin:0 }
+.vm-field { position:relative; flex:1; min-height:430px; border-bottom:1px solid var(--border-strong); touch-action:pan-y }
+.vm-row,.vm-column { position:absolute; font-size:var(--t1); color:var(--muted); font-variant-numeric:tabular-nums; pointer-events:none }
+.vm-row { inset-inline:0; height:0; line-height:0; border-top:1px solid var(--border); text-indent:-25px }
+.vm-column { top:calc(100% + 8px); transform:translateX(-50%) }
+.vm-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.vm-lines path { fill:none; vector-effect:non-scaling-stroke }
+.vm-lines .vm-area { fill:var(--emerald); opacity:.07 }
+.vm-best { stroke:var(--emerald); stroke-width:2; stroke-linejoin:round }
+.vm-rise { stroke:var(--muted); stroke-dasharray:3 3 }
+.vm-ghost { position:absolute; width:11px; height:11px; margin:-5.5px; border-radius:50%; border:1.5px dashed var(--muted); background:#191b1a }
+.vm-dot { position:absolute; z-index:1; width:26px; height:26px; margin:-13px; padding:0; border:0; border-radius:50%; background:none; color:#111; font-size:var(--t1); font-weight:700; line-height:26px; text-align:center }
+.vm-dot::before { content:''; position:absolute; inset:7.5px; z-index:-1; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px #191b1a }
+.vm-dot.is-best::before { inset:6.5px }
+.vm-dot.has-rank::before { content:none }
+.vm-dot b { translate:calc(var(--px)*1px) calc(var(--py)*1px); position:absolute; inset:2px; border-radius:50%; background:var(--c); color:#111; line-height:22px; box-shadow:0 0 0 2px #191b1a }
+.vm-dot.is-dim { opacity:.3 }
+.vm-dot.is-on { z-index:2 }
+.vm-dot.is-on::before { inset:5.5px; box-shadow:0 0 0 2px #191b1a,0 0 0 4px var(--ink) }
+.vm-dot.is-on b { box-shadow:0 0 0 2px #191b1a,0 0 0 4px var(--ink) }
+/* A halo in the plate's own colour keeps a name readable where a line runs behind it. */
+.vm-name { text-shadow:0 0 2px #1a1d1c,0 0 3px #1a1d1c,0 0 5px #1a1d1c; position:absolute; left:calc(13px + var(--x)*1px); top:calc(13px + var(--y)*1px); transform:translate(var(--s),-50%); color:var(--ink-2); font-weight:540; line-height:1.2; white-space:nowrap; pointer-events:none }
+.vm-dot.is-best .vm-name { color:var(--ink) }
+.vm-dot.is-on .vm-name { color:var(--ink); font-weight:680 }
+/* Hairlines from the chosen model to both rulers, with its values where they land. */
+.vm-read { position:absolute; pointer-events:none; opacity:.95 }
+.vm-read.is-score { left:0; border-top:1px dotted var(--muted) }
+.vm-read.is-cost { bottom:0; border-left:1px dotted var(--muted) }
+.vm-read em { position:absolute; z-index:3; padding:3px 6px; border-radius:6px; background:var(--ink); color:#111; font:680 var(--t1)/1.1 var(--font-sans); font-variant-numeric:tabular-nums }
+.vm-read.is-score em { right:calc(100% + 1px); top:-10px }
+.vm-read.is-cost em { top:calc(100% + 5px); transform:translateX(-50%) }
+.vm-axis { display:flex; justify-content:space-between; gap:14px; margin:34px 0 0 -24px; font-size:var(--t1); color:var(--muted) }
+.map-note,.map-missing-note { margin:14px 0 0; font-size:var(--t2); color:var(--muted) }
+.map-bar { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:14px }
+.map-bar .btn { flex:none; min-height:44px; white-space:nowrap; padding-inline:17px; border-radius:14px; font-size:var(--t3) }
+.map-bar .chip[aria-pressed=false] { background:var(--surface); box-shadow:var(--shadow-xs) }
+.map-filters { display:none }
+.map-filters.is-wide-open { display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px 34px; margin-bottom:16px; padding:18px 20px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm) }
+.map-filters legend { float:left; width:100% }
+.map-filters :is(.rail-mobile-head,.rail-mobile-apply) { display:none }
+.map-filters>.btn { min-height:38px; margin-left:auto }
+.map-row-name { display:flex; align-items:center; gap:10px }
+.map-row-name a { font-weight:640 }
+.map-row-selectable {
+  cursor: pointer;
+}
+
+.map-inspect {
+  padding: 6px 10px;
+  min-height: 36px;
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  color: var(--ink-2);
+  background: var(--surface);
+  font-size: var(--t2);
+}
+.map-inspect:hover, .map-inspect[aria-pressed=true] {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+.map-row-active {
+  background: var(--emerald-soft);
+}
+@media (--tablet-up) { .no-wide { display:none } }
+@media (--tablet) { .map-layout { grid-template-columns:minmax(0,1fr) } }
+/* Beside the title there's room for Filters, which leaves the tasks a whole row. */
+@media (--laptop-up) { .map-bar { position:relative } .map-bar>.btn { position:absolute; right:0; bottom:calc(100% + clamp(18px,2.1vw,30px)) } }
+@media (--phone) {
+  .data-table tbody tr.map-row-active td:first-child {
+    background: var(--surface);
+    box-shadow: inset 3px 0 0 var(--emerald), 1px 0 0 var(--border), 6px 0 12px -6px rgba(18, 18, 17, 0.14);
+  }
+  [data-theme='dark'] .data-table tbody tr.map-row-active td:first-child {
+    box-shadow: inset 3px 0 0 var(--emerald), 1px 0 0 var(--border), 6px 0 14px -6px rgba(0, 0, 0, 0.55);
+  }
+  .no-narrow,.vm-column.is-extra { display:none }
+  .value-map { padding:15px 14px 13px 42px }
+  .vm-field { min-height:360px }
+  .vm-dot b { translate:calc(var(--nx)*1px) calc(var(--ny)*1px) }
+  .vm-name { left:calc(13px + var(--nx)*1px); top:calc(13px + var(--ny)*1px); transform:translate(var(--ns),-50%) }
+  .vm-key,.vm-axis { margin-left:-28px }
+  .vm-axis span:last-child { max-width:19ch; text-align:right }
+  .value-map { border-radius:var(--r-xl) }
+  .map-inspector { border-radius:var(--r-xl); padding:20px }
+  .map-bar { gap:9px; align-items:center }
+  /* One row that scrolls, so the chart stays on the first screen. */
+  .map-bar .filter-group { flex:1; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; scroll-padding-inline:16px 30px; margin-left:-16px; padding:2px 18px 2px 16px; mask-image:linear-gradient(90deg,#000 calc(100% - 26px),#0000) }
+  .map-bar .filter-group::-webkit-scrollbar { display:none }
+  .map-bar .btn { padding-inline:13px }
+  .map-filters.is-open {
+    display:flex; flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:20px; position:fixed; z-index:var(--z-map-filters); inset:auto 0 0; max-height:86dvh; margin:0;
+    padding:0 18px; overflow-y:auto; background:var(--bg); border-radius:20px 20px 0 0; box-shadow:var(--shadow-float)
+  }
+  .map-filters :is(.rail-mobile-head,.rail-mobile-apply) { display:flex; margin-inline:-18px; padding-inline:18px; background:var(--bg) }
+  .map-filters>.btn { margin:0 }
+}

@@ -1,0 +1,34 @@
+{
+  "tier": null,
+  "maxInput": null,
+  "longDecode": false,
+  "longContext": null,
+  "speedTiers": [],
+  "speedSource": null,
+  "id": "step5",
+  "name": "Step 5",
+  "lab": "StepFun",
+  "kind": "General",
+  "released": "2026-11-30",
+  "role": "Quick, low-cost reasoning",
+  "summary": "StepFun’s flagship multimodal reasoning model with text, image and video input, a 1M-token window and up to 64K output.",
+  "caution": "You can’t download it. Artificial Analysis gives its size as 600B parameters with 27B active, which StepFun hasn’t confirmed.",
+  "prices": [
+    { "from": "2026-11-30", "input": 1, "output": 2.7, "cached": 0.1, "batchOut": null }
+  ],
+  "aa": { "index": 40.4, "effort": "Default", "taskCost": 1.478, "taskMinutes": 7.4 },
+  "context": 1000000,
+  "maxOutput": 64000,
+  "modalities": "Text + image + video → text",
+  "access": "StepFun’s API (step-5).",
+  "tasks": ["Coding"],
+  "sources": ["SF1", "SF2", "B9"],
+  "priceSource": "SF2",
+  "efforts": [
+    { "level": "max", "index": 40.4, "taskCost": 1.478, "reasoningTokens": 29749, "outputTokens": 53184, "taskMinutes": 7.4, "tps": 119 }
+  ],
+  "speed": { "tps": 119, "ttfa": 28.3 },
+  "discounts": { "cacheRead": 0.1, "batch": null },
+  "caps": { "tools": true, "structured": null, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/step-5"
+}

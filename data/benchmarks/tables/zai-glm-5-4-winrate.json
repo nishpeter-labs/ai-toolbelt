@@ -1,0 +1,20 @@
+{
+  "id": "zai-glm-5-4-winrate",
+  "model": "GLM-5.4",
+  "lab": "Z.ai",
+  "release_date": "2026-12-02",
+  "source_url": "https://docs.z.ai/guides/llm/glm-5.4",
+  "source_type": "Official model doc (image \"GLM-5.4 Win Rate\")",
+  "as_of": "December 2026",
+  "notes": "Head-to-head win rate on an unspecified Z.ai eval set. Z.ai published no standard benchmark table for GLM-5.4 on this page; its other table is a 30B looped-vs-baseline ablation, not GLM-5.4. Rows sum to 99.9–100%.",
+  "verification": "verified: image read twice; each row sums to 99.9–100%",
+  "tier": "official",
+  "accessed": "2026-12-09",
+  "modelPage": { "path": "/models/glm-5-4", "label": "GLM-5.4" },
+  "columns": ["Win", "Tie", "Lose"],
+  "rows": [
+    ["GLM-5.4 vs GLM-5.3", "51.1%", "25.7%", "23.1%"],
+    ["GLM-5.4 vs Kimi K3.1 Pro", "41.8%", "26.9%", "31.3%"],
+    ["GLM-5.4 vs DeepSeek-V4.1-Flash-1017", "36.6%", "30.2%", "33.2%"]
+  ]
+}

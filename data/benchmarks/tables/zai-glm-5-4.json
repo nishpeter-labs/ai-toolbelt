@@ -1,0 +1,20 @@
+{
+  "id": "zai-glm-5-4",
+  "model": "GLM-5.4",
+  "lab": "Z.ai",
+  "release_date": "2026-11-23",
+  "tier": "official",
+  "source_url": "https://z.ai/blog/glm-5.4",
+  "source_type": "Official blog (ablation table image only)",
+  "accessed": "2026-11-29",
+  "notes": "No flagship GLM-5.4 benchmark table published; this is a 30B iso-parameter ablation. 750B-scale Loop Transformer, 1M context; chat/coding plan only, API pending at launch. Not added as a priced API model.",
+  "modelPage": { "path": "/models/glm-5-4", "label": "GLM-5.4" },
+  "columns": ["Baseline (30B)", "+Loop (30B)", "Improvement", "Avg length change"],
+  "rows": [
+    ["AIME25", "19.17", "30.42", "11.3", "-635 tokens (-2%)"],
+    ["GPQA-Diamond", "47.58", "56.26", "8.7", "-2,473 tokens (-11.7%)"],
+    ["AA-LCR", "40.33", "47.67", "7.3", "-539 tokens (-9.7%)"],
+    ["MMLU-Pro", "71.65", "75.05", "3.4", "-863 tokens (-14.9%)"],
+    ["IFBench", "50.20", "53.47", "3.3", "-763 tokens (-13.0%)"]
+  ]
+}

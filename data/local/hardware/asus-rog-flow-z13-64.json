@@ -1,0 +1,22 @@
+{
+  "id": "asus-rog-flow-z13-64",
+  "name": "ASUS ROG Flow Z13 (64 GB)",
+  "maker": "ASUS",
+  "kind": "system",
+  "category": "Strix Halo tablet/laptop",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 64 }
+  ],
+  "bandwidthGBs": 256,
+  "watts": null,
+  "offer": {
+    "usd": 2087.13,
+    "kind": "converted",
+    "label": "Converted from C$2,999 at 1.4369",
+    "src": "cc-mach",
+    "checked": "2026-11-24",
+    "note": "US listings exist but could not be confirmed on 24 Nov, so this uses the Canadian price."
+  },
+  "sources": []
+}

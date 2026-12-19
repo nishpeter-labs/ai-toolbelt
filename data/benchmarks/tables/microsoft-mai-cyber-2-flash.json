@@ -1,0 +1,20 @@
+{
+  "id": "microsoft-mai-cyber-2-flash",
+  "model": "MAI Cyber 2 Flash",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/models/mai-cyber-2-flash/",
+  "source_type": "Official model page (published figures)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "Transcribed from the official Microsoft AI model page, checked 29 Nov 2026. Cost is published as 'less than 2% of GPT-6 Astra's cost per task,' not a token price. Token-efficiency figure is '86% fewer output tokens than MAI Cyber 1.1 Flash,' not '86% cheaper.' Access is through Codename MDASH for verified defenders. No standalone per-1M token price is published on this page.",
+  "modelPage": { "path": "/models/specialist-models#cyber", "label": "MAI Cyber 2 Flash" },
+  "columns": ["MAI Cyber 2 Flash"],
+  "rows": [
+    ["CyberGym-E2E solved tasks (%)", "92.3"],
+    ["Cost per task vs GPT-6 Astra", "< 2%"],
+    ["Output tokens vs MAI Cyber 1.1 Flash", "86% fewer"],
+    ["Share of Codename MDASH tasks handled (up to)", "90%"]
+  ]
+}

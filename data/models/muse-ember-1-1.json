@@ -1,0 +1,35 @@
+{
+  "tier": null,
+  "maxInput": null,
+  "longDecode": false,
+  "longContext": null,
+  "speedTiers": [],
+  "speedSource": null,
+  "id": "ember11",
+  "name": "Muse Ember 1.1",
+  "lab": "Meta",
+  "kind": "General",
+  "released": "2026-12-08",
+  "role": "Lowest cost per task above 40",
+  "summary": "Meta’s smallest Muse model for high-volume agent work, with text, image, audio and video input, a 1M-token window and no long-context premium.",
+  "caution": "It was free until 15 December 2026. The price stays the same however long your prompt is.",
+  "prices": [
+    { "from": "2026-12-08", "input": 0.07, "output": 0.35, "cached": 0.002, "batchOut": null }
+  ],
+  "aa": { "index": 40.8, "effort": "Max", "taskCost": 0.077, "taskMinutes": 4.8 },
+  "context": 1048576,
+  "maxOutput": 524288,
+  "modalities": "Text + image + audio + video → text",
+  "access": "Meta Model API (muse-ember-1.1) and Muse Code plans.",
+  "tasks": ["Automation", "Coding"],
+  "sources": ["ME1", "ME2", "ME3", "ME4", "B9"],
+  "priceSource": "ME2",
+  "efforts": [
+    { "level": "max", "index": 40.8, "taskCost": 0.077, "reasoningTokens": 66840, "outputTokens": 95920, "taskMinutes": 4.8, "tps": 333 }
+  ],
+  "speed": { "tps": 333, "ttfa": 10 },
+  "discounts": { "cacheRead": 0.029, "batch": null },
+  "caps": { "tools": true, "structured": null, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/muse-ember-1-1",
+  "benchmarkTable": "meta-muse-ember-1-1"
+}

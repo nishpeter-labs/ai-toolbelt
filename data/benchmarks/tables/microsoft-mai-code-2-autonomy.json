@@ -1,0 +1,19 @@
+{
+  "id": "microsoft-mai-code-2-autonomy",
+  "model": "MAI Code 2 / MAI Code 2 Flash",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+  "source_type": "Official model card PDF (section 3.2.5.1 advanced autonomy table)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "Same official PDF as microsoft-mai-code-2, section 3.2.5.1 'Automated evaluations for advanced autonomy'. PDF column order is MAI Code 2 Flash, then MAI Code 2. The card does not restate the MSBench / Copilot CLI / max-reasoning methodology for this table, so DeepSWE 1.1 and SWE Atlas here are not assumed comparable to the quality table. A 'loss of control' Terminal-Bench 4 row later in the card (Flash 2.5%, Code 2 26.3%) was not added to this table; the surrounding section is a safety/loss-of-control discussion and the figures were not mixed in.",
+  "modelPage": { "path": "/models/specialist-models#code", "label": "MAI Code 2" },
+  "columns": ["MAI Code 2 Flash", "MAI Code 2"],
+  "rows": [
+    ["GAIA Validation", "56.36%", "67.27%"],
+    ["DeepSWE 1.1", "27.4%", "60.2%"],
+    ["SWE Atlas", "65.2%", "80.9%"]
+  ]
+}

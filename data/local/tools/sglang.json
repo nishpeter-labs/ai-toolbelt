@@ -1,0 +1,10 @@
+{
+  "id": "sglang",
+  "name": "SGLang",
+  "kind": "Server engine",
+  "platforms": "Linux (CUDA, ROCm)",
+  "license": "Apache-2.0",
+  "version": "v1.0.0 (Dec 4)",
+  "url": "https://github.com/sgl-project/sglang",
+  "what": "Fast multi-user serving with structured output and strong support for MoE and DeepSeek models."
+}

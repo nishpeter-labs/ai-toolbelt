@@ -1,0 +1,10 @@
+{
+  "id": "codex-cli",
+  "name": "Codex CLI (local backend)",
+  "kind": "Coding agent CLI",
+  "platforms": "All",
+  "license": "Apache-2.0",
+  "version": "0.175.0 (Dec 8)",
+  "url": "https://docs.ollama.com/integrations/codex",
+  "what": "Run codex --oss --local-provider ollama (or lmstudio), or start it from Ollama with ollama launch codex."
+}

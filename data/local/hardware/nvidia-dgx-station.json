@@ -1,0 +1,17 @@
+{
+  "id": "nvidia-dgx-station",
+  "name": "NVIDIA DGX Station (GB300, 748 GB)",
+  "maker": "NVIDIA",
+  "kind": "system",
+  "category": "Deskside supercomputer",
+  "device": "shared",
+  "pools": [
+    { "kind": "vram", "gb": 252 },
+    { "kind": "system", "gb": 496 }
+  ],
+  "bandwidthGBs": null,
+  "watts": { "value": 1600, "type": "system power (vendor)" },
+  "offer": { "usd": null, "kind": "none", "label": "About $85,000–100,000 from partners", "src": "sth-dgx-station", "checked": "2026-11-24", "note": "Datacenter-class; long lead times." },
+  "sources": ["betterclaw-dgxs", "technetbooks-hp", "nv-dgx-station"],
+  "splitPools": true
+}

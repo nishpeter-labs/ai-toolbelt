@@ -1,0 +1,10 @@
+{
+  "id": "aider",
+  "name": "Aider",
+  "kind": "Coding agent CLI",
+  "platforms": "All",
+  "license": "Apache-2.0",
+  "version": "v0.86.2 (Feb 12) — stale",
+  "url": "https://github.com/Aider-AI/aider",
+  "what": "A pair programmer that works with Git. It still runs against local OpenAI-compatible endpoints, but development has slowed."
+}

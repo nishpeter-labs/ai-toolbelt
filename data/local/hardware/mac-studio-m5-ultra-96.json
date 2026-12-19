@@ -1,0 +1,15 @@
+{
+  "id": "mac-studio-m5-ultra-96",
+  "name": "Mac Studio M5 Ultra (96 GB)",
+  "maker": "Apple",
+  "kind": "system",
+  "category": "Apple desktop",
+  "device": "mac",
+  "pools": [
+    { "kind": "unified", "gb": 96 }
+  ],
+  "bandwidthGBs": 1200,
+  "watts": { "value": 480, "type": "maximum continuous power (Apple)" },
+  "offer": { "usd": 5499, "kind": "store", "label": "Apple US store", "src": "apple-us-studio", "checked": "2026-11-23" },
+  "sources": ["localaiprices", "rigbase", "rigbase-m5u96"]
+}

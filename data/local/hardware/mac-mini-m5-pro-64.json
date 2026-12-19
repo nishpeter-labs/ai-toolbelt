@@ -1,0 +1,15 @@
+{
+  "id": "mac-mini-m5-pro-64",
+  "name": "Mac mini M5 Pro (64 GB)",
+  "maker": "Apple",
+  "kind": "system",
+  "category": "Apple mini PC",
+  "device": "mac",
+  "pools": [
+    { "kind": "unified", "gb": 64 }
+  ],
+  "bandwidthGBs": 307,
+  "watts": null,
+  "offer": { "usd": 2699, "kind": "store", "label": "Apple US (64 GB / 512 GB)", "src": "df-mac-2026", "checked": "2026-11-24" },
+  "sources": ["apple-mini-specs", "localaiprices", "rigbase"]
+}

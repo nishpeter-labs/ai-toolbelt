@@ -1,0 +1,23 @@
+{
+  "id": "framework-desktop-192",
+  "name": "Framework Desktop (192 GB, DIY)",
+  "maker": "Framework",
+  "kind": "system",
+  "category": "Gorgon Halo mini PC",
+  "device": "shared",
+  "pools": [
+    { "kind": "unified", "gb": 192 }
+  ],
+  "bandwidthGBs": 273,
+  "watts": null,
+  "offer": {
+    "usd": 6799,
+    "kind": "store",
+    "label": "Framework US store (pre-order, ships December)",
+    "src": "atn-fw192",
+    "checked": "2026-11-24",
+    "note": "DIY edition: add an SSD and an operating system."
+  },
+  "note": "Cheapest 192 GB box. Framework measured DeepSeek V4.1 Flash Q2 at ~14 tok/s (+16–20% with DSpark) and MiMo-V2.6-Flash at 18→16 tok/s; GLM-5.3-Flash 'slow for interactive coding'. Bandwidth +6.7% vs Strix Halo.",
+  "sources": ["localaiprices", "framework-ai"]
+}

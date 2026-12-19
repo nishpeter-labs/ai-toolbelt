@@ -1,0 +1,32 @@
+{
+  "CC_PRODUCT": { "title": "Anthropic · Claude Code product page", "url": "https://claude.com/product/claude-code", "covers": "Official; surfaces and which plans include it" },
+  "CC_DOCS": { "title": "Anthropic · Claude Code overview docs", "url": "https://code.claude.com/docs/en/overview", "covers": "Official documentation; surfaces" },
+  "ANT_PRICING": { "title": "Anthropic · Claude plans", "url": "https://claude.com/pricing", "covers": "Official pricing (Pro, Max, Ultra, Team, Enterprise)" },
+  "OAI_LEARN": {
+    "title": "OpenAI · ChatGPT Work & Codex pricing",
+    "url": "https://learn.chatgpt.com/docs/pricing",
+    "covers": "Official pricing, surfaces, models and per-plan limits for Codex"
+  },
+  "OAI_PRO": { "title": "OpenAI Help · About ChatGPT Pro tiers", "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", "covers": "Official help" },
+  "GCLI_README": { "title": "Google · Gemini CLI README", "url": "https://github.com/google-gemini/gemini-cli", "covers": "Official repository; status after the move to Antigravity CLI" },
+  "GCLI_QUOTA": { "title": "Google · Gemini CLI quotas and pricing", "url": "https://geminicli.com/docs/resources/quota-and-pricing/", "covers": "Official docs (last updated Jun 18, 2026)" },
+  "GOO_SUBS": {
+    "title": "Google · Gemini subscriptions (US)",
+    "url": "https://gemini.google/us/subscriptions/?hl=en",
+    "covers": "Official pricing; Antigravity rate limits per Google AI plan"
+  },
+  "GH_PLANS": { "title": "GitHub · Copilot plans", "url": "https://github.com/features/copilot/plans", "covers": "Official pricing" },
+  "GH_DOCS": {
+    "title": "GitHub Docs · Plans for GitHub Copilot",
+    "url": "https://docs.github.com/en/copilot/about-github-copilot/plans-for-github-copilot",
+    "covers": "Official documentation"
+  },
+  "CURSOR": { "title": "SpaceXSI (xAI) · Cursor is now Grok Build", "url": "https://grok.com/news/cursor-is-now-grok-build", "covers": "Official announcement, 30 Nov 2026" },
+  "XSUB_PLANS": { "title": "SpaceXSI Docs · The X Subscription pricing", "url": "https://docs.grok.com/x-subscription/pricing", "covers": "Official docs; monthly, yearly and team prices" },
+  "XAI_PRICING": { "title": "SpaceXSI (xAI) · Pricing", "url": "https://grok.com/pricing", "covers": "Official pricing" },
+  "XAI_BUILD": { "title": "SpaceXSI (xAI) · Grok Build", "url": "https://grok.com/product/build", "covers": "Official product page" },
+  "AG_HOME": { "title": "Google · Antigravity", "url": "https://antigravity.google/", "covers": "Official product page; where it runs" },
+  "AG_PRICING": { "title": "Google · Antigravity pricing", "url": "https://antigravity.google/pricing", "covers": "Official pricing; what each plan includes" },
+  "AG_PLANS": { "title": "Google · Antigravity plans and limits", "url": "https://antigravity.google/docs/plans", "covers": "Official docs; how limits refresh" },
+  "AG_MODELS": { "title": "Google · Antigravity models", "url": "https://antigravity.google/docs/models", "covers": "Official docs; models by plan" }
+}

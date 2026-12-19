@@ -1,0 +1,35 @@
+{
+  "tier": null,
+  "maxInput": null,
+  "longDecode": false,
+  "longContext": null,
+  "speedTiers": [],
+  "speedSource": null,
+  "id": "minimaxm4",
+  "name": "MiniMax-M4",
+  "lab": "MiniMax",
+  "kind": "General",
+  "released": "2026-12-04",
+  "role": "Highest index outside the US labs",
+  "summary": "MiniMax’s natively multimodal MoE with 2.74T total and 66B active parameters and a 1M-token window; the top Artificial Analysis score among non-US labs.",
+  "caution": "It takes about 22 minutes a benchmark task. MiniMax plans to release the weights after safety tests, but they aren’t out yet.",
+  "prices": [
+    { "from": "2026-12-04", "input": 0.8, "output": 3.1, "cached": 0.05, "batchOut": null }
+  ],
+  "aa": { "index": 46.7, "effort": "Max", "taskCost": 1.737, "taskMinutes": 21.7 },
+  "context": 1000000,
+  "maxOutput": null,
+  "modalities": "Text + image + video → text",
+  "access": "MiniMax API Platform (MiniMax-M4).",
+  "tasks": ["Coding", "Automation"],
+  "sources": ["MM1", "MM2", "MM3", "B9"],
+  "priceSource": "MM2",
+  "efforts": [
+    { "level": "max", "index": 46.7, "taskCost": 1.737, "reasoningTokens": 103354, "outputTokens": 148699, "taskMinutes": 21.7, "tps": 114 }
+  ],
+  "speed": { "tps": 114, "ttfa": 83.9 },
+  "discounts": { "cacheRead": 0.0625, "batch": null },
+  "caps": { "tools": true, "structured": null, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/minimax-m4",
+  "benchmarkTable": "minimax-m4"
+}

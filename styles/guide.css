@@ -1,0 +1,72 @@
+/* Shortlists: one card per task, then that task's models in the order we'd try them. */
+.guide-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
+.guide-grid>a { display:flex; flex-direction:column; padding:10px 18px 16px 20px; border-radius:var(--r-lg); background:var(--stone-field); box-shadow:var(--shadow-sm); transition:translate var(--t-med),box-shadow var(--t-med) }
+.guide-grid .tool-art { width:112px; margin:0 -8px 4px auto }
+.guide-grid h2 { margin:0; font-size:var(--t7); font-weight:680; letter-spacing:-.04em; line-height:1.12 }
+.guide-grid p { margin:6px 0 18px; font-size:var(--t3); line-height:1.5; color:var(--ink-2) }
+.guide-first { display:flex; align-items:center; gap:11px; margin:auto -8px 0; padding:8px 12px 8px 8px; border-radius:16px; background:var(--surface); box-shadow:var(--shadow-xs); font-size:var(--t3) }
+.guide-first .brand-tile { width:38px; height:38px; border-radius:12px }
+.guide-first .brand-tile svg { width:21px; height:21px }
+.guide-first>span:not(.brand-tile) { flex:1; min-width:0 }
+.guide-first small { display:block; font-size:var(--t1); color:var(--muted) }
+.guide-first strong { display:block; font-weight:640; letter-spacing:-.02em; line-height:1.25 }
+.guide-first em { font:600 var(--t2) var(--font-sans); color:var(--muted) }
+.guide-note { max-width:var(--measure); margin:22px 0 0; font-size:var(--t3); line-height:1.6; color:var(--muted) }
+.guide-note a { color:var(--ink); text-decoration:underline; text-underline-offset:3px }
+.guide-switch { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px }
+.guide-switch .chip { background:var(--surface); box-shadow:var(--shadow-xs) }
+.guide-switch [aria-current] { background:var(--jade-field); color:#fff; box-shadow:inset 0 1px 0 #7ff0bd52 }
+.guide-picks { display:grid; gap:12px; margin:0; padding:0; list-style:none }
+.guide-pick { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 16px; align-items:center; padding:20px 24px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm) }
+.guide-pick .brand-tile { width:52px; height:52px; border-radius:16px }
+.guide-pick .brand-tile svg { width:28px; height:28px }
+.guide-pick small { font-size:var(--t3); color:var(--muted) }
+.guide-pick h2 { margin:0; font-size:var(--t8); font-weight:670; letter-spacing:-.04em; line-height:1.15 }
+.guide-pick h2 a:hover { color:var(--emerald) }
+.guide-pick h2 .pill { margin-left:10px; font-family:var(--font-sans); letter-spacing:-.01em; vertical-align:middle }
+.guide-pick dl { display:flex; gap:30px; margin:0 }
+.guide-pick dt { font-size:var(--t2); color:var(--muted) }
+.guide-pick dd { margin:0; font-size:var(--t6); font-weight:640; letter-spacing:-.03em; font-variant-numeric:tabular-nums }
+.guide-pick>p { grid-column:1/3; margin:14px 0 0; max-width:var(--measure); font-size:var(--t4); line-height:1.5; color:var(--ink-2) }
+.guide-pick-side { display:flex; justify-content:flex-end; gap:8px; align-self:end; margin-top:14px }
+.guide-pick .btn { min-height:44px; padding-inline:16px; border-radius:14px; font-size:var(--t3) }
+.guide-pick.is-first { padding:clamp(22px,2.5vw,34px); border-radius:30px; box-shadow:var(--shadow-card) }
+.is-first .brand-tile { width:72px; height:72px; border-radius:21px }
+.is-first .brand-tile svg { width:40px; height:40px }
+.is-first h2 { font-size:clamp(27px, 2.8vw, calc(38px * var(--grow))); font-weight:690; letter-spacing:-.05em }
+.is-first dd { font-size:var(--t7) }
+.is-first>p { margin-top:18px; font-size:var(--t5) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .guide-grid>a:hover { translate:0 -3px; box-shadow:var(--shadow-card-hover) } }
+@media (--tablet) {
+  .guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .guide-pick { grid-template-columns:auto minmax(0,1fr) }
+  .guide-pick dl,.guide-pick>p { grid-column:1/-1 }
+  .guide-pick dl { margin-top:14px; padding-top:14px; border-top:1px solid var(--border) }
+  .guide-pick-side { grid-column:1/-1; justify-content:flex-start }
+}
+@media (--phone) {
+  .guide-grid { gap:10px }
+  .guide-grid>a { padding:4px 12px 12px 15px }
+  .guide-grid .tool-art { width:86px; margin-bottom:0 }
+  .guide-grid h2 { font-size:var(--t6) }
+  .guide-grid p { margin-bottom:12px; font-size:var(--t2) }
+  .guide-first { gap:9px; margin-inline:-6px -4px; padding:7px }
+  .guide-first .brand-tile { width:30px; height:30px; border-radius:10px }
+  .guide-first .brand-tile svg { width:17px; height:17px }
+  .guide-first strong { font-size:var(--t2) }
+  .guide-first em { display:none }
+  .guide-switch { flex-wrap:nowrap; margin-inline:-16px; padding:2px 16px; overflow-x:auto; scrollbar-width:none }
+  .guide-switch::-webkit-scrollbar { display:none }
+  .guide-switch .chip { flex:none }
+  .guide-pick,.guide-pick.is-first { padding:17px; gap:0 13px }
+  .guide-pick.is-first { border-radius:var(--r-xl) }
+  .guide-pick .brand-tile { width:48px; height:48px; border-radius:15px }
+  .is-first .brand-tile { width:56px; height:56px; border-radius:17px }
+  .is-first .brand-tile svg { width:31px; height:31px }
+  .guide-pick dl { gap:20px; justify-content:space-between }
+  .guide-pick dt { font-size:var(--t1) }
+  .guide-pick dd { font-size:var(--t5) }
+  .guide-pick h2 { font-size:var(--t7) }
+  .is-first h2 { font-size:25px }
+  .guide-pick-side .btn { flex:1; min-height:48px }
+}

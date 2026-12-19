@@ -1,0 +1,11 @@
+{
+  "id": "roo-code",
+  "name": "Roo Code",
+  "kind": "Coding agent (VS Code)",
+  "platforms": "VS Code",
+  "license": "Apache-2.0",
+  "version": "v3.54.0 (May 15) — no release in 6 months",
+  "url": "https://github.com/RooCodeInc/Roo-Code",
+  "what": "A fork of Cline whose releases have stalled; Cline or a similar agent is a better choice.",
+  "archived": "Repository archived on 15 May 2026. Listed for reference; not recommended for new setups."
+}

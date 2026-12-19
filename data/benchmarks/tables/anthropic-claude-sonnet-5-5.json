@@ -1,0 +1,22 @@
+{
+  "id": "anthropic-claude-sonnet-5-5",
+  "model": "Claude Sonnet 5.5",
+  "lab": "Anthropic",
+  "release_date": "2026-09-28",
+  "tier": "official",
+  "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+  "source_type": "Official launch post (HTML table; screenshot taken by us)",
+  "accessed": "2026-11-29",
+  "modelPage": { "path": "/models/claude-sonnet-5-5", "label": "Claude Sonnet 5.5" },
+  "columns": ["Sonnet 5.5", "Sonnet 5", "Opus 5.5", "GPT-6 Sol"],
+  "rows": [
+    ["Terminal-Bench 4.0", "70.6%", "10.3%", "66.4%¹", "—"],
+    ["FrontierCode 1.1 (Main)", "46.2% (Max²) / 52.1% (Xhigh)", "42.4%", "54.4%", "49.3%"],
+    ["CursorBench 4.0", "55.5%", "34.1%", "57.8%", "—"],
+    ["GDPval-AA v2.1³ (Elo)", "1844", "1449", "1846", "1487⁴"],
+    ["AA-Briefcase v1.1³ (Elo)", "1811", "1359", "1822", "1483⁴"],
+    ["Humanity's Last Exam (with tools)", "64.5%", "54.9%", "67.7%", "—"],
+    ["OSWorld 2.1 (partial)", "80.1%", "57.0%", "81.8%", "—"],
+    ["Chartography (no tools)", "61.6%", "15.6%", "64.4%", "53.6%⁴"]
+  ]
+}

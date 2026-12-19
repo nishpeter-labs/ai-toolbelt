@@ -1,0 +1,23 @@
+{
+  "id": "mac-studio-m5-max-128",
+  "name": "Mac Studio M5 Max (128 GB)",
+  "maker": "Apple",
+  "kind": "system",
+  "category": "Apple desktop",
+  "device": "mac",
+  "pools": [
+    { "kind": "unified", "gb": 128 }
+  ],
+  "bandwidthGBs": 614,
+  "watts": { "value": 480, "type": "maximum continuous power (Apple)" },
+  "offer": {
+    "usd": 5099,
+    "kind": "reported",
+    "label": "Apple configuration price (40-core GPU, 128 GB / 512 GB)",
+    "src": "df-mac-2026",
+    "checked": "2026-11-24",
+    "note": "With a 1 TB SSD it is $5,399."
+  },
+  "note": "Best decode speed per dollar at 128 GB. Ships 3–4 weeks. Qwen3.6/Qwen3.8-27B figures come from the 36 GB 32-core-GPU (460 GB/s) Studio; the 40-core 614 GB/s chip should be at least as fast.",
+  "sources": ["apple-studio-specs", "localaiprices", "rigbase", "rigbase-m5max36", "rigbase-mbp-flashnext"]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "rtx-3060-12",
+  "name": "GeForce RTX 3060 (12 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 12 }
+  ],
+  "bandwidthGBs": 360,
+  "watts": { "value": 170, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 459.99,
+    "kind": "retailer",
+    "label": "Lowest new Newegg listing",
+    "src": "cp-3060",
+    "checked": "2026-11-24",
+    "note": "Still sold new; an older card, but 12 GB for the price."
+  },
+  "note": "27B figure is a 2-GPU layer split with an RTX 5060 Ti (jesvs.com); a single 12 GB 3060 must offload Qwen3.8-27B Q4 to CPU: 5.2–6.7 tok/s (llamabench.ai via RigBase).",
+  "sources": ["rigbase", "nv-3060", "jesvs-dualgpu"]
+}

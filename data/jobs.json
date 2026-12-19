@@ -1,0 +1,50 @@
+[
+  {
+    "id": "advice",
+    "name": "Practical advice & how-to",
+    "why": "Practical Guidance is the biggest ChatGPT topic, about 29% of messages in mid-2025; with Seeking Information and Writing it makes up nearly 80% of conversations. 'Asking' (advice and information) is 49% of messages.",
+    "evidenceSource": ["NBER", "OAI_STUDY"]
+  },
+  {
+    "id": "search",
+    "name": "Looking things up",
+    "why": "Information-seeking is now the top weekly use of generative AI across six countries (24% weekly, up from 11%); on ChatGPT, Seeking Information grew from 14% to 24% of messages in a year.",
+    "evidenceSource": ["RISJ", "NBER"]
+  },
+  {
+    "id": "writing",
+    "name": "Writing & editing",
+    "why": "Writing is about 24% of ChatGPT messages and, at about 40% of work-related messages, the most common work task. Two-thirds of it is changing text the user already has.",
+    "evidenceSource": ["NBER", "OAI_STUDY"]
+  },
+  {
+    "id": "learning",
+    "name": "Learning & studying",
+    "why": "26% of U.S. adults have used ChatGPT to learn something (up from 8% in 2023). Tutoring or teaching is 10.2% of ChatGPT messages, and educational instruction rose to 12% of Claude.ai conversations.",
+    "evidenceSource": ["PEW", "NBER", "AEI"]
+  },
+  {
+    "id": "planning",
+    "name": "Planning & everyday tasks",
+    "why": "'Doing' (drafting, planning, programming and other task completion) is 40% of ChatGPT messages.",
+    "evidenceSource": ["OAI_STUDY"]
+  },
+  {
+    "id": "images",
+    "name": "Making images & media",
+    "why": "Creating media is used weekly by 21% of people surveyed; image generation alone rose from 5% to 9% weekly. Multimedia grew from 2% to just over 7% of ChatGPT messages.",
+    "evidenceSource": ["RISJ", "NBER"]
+  },
+  {
+    "id": "work",
+    "name": "Work documents & data",
+    "why": "28% of employed U.S. adults use ChatGPT for work (up 20 points). About 30% of ChatGPT consumer usage is work-related.",
+    "evidenceSource": ["PEW", "OAI_STUDY"]
+  },
+  {
+    "id": "coding",
+    "name": "Coding basics",
+    "why": "Coding is the single largest category on Claude.ai (35% computer & mathematical tasks in February 2026) but a small share of ChatGPT consumer use: 4.2% of messages.",
+    "evidenceSource": ["AEI_MAR", "NBER"]
+  }
+]

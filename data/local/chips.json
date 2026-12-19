@@ -1,0 +1,48 @@
+{
+  "chips": [
+    { "id": "m1", "name": "M1", "gbs": 68, "src": "macrumors-silicon" },
+    { "id": "m1-pro", "name": "M1 Pro", "gbs": 200, "src": "macrumors-silicon" },
+    { "id": "m1-max", "name": "M1 Max", "gbs": 400, "src": "macrumors-silicon" },
+    { "id": "m1-ultra", "name": "M1 Ultra", "gbs": 800, "src": "macrumors-silicon" },
+    { "id": "m2", "name": "M2", "gbs": 100, "src": "macrumors-silicon" },
+    { "id": "m2-pro", "name": "M2 Pro", "gbs": 200, "src": "macrumors-silicon" },
+    { "id": "m2-max", "name": "M2 Max", "gbs": 400, "src": "macrumors-silicon" },
+    { "id": "m2-ultra", "name": "M2 Ultra", "gbs": 800, "src": "macrumors-silicon" },
+    { "id": "m3", "name": "M3", "gbs": 100, "src": "macrumors-silicon" },
+    { "id": "m3-pro", "name": "M3 Pro", "gbs": 150, "src": "macrumors-silicon" },
+    { "id": "m3-max", "name": "M3 Max", "gbs": 400, "src": "macrumors-silicon", "note": "Up to; the 30-core GPU version has less." },
+    { "id": "m3-ultra", "name": "M3 Ultra", "gbs": 800, "src": "apple-m3-ultra", "note": "Apple says “over 800 GB/s”." },
+    { "id": "m4", "name": "M4", "gbs": 120, "src": "apple-m4-pro-max" },
+    { "id": "m4-pro", "name": "M4 Pro", "gbs": 273, "src": "apple-m4-pro-max" },
+    { "id": "m4-max", "name": "M4 Max", "gbs": 546, "src": "apple-m4-pro-max", "note": "Up to; the 32-core GPU version has less." },
+    { "id": "m5", "name": "M5", "gbs": 153, "src": "apple-m5" },
+    { "id": "m5-pro", "name": "M5 Pro", "gbs": 307, "src": "apple-m5-pro-max" },
+    { "id": "m5-max-32", "name": "M5 Max (32-core GPU)", "gbs": 460, "src": "apple-mbp16-m5-specs" },
+    { "id": "m5-max-40", "name": "M5 Max (40-core GPU)", "gbs": 614, "src": "apple-m5-pro-max" },
+    { "id": "m5-ultra", "name": "M5 Ultra", "gbs": 1200, "src": "apple-studio-specs" }
+  ],
+  "sources": {
+    "macrumors-silicon": { "title": "MacRumors: Apple silicon buyer’s guide (memory bandwidth by chip)", "url": "https://www.macrumors.com/guide/apple-silicon-buyers-guide", "date": "2026-11-23" },
+    "apple-m3-ultra": {
+      "title": "Apple: M3 Ultra, over 800 GB/s of memory bandwidth",
+      "url": "https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/",
+      "date": "2025-03-05"
+    },
+    "apple-m4-pro-max": {
+      "title": "Apple: M4 (120 GB/s), M4 Pro (273 GB/s) and M4 Max (546 GB/s)",
+      "url": "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/",
+      "date": "2024-10-30"
+    },
+    "apple-m5": {
+      "title": "Apple Newsroom: Apple unleashes M5 (153 GB/s)",
+      "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+      "date": "2025-10-15"
+    },
+    "apple-m5-pro-max": {
+      "title": "Apple: M5 Pro (307 GB/s) and M5 Max (614 GB/s)",
+      "url": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
+      "date": "2026-03"
+    },
+    "apple-mbp16-m5-specs": { "title": "Apple: MacBook Pro 16-inch (M5 Pro or M5 Max) tech specs", "url": "https://support.apple.com/en-ie/126319", "date": "2026-11-23" }
+  }
+}

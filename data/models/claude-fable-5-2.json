@@ -1,0 +1,41 @@
+{
+  "id": "fable",
+  "name": "Claude Fable 5.2",
+  "lab": "Anthropic",
+  "kind": "General",
+  "released": "2026-11-09",
+  "role": "Demanding reasoning",
+  "summary": "Hard reasoning and long-horizon agents.",
+  "caution": "Costs the most per benchmark task in this guide. In the Claude app, Pro plans pay extra for it, and Max and Ultra can spend up to half their weekly limit on it.",
+  "prices": [
+    { "from": "2026-11-20", "input": 8, "output": 40, "cached": 0.2, "batchOut": 20 }
+  ],
+  "tier": null,
+  "aa": { "index": 64.8, "effort": "Max · default fallback", "taskCost": 26.539, "taskMinutes": 41.2 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Anthropic’s API. Also in the Claude app, where limits depend on your plan.",
+  "tasks": ["Research", "Coding"],
+  "sources": ["A1", "A2", "A3", "B1", "B6", "B7"],
+  "priceSource": "A1",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 64.8, "taskCost": 26.539, "reasoningTokens": 192701, "outputTokens": 273776, "taskMinutes": 41.2, "tps": 111 },
+    { "level": "xhigh", "index": 62.2, "taskCost": 14.829, "reasoningTokens": 106356, "outputTokens": 161944, "taskMinutes": 24.3, "tps": 110 },
+    { "level": "high", "index": 61.9, "taskCost": 9.078, "reasoningTokens": 58241, "outputTokens": 97841, "taskMinutes": 15, "tps": 108 },
+    { "level": "medium", "index": 56.3, "taskCost": 3.803, "reasoningTokens": 20675, "outputTokens": 43131, "taskMinutes": 6.6, "tps": 110 },
+    { "level": "low", "index": 53.9, "taskCost": 3.097, "reasoningTokens": 16503, "outputTokens": 35860, "taskMinutes": 5.4, "tps": 108 }
+  ],
+  "speed": { "tps": 111, "ttfa": 228.6 },
+  "discounts": { "cacheRead": 0.025, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/claude-fable-5-2",
+  "speedTiers": [
+    { "name": "Fast mode", "mult": 2, "what": "Faster output for 2× the token price. Not available with Batch." }
+  ],
+  "speedSource": "A1",
+  "benchmarkTable": "anthropic-claude-fable-5-2"
+}

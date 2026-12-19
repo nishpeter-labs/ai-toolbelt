@@ -1,0 +1,23 @@
+{
+  "id": "rtx-5090",
+  "name": "GeForce RTX 5090 (32 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Consumer card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 32 }
+  ],
+  "bandwidthGBs": 1792,
+  "watts": { "value": 575, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 6449.99,
+    "kind": "retailer",
+    "label": "Lowest new Newegg listing",
+    "src": "componentprices-5090",
+    "checked": "2026-11-23",
+    "note": "Launch price $1,999. RTX 50 street prices are far above launch prices in the 2026 memory shortage."
+  },
+  "note": "Fastest consumer card; street price is ~3.2–4.4× MSRP in the 2026 memory crunch.",
+  "sources": ["cc", "nv-compare", "cfg", "gpuwerk-r9700", "componentprices-5090", "llm-speed", "rigbase"]
+}

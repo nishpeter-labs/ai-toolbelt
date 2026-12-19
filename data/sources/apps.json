@@ -1,0 +1,122 @@
+{
+  "OAI_SEARCH": { "title": "OpenAI · ChatGPT search", "url": "https://help.openai.com/en/articles/9237897-chatgpt-search", "covers": "Search access by plan" },
+  "ANT_FILES": { "title": "Anthropic · Upload files", "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude", "covers": "Documents and images in chats" },
+  "GOO_FILES": { "title": "Google · Gemini files", "url": "https://support.google.com/gemini/answer/14903178?hl=en", "covers": "Upload and analysis limits" },
+  "GOO_LIMITS": { "title": "Google · Gemini limits", "url": "https://support.google.com/gemini/answer/16275805?hl=en", "covers": "Shared usage allowances" },
+  "GOO_RESEARCH": { "title": "Google · Deep Research", "url": "https://support.google.com/gemini/answer/15719111?hl=en", "covers": "Report availability and limits" },
+  "MS_LIMITS": {
+    "title": "Microsoft · AI feature limits",
+    "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions",
+    "covers": "Voice, images and Researcher by tier"
+  },
+  "OAI_LEARN": {
+    "title": "OpenAI · ChatGPT Work & Codex pricing (USD plan prices)",
+    "url": "https://learn.chatgpt.com/docs/pricing",
+    "covers": "Official pricing; lists Free $0, Go $8, Plus $20, Pro from $100 in USD"
+  },
+  "OAI_PRICING": {
+    "title": "OpenAI · ChatGPT plans and pricing",
+    "url": "https://chatgpt.com/pricing",
+    "covers": "Official pricing; shows local currency by region (read from Canada, CA$), used here for plan contents, models and feature table only"
+  },
+  "OAI_63": { "title": "OpenAI · Introducing GPT-6.3 Astra", "url": "https://openai.com/index/introducing-gpt-6-3-astra/", "covers": "Launch announcement and official benchmarks" },
+  "OAI_62": { "title": "OpenAI · Introducing GPT-6.2 Astra and Sol", "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol", "covers": "Vendor announcement, 17 Nov 2026" },
+  "OAI_PRO": {
+    "title": "OpenAI Help · About ChatGPT Pro tiers",
+    "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+    "covers": "Official help; Pro 100/200/500 USD prices, Ultrafast only on Pro 500"
+  },
+  "OAI_GO": {
+    "title": "OpenAI Help · What is ChatGPT Go?",
+    "url": "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+    "covers": "Official help; no annual billing for Go, Plus or Pro"
+  },
+  "ANT_PRICING": { "title": "Anthropic · Claude plans", "url": "https://claude.com/pricing", "covers": "Official pricing" },
+  "GOO_SUBS": { "title": "Google · Gemini subscriptions (US)", "url": "https://gemini.google/us/subscriptions/?hl=en", "covers": "Official pricing, United States region" },
+  "XAI_PRICING": { "title": "SpaceXSI (xAI) · Pricing: compare plans", "url": "https://grok.com/pricing", "covers": "Official pricing; one subscription covers Grok, Grok Build and X" },
+  "XAI_GROK": { "title": "SpaceXSI (xAI) · Grok product page", "url": "https://x.ai/grok", "covers": "Official product page; feature list" },
+  "XSUB": {
+    "title": "SpaceXSI Docs · What is The X Subscription?",
+    "url": "https://docs.grok.com/x-subscription/overview",
+    "covers": "Official docs; one plan for Grok, Grok Build and X, with a shared weekly pool"
+  },
+  "XSUB_X": {
+    "title": "SpaceXSI Docs · X Premium customers moving to The X Subscription",
+    "url": "https://docs.grok.com/x-subscription/x-premium",
+    "covers": "Official docs (updated 2026-12-09); X benefits by plan"
+  },
+  "X_PREMIUM": {
+    "title": "X Help Center · About X Premium",
+    "url": "https://help.x.com/en/using-x/x-premium",
+    "covers": "Official help; X Premium is now part of The X Subscription; legacy US prices Basic $3, Premium $8, Premium+ $40 a month"
+  },
+  "MS_INDIV": {
+    "title": "Microsoft · Copilot plans for individuals",
+    "url": "https://www.microsoft.com/en-us/copilot/solutions/individuals",
+    "covers": "Official pricing; monthly prices (a 30% first-period promotion was running on 2026-12-17)"
+  },
+  "MS_PREMIUM": {
+    "title": "Microsoft · Microsoft 365 for individuals (compare plans)",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/premium",
+    "covers": "Official pricing; yearly prices and Copilot feature table"
+  },
+  "MS_COPILOT": { "title": "Microsoft · Copilot home", "url": "https://copilot.com/", "covers": "Official; 'Microsoft Copilot is free with a signed-in Microsoft account'" },
+  "NBER": {
+    "title": "NBER w34255 · How People Use ChatGPT (2025)",
+    "url": "https://www.nber.org/papers/w34255",
+    "covers": "Primary research (OpenAI economists); topic shares read from the full paper, section 4"
+  },
+  "OAI_STUDY": { "title": "OpenAI · How people are using ChatGPT", "url": "https://openai.com/index/how-people-are-using-chatgpt/", "covers": "Vendor summary of the NBER paper" },
+  "AEI_MAR": {
+    "title": "Anthropic Economic Index · March 2026 report (Learning curves)",
+    "url": "https://www.anthropic.com/research/economic-index-march-2026-report",
+    "covers": "Primary research; Feb 5-12, 2026 sample"
+  },
+  "AEI": {
+    "title": "Anthropic Economic Index · September 2025 report",
+    "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
+    "covers": "Primary research (Claude.ai and API usage)"
+  },
+  "PEW": {
+    "title": "Pew Research Center · 34% of U.S. adults have used ChatGPT (2025-06-25)",
+    "url": "https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/",
+    "covers": "Survey of 5,123 U.S. adults, Feb 24 - Mar 2, 2025"
+  },
+  "RISJ": {
+    "title": "Reuters Institute · Generative AI and News Report 2025",
+    "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2025-how-people-think-about-ais-role-journalism-and-society",
+    "covers": "Survey in 6 countries, fieldwork Jun 5 - Jul 15, 2025"
+  },
+  "META_PLANS": { "title": "Meta · Meta One plans", "url": "https://www.meta.com/meta-one-plans/", "covers": "Official pricing" },
+  "META_ONE": {
+    "title": "Meta · Introducing Meta One",
+    "url": "https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/",
+    "covers": "Vendor announcement, 15 Sep 2026; Meta AI stays free"
+  },
+  "META_AI": { "title": "Meta · Meta AI assistant", "url": "https://ai.meta.com/meta-ai/assistant/", "covers": "Official product page; features" },
+  "META_APP": { "title": "Meta · Meta AI on the App Store", "url": "https://apps.apple.com/us/app/meta-ai/id1558240027", "covers": "Meta’s own listing; features and model" },
+  "PPLX_PRO": { "title": "Perplexity · Pro and Max", "url": "https://www.perplexity.ai/pro", "covers": "Official pricing; yearly rates" },
+  "PPLX_COMPARE": {
+    "title": "Perplexity Help · Which plan is right for you?",
+    "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+    "covers": "Official help; limits by plan"
+  },
+  "PPLX_MAX": {
+    "title": "Perplexity Help · Perplexity Max",
+    "url": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max",
+    "covers": "Official help; $200 a month or $2,000 a year"
+  },
+  "PPLX_MODELS": {
+    "title": "Perplexity Help · Models by plan",
+    "url": "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription",
+    "covers": "Official help, as of 13 Dec 2026"
+  },
+  "PPLX_APP": { "title": "Perplexity · App Store listing", "url": "https://apps.apple.com/us/app/perplexity-ask-anything/id1668000334", "covers": "Perplexity’s own listing; Pro $20 and $200" },
+  "PPLX_FILES": { "title": "Perplexity Help · File uploads", "url": "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads", "covers": "Official help; file sizes by plan" },
+  "PPLX_VOICE": {
+    "title": "Perplexity Help · Voice mode",
+    "url": "https://www.perplexity.ai/help-center/en/articles/2026110501-how-to-use-voice-mode-on-the-web-and-mac-app",
+    "covers": "Official help; Pro and Max"
+  },
+  "PPLX_MEMORY": { "title": "Perplexity Help · Memory", "url": "https://www.perplexity.ai/help-center/en/articles/10968016-memory", "covers": "Official help; saved memories need Pro or Max" }
+}

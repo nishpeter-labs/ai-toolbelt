@@ -1,0 +1,28 @@
+{
+  "id": "cyber",
+  "name": "MAI Cyber 2 Flash",
+  "lab": "Microsoft",
+  "kind": "Specialist",
+  "released": "2026-11-17",
+  "role": "Cyber defense",
+  "summary": "Finds security holes in software and helps fix them.",
+  "cost": "$0.10 in and $0.50 out per 1M tokens, at list price.",
+  "restricted": true,
+  "caution": "Microsoft says it solves 92.3% of tasks in the CyberGym-E2E test, against 91.5% for GPT-6 Astra.",
+  "prices": [
+    { "from": "2026-11-17", "input": 0.1, "output": 0.5, "cached": 0.01, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": null,
+  "context": null,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Not published",
+  "access": "Verified security teams only, through Microsoft’s MDASH service.",
+  "tasks": ["Security"],
+  "sources": ["M5"],
+  "priceSource": "M5",
+  "longContext": null,
+  "benchmarkTable": "microsoft-mai-cyber-2-flash"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "qwen3-5-9b",
+  "name": "Qwen3.5-9B",
+  "lab": "Qwen",
+  "use": "Everyday workhorse for 8–12 GB machines",
+  "size": "small",
+  "minGB": 5.6,
+  "released": "2026-03-02",
+  "releasedBasis": "model release",
+  "totalB": 9,
+  "activeB": 9,
+  "arch": "Dense, vision (early-fusion VL)",
+  "inputs": ["text", "image", "video"],
+  "ctx": 262144,
+  "tasks": ["chat", "documents", "vision", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "card": "https://huggingface.co/Qwen/Qwen3.5-9B",
+  "aa": null,
+  "kvPer8k": 0.3,
+  "ev": {
+    "released": {
+      "src": ["unsloth-gguf"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["unsloth-gguf", "llr-qwen9"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["unsloth-gguf"],
+      "status": "snapshot"
+    },
+    "license": {
+      "src": ["unsloth-gguf"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["unsloth-gguf", "llr-qwen9"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (Qwen/Qwen3.5-9B), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["unsloth-qwen3-5-9b", "llr-qwen9"],
+  "builds": [
+    {
+      "id": "qwen3-5-9b--q4-k-m",
+      "label": "Q4_K_M · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "downloadGB": 5.68,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-5-9b--q3-k-xl",
+      "label": "Q3_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q3_K_XL",
+      "tag": "UD-Q3_K_XL",
+      "repo": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "downloadGB": 5.05,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "qwen3-5-9b--q8-0",
+      "label": "Q8_0 · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "downloadGB": 9.53,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["unsloth-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

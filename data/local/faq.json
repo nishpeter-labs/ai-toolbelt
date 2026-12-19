@@ -1,0 +1,23 @@
+[
+  {
+    "q": "Is it really private?",
+    "a": "The model runs on your computer, so your prompts and files are not sent to an AI company to get an answer. Some apps add features that do go online, such as web search, cloud models or update checks, so look at each app’s settings. In Ollama, tags with “cloud” in the name run on Ollama’s servers, not yours."
+  },
+  {
+    "q": "Will it slow down my computer?",
+    "a": "While it is writing an answer it uses most of your graphics and memory, so other heavy apps run slower. The model can stay loaded in memory between questions; quitting the app, or letting it unload the model, frees that memory again."
+  },
+  {
+    "q": "Is it as good as ChatGPT or Claude?",
+    "a": "The strongest cloud models are still better, especially at hard reasoning and long coding tasks. Models that fit a laptop are good for everyday writing, summaries, questions about your own documents and coding help. Each model page shows its independent score where one exists."
+  },
+  { "q": "Do I need the internet?", "a": "Only to download the app and the model. After that it runs offline, unless you turn on a feature that goes online." },
+  {
+    "q": "What do “4-bit” and “Q4” mean?",
+    "a": "They describe how much a model has been compressed. A 4-bit build stores most numbers in about 4 to 5 bits instead of 16, so it needs roughly a third of the memory, with a small loss in quality. Lower-bit builds fit smaller computers but lose more."
+  },
+  {
+    "q": "Can I use it for work?",
+    "a": "It depends on the model’s licence. Apache-2.0 and MIT allow commercial use; other licences add conditions, such as limits for very large companies or rules on acceptable use, and some forbid commercial use altogether. Every model page links its licence, so read it before using a model in a business."
+  }
+]

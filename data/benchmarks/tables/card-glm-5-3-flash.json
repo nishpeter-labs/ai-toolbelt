@@ -1,0 +1,21 @@
+{
+  "id": "card-glm-5-3-flash",
+  "model": "GLM-5.3-Flash",
+  "lab": "Z.ai",
+  "release_date": "2026-08-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+  "source_type": "Official model card benchmark image (bench_53.png)",
+  "accessed": "2026-11-29",
+  "notes": "Transcribed by eye from the bar chart; competitor columns matched by logo order (Z, Z, DeepSeek, Anthropic, OpenAI, Gemini). Empty bars marked —.",
+  "localPage": { "path": "/local/models/glm-5-3-flash", "label": "GLM-5.3-Flash" },
+  "columns": ["GLM-5.3-Flash", "GLM-5.2", "DeepSeek-V4-Vision-Exp", "Claude Opus 4.8", "GPT-5.6 Terra", "Gemini 3.7 Flash"],
+  "rows": [
+    ["Terminal Bench 2.1", "84.3", "81.0", "83.9", "85.0", "87.4", "85.8"],
+    ["DeepSWE v1.1", "63.4", "46.2", "59.3", "58.0", "69.6", "65.3"],
+    ["Agents' Last Exam", "26.3", "20.4", "27.3", "27.0", "28.0", "—"],
+    ["AutomationBench (v1.0.6)", "48.8", "26.2", "38.8", "41.0", "37.2", "52.3"],
+    ["HLE w/ Tools", "55.3", "54.7", "55.1", "57.9", "—", "—"],
+    ["GDPval-AA v2 (Elo)", "1773", "1504", "1675", "1582", "1571", "1527"]
+  ]
+}

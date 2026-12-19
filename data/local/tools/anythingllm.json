@@ -1,0 +1,10 @@
+{
+  "id": "anythingllm",
+  "name": "AnythingLLM",
+  "kind": "Desktop/Server app",
+  "platforms": "All",
+  "license": "MIT",
+  "version": "v1.20.0 (Nov 17)",
+  "url": "https://github.com/Mintplex-Labs/anything-llm",
+  "what": "Workspaces for chatting with your documents (RAG), plus agents, all with local models."
+}

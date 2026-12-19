@@ -1,0 +1,17 @@
+[package]
+name = "generate"
+description = "Writes the site: every page, its styles and its interactive parts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+facts.workspace = true
+rules.workspace = true
+site.workspace = true
+sha2 = "0.10"
+serde_json = { version = "1", features = ["preserve_order"] }
+wasm-bindgen-cli-support = "=0.2.130"
+lightningcss = { version = "1.0.0-alpha.72", default-features = false }
+oxc = { version = "0.152.0", features = ["minifier", "codegen", "semantic"] }
+[lints]
+workspace = true

@@ -1,0 +1,2 @@
+/* Drawn computers (device_art in crates/site/src/local_kit.rs). Each place that uses one sets its width. */
+.device-art,.device-mark { display:block; height:auto; user-select:none; -webkit-user-drag:none }

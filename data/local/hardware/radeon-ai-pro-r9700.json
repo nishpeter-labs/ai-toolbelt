@@ -1,0 +1,23 @@
+{
+  "id": "radeon-ai-pro-r9700",
+  "name": "Radeon AI PRO R9700 (32 GB)",
+  "maker": "AMD",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 32 }
+  ],
+  "bandwidthGBs": 640,
+  "watts": { "value": 300, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 2000,
+    "kind": "reported",
+    "label": "B&H listing (4 Nov); out of stock on 23 Nov",
+    "src": "ocdc-b70",
+    "checked": "2026-11-24",
+    "note": "Launch price $1,299. On 23 Nov Newegg and B&H were out of stock and Best Buy listed $2,831.24."
+  },
+  "note": "Cheapest new 32 GB card; ROCm 10.1; no FP4. 5090 is ~1.5× faster decode, 2.6–3.4× prefill (gpuwerk). Qwen3.8-27B 30 = Q4_K_M on Ollama (Vadi Taslim; 57 with llama.cpp Vulkan + MTP; GEARVN 32.7, quant unnamed). Qwen3.6-35B 117.7 = Q4_K_M, llama.cpp Vulkan (AMDai; UD-Q5_K_XL 102.4 short / 90.5 at 32K; GEARVN 124.7).",
+  "sources": ["cc", "gpuwerk-r9700", "rigbase", "vaditaslim-r9700", "amdai-r9700", "gearvn-b70-r9700"]
+}

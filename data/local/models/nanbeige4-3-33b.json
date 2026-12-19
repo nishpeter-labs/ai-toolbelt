@@ -1,0 +1,113 @@
+{
+  "watch": "Released in October but missing from the site until now. Artificial Analysis scores it 20.4, level with Qwen3.8-27B (20), with AutomationBench-AA 53.1% and Terminal-Bench 4.0 29.8%. Text only, and it thinks at length (about 102K reasoning tokens per index task), so expect slow answers on a laptop.",
+  "agentic": { "automationBench": 53.1, "terminalBench": 29.8 },
+  "id": "nanbeige4-3-33b",
+  "name": "Nanbeige4.3-33B",
+  "lab": "Nanbeige",
+  "use": "Dense 33B agent model for 24–32 GB machines",
+  "size": "desktop",
+  "released": "2026-10-24",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 33.1,
+  "activeB": 33.1,
+  "arch": "Dense transformer (52 layers, grouped-query attention, 8 KV heads)",
+  "inputs": ["text"],
+  "ctx": 524288,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+  "card": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+  "aa": { "effort": null, "status": "confirmed", "score": 20 },
+  "kvPer8k": 1.7,
+  "ev": {
+    "released": {
+      "src": ["hf-nanbeige43-33b"],
+      "status": "confirmed",
+      "note": "Repository created 24 Oct 2026 (Artificial Analysis lists 25 Oct)."
+    },
+    "params": {
+      "src": ["hf-nanbeige43-33b"],
+      "status": "confirmed",
+      "note": "33.12B from the safetensors index (66.24 GB BF16)."
+    },
+    "ctx": {
+      "src": ["hf-nanbeige43-33b"],
+      "status": "confirmed",
+      "note": "config.json max_position_embeddings 524,288 (512K)."
+    },
+    "license": {
+      "src": ["hf-nanbeige43-33b"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa-dec9"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-nanbeige43-33b"],
+      "status": "estimate",
+      "note": "Computed from config.json: 52 layers × 8 KV heads × 128 dims, fp16 cache at 8K tokens."
+    },
+    "tools": {
+      "src": ["hf-nanbeige43-33b", "aa-dec9"],
+      "status": "confirmed",
+      "note": "Tool calling in the chat template (tokenizer_config.json; the card documents a preserve_thinking switch for multi-turn tool use); AutomationBench-AA 53.1%, Terminal-Bench 4.0 29.8%."
+    }
+  },
+  "sources": ["hf-nanbeige43-33b", "gguf-nanbeige43-33b", "aa-dec9"],
+  "minGB": 17.5,
+  "benchmarkTable": "card-nanbeige4-3-33b",
+  "builds": [
+    {
+      "id": "nanbeige4-3-33b--q4-k-m-bartowski",
+      "label": "Q4_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
+      "downloadGB": 20.79,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-nanbeige43-33b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "nanbeige4-3-33b--q3-k-m-bartowski",
+      "label": "Q3_K_M · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q3_K_M",
+      "tag": "Q3_K_M",
+      "repo": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
+      "downloadGB": 15.92,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-nanbeige43-33b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "nanbeige4-3-33b--q8-0-bartowski",
+      "label": "Q8_0 · bartowski",
+      "publisher": "bartowski",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
+      "downloadGB": 35.2,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-nanbeige43-33b"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    }
+  ]
+}

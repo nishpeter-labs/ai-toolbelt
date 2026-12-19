@@ -1,0 +1,15 @@
+{
+  "id": "mac-studio-m5-ultra-256",
+  "name": "Mac Studio M5 Ultra (256 GB)",
+  "maker": "Apple",
+  "kind": "system",
+  "category": "Apple desktop",
+  "device": "mac",
+  "pools": [
+    { "kind": "unified", "gb": 256 }
+  ],
+  "bandwidthGBs": 1200,
+  "watts": { "value": 480, "type": "maximum continuous power (Apple)" },
+  "offer": { "usd": 10799, "kind": "reported", "label": "Apple configuration price as tracked (256 GB / 1 TB)", "src": "ai-studio-prices", "checked": "2026-11-23" },
+  "sources": ["localaiprices", "rigbase", "rigbase-m5u256"]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "step-5-preview",
+  "name": "Step 5 Preview",
+  "lab": "StepFun",
+  "use": "Preview large model for the 512 GB tier",
+  "size": "server",
+  "minGB": 131.5,
+  "released": "2026-09-20",
+  "releasedBasis": "model release",
+  "totalB": 600,
+  "activeB": 27,
+  "arch": "MoE (352 experts, 8 active), text+image",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "documents", "vision", "agents", "automation"],
+  "license": "StepFun Model License 1.0",
+  "licenseUrl": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+  "card": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+  "aa": { "score": 29, "effort": null, "status": "snapshot" },
+  "kvPer8k": null,
+  "status": "preview",
+  "ev": {
+    "released": {
+      "src": ["hf-step5"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["aa", "isdept"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["hf-step5"],
+      "status": "confirmed"
+    },
+    "license": {
+      "src": ["hf-step5"],
+      "status": "snapshot"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (stepfun-ai/Step-5-Preview), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "isdept", "hf-step5"],
+  "watch": "Artificial Analysis now lists Step 5 (API only) as its successor and has archived this model’s score.",
+  "benchmarkTable": "card-step-5-preview",
+  "builds": [
+    {
+      "id": "step-5-preview--q4-k-m-vcruz305-community",
+      "label": "Q4_K_M · vcruz305 (community)",
+      "publisher": "vcruz305 (community)",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/vcruz305/StepFun-5-Preview-GGUF",
+      "downloadGB": 361.12,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["hf-step5"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "step-5-preview--iq1-s-community",
+      "label": "IQ1_S · community",
+      "publisher": "community",
+      "format": "GGUF",
+      "quant": "IQ1_S",
+      "tag": "IQ1_S",
+      "repo": "https://huggingface.co/vcruz305/StepFun-5-Preview-GGUF",
+      "downloadGB": 119.52,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["hf-step5"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

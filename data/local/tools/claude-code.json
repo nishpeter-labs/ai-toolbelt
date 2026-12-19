@@ -1,0 +1,10 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code (local backend)",
+  "kind": "Coding agent CLI",
+  "platforms": "All",
+  "license": "Proprietary",
+  "version": "v2.1.341 (Dec 9)",
+  "url": "https://lmstudio.ai/docs/integrations/claude-code",
+  "what": "Point ANTHROPIC_BASE_URL at LM Studio or Ollama, and use a model that supports tools with at least 64K of context."
+}

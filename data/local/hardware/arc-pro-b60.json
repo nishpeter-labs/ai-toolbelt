@@ -1,0 +1,23 @@
+{
+  "id": "arc-pro-b60",
+  "name": "Intel Arc Pro B60 (24 GB)",
+  "maker": "Intel",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 24 }
+  ],
+  "bandwidthGBs": 456,
+  "watts": { "value": 200, "type": "board power (vendor)" },
+  "offer": {
+    "usd": null,
+    "kind": "none",
+    "label": "No US listing found",
+    "src": null,
+    "checked": "2026-11-24",
+    "note": "Amazon listings around $1,000 were seen on 23 Nov, but the seller could not be confirmed."
+  },
+  "note": "TBP 120–200 W.",
+  "sources": ["intel-b60", "rigbase"]
+}

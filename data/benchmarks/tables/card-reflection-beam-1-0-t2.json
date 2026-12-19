@@ -1,0 +1,18 @@
+{
+  "id": "card-reflection-beam-1-0-t2",
+  "model": "Beam 1.0",
+  "lab": "Reflection AI",
+  "release_date": "2026-10-16",
+  "tier": "official",
+  "source_url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/reflection-beam-1-0", "label": "Reflection Beam 1.0" },
+  "columns": ["Beam (BF16)", "Beam (FP8)", "Beam (NVFP4)"],
+  "rows": [
+    ["Iris Safety Evaluations (Combined All Harm Areas)", "", "", ""],
+    ["Harmful Requests: Refusal/Pivot Rate", "88.9%", "89.7%", "88.5%"],
+    ["Harmless Requests: Compliance Rate", "81.5%", "81.6%", "82.1%"]
+  ]
+}

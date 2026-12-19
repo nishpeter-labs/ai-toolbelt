@@ -1,0 +1,88 @@
+{
+  "id": "tencent-hy4",
+  "name": "Tencent Hy4",
+  "lab": "Tencent",
+  "use": "Large multimodal model for 512 GB machines",
+  "size": "server",
+  "minGB": 241.3,
+  "released": "2026-11-20",
+  "releasedBasis": "weights made public",
+  "totalB": 770,
+  "activeB": 49,
+  "arch": "MoE (256 experts, 8 active), vision",
+  "inputs": ["text", "image", "video"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "vision", "agents", "automation"],
+  "license": "Tencent Hy License v1.0",
+  "licenseUrl": "https://huggingface.co/tencent/Hy4",
+  "card": "https://huggingface.co/tencent/Hy4",
+  "aa": { "score": 35, "effort": null, "status": "snapshot" },
+  "kvPer8k": null,
+  "watch": "Tencent’s own smaller GGUFs need a patched llama.cpp.",
+  "ev": {
+    "released": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "license": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (tencent/Hy4), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-tencent-hy4", "isdept", "hf-hy4-gguf"],
+  "agentic": { "automationBench": 65.6, "terminalBench": 37.4 },
+  "benchmarkTable": "card-tencent-hy4-t1",
+  "builds": [
+    {
+      "id": "tencent-hy4--q4-k-m-xylolabs-community",
+      "label": "Q4_K_M · Xylolabs (community)",
+      "publisher": "Xylolabs (community)",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/Xylolabs/Hy4-GGUF",
+      "downloadGB": 464.1,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["hf-hy4-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "tencent-hy4--iq2-xxs-xylolabs",
+      "label": "IQ2_XXS · Xylolabs",
+      "publisher": "Xylolabs",
+      "format": "GGUF",
+      "quant": "IQ2_XXS",
+      "tag": "IQ2_XXS",
+      "repo": "https://huggingface.co/Xylolabs/Hy4-GGUF",
+      "downloadGB": 219.36,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["hf-hy4-gguf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "card-gigachat4-37b-a4b-t4",
+  "model": "GigaChat 4 37B-A4B — Evaluation Results › Reasoning › Agentic",
+  "lab": "Sber AI",
+  "release_date": "2026-11-26",
+  "tier": "official",
+  "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+  "source_type": "Official model card (Hugging Face README table)",
+  "accessed": "2026-11-29",
+  "notes": "Table heading: Evaluation Results › Reasoning › Agentic. Transcribed programmatically from the model card markdown/HTML; header cell kept as published.",
+  "localPage": { "path": "/local/models/gigachat4-37b-a4b", "label": "GigaChat 4 37B-A4B" },
+  "columns": ["GigaChat 4 37B", "GigaChat 3.5 37B", "Qwen3.5-35B-A3B", "Qwen3.6-35B-A3B", "GigaChat 3.5 Ultra 432B"],
+  "rows": [
+    ["BFCL (overall accuracy)", "72.00", "63.00", "69.00", "67.00", "58.59"],
+    ["τ³-Bench (mean@3)", "57.00", "41.20", "53.60", "63.30", "47.80"],
+    ["τ²-Bench (mean@3)", "73.00", "53.40", "69.40", "80.00", "61.58"],
+    ["τ³-Bench Banking (mean@3)", "9.00", "4.80", "6.20", "8.60", "8.93"],
+    ["CoworkBench (Pi)", "59.48", "5.80", "39.00", "57.00", "25.00"],
+    ["Toolathlon", "39.00", "18.90", "40.00", "42.00", "1.41"],
+    ["SkillsBench (without skills)", "8.62", "1.20", "9.00", "14.00", "—"],
+    ["SkillsBench (with skills)", "23.80", "3.70", "25.00", "35.00", "—"],
+    ["JobBench", "23.28", "2.50", "9.10", "17.10", "—"]
+  ]
+}

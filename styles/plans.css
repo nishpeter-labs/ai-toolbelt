@@ -1,0 +1,116 @@
+/* App plans: a budget, the plan that fits in each app, and every plan as a card. */
+.budget-row { display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 18px }
+.budget-row>* { display:inline-flex; align-items:center; justify-content:center; min-width:60px; min-height:46px; padding:0 15px; border:0; border-radius:14px; background:var(--surface); box-shadow:var(--shadow-xs); color:var(--ink); font:620 var(--t3) var(--font-sans); letter-spacing:-.015em; cursor:pointer }
+.budget-row button:hover { color:var(--emerald) }
+.budget-row :is([aria-pressed=true],.is-on) { background:var(--jade-field); color:#fff; box-shadow:inset 0 1px 0 #7ff0bd61,0 12px 22px -16px #07543ad9 }
+.budget-row input { width:58px; padding:0 0 0 3px; border:0; background:none; color:inherit; font:inherit; outline:none }
+.budget-row input { appearance:textfield }
+.budget-row input::-webkit-inner-spin-button { display:none }
+.budget-row input::placeholder { color:var(--muted); opacity:1 }
+.budget-row label:focus-within { outline:2px solid var(--emerald); outline-offset:2px }
+
+/* One tile per app. Phones read them as a list. */
+.app-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); grid-auto-flow:column; gap:12px }
+.app-row a { display:grid; grid-template-columns:1fr auto; align-content:start; gap:0 10px; padding:18px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm); transition:translate var(--t-med),box-shadow var(--t-med) }
+.app-row .brand-tile { width:50px; height:50px; margin-bottom:20px; border-radius:15px }
+.app-row .brand-tile svg { width:27px; height:27px }
+.app-row strong { grid-column:1/-1; font-size:var(--t6); letter-spacing:-.025em }
+.app-row a>span:not(.brand-tile) { grid-column:1/-1; margin-top:2px; font-size:var(--t3); line-height:1.4; color:var(--muted) }
+.app-row b { grid-area:1/2; align-self:start; margin-top:4px; font-size:var(--t7); font-weight:680; letter-spacing:-.04em; color:var(--emerald) }
+.app-row .is-out { box-shadow:var(--shadow-xs); background:none }
+
+/* ---------- The comparison table ---------- */
+.pair-picker { display:none }
+.plans-table th { min-width:118px; padding-block:16px }
+.plans-table th:first-child { min-width:112px }
+.plans-table :is(th,td) { padding-inline:13px }
+.plans-table th a { display:grid; justify-items:start; gap:3px; white-space:normal }
+.plans-table th strong { margin-top:5px; font-size:var(--t6); letter-spacing:-.03em; color:var(--ink) }
+.plans-table th a>span:not(.brand-tile) { font-size:var(--t1); font-weight:480 }
+.plans-table td { vertical-align:top; color:var(--ink-2) }
+.plans-table td:first-child { font-weight:600; color:var(--ink) }
+.plans-table td :is(strong,b,strong+span) { display:block }
+.plans-table td>span { color:var(--muted) }
+.plans-table .plan-yes { display:inline-flex; align-items:center; gap:7px; color:var(--ink) }
+.plan-yes svg { color:var(--emerald) }
+.plans-fit td { background:var(--emerald-soft) }
+.plans-fit b { font-size:var(--t7); font-weight:680; letter-spacing:-.04em; color:var(--emerald) }
+.data-table .plans-section td { background:inherit; padding-top:26px; white-space:nowrap; font-size:var(--t5); letter-spacing:-.02em }
+.plans-note { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; font-size:var(--t3); line-height:1.55; color:var(--muted) }
+.plans-note .btn { margin-left:auto; min-height:44px; padding-inline:16px }
+.plans-apps { display:grid; gap:10px }
+.plans-apps>details { scroll-margin-top:80px }
+.plans-apps .plan-card { background:var(--surface-2); box-shadow:none }
+.plans-apps .plan-card .pill { background:var(--surface) }
+.plans-apps .text-link { min-height:44px; margin-top:8px; font-size:var(--t3) }
+
+/* ---------- One plan ---------- */
+.plans-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px; align-items:start }
+.plan-card { padding:20px 22px 10px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm) }
+/* Wide screens show every plan in full. The rows inside line up from card to card, so each price, limit and list starts level. */
+@media (--laptop-up) {
+  .plans-grid.is-wide { align-items:stretch; row-gap:14px }
+  .plans-grid.is-wide:has(>:nth-child(5)) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .plans-grid.is-wide .plan-card { display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:0; align-content:start }
+}
+/* An open card takes two rows, so the ones after it fill the space beside it. */
+@media (--tablet-up) { .plans-grid { grid-auto-flow:dense } .plans-grid:not(.is-wide) .plan-card:has([open]) { grid-row:span 2 } }
+.plan-card.is-fit { box-shadow:0 0 0 2px var(--emerald),var(--shadow-card) }
+.plan-top { display:flex; justify-content:space-between; gap:12px }
+.plan-card h3 { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:0; font-size:var(--t7); font-weight:660; letter-spacing:-.035em; line-height:1.2 }
+.plan-card h3 .pill { font-family:var(--font-sans); letter-spacing:-.01em }
+.plan-top p { margin:7px 0 0; font-size:var(--t3); color:var(--muted) }
+.plan-top p strong { font-size:30px; font-weight:690; letter-spacing:-.05em; line-height:1; color:var(--ink) }
+.plan-top p span { display:block; margin-top:3px }
+.tier-art { width:84px; margin:-12px -14px 0 0 }
+.tier-art .facets { width:54% }
+.plan-adds { margin:12px 0 0; font-size:var(--t4); line-height:1.5; color:var(--ink-2); text-wrap:pretty }
+.plan-card details { margin-top:6px; font-size:var(--t3); line-height:1.5; color:var(--ink-2) }
+.plan-card summary { display:flex; align-items:center; justify-content:space-between; min-height:46px; font-weight:590; color:var(--ink); cursor:pointer; list-style:none }
+.plan-card summary::-webkit-details-marker { display:none }
+.plan-card summary::after { content:'+'; font-size:var(--t7); font-weight:450; color:var(--muted); transition:transform var(--t-med) }
+.plan-card [open] summary::after { transform:rotate(45deg) }
+.plan-card ul { display:grid; gap:8px; margin:2px 0 14px; padding:0; list-style:none }
+.plan-card li { display:flex; gap:9px }
+.plan-card li svg { flex:none; margin-top:3px; color:var(--emerald) }
+.plan-card details p span { white-space:nowrap }
+.plan-card details p { margin:0 0 12px; font-size:var(--t2); color:var(--muted) }
+.plan-bundle { margin-top:14px; padding:20px 22px; border-radius:var(--r-lg); background:var(--stone-field); box-shadow:var(--shadow-xs) }
+.plan-bundle h3 { margin:0; font-size:var(--t7) }
+.plan-bundle p { margin:8px 0 0; font-size:var(--t4); color:var(--ink-2) }
+.plan-bundle small { display:block; margin-top:10px; font-size:var(--t2); color:var(--muted) }
+.app-features { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 34px; margin:0; padding:6px 24px; list-style:none; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm) }
+.app-features li { display:flex; align-items:center; gap:11px; min-height:58px; font-size:var(--t4); color:var(--muted) }
+.app-features li:nth-child(n+4) { border-top:1px solid var(--border) }
+.app-features strong { flex:1; font-weight:580; color:var(--ink) }
+.app-features .is-yes svg { color:var(--emerald) }
+.plan-card .plan-top p strong { letter-spacing:-.04em }
+.app-models td:first-child a { font-weight:640 }
+.app-models small { display:block; margin-top:1px; font-size:var(--t2); color:var(--muted) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .app-row a:hover { translate:0 -3px; box-shadow:var(--shadow-card-hover) } }
+
+@media (--tablet) and (--tablet-up) { .app-row { gap:10px } .app-row a { padding:14px } .app-row .brand-tile { width:42px; height:42px; margin-bottom:16px } .app-row b { font-size:var(--t6) } .app-row strong { font-size:var(--t5) } .app-row a>span:not(.brand-tile) { font-size:var(--t2) } .app-row { grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-flow:row } .plans-table tr>:first-child { position:sticky; left:0; z-index:1; background:inherit } .plans-table :is(thead tr,tbody tr:not(.plans-fit)) { background:var(--surface) } .app-features { grid-template-columns:repeat(2,minmax(0,1fr)) } .app-features li:nth-child(3) { border-top:1px solid var(--border) } }
+@media (--phone) {
+  .budget-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:16px 0 14px }
+  .budget-row>* { min-width:0; padding:0 8px }
+  .app-row { display:block; padding:5px 16px; border-radius:var(--r-xl); background:var(--surface); box-shadow:var(--shadow-card) }
+  .app-row a { grid-template-columns:auto 1fr auto; align-items:center; gap:0 13px; padding:12px 0; border-radius:0; background:none; box-shadow:none }
+  .app-row a+a { border-top:1px solid var(--border) }
+  .app-row .brand-tile { grid-row:1/3; width:46px; height:46px; margin:0; border-radius:14px }
+  .app-row .brand-tile svg { width:26px; height:26px }
+  .app-row strong { grid-column:2; align-self:end; line-height:1.25 }
+  .app-row a>span:not(.brand-tile) { grid-column:2; align-self:start; margin:0 }
+  .app-row b { grid-area:1/3/3/4; align-self:center; margin:0 }
+  .pair-picker { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px }
+  .pair-picker select { width:100%; min-height:46px; font-size:var(--t3); font-weight:600 }
+  .plans-table .is-off { display:none }
+  .plans-table :is(th,td),.plans-table th:first-child { min-width:0; padding-inline:10px }
+  .plans-table table { table-layout:fixed; min-width:0 }
+  .plans-table tr>:first-child { width:30%; overflow-wrap:break-word }
+  .plans-grid { gap:10px }
+  .plan-card { padding:17px 17px 6px }
+  .app-features { grid-template-columns:minmax(0,1fr); padding:4px 17px }
+  .app-features li { min-height:50px }
+  .app-features li+li { border-top:1px solid var(--border) }
+  .app-models .wide { display:none }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "terra",
+  "name": "GPT-6.1 Terra",
+  "lab": "OpenAI",
+  "kind": "General",
+  "released": null,
+  "role": "Visual automation",
+  "summary": "Low-cost screen work, visual reasoning and drafting.",
+  "caution": "Scores lower than the pricier GPT-6 models. It’s the only one of them that can run with reasoning turned off.",
+  "prices": [
+    { "from": "2026-11-20", "input": 1, "output": 5, "cached": 0.05, "batchOut": 2.5 }
+  ],
+  "tier": null,
+  "aa": { "index": 51.4, "effort": "Max", "taskCost": 0.961, "taskMinutes": 15.5 },
+  "context": 1050000,
+  "maxInput": null,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "OpenAI’s API. Also in ChatGPT and Codex, where limits depend on your plan.",
+  "tasks": ["Automation", "Writing"],
+  "sources": ["O1", "B1", "B6", "B7"],
+  "priceSource": "O1",
+  "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
+  "efforts": [
+    { "level": "max", "index": 51.4, "taskCost": 0.961, "reasoningTokens": 39362, "outputTokens": 59883, "taskMinutes": 15.5, "tps": 65 },
+    { "level": "xhigh", "index": 45.3, "taskCost": 0.401, "reasoningTokens": 14193, "outputTokens": 26200, "taskMinutes": 6.9, "tps": 60 },
+    { "level": "high", "index": 42.5, "taskCost": 0.259, "reasoningTokens": 7618, "outputTokens": 16746, "taskMinutes": 4.5, "tps": 60 },
+    { "level": "medium", "index": 38.1, "taskCost": 0.169, "reasoningTokens": 4055, "outputTokens": 10875, "taskMinutes": 2.9, "tps": 59 },
+    { "level": "low", "index": 29.4, "taskCost": 0.0713, "reasoningTokens": 950, "outputTokens": 4422, "taskMinutes": 1.2, "tps": 55 },
+    { "level": "non-reasoning", "index": 30.5, "taskCost": 0.226, "taskMinutes": 2.6, "tps": 58 }
+  ],
+  "speed": { "tps": 65, "ttfa": 179.7 },
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+  "speedTiers": [
+    { "name": "Fast", "mult": 2, "what": "Faster output for 2× the token price." }
+  ],
+  "speedSource": "O5",
+  "benchmarkTable": "openai-gpt-6-1-terra"
+}

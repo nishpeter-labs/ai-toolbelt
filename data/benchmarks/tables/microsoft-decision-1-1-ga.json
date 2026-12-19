@@ -1,0 +1,21 @@
+{
+  "id": "microsoft-decision-1-1-ga",
+  "model": "Decision 1.1",
+  "lab": "Microsoft AI",
+  "release_date": "2026-11-17",
+  "tier": "official",
+  "source_url": "https://commandline.microsoft.com/microsoft-decision-model-ga/",
+  "source_type": "Official general-availability post (published figures and Foundry pricing)",
+  "accessed": "2026-11-29",
+  "as_of": "2026-11-17",
+  "notes": "Transcribed from Microsoft official 17 Nov 2026 GA post. The Decision Index 68 is Microsoft citing Artificial Analysis Decision Index v2.1 (tier 2 independent score, published on an official Microsoft page). The post also says the model leads in seven of nine capability categories on Microsoft own 102-benchmark / 385,000+ question suite, but it does not publish an overall accuracy percentage on this page, so no average-accuracy number was entered. Built on Gemma 4 26B-A4B per the same post and the Foundry catalog. Output tokens are free. Related Foundry catalog (context window 32767): https://ai.azure.com/catalog/models/Microsoft-Decision-1.1.",
+  "modelPage": { "path": "/models/specialist-models#decision", "label": "Decision 1.1" },
+  "columns": ["Microsoft-Decision-1.1"],
+  "rows": [
+    ["Artificial Analysis Decision Index v2.1 (cited by Microsoft; independent index)", "68"],
+    ["Foundry Global Standard input, USD per 1M tokens", "0.042"],
+    ["Foundry US Data Zone input, USD per 1M tokens", "0.046"],
+    ["Foundry EU and APAC Data Zone input, USD per 1M tokens", "0.05"],
+    ["Output tokens", "free"]
+  ]
+}

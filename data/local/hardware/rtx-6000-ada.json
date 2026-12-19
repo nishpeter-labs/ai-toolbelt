@@ -1,0 +1,23 @@
+{
+  "id": "rtx-6000-ada",
+  "name": "RTX 6000 Ada (48 GB)",
+  "maker": "NVIDIA",
+  "kind": "gpu",
+  "category": "Workstation card",
+  "device": "gpu",
+  "pools": [
+    { "kind": "vram", "gb": 48 }
+  ],
+  "bandwidthGBs": 960,
+  "watts": { "value": 300, "type": "board power (vendor)" },
+  "offer": {
+    "usd": 8400,
+    "kind": "reported",
+    "label": "Amazon, as reported (11 Nov)",
+    "src": "rtxlive-6000ada",
+    "checked": "2026-11-24",
+    "note": "Previous generation. Tracked US listings were sold out on 23 Nov."
+  },
+  "note": "Previous gen; check used market.",
+  "sources": ["cfg", "nv-rtx6000ada"]
+}

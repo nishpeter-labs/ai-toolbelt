@@ -1,0 +1,10 @@
+{
+  "id": "mcp",
+  "name": "MCP (Model Context Protocol)",
+  "kind": "Protocol",
+  "platforms": "—",
+  "license": "Apache-2.0 (new code/spec; MIT→Apache transition), docs CC-BY-4.0",
+  "version": "spec 2026-07-28 (latest)",
+  "url": "https://modelcontextprotocol.io",
+  "what": "The common standard for giving models tools. llama-server, LM Studio, Goose, OpenClaw, Claude Code and Cline all support it, so local models can use the same tools as cloud agents."
+}

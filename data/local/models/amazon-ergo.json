@@ -1,0 +1,130 @@
+{
+  "watch": "The official MXFP4 release is 626 GB (BF16: 2,216 GB). Only 2-bit community GGUFs (304–384 GB) fit a 512 GB Mac Studio, and no Q4_K_M build exists yet. Free licence with commercial use under Amazon’s acceptable-use policy.",
+  "agentic": { "automationBench": 69, "terminalBench": 49, "terminalBenchVersion": "4.1" },
+  "id": "amazon-ergo",
+  "name": "Amazon Ergo",
+  "lab": "Amazon",
+  "use": "Open-weights coding agent; needs a 512 GB machine or a server",
+  "size": "server",
+  "released": "2026-12-01",
+  "releasedBasis": "model release",
+  "totalB": 1100,
+  "activeB": 55,
+  "arch": "MoE (256 routed experts, 8 active + 1 shared), grouped-query attention",
+  "inputs": ["text"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "agents", "automation"],
+  "license": "Amazon Ergo Open-Weights License",
+  "licenseUrl": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+  "card": "https://huggingface.co/Amazon-FMR/Ergo",
+  "aa": { "effort": null, "status": "confirmed", "score": 38 },
+  "kvPer8k": 0.6,
+  "ev": {
+    "released": {
+      "src": ["amz-ergo"],
+      "status": "confirmed",
+      "note": "Announced 1 Dec 2026 (the repository was created privately on 23 Nov)."
+    },
+    "params": {
+      "src": ["hf-ergo"],
+      "status": "confirmed",
+      "note": "Card: 1.1T total, 55B active; safetensors 1,105.55B."
+    },
+    "ctx": {
+      "src": ["hf-ergo"],
+      "status": "confirmed",
+      "note": "Card: 1,048,576 tokens; max output 131,072."
+    },
+    "license": {
+      "src": ["hf-ergo"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa-dec9"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-ergo"],
+      "status": "estimate",
+      "note": "Computed from config.json: global attention on every 4th layer (16 layers × 8 KV heads × 128 dims × 8K tokens ≈ 0.54 GB) plus 48 sliding-window layers that keep only 512 tokens (≈ 0.10 GB), fp16. Corrected in the second pass (was 2.1 GB, which assumed full attention on all 64 layers)."
+    },
+    "tools": {
+      "src": ["hf-ergo", "aa-dec9"],
+      "status": "confirmed",
+      "note": "Tool calling in the chat template; AutomationBench-AA 69.0% (Terminal-Bench 4.1: 49.0%)."
+    }
+  },
+  "sources": ["hf-ergo", "hf-ergo-bf16", "amz-ergo", "gguf-ergo", "aa-dec9"],
+  "minGB": 333.9,
+  "benchmarkTable": "amazon-ergo",
+  "builds": [
+    {
+      "id": "amazon-ergo--mxfp4-ggml-org",
+      "label": "MXFP4 · ggml-org",
+      "publisher": "ggml-org",
+      "format": "MXFP4",
+      "quant": "MXFP4",
+      "tag": "MXFP4",
+      "repo": "https://huggingface.co/ggml-org/Ergo-GGUF",
+      "downloadGB": 621.97,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-ergo"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "amazon-ergo--iq2-xxs-magnitudedev",
+      "label": "IQ2_XXS · magnitudedev (community)",
+      "publisher": "magnitudedev (community)",
+      "format": "GGUF",
+      "quant": "IQ2_XXS",
+      "tag": "IQ2_XXS",
+      "repo": "https://huggingface.co/magnitudedev/Ergo-GGUF",
+      "downloadGB": 303.53,
+      "runtimes": ["llamacpp", "lmstudio"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-ergo"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "amazon-ergo--iq2-s-firworks",
+      "label": "IQ2_S · Firworks (community)",
+      "publisher": "Firworks (community)",
+      "format": "GGUF",
+      "quant": "IQ2_S",
+      "tag": "IQ2_S",
+      "repo": "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF",
+      "downloadGB": 361.23,
+      "runtimes": ["llamacpp", "lmstudio"],
+      "pref": 2,
+      "ev": {
+        "src": ["gguf-ergo"],
+        "status": "snapshot",
+        "note": "File sizes added up from the Hugging Face repository on 9 Dec 2026."
+      }
+    },
+    {
+      "id": "amazon-ergo--mxfp4-(safetensors)-amazon",
+      "label": "MXFP4 (safetensors) · Amazon",
+      "publisher": "Amazon",
+      "format": "MXFP4",
+      "quant": "MXFP4 (safetensors)",
+      "tag": "MXFP4 (safetensors)",
+      "repo": "https://huggingface.co/Amazon-FMR/Ergo",
+      "downloadGB": 626.06,
+      "runtimes": ["vllm"],
+      "pref": 3,
+      "ev": {
+        "src": ["hf-ergo"],
+        "status": "snapshot",
+        "note": "Official MXFP4 checkpoint for vLLM/SGLang (626.06 GB). BF16 checkpoint Amazon-FMR/Ergo-bf16: 2,215.74 GB; MXFP8: 1,167.23 GB. Read 9 Dec 2026."
+      }
+    }
+  ]
+}

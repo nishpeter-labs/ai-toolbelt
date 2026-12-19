@@ -1,0 +1,92 @@
+{
+  "id": "mistral-large-4",
+  "name": "Mistral Large 4",
+  "lab": "Mistral AI",
+  "use": "European frontier model, server-class at 4-bit",
+  "size": "server",
+  "minGB": 256.3,
+  "released": "2026-10-29",
+  "releasedBasis": "model release",
+  "totalB": 1050,
+  "activeB": 52,
+  "arch": "MoE (128 experts, 4 active + 1 shared), text+image (card: ~1T total / ~52B active)",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "coding", "documents", "vision", "agents", "automation"],
+  "license": "Mistral Ecosystem Open-Weight License",
+  "licenseUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+  "card": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+  "aa": { "score": 26, "effort": null, "status": "snapshot" },
+  "kvPer8k": 1.4,
+  "ev": {
+    "released": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["aa", "hf"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "license": {
+      "src": ["aa"],
+      "status": "snapshot"
+    },
+    "aa": {
+      "src": ["aa", "aa-method"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["aa", "hf"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (mistralai/Mistral-Large-4-1T-A52B), checked 24 Nov 2026."
+    }
+  },
+  "sources": ["aa", "hf-mistral-large-4", "llr-mistral", "unsloth-mistral-l4"],
+  "agentic": { "automationBench": 57.8, "terminalBench": 24.7, "effort": "high" },
+  "benchmarkTable": "mistral-large-4",
+  "builds": [
+    {
+      "id": "mistral-large-4--q4-k-xl",
+      "label": "Q4_K_XL · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "Q4_K_XL",
+      "tag": "UD-Q4_K_XL",
+      "repo": "https://huggingface.co/unsloth/Mistral-Large-4-1T-A52B-GGUF",
+      "downloadGB": 604.79,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["unsloth-mistral-l4"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    },
+    {
+      "id": "mistral-large-4--iq1-s",
+      "label": "IQ1_S · Unsloth",
+      "publisher": "Unsloth",
+      "format": "GGUF",
+      "quant": "IQ1_S",
+      "tag": "UD-IQ1_S",
+      "repo": "https://huggingface.co/unsloth/Mistral-Large-4-1T-A52B-GGUF",
+      "downloadGB": 233.01,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["unsloth-mistral-l4"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+/* Setup: the laptop, a few numbered steps, then fixes, agents and tools. */
+.local-chosen { margin:16px 0 0; font-size:var(--t3); color:var(--ink-2) }
+:is(.local-chosen,.local-steps,.local-answer) a { text-decoration:underline; text-underline-offset:3px }
+.local-back { min-height:32px; margin-bottom:10px; color:var(--muted) }
+.setup-pick { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; justify-items:start; gap:9px 16px; margin-top:22px }
+.setup-pick>span { font-size:var(--t4); font-weight:600; letter-spacing:-.015em }
+.local-steps { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:0; padding:0; counter-reset:step; list-style:none }
+.local-steps>li { position:relative; min-width:0; padding:21px 24px 21px 76px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm); counter-increment:step }
+.local-steps>li::before { content:counter(step); position:absolute; left:20px; top:18px; display:grid; place-items:center; width:38px; height:38px; border-radius:13px; background:var(--jade-field); color:#fff; box-shadow:inset 0 1px 0 #7ff0bd61; font:680 var(--t6) var(--font-display) }
+.local-steps h3 { display:flex; align-items:center; gap:9px; min-height:32px; margin:0 0 6px; font-size:var(--t6); font-weight:650; letter-spacing:-.03em }
+.local-steps p { margin:0 0 8px; max-width:72ch; font-size:var(--t4); line-height:1.55; color:var(--ink-2) }
+.local-steps p.local-hint { font-size:var(--t3); color:var(--muted) }
+.local-steps p:last-child { margin-bottom:0 }
+.local-steps>.local-step-test { background:linear-gradient(var(--emerald-soft),var(--emerald-soft)),var(--surface) }
+.local-step-test h3 svg { color:var(--emerald) }
+.local-code { display:flex; align-items:center; gap:8px; max-width:100%; margin:9px 0; padding:8px 8px 8px 17px; border-radius:16px; background:var(--surface-2) }
+.local-code pre { flex:1; min-width:0; margin:0; padding:5px 0; overflow-x:auto; font:500 var(--t4)/1.6 var(--font-code); color:var(--ink); white-space:pre }
+.local-code .btn { flex:none; align-self:start; min-height:42px; border-radius:12px }
+
+:is(.local-faq,.local-steps) p code { padding:1px 5px; border-radius:5px; background:var(--surface-2) }
+.local-steps h3 .local-mark { width:28px; height:28px; border-radius:8px }
+.local-steps h3 .local-mark .local-mark-img { width:18px; height:18px }
+.local-copy-all { min-height:46px; margin-top:14px; padding-inline:17px; border-radius:15px; font-size:var(--t3) }
+.local-recipes { display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+.local-recipes>details { scroll-margin-top:90px }
+.local-recipes p { margin:0; font-size:var(--t4); line-height:1.55; color:var(--ink-2) }
+.local-recipes .text-link { min-height:40px; font-size:var(--t3) }
+.local-recipe-marks { display:flex; flex:none }
+.local-recipe-marks .brand-tile { width:42px; height:42px; border-radius:13px }
+.local-recipe-marks .brand-tile+.brand-tile { margin-left:-6px }
+.local-recipe-marks .brand-tile.local-mark .local-mark-img { width:22px; height:22px }
+.local-agent-links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:8px }
+.tool-kinds { margin:12px 0 4px }
+.local-tool-ver { min-width:130px; font-size:var(--t2) }
+@media (--phone) {
+  .setup-pick { grid-template-columns:minmax(0,1fr); gap:7px; margin-top:16px }
+  .setup-pick .directory-order { width:100%; margin-bottom:6px }
+  .local-steps { gap:10px }
+  .local-steps>li { padding:17px 16px 17px 17px }
+  .local-steps>li::before { left:14px; top:14px; width:34px; height:34px }
+  .local-steps h3 { min-height:28px; margin:0 0 10px 42px; font-size:var(--t5); line-height:1.2 }
+  .local-code { padding-left:13px }
+  .local-code pre { font-size:var(--t3) }
+  .local-recipe-marks .brand-tile { width:36px; height:36px }
+  .local-recipe-marks .brand-tile.local-mark .local-mark-img { width:19px; height:19px }
+}
+
+/* A laptop from the front, with the visitor's first command on it (crates/site/src/setup.rs). */
+.setup-screen { width:min(100%,470px); justify-self:center }
+.setup-display { margin:0 7%; min-height:212px; padding:13px 18px 20px; border:7px solid #2b2a27; border-bottom-width:11px; border-radius:15px 15px 4px 4px; background:#161615; box-shadow:0 0 0 1px #0000004d,inset 0 1px 0 #ffffff1f }
+.setup-display p { margin:0 }
+.setup-bar { display:flex; align-items:center; gap:6px; padding-bottom:16px; font-size:var(--t1); color:var(--panel-muted) }
+.setup-bar i { width:8px; height:8px; border-radius:50%; background:#57544d }
+.setup-bar span { margin:0 auto; translate:-22px }
+p.setup-line { margin-bottom:11px; font:500 var(--t2)/1.55 var(--font-code); color:#e6e4de; overflow-wrap:anywhere }
+.setup-line b { font-weight:500; color:#34d399 }
+.setup-line.is-quiet { color:var(--panel-muted) }
+.setup-line u { display:inline-block; width:8px; height:15px; margin-left:4px; vertical-align:-3px; background:#34d399; text-decoration:none }
+.setup-search { padding:8px 12px; border:1px solid #ffffff2e; border-radius:9px; font-size:var(--t2); color:#e6e4de }
+p.setup-found { display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; margin-top:10px; padding:12px; border-radius:9px; background:#ffffff12; font-size:var(--t2); color:#e6e4de }
+.setup-found span { grid-row:2; font-size:var(--t1); color:var(--panel-muted) }
+.setup-found em { grid-area:1/2/3/3; padding:5px 11px; border-radius:7px; background:#34d399; color:#111; font-style:normal; font-weight:600 }
+.setup-base { height:15px; border-radius:3px 3px 15px 15px; background:linear-gradient(#f3f1eb,#c9c4b8 45%,#aaa598); box-shadow:0 18px 26px -14px #0006 }
+[data-theme='dark'] .setup-base { background:linear-gradient(#8b887f,#65625b 45%,#4a4842) }
+@media (--laptop-up) { .setup-screen { width:min(38vw,470px) } }
+@media (--phone) { .setup-display { min-height:170px; margin:0 4% } }
+@media (prefers-reduced-motion:no-preference) { .setup-line u { animation:caret 1.1s steps(1) 6 } }
+@keyframes caret { 50% { opacity:0 } }

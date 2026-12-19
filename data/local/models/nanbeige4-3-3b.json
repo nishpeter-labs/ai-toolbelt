@@ -1,0 +1,89 @@
+{
+  "watch": "Strong for its size (Artificial Analysis 14.9, AutomationBench-AA 58.2%), but 3B-class models lose track over long agent runs, so it is not listed for agents. Because the layers run twice, the memory needed for long chats is uncertain.",
+  "id": "nanbeige4-3-3b",
+  "name": "Nanbeige4.3-3B",
+  "lab": "Nanbeige",
+  "use": "Tiny looped model for phones and 8 GB laptops",
+  "size": "small",
+  "released": "2026-12-08",
+  "releasedBasis": "Hugging Face repository",
+  "totalB": 4.2,
+  "activeB": 4.2,
+  "arch": "Dense looped transformer (22 layers run twice); 3B non-embedding parameters",
+  "inputs": ["text"],
+  "ctx": 524288,
+  "tasks": ["chat", "documents"],
+  "license": "Apache-2.0",
+  "licenseUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+  "card": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+  "aa": { "effort": null, "status": "confirmed", "score": 15 },
+  "kvPer8k": 1.5,
+  "ev": {
+    "released": {
+      "src": ["hf-nanbeige43"],
+      "status": "confirmed"
+    },
+    "params": {
+      "src": ["hf-nanbeige43"],
+      "status": "confirmed",
+      "note": "4.17B total in safetensors (8.34 GB BF16); card: 3B non-embedding."
+    },
+    "ctx": {
+      "src": ["hf-nanbeige43"],
+      "status": "confirmed",
+      "note": "Card: up to 524,288 tokens (512K)."
+    },
+    "license": {
+      "src": ["hf-nanbeige43"],
+      "status": "confirmed"
+    },
+    "aa": {
+      "src": ["aa-dec9"],
+      "status": "confirmed"
+    },
+    "kv": {
+      "src": ["hf-nanbeige43"],
+      "status": "estimate",
+      "note": "config.json: 22 layers × 8 KV heads × 128 dims = 0.74 GB at 8K in fp16; doubled because num_loops = 2 (assumes each pass keeps its own cache). Upper-bound estimate."
+    }
+  },
+  "sources": ["hf-nanbeige43", "gguf-nanbeige43", "aa-dec9"],
+  "minGB": 3.1,
+  "benchmarkTable": "card-nanbeige4-3-3b",
+  "builds": [
+    {
+      "id": "nanbeige4-3-3b--q4-k-m-nanbeige",
+      "label": "Q4_K_M · Nanbeige",
+      "publisher": "Nanbeige",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+      "downloadGB": 2.79,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["gguf-nanbeige43"],
+        "status": "snapshot",
+        "note": "Official GGUF, read 9 Dec 2026."
+      }
+    },
+    {
+      "id": "nanbeige4-3-3b--q8-0-nanbeige",
+      "label": "Q8_0 · Nanbeige",
+      "publisher": "Nanbeige",
+      "format": "GGUF",
+      "quant": "Q8_0",
+      "tag": "Q8_0",
+      "repo": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+      "downloadGB": 4.43,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 1,
+      "ev": {
+        "src": ["gguf-nanbeige43"],
+        "status": "snapshot",
+        "note": "Official GGUF, read 9 Dec 2026."
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "amazon-ergo",
+  "model": "Amazon Ergo",
+  "lab": "Amazon (Frontier Model Research)",
+  "release_date": "2026-12-01",
+  "source_url": "https://www.aboutamazon.com/amazon-ergo",
+  "source_type": "Official launch post (full results table)",
+  "second_source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+  "as_of": "December 2026",
+  "notes": "† = result from an independently run public leaderboard (per Amazon); unmarked = Amazon runs. FMR-Bench rows are Amazon-internal. Open-weights columns (Ergo…Nemotron 3 Ultra) cross-checked cell-by-cell against the HF model card table: 96 cells, 0 mismatches.",
+  "verification": "checked twice: transcribed in pass 1; in pass 2 the launch page was re-fetched (9 Dec, about 5:40 PM ET) and its HTML table re-parsed by script: 156/156 values and all † markers identical",
+  "tier": "official",
+  "accessed": "2026-12-09",
+  "modelPage": { "path": "/models/amazon-ergo", "label": "Amazon Ergo" },
+  "localPage": { "path": "/local/models/amazon-ergo", "label": "Amazon Ergo" },
+  "columns": ["Ergo (ours)", "Kimi K3.1 Pro", "GLM 5.3", "Mistral Large 4", "Muse Spark Open", "Beam", "Inkling 2 Small", "Nemotron 3 Ultra", "Fable 5.2", "Opus 5.5", "GPT-6 Astra", "GPT-5.5", "Opus 4.8"],
+  "rows": [
+    ["AI SWE pass@1 [FMR-Bench internal]", "65.4", "58.6", "44.3", "39.4", "28.1", "26.4", "51.3", "4.1", "78.7", "85.3", "80.8", "55.3", "40.8"],
+    ["Ultra Long Horizon pass@1 [FMR-Bench internal]", "20.5", "13.1", "9.7", "7.5", "1.2", "0.8", "6.0", "0.0", "72.6", "60.1", "44.9", "7.3", "5.7"],
+    ["Code Quality Rubric score [FMR-Bench internal]", "32.1", "28.1", "19.7", "20.4", "8.3", "5.4", "26.6", "1.4", "51.6", "49.6", "45.2", "22.4", "16.7"],
+    ["DeepSWE pass@1 [Agentic coding public]", "74.2", "77.9", "69.5", "59.1", "56.6", "42.0", "67.3", "3.7", "75.2", "71.3", "71.2", "69.2", "60.1"],
+    ["FrontierSWE v2 Score [Agentic coding public]", "31.5", "29.3", "30.2 †", "15.8", "11.1", "9.0", "25.9 †", "3.6", "69.9 †", "62.3 †", "65.5 †", "9.3", "31.2"],
+    ["Terminal-Bench 4.0 pass@1 [Agentic coding public]", "46.2", "63.3", "36.9", "30.1", "5.1", "4.5", "12.9", "0.0", "65.2 †", "65.2 †", "58.3", "13.1", "20.8"],
+    ["ProgramBench Almost resolved [Agentic coding public]", "23.5", "24.1", "14.8", "12.7", "2.0", "2.5", "12.2", "0.0", "63.5 †", "68.8", "54.8", "10.1", "21.7"],
+    ["Terminal-Bench Science 0.1 pass@1 [Science and ML public]", "21.3", "35.7", "5.7 †", "3.1", "1.0", "1.0", "2.9", "0.2", "70.2", "61.2", "67.9", "6.3", "9.0"],
+    ["FrontierML Score [Science and ML public]", "24.5", "29.6 †", "19.6 †", "12.7", "2.3", "4.1", "8.8", "0.0", "53.5", "57.5", "42.9", "6.4", "16.9"],
+    ["AutomationBench-AA AA score [Professional work public]", "70.0 †", "73.3 †", "62.2 †", "57.8 †", "49.7 †", "48.5 †", "45.6 †", "3.0 †", "76.4 †", "69.5 †", "68.5 †", "47.3 †", "45.6 †"],
+    ["GDPval-AA 1.0 Weighted score [Professional work public]", "86.2", "89.0", "87.4", "86.7", "86.3", "81.9", "88.4", "78.7", "84.4", "90.8", "87.5", "83.3", "86.5"],
+    ["Briefcase-AA 1.1 Elo [Professional work public]", "1615 †", "1672 †", "1498 †", "1347 †", "1281 †", "976 †", "1527 †", "879 †", "1783 †", "1797 †", "1570 †", "1135 †", "1321 †"]
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "hy4-flash",
+  "name": "Hy4-flash",
+  "lab": "Tencent",
+  "use": "220B MoE for the 192 GB tier",
+  "size": "workstation",
+  "minGB": 185.2,
+  "released": "2026-11-18",
+  "releasedBasis": "weights made public",
+  "totalB": 220,
+  "activeB": 11.3,
+  "arch": "MoE (512 experts, 16 active + 1 shared) incl. 63.5B Engram, vision",
+  "inputs": ["text", "image"],
+  "ctx": 1048576,
+  "tasks": ["chat", "documents", "vision", "agents", "automation"],
+  "license": "Tencent Hy License v1.0",
+  "licenseUrl": "https://huggingface.co/tencent/Hy4-flash",
+  "card": "https://huggingface.co/tencent/Hy4-flash",
+  "aa": { "effort": null, "status": "confirmed", "score": 24 },
+  "kvPer8k": 0.3,
+  "status": "new",
+  "ev": {
+    "released": {
+      "src": ["hf"],
+      "status": "snapshot"
+    },
+    "params": {
+      "src": ["hf", "isdept"],
+      "status": "snapshot"
+    },
+    "ctx": {
+      "src": ["hf"],
+      "status": "snapshot"
+    },
+    "license": {
+      "src": ["hf"],
+      "status": "snapshot"
+    },
+    "kv": {
+      "src": ["hf", "isdept"],
+      "status": "estimate",
+      "note": "Report’s 8K figure, scaled linearly with context."
+    },
+    "tools": {
+      "src": ["hf-chat-templates"],
+      "status": "confirmed",
+      "note": "Tool calling is built into the chat template (tencent/Hy4-flash), checked 24 Nov 2026."
+    },
+    "aa": {
+      "src": ["aa-dec9"],
+      "status": "confirmed",
+      "note": "Tencent Hy4 Flash, Intelligence Index v5.0.2: 24.3 (added 3 Dec)."
+    }
+  },
+  "sources": ["hf-hy4-flash", "isdept", "llr-hy4f", "aa-dec9"],
+  "agentic": { "automationBench": 61, "terminalBench": 17.2 },
+  "benchmarkTable": "card-hy4-flash",
+  "builds": [
+    {
+      "id": "hy4-flash--q4-k-m-tencent-official",
+      "label": "Q4_K_M · Tencent (official)",
+      "publisher": "Tencent (official)",
+      "format": "GGUF",
+      "quant": "Q4_K_M",
+      "tag": "Q4_K_M",
+      "repo": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+      "downloadGB": 168.35,
+      "runtimes": ["llamacpp", "lmstudio", "ollama"],
+      "pref": 0,
+      "ev": {
+        "src": ["hf"],
+        "status": "confirmed",
+        "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
+      }
+    }
+  ]
+}

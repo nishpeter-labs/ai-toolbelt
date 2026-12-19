@@ -1,0 +1,42 @@
+{
+  "id": "luna",
+  "name": "GPT-6 Luna",
+  "lab": "OpenAI",
+  "kind": "General",
+  "released": null,
+  "role": "Lowest-cost OpenAI",
+  "summary": "Simple, high-volume text and image tasks where price matters most.",
+  "caution": "Scores lowest of OpenAI’s current models. Prompts over 272K tokens cost 2× for input and 1.5× for output.",
+  "prices": [
+    { "from": "2026-11-20", "input": 0.1, "output": 0.5, "cached": 0.01, "batchOut": 0.25 }
+  ],
+  "tier": null,
+  "aa": { "index": 27.9, "effort": "Max", "taskCost": 0.204, "taskMinutes": 8.1 },
+  "context": 1050000,
+  "maxInput": null,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "OpenAI’s API. Also in ChatGPT and Codex, where limits depend on your plan.",
+  "tasks": ["High-volume"],
+  "sources": ["O4", "B1", "B6", "B7", "B10"],
+  "priceSource": "O4",
+  "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
+  "efforts": [
+    { "level": "max", "index": 27.9, "taskCost": 0.204, "reasoningTokens": 57562, "outputTokens": 75296, "taskMinutes": 8.1, "tps": 157 },
+    { "level": "xhigh", "index": 23.5, "taskCost": 0.135, "reasoningTokens": 30020, "outputTokens": 43893, "taskMinutes": 5.1, "tps": 99 },
+    { "level": "high", "index": 21.5, "taskCost": 0.0845, "reasoningTokens": 21618, "outputTokens": 32839, "taskMinutes": 3.9, "tps": 92 },
+    { "level": "medium", "index": 18.5, "taskCost": 0.0459, "reasoningTokens": 11043, "outputTokens": 19823, "taskMinutes": 2.4, "tps": 92 },
+    { "level": "low", "index": 9.7, "taskCost": 0.0056, "reasoningTokens": 702, "outputTokens": 3296, "taskMinutes": 0.4, "tps": 88 },
+    { "level": "non-reasoning", "index": 9.4, "taskCost": 0.0985, "taskMinutes": 1.5, "tps": 84 }
+  ],
+  "speed": { "tps": 157, "ttfa": 43.8 },
+  "discounts": { "cacheRead": 0.1, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/gpt-6-luna",
+  "speedTiers": [
+    { "name": "Fast", "mult": 2, "what": "Faster output for 2× the token price." }
+  ],
+  "speedSource": "O5",
+  "benchmarkTable": "openai-gpt-6-sol-luna"
+}

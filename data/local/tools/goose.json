@@ -1,0 +1,10 @@
+{
+  "id": "goose",
+  "name": "Goose",
+  "kind": "Agent (desktop/CLI)",
+  "platforms": "All",
+  "license": "Apache-2.0",
+  "version": "v1.62.0 (Dec 4)",
+  "url": "https://github.com/aaif-goose/goose",
+  "what": "A general-purpose agent built around MCP."
+}

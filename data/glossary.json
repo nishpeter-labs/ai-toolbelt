@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tool-calling",
+    "name": "Tool calling",
+    "def": "When a model asks your app to run a tool, such as a web search, a calculator or another app’s API, and then uses the result in its answer. Agents and automations depend on it."
+  },
+  {
+    "id": "tokens",
+    "name": "Tokens",
+    "def": "The small pieces of text a model reads and writes, roughly three-quarters of an English word each. API prices are quoted per million tokens."
+  },
+  { "id": "context-window", "name": "Context window", "def": "How much text a model can hold at once, counting both what you send and what it writes back." },
+  {
+    "id": "effort",
+    "name": "Reasoning effort",
+    "def": "A setting for how long a model thinks before it answers. It never changes the price per token; higher settings spend more thinking tokens and time, so each task costs more."
+  },
+  { "id": "intelligence-index", "name": "Intelligence Index", "def": "Artificial Analysis’s combined score across a suite of independent tests. Points are not percentages." },
+  { "id": "batch", "name": "Batch", "def": "Sending requests to be processed later, usually within a day, at a lower price where the lab offers one." },
+  {
+    "id": "cached-input",
+    "name": "Cached input",
+    "def": "Prompt text the lab has already processed and stored, such as a long system prompt. It is billed at a lower rate when reused."
+  },
+  {
+    "id": "thinking-tokens",
+    "name": "Thinking tokens",
+    "def": "The working-out a model writes before its answer, also called reasoning tokens. Every lab here bills them as output tokens, even when you never see them."
+  },
+  {
+    "id": "speed-tier",
+    "name": "Speed tier",
+    "def": "Paying more per token for faster or first-in-line processing: Fast and Ultrafast at OpenAI, fast mode at Anthropic, Priority at Google and xAI. Unlike effort, it changes the price."
+  },
+  {
+    "id": "vram",
+    "name": "VRAM (graphics memory)",
+    "def": "The memory on a graphics card. A model runs fastest when all of it fits here; whatever doesn’t fit has to run from slower system memory."
+  },
+  {
+    "id": "unified-memory",
+    "name": "Unified memory",
+    "def": "One pool of memory shared by the processor and the graphics, as on Apple silicon Macs and some AMD and NVIDIA mini PCs. The system keeps part of it, so not all of it is usable by a model."
+  },
+  {
+    "id": "open-weight",
+    "name": "Open-weight model",
+    "def": "A model whose trained weights you can download and run on your own hardware. Its licence still sets the rules for how you may use it."
+  },
+  {
+    "id": "quantization",
+    "name": "Quantization",
+    "def": "Storing a model’s numbers with fewer bits so it takes less memory, for example 4 bits instead of 16. Smaller builds fit more computers; the lowest-bit ones lose noticeable quality."
+  },
+  { "id": "gguf", "name": "GGUF", "def": "A single-file model format used by llama.cpp, Ollama, LM Studio and others. Names like Q4_K_M describe how it was quantized." },
+  {
+    "id": "kv-cache",
+    "name": "KV cache",
+    "def": "Memory a model uses to hold the conversation so far. It grows with the context length, so a long document needs more memory than a short chat."
+  },
+  {
+    "id": "moe",
+    "name": "Mixture of experts (MoE)",
+    "def": "A model built from many smaller expert parts, of which only a few run for each token. All parts must still fit in memory, but it runs at the speed of the active parameters."
+  },
+  {
+    "id": "active-parameters",
+    "name": "Active parameters",
+    "def": "How many of a model’s parameters are used for each token. In a mixture-of-experts model this is far smaller than the total, which is why such models can be fast."
+  },
+  { "id": "prefill", "name": "Prefill", "def": "The first step of an answer, when the model reads your whole prompt. Long prompts make this step slow before any text appears." },
+  { "id": "decode", "name": "Decode speed", "def": "How fast a model writes its answer, in tokens per second, after it has read the prompt." },
+  { "id": "mlx", "name": "MLX", "def": "Apple’s machine-learning framework for Apple silicon. Some apps can run models in MLX format on a Mac." }
+]
