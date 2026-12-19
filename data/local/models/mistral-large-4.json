@@ -16,7 +16,7 @@
   "license": "Mistral Ecosystem Open-Weight License",
   "licenseUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
   "card": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
-  "aa": { "score": 26, "effort": null, "status": "snapshot" },
+"aa": { "score": 24, "effort": "High", "status": "confirmed" },
   "kvPer8k": 1.4,
   "ev": {
     "released": {
@@ -36,8 +36,8 @@
       "status": "snapshot"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "kv": {
       "src": ["aa", "hf"],
@@ -50,7 +50,7 @@
       "note": "Tool calling is built into the chat template (mistralai/Mistral-Large-4-1T-A52B), checked 24 Nov 2026."
     }
   },
-  "sources": ["aa", "hf-mistral-large-4", "llr-mistral", "unsloth-mistral-l4"],
+  "sources": ["aa", "hf-mistral-large-4", "llr-mistral", "unsloth-mistral-l4", "aa-dec19"],
   "agentic": { "automationBench": 57.8, "terminalBench": 24.7, "effort": "high" },
   "benchmarkTable": "mistral-large-4",
   "builds": [

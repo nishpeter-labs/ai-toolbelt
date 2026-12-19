@@ -7,7 +7,7 @@ use crate::{
 use facts::{DATES, Effort, MODELS, Model, ModelKind, SHORTLISTS, source};
 use maud::{Html, html};
 use rules::{
-    models::{active, best_effort, effort_name, efforts, in_plain, price_at, retired, sample_cost},
+    models::{active, best_effort, effort_name, efforts, in_plain, price_at, retired, sample_cost, score},
     say,
     words::{date, fixed, grouped, price, rate, thousands, trim},
 };
@@ -459,18 +459,18 @@ pub fn page(m: &'static Model) -> Page {
     let mut scored: Vec<(&'static Model, f64)> = active()
         .filter(|x| x.id != m.id)
         .chain([m])
-        .filter_map(|x| x.aa.map(|s| (x, s.index)))
+        .filter_map(|x| score(x).map(|s| (x, s.index)))
         .collect();
     let others: Vec<f64> = scored.iter().filter(|x| x.0.id != m.id).map(|x| x.1).collect();
     let p = price_at(m, day);
     let next = m.superseded.and_then(|id| MODELS.iter().find(|x| x.id == id));
     let before = active().find(|x| x.superseded == Some(m.id));
     let (least, most) = costs.iter().fold((f64::MAX, 0f64), |(l, h), c| (l.min(*c), h.max(*c)));
-    let mut near: Vec<(&Model, f64, f64, f64)> = match (m.aa, cost) {
+    let mut near: Vec<(&Model, f64, f64, f64)> = match (score(m), cost) {
         (Some(s), Some(mine)) => active()
             .filter(|x| x.id != m.id)
             .filter_map(|x| {
-                let (i, c) = (x.aa?.index, sample_cost(x, day)?);
+                let (i, c) = (score(x)?.index, sample_cost(x, day)?);
                 Some((x, i, c, (i - s.index).abs() / 10.0 + (c / mine).log10().abs()))
             })
             .collect(),
@@ -504,7 +504,9 @@ pub fn page(m: &'static Model) -> Page {
                         }
                     }
                 }
-                @if let (Some(s), false) = (m.aa, gone) { p.model-plain { (in_plain(s.index, &others, cost, &costs)) } }
+                @if let (Some(s), false) = (score(m), gone) {
+                    p.model-plain { (in_plain(s.index, &others, cost, &costs)) }
+                }
                 p.page-lead { strong { (m.role.0) "." } " " (m.summary.0) }
                 @if let (Some(b), None) = (before, next) {
                     a.version-link href={ "/compare?m=" (m.id.0) "," (b.id.0) } {
@@ -520,7 +522,7 @@ pub fn page(m: &'static Model) -> Page {
                         div.fact-head {
                             h2 #h-score {
                                 "How smart is it?"
-                                @if let (Some(s), false) = (m.aa, gone) {
+                                @if let (Some(s), false) = (score(m), gone) {
                                     small {
                                         (ordinal(others.iter().filter(|x| **x > s.index).count() + 1))
                                         " of "
@@ -532,12 +534,20 @@ pub fn page(m: &'static Model) -> Page {
                             @if let Some(s) = m.aa { strong.display.score-card-num { (fixed(s.index, 1)) } }
                         }
                         @if let Some(s) = m.aa {
-                            (skyline(&mut scored, &m.id))
+                            @if m.score_version.is_none() { (skyline(&mut scored, &m.id)) }
                             p.fact-note {
                                 (term("intelligence-index", "Intelligence Index"))
                                 " at "
                                 (s.effort.0.split(" ·").next().unwrap_or("").to_lowercase())
-                                " effort. Taller is smarter. Source: "
+                                " effort. "
+                                @if let Some(v) = m.score_version {
+                                    "From the older "
+                                    (v.0)
+                                    ", so it can’t be compared with scores on "
+                                    (DATES.score_version.0)
+                                    ". "
+                                } @else { "Taller is smarter. " }
+                                "Source: "
                                 a href=(m.aa_url.map_or("https://artificialanalysis.ai", |u| u.0)) {
                                     "Artificial Analysis"
                                 }
@@ -621,7 +631,7 @@ pub fn page(m: &'static Model) -> Page {
         }
         div.container {
             (efforts_section(m, day))
-            @if let (Some(s), Some(mine), false, false) = (m.aa, cost, gone, near.is_empty()) {
+            @if let (Some(s), Some(mine), false, false) = (score(m), cost, gone, near.is_empty()) {
                 section.band aria-labelledby="h-where" {
                     div.section-head {
                         div {
@@ -862,7 +872,7 @@ pub fn page(m: &'static Model) -> Page {
                 m.lab.0,
                 ": ",
                 rates,
-                m.aa.map_or(String::new(), |s| say!(", Intelligence Index ", fixed(s.index, 1))),
+                score(m).map_or(String::new(), |s| say!(", Intelligence Index ", fixed(s.index, 1))),
                 ". ",
                 m.summary.0
             )

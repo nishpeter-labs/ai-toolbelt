@@ -45,8 +45,8 @@ test('open a filtered map, return to the directory and compare Astra versions', 
   await expect(page.locator('.compare-table th .compare-heading')).toHaveCount(2);
   await expect(page.locator('.compare-table')).toContainText('$1.20');
   await expect(page.getByLabel('Comparison effort')).toHaveValue('low');
-  await expect(page.locator('.h2h-grid')).toContainText('43.2');
-  await expect(page.locator('.h2h-grid')).toContainText('45.7');
+  await expect(page.locator('.h2h-grid')).toContainText('38.6');
+  await expect(page.getByText(/hasn’t rescored GPT-6\.2 Astra/)).toBeVisible();
   await page.getByRole('link', { name: 'Estimate these models' }).click();
   await expect(page).toHaveURL(/cost\?m=astra63(?:%2C|,)astra/);
   await expect(page).toHaveURL(/in=100000&out=10000/);

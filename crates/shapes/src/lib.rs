@@ -486,6 +486,7 @@ pub struct Model {
     #[cfg_attr(feature = "load", serde(default))]
     pub speed_tiers: List<SpeedTier>,
     pub superseded: Option<Text>,
+    /// Set when the score is from an older index version: it shows on the model's own page and is never ranked.
     pub score_version: Option<Text>,
     pub retired: Option<Text>,
     pub benchmark_table: Option<Text>,
@@ -506,6 +507,8 @@ pub struct LocalScore {
     pub score: f64,
     pub effort: Option<Text>,
     pub status: Status,
+    /// The index version, when it isn't the current one.
+    pub version: Option<Text>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -11,7 +11,7 @@
     { "from": "2026-11-29", "input": 1.5, "output": 4.5, "cached": null, "batchOut": null }
   ],
   "tier": null,
-  "aa": { "index": 42.8, "effort": "Default", "taskCost": 3.268, "taskMinutes": 19 },
+  "aa": { "index": 39.2, "effort": "Default", "taskCost": 3.715, "taskMinutes": 23.7 },
   "context": 1000000,
   "maxInput": null,
   "maxOutput": null,
@@ -19,11 +19,11 @@
   "modalities": "Text + image → text",
   "access": "Alibaba Cloud Model Studio (qwen4-max), and Qwen Chat.",
   "tasks": ["Coding", "Long context"],
-  "sources": ["Q1", "Q2", "B6"],
+  "sources": ["Q1", "Q2", "B11"],
   "priceSource": "Q2",
   "longContext": null,
   "efforts": [
-    { "level": "max", "index": 42.8, "taskCost": 3.268, "reasoningTokens": 68914, "outputTokens": 104940, "taskMinutes": 19, "tps": 92 }
+    { "level": "max", "index": 39.2, "taskCost": 3.715, "reasoningTokens": 77343, "outputTokens": 120103, "taskMinutes": 23.7, "tps": 92 }
   ],
   "speed": { "tps": 92, "ttfa": 64.6 },
   "discounts": { "cacheRead": null, "batch": null },

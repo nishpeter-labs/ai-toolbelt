@@ -474,7 +474,7 @@ pub fn view(l: &List) -> Html {
                                             |a| {
                                                 say!(
                                                     "Artificial Analysis ",
-                                                    DATES.score_version.0,
+                                                    a.version.unwrap_or(DATES.score_version).0,
                                                     a.effort
                                                         .map_or(String::new(), |e| say!(", ", e.0, " effort")),
                                                     if a.status == facts::Status::Snapshot {
@@ -501,7 +501,8 @@ pub fn view(l: &List) -> Html {
                 (term("intelligence-index", "Intelligence Index"))
                 " "
                 (DATES.score_version.0)
-                ", measured through each lab’s API, not on these downloads. "
+                ", or an older version where a model hasn’t been rescored (its own page says which), "
+                "measured through each lab’s API, not on these downloads. "
                 (checked_line())
             }
         }

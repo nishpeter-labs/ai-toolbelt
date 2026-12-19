@@ -16,7 +16,7 @@
   "license": "OpenMDW-1.1",
   "licenseUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
   "card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
-  "aa": { "score": 14, "effort": null, "status": "snapshot" },
+"aa": { "score": 13, "effort": "High", "status": "confirmed" },
   "kvPer8k": 0.1,
   "speedNote": "DGX Spark NVFP4 19.1; RTX Spark UD-Q3_K_XL 26.6",
   "ev": {
@@ -37,8 +37,8 @@
       "status": "snapshot"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "kv": {
       "src": ["aa", "hf"],
@@ -51,7 +51,7 @@
       "note": "Tool calling is built into the chat template (nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16), checked 24 Nov 2026. Artificial Analysis measured 14.8% on AutomationBench-AA and 0.0% on Terminal-Bench 4.0, so it is not listed for agents or automation."
     }
   },
-  "sources": ["aa", "hf-nemotron-3-5-super-vl", "unsloth-nemotron-3-5-super-vl", "llr-nemo-super", "rigbase"],
+  "sources": ["aa", "hf-nemotron-3-5-super-vl", "unsloth-nemotron-3-5-super-vl", "llr-nemo-super", "rigbase", "aa-dec19"],
   "agentic": { "automationBench": 14.8, "terminalBench": 0 },
   "benchmarkTable": "card-nemotron-3-5-super-vl",
   "builds": [

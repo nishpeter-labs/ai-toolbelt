@@ -16,16 +16,16 @@
   "prices": [
     { "from": "2026-12-04", "input": 0.8, "output": 3.1, "cached": 0.05, "batchOut": null }
   ],
-  "aa": { "index": 46.7, "effort": "Max", "taskCost": 1.737, "taskMinutes": 21.7 },
+  "aa": { "index": 42.7, "effort": "Max", "taskCost": 1.907, "taskMinutes": 36.5 },
   "context": 1000000,
   "maxOutput": null,
   "modalities": "Text + image + video → text",
   "access": "MiniMax API Platform (MiniMax-M4).",
   "tasks": ["Coding", "Automation"],
-  "sources": ["MM1", "MM2", "MM3", "B9"],
+  "sources": ["MM1", "MM2", "MM3", "B11"],
   "priceSource": "MM2",
   "efforts": [
-    { "level": "max", "index": 46.7, "taskCost": 1.737, "reasoningTokens": 103354, "outputTokens": 148699, "taskMinutes": 21.7, "tps": 114 }
+    { "level": "max", "index": 42.7, "taskCost": 1.907, "reasoningTokens": 120249, "outputTokens": 174446, "taskMinutes": 36.5, "tps": 114 }
   ],
   "speed": { "tps": 114, "ttfa": 83.9 },
   "discounts": { "cacheRead": 0.0625, "batch": null },

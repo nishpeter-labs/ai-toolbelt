@@ -254,7 +254,7 @@ pub fn value_map(o: &Map) -> Html {
             .flat_map(|d| price_days().into_iter().filter_map(|day| sample_cost(d.m, day)))
             .collect()
     };
-    let high = ((dots.iter().map(|d| d.s).fold(65.0, f64::max) + 3.0) / 5.0).ceil() * 5.0;
+    let high = ((dots.iter().map(|d| d.s).fold(55.0, f64::max) + 2.0) / 5.0).ceil() * 5.0;
     let low = if o.zoom {
         45.0
     } else {

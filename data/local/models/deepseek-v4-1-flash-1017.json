@@ -17,7 +17,7 @@
   "license": "MIT",
   "licenseUrl": "https://opensource.org/license/mit",
   "card": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-  "aa": { "score": 32, "effort": null, "status": "snapshot" },
+"aa": { "score": 31, "effort": "Max", "status": "confirmed" },
   "kvPer8k": null,
   "speedNote": "M3 Ultra ~19.9 tok/s (llama.cpp, community); 4090+RAM offload claims unverified",
   "recipe": {
@@ -42,8 +42,8 @@
       "status": "confirmed"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "tools": {
       "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
@@ -58,7 +58,7 @@
     "llr-dsv41",
     "framework-ai",
     "dsv41-card",
-    "aa-1129"
+    "aa-1129", "aa-dec19"
   ],
   "agentic": { "automationBench": 66.6, "terminalBench": 33.8, "effort": "max" },
   "benchmarkTable": "deepseek-v4-1-flash-1017",

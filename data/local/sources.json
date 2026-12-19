@@ -506,5 +506,10 @@
     "title": "Artificial Analysis — Intelligence Index v5.0.2 leaderboard and model pages (embedded page data), snapshot 9 Dec 2026",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "date": "2026-12-09"
+  },
+  "aa-dec19": {
+    "title": "Artificial Analysis — Intelligence Index v5.1, each model’s own page",
+    "url": "https://artificialanalysis.ai/models",
+    "date": "2026-12-19"
   }
 }

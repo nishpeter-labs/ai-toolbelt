@@ -11,13 +11,13 @@ use crate::{
 use facts::{DATES, MODELS, Model, SHORTLISTS, Shortlist, TABLE_IDS};
 use maud::{Html, html};
 use rules::{
-    models::{active, eff_at, is_new, lab_color, map_start, price_at, price_days, sample_cost},
+    models::{active, eff_at, is_new, lab_color, map_start, price_at, price_days, sample_cost, score},
     say, today,
     words::{LABS, date, fixed, price, rate},
 };
 
 fn scored(m: &Model) -> bool {
-    m.aa.is_some() && m.prices.is_some()
+    score(m).is_some() && m.prices.is_some()
 }
 /// Labs with at least one model on the map.
 fn map_labs() -> Vec<&'static str> {
@@ -431,7 +431,7 @@ pub fn view(v: &MapView) -> Html {
             p.map-note {
                 "Point at, tap or tab through the dots. "
                 (active().count() - scored_all.len())
-                " models have no score or token price yet: "
+                " models have no current score or token price: "
                 a.text-link href=(directory) { "see the full directory" }
                 ". Prices last checked in full on "
                 (date(&DATES.full_review))

@@ -16,7 +16,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/main/LICENSE",
   "card": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
-  "aa": { "score": 31, "effort": null, "status": "snapshot" },
+"aa": { "score": 31, "effort": null, "status": "snapshot", "version": "v5.0.2" },
   "kvPer8k": 0.2,
   "watch": "Preview release. Community GGUF needs llama.cpp built from PR #31925 and drops the DSpark draft head.",
   "ev": {

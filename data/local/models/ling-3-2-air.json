@@ -17,7 +17,7 @@
   "license": "MIT",
   "licenseUrl": "https://huggingface.co/inclusionAI/Ling-3.2-air",
   "card": "https://huggingface.co/inclusionAI/Ling-3.2-air",
-  "aa": { "effort": null, "status": "confirmed", "score": 23 },
+"aa": { "score": 23, "effort": null, "status": "confirmed", "version": "v5.0.2" },
   "kvPer8k": 0.1,
   "ev": {
     "released": {

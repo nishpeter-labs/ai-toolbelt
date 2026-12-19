@@ -211,7 +211,7 @@ pub fn llms_full() -> String {
                     rules::words::rate(p.output)
                 )
             })),
-            m.aa.map(|a| {
+            rules::models::score(m).map(|a| {
                 format!(
                     "Artificial Analysis Intelligence Index {}",
                     rules::words::fixed(a.index, 1)
@@ -577,6 +577,7 @@ pub fn data(root: &Path) -> [(String, String); 3] {
                 "kv_cache_gb_per_8k_estimate": opt(m.kv_per8k, n),
                 "size_class": m.size.word(),
                 "artificial_analysis_index_rounded": opt(m.aa, |a| n(a.score)),
+                "artificial_analysis_index_version": opt(m.aa, |a| json!(a.version.unwrap_or(DATES.score_version).0)),
                 "agentic": opt(m.agentic, |a| json!({
                     "automation_bench_aa": n(a.automation_bench),
                     "terminal_bench": n(a.terminal_bench),

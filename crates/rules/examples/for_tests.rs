@@ -3,7 +3,7 @@
 use facts::{Band, MODELS, ModelKind};
 use rules::{
     apps::{ANY_BUDGET, Feature, Need, Picks, pick, task},
-    models::{active, comparable, comparisons, map_start, newest_upgrade, sample_cost},
+    models::{active, comparable, comparisons, map_start, newest_upgrade, sample_cost, score},
     prices::steps,
 };
 
@@ -98,7 +98,7 @@ fn main() {
     // Home's score chart: every model with a score and a price, lowest first.
     let mut scored: Vec<(&str, &str, f64)> = active()
         .filter(|m| comparable(m))
-        .filter_map(|m| m.aa.map(|s| (m.id.0, m.name.0, s.index)))
+        .filter_map(|m| score(m).map(|s| (m.id.0, m.name.0, s.index)))
         .collect();
     scored.sort_by(|a, b| a.2.total_cmp(&b.2));
     out.push(format!(

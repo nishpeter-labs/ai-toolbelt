@@ -11,7 +11,7 @@
     { "from": "2026-11-29", "input": 0.3, "output": 1.2, "cached": 0.006, "batchOut": null }
   ],
   "tier": null,
-  "aa": { "index": 32.4, "effort": "Max", "taskCost": 0.602, "taskMinutes": 10.7 },
+  "aa": { "index": 31.2, "effort": "Max", "taskCost": 0.688, "taskMinutes": 11.7 },
   "context": 1000000,
   "maxInput": null,
   "maxOutput": 384000,
@@ -19,13 +19,11 @@
   "modalities": "Text + image → text",
   "access": "Open weights on Hugging Face (MIT).",
   "tasks": ["High-volume", "Coding"],
-  "sources": ["D1", "D2", "B6"],
+  "sources": ["D1", "D2", "B11"],
   "priceSource": "D2",
   "longContext": null,
   "efforts": [
-    { "level": "max", "index": 32.4, "taskCost": 0.602, "reasoningTokens": 90615, "outputTokens": 138962, "taskMinutes": 10.7, "tps": 219 },
-    { "level": "high", "index": 28.7, "taskCost": 0.456, "reasoningTokens": null, "outputTokens": null, "taskMinutes": 8.3, "tps": null },
-    { "level": "non-reasoning", "index": 18.5, "taskCost": 0.425, "reasoningTokens": null, "outputTokens": null, "taskMinutes": 5, "tps": null }
+    { "level": "max", "index": 31.2, "taskCost": 0.688, "reasoningTokens": 97558, "outputTokens": 156486, "taskMinutes": 11.7, "tps": 219 }
   ],
   "speed": { "tps": 219, "ttfa": 30.3 },
   "discounts": { "cacheRead": 0.02, "batch": null },

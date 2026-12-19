@@ -16,7 +16,7 @@
   "license": "GLM-5.3 licence",
   "licenseUrl": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
   "card": "https://huggingface.co/zai-org/GLM-5.3",
-  "aa": { "score": 32, "effort": null, "status": "snapshot" },
+"aa": { "score": 32, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": 1.5,
   "ev": {
     "released": {

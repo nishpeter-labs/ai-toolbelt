@@ -11,7 +11,7 @@
   "prices": [
     { "from": "2026-12-11", "input": 8, "output": 40, "cached": 0.4, "batchOut": 20 }
   ],
-  "aa": { "index": 64, "effort": "Max", "taskCost": 6.131, "taskMinutes": null },
+  "aa": { "index": 61.5, "effort": "Max", "taskCost": 8.065, "taskMinutes": 16.3 },
   "aaNote": "Persistent mode is a separate option. The dial compares fixed efforts only.",
   "context": 1050000,
   "maxInput": 922000,
@@ -20,15 +20,15 @@
   "modalities": "Text, image, audio + video via tool → text",
   "access": "OpenAI’s API (gpt-6.3-astra), and ChatGPT and Codex on Plus, Pro, Business, Enterprise and Edu.",
   "tasks": ["Coding", "Design", "Research", "Documents", "Automation", "Audio", "Video"],
-  "sources": ["O63", "O5", "OAI_63", "B63"],
+  "sources": ["O63", "O5", "OAI_63", "B63", "B11"],
   "priceSource": "O63",
   "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
   "efforts": [
-    { "level": "max", "index": 64, "taskCost": 6.131, "reasoningTokens": 24631, "outputTokens": 44633, "taskMinutes": null },
-    { "level": "xhigh", "index": 62.2, "taskCost": 2.737, "reasoningTokens": 7303, "outputTokens": 20164, "taskMinutes": 5.8 },
-    { "level": "high", "index": 61.1, "taskCost": 1.951, "reasoningTokens": 3654, "outputTokens": 13992, "taskMinutes": 4.2 },
-    { "level": "medium", "index": 57.2, "taskCost": 1.014, "reasoningTokens": 1164, "outputTokens": 7939, "taskMinutes": 2.3 },
-    { "level": "low", "index": 43.2, "taskCost": 0.385, "reasoningTokens": 191, "outputTokens": 3128, "taskMinutes": 0.9 }
+    { "level": "max", "index": 61.5, "taskCost": 8.065, "reasoningTokens": 26468, "outputTokens": 52586, "taskMinutes": 16.3, "tps": null },
+    { "level": "xhigh", "index": 58.9, "taskCost": 3.367, "reasoningTokens": 7430, "outputTokens": 23932, "taskMinutes": 7.3, "tps": null },
+    { "level": "high", "index": 57.6, "taskCost": 2.392, "reasoningTokens": 3852, "outputTokens": 17061, "taskMinutes": 5.1, "tps": null },
+    { "level": "medium", "index": 53.7, "taskCost": 1.205, "reasoningTokens": 1322, "outputTokens": 9845, "taskMinutes": 3, "tps": null },
+    { "level": "low", "index": 38.6, "taskCost": 0.408, "reasoningTokens": 237, "outputTokens": 3923, "taskMinutes": 1.3, "tps": null }
   ],
   "discounts": { "cacheRead": 0.05, "batch": 0.5 },
   "caps": { "tools": true, "structured": true, "computerUse": true },

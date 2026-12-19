@@ -8,7 +8,7 @@ use crate::{
 use facts::{DATES, Model, ModelKind, source};
 use maud::{Html, html};
 use rules::{
-    models::{At, active, eff_at, effort_name, frontier, is_new, lab_color, price_at, sample_cost},
+    models::{At, active, eff_at, effort_name, frontier, is_new, lab_color, price_at, sample_cost, score},
     say, today,
     words::{LABS, ctx, fixed, price, rate, reviewed_on},
 };
@@ -459,7 +459,7 @@ pub fn words(text: &str) -> String {
 /// Models with the best score at their price.
 pub fn frontier_ids(effort: &str) -> Vec<&'static str> {
     let points: Vec<(&'static str, f64, f64)> = active()
-        .filter(|m| m.aa.is_some() && m.prices.is_some())
+        .filter(|m| m.prices.is_some())
         .filter_map(|m| Some((m.id.0, sample_cost(m, today())?, eff_at(m, effort)?.index)))
         .collect();
     frontier(&points, |p| p.1, |p| p.2).into_iter().map(|p| p.0).collect()
@@ -829,7 +829,7 @@ pub fn view(d: &Dir) -> Html {
                                                                     }
                                                                 }
                                                             },
-                                                            None if m.aa.is_some() && !d.effort.is_empty() => {
+                                                            None if score(m).is_some() && !d.effort.is_empty() => {
                                                                 span.is-none { "not tested" }
                                                             },
                                                             None => "—",
@@ -903,7 +903,7 @@ pub fn view(d: &Dir) -> Html {
                                                                     }
                                                                 }
                                                             },
-                                                            None if m.aa.is_some() && !d.effort.is_empty() => {
+                                                            None if score(m).is_some() && !d.effort.is_empty() => {
                                                                 span.is-none { "not tested" }
                                                             },
                                                             None => "—",

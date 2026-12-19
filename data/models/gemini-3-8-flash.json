@@ -36,5 +36,6 @@
     { "name": "Priority", "mult": 1.8, "what": "Served first at busy times, for 1.8× the token price." }
   ],
   "speedSource": "G1",
-  "benchmarkTable": "google-gemini-3-8-flash"
+  "benchmarkTable": "google-gemini-3-8-flash",
+  "scoreVersion": "v5.0.2"
 }

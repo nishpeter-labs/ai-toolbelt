@@ -9,7 +9,7 @@ use facts::{APPS, Band, CHANGES, DATES, LOCAL_MODELS, Model, advice, source};
 use maud::{Html, html};
 use rules::{
     apps::{ANY_BUDGET, Feature, Need, Row, TASKS, Task, USAGE, pick},
-    models::{active, comparable, newest_upgrade, versus},
+    models::{active, comparable, newest_upgrade, score, versus},
     say,
     words::{long_date, money},
 };
@@ -139,7 +139,7 @@ fn also(r: &Row, required: &[Feature]) -> String {
 fn skyline() -> (Html, usize) {
     let mut rows: Vec<(&'static Model, f64)> = active()
         .filter(|m| comparable(m))
-        .filter_map(|m| m.aa.map(|s| (m, s.index)))
+        .filter_map(|m| score(m).map(|s| (m, s.index)))
         .collect();
     let top = rows.iter().max_by(|a, b| a.1.total_cmp(&b.1)).map_or("", |r| r.0.id.0);
     (crate::model::skyline(&mut rows, top), rows.len())

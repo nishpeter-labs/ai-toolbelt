@@ -16,7 +16,7 @@
   "license": "MIT",
   "licenseUrl": "https://opensource.org/license/mit",
   "card": "https://huggingface.co/zai-org/GLM-5.3-Flash",
-  "aa": { "score": 28, "effort": null, "status": "snapshot" },
+"aa": { "score": 26, "effort": "Max", "status": "confirmed" },
   "kvPer8k": 0.2,
   "ev": {
     "released": {
@@ -36,8 +36,8 @@
       "status": "confirmed"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "kv": {
       "src": ["aa", "hf"],
@@ -50,7 +50,7 @@
       "note": "Tool calling is built into the chat template (zai-org/GLM-5.3-Flash), checked 24 Nov 2026."
     }
   },
-  "sources": ["aa", "hf-glm-5-3-flash", "unsloth-glm-5-3-flash", "llr-glm53f", "gpuwerk", "glm53f-card"],
+  "sources": ["aa", "hf-glm-5-3-flash", "unsloth-glm-5-3-flash", "llr-glm53f", "gpuwerk", "glm53f-card", "aa-dec19"],
   "benchmarkTable": "card-glm-5-3-flash",
   "builds": [
     {

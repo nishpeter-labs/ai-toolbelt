@@ -276,8 +276,8 @@ pub fn index(today: &str) -> String {
         .flatten()
         .collect::<Vec<_>>()
         .join(" · ");
-        let scores = m
-            .efforts
+        let current = if m.score_version.is_none() { m.efforts.0 } else { &[] };
+        let scores = current
             .iter()
             .map(|e| format!("{}:{}", e.level.0, rules::words::fixed(e.index, 1)))
             .collect::<Vec<_>>()

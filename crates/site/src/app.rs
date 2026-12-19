@@ -11,7 +11,7 @@ use facts::{APPS, App, Band, DATES, PLANS, Plans, TOOLS, source};
 use maud::{Html, html};
 use rules::{
     apps::{ANY_BUDGET, Feature, Row, pick},
-    models::{active, rating, sample_cost},
+    models::{active, rating, sample_cost, score},
     say, today,
     words::{ctx, date, fixed, lab_of, money, month, price, reviewed_on},
 };
@@ -104,8 +104,9 @@ pub fn page(a: &'static App) -> Page {
     let lab = lab_of(&a.lab);
     let mut models: Vec<_> = active().filter(|m| m.lab == lab).collect();
     rules::sort(&mut models, |x, y| {
-        y.aa.map_or(-1.0, |s| s.index)
-            .total_cmp(&x.aa.map_or(-1.0, |s| s.index))
+        score(y)
+            .map_or(-1.0, |s| s.index)
+            .total_cmp(&score(x).map_or(-1.0, |s| s.index))
     });
     let tools: Vec<_> = TOOLS.iter().filter(|t| lab_of(&t.maker) == lab).collect();
     let mut keys: Vec<&str> = vec![];
@@ -230,7 +231,7 @@ pub fn page(a: &'static App) -> Page {
                                         tr {
                                             td { a href=(path(m)) { (m.name.0) } small { (m.role.0) } }
                                             td { (rating(m)) }
-                                            td.num { @match m.aa { Some(s) => (fixed(s.index, 1)), None => "—" } }
+                                            td.num { @match score(m) { Some(s) => (fixed(s.index, 1)), None => "—" } }
                                             td.num.wide {
                                                 @match sample_cost(m, today()) { Some(c) => (price(c)), None => "—" }
                                             }

@@ -39,5 +39,6 @@
   "superseded": "carbon",
   "retired": "2026-12-15",
   "verified": "2026-12-16",
-  "benchmarkTable": "google-gemini-4-argon"
+  "benchmarkTable": "google-gemini-4-argon",
+  "scoreVersion": "v5.0.2"
 }

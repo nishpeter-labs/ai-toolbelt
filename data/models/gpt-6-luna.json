@@ -11,7 +11,7 @@
     { "from": "2026-11-20", "input": 0.1, "output": 0.5, "cached": 0.01, "batchOut": 0.25 }
   ],
   "tier": null,
-  "aa": { "index": 27.9, "effort": "Max", "taskCost": 0.204, "taskMinutes": 8.1 },
+  "aa": { "index": 24.4, "effort": "Max", "taskCost": 0.27, "taskMinutes": 10.6 },
   "context": 1050000,
   "maxInput": null,
   "maxOutput": 128000,
@@ -19,16 +19,16 @@
   "modalities": "Text + image → text",
   "access": "OpenAI’s API. Also in ChatGPT and Codex, where limits depend on your plan.",
   "tasks": ["High-volume"],
-  "sources": ["O4", "B1", "B6", "B7", "B10"],
+  "sources": ["O4", "B1", "B7", "B10", "B11"],
   "priceSource": "O4",
   "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
   "efforts": [
-    { "level": "max", "index": 27.9, "taskCost": 0.204, "reasoningTokens": 57562, "outputTokens": 75296, "taskMinutes": 8.1, "tps": 157 },
-    { "level": "xhigh", "index": 23.5, "taskCost": 0.135, "reasoningTokens": 30020, "outputTokens": 43893, "taskMinutes": 5.1, "tps": 99 },
-    { "level": "high", "index": 21.5, "taskCost": 0.0845, "reasoningTokens": 21618, "outputTokens": 32839, "taskMinutes": 3.9, "tps": 92 },
-    { "level": "medium", "index": 18.5, "taskCost": 0.0459, "reasoningTokens": 11043, "outputTokens": 19823, "taskMinutes": 2.4, "tps": 92 },
-    { "level": "low", "index": 9.7, "taskCost": 0.0056, "reasoningTokens": 702, "outputTokens": 3296, "taskMinutes": 0.4, "tps": 88 },
-    { "level": "non-reasoning", "index": 9.4, "taskCost": 0.0985, "taskMinutes": 1.5, "tps": 84 }
+    { "level": "max", "index": 24.4, "taskCost": 0.27, "reasoningTokens": 66667, "outputTokens": 89478, "taskMinutes": 10.6, "tps": 157 },
+    { "level": "xhigh", "index": 20.6, "taskCost": 0.16, "reasoningTokens": 35405, "outputTokens": 52704, "taskMinutes": 7.1, "tps": 99 },
+    { "level": "high", "index": 18.8, "taskCost": 0.106, "reasoningTokens": 25961, "outputTokens": 40689, "taskMinutes": 5.4, "tps": 92 },
+    { "level": "medium", "index": 16.3, "taskCost": 0.0524, "reasoningTokens": 12956, "outputTokens": 23548, "taskMinutes": 3.4, "tps": 92 },
+    { "level": "low", "index": 8.9, "taskCost": 0.0048, "reasoningTokens": 618, "outputTokens": 3535, "taskMinutes": 0.5, "tps": 88 },
+    { "level": "non-reasoning", "index": 9, "taskCost": 0.16, "reasoningTokens": null, "outputTokens": 14349, "taskMinutes": 2.3, "tps": 84 }
   ],
   "speed": { "tps": 157, "ttfa": 43.8 },
   "discounts": { "cacheRead": 0.1, "batch": 0.5 },

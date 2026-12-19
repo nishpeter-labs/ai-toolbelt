@@ -628,7 +628,7 @@ pub fn page(m: &'static LocalModel) -> Page {
                                             Some(a) => {
                                                 (gb(a.score))
                                                 " (Artificial Analysis "
-                                                (DATES.score_version.0)
+                                                (a.version.unwrap_or(DATES.score_version).0)
                                                 @if let Some(e) = a.effort { ", " (e.0) " effort" }
                                                 @if a.status == facts::Status::Snapshot { ", dated snapshot" }
                                                 "). Scored through an API, not on these builds."

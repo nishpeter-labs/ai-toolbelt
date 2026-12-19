@@ -16,7 +16,7 @@
   "license": "MIT",
   "licenseUrl": "https://opensource.org/license/mit",
   "card": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
-  "aa": { "score": 30, "effort": null, "status": "snapshot" },
+"aa": { "score": 27, "effort": null, "status": "confirmed" },
   "kvPer8k": null,
   "ev": {
     "released": {
@@ -36,8 +36,8 @@
       "status": "confirmed"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "tools": {
       "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
@@ -45,7 +45,7 @@
       "note": "Tool calling is built into the chat template (XiaomiMiMo/MiMo-V2.6-Pro-RL), checked 24 Nov 2026."
     }
   },
-  "sources": ["aa", "hf-mimo", "isdept", "gpuwerk", "ggml-mimo"],
+  "sources": ["aa", "hf-mimo", "isdept", "gpuwerk", "ggml-mimo", "aa-dec19"],
   "agentic": { "automationBench": 58.6, "terminalBench": 34.8 },
   "benchmarkTable": "card-mimo-v2-6-pro",
   "builds": [

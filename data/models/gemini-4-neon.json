@@ -6,12 +6,12 @@
   "released": "2026-11-18",
   "role": "Multimodal knowledge work",
   "summary": "Complex coding, analytical reasoning and mixed-media workflows.",
-  "caution": "High effort scores 60 for $3.74 a task. The next setting up scores 61 for $6.44, so try High first. From 12 January 2027, saving a prompt to the cache costs 1.25× the input price. Reading it back stays 95% off.",
+  "caution": "High effort scores 57 for $4.39 a task. The next setting up scores 59 for $7.52, so try High first. From 12 January 2027, saving a prompt to the cache costs 1.25× the input price. Reading it back stays 95% off.",
   "prices": [
     { "from": "2026-11-20", "input": 3, "output": 15, "cached": 0.15, "batchOut": 7.5 }
   ],
   "tier": null,
-  "aa": { "index": 61.5, "effort": "Xhigh", "taskCost": 6.445, "taskMinutes": 23.7 },
+  "aa": { "index": 59.1, "effort": "Xhigh", "taskCost": 7.521, "taskMinutes": 20.9 },
   "context": 1000000,
   "maxInput": null,
   "maxOutput": 65536,
@@ -19,14 +19,14 @@
   "modalities": "Text, image, audio, video → text",
   "access": "Google’s Gemini API. Also in the Gemini app, where limits depend on your plan.",
   "tasks": ["Coding", "Research", "Documents", "Multimodal"],
-  "sources": ["G1", "G2", "G4", "B2", "B6", "B7", "G10"],
+  "sources": ["G1", "G2", "G4", "B2", "B7", "G10", "B11"],
   "priceSource": "G1",
   "longContext": null,
   "efforts": [
-    { "level": "xhigh", "index": 61.5, "taskCost": 6.445, "reasoningTokens": 80503, "outputTokens": 141631, "taskMinutes": 23.7, "tps": 97 },
-    { "level": "high", "index": 59.8, "taskCost": 3.743, "reasoningTokens": 46280, "outputTokens": 90188, "taskMinutes": 14.4, "tps": 101 },
-    { "level": "medium", "index": 54.9, "taskCost": 1.905, "reasoningTokens": 23894, "outputTokens": 50000, "taskMinutes": 7.7, "tps": 101 },
-    { "level": "low", "index": 44.1, "taskCost": 0.882, "reasoningTokens": 8904, "outputTokens": 21726, "taskMinutes": 3.5, "tps": 97 }
+    { "level": "xhigh", "index": 59.1, "taskCost": 7.521, "reasoningTokens": 81202, "outputTokens": 157912, "taskMinutes": 20.9, "tps": 97 },
+    { "level": "high", "index": 56.8, "taskCost": 4.389, "reasoningTokens": 47590, "outputTokens": 102828, "taskMinutes": 14.1, "tps": 101 },
+    { "level": "medium", "index": 50.5, "taskCost": 2.179, "reasoningTokens": 24751, "outputTokens": 57031, "taskMinutes": 7.8, "tps": 101 },
+    { "level": "low", "index": 38.8, "taskCost": 1.016, "reasoningTokens": 9544, "outputTokens": 25615, "taskMinutes": 3.5, "tps": 97 }
   ],
   "speed": { "tps": 97, "ttfa": 56.6 },
   "discounts": { "cacheRead": 0.05, "batch": 0.5 },

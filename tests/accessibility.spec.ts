@@ -48,7 +48,15 @@ for (const path of PAGES) {
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
         .disableRules(['color-contrast'])
         .analyze();
-      const faults = violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')} (${v.help})`));
+      // Models with the same score and price share a spot on the map. WCAG allows that when another control does the
+      // same job, so every dot must have its button in the list below.
+      const dots = await page.locator('.vm-dot').evaluateAll((all) => all.map((d) => d.getAttribute('data-set')));
+      for (const set of dots) if (set) await expect(page.locator(`.map-inspect[data-set="${set}"]`)).toHaveCount(1);
+      const faults = violations.flatMap((v) =>
+        v.nodes
+          .filter((n) => !(v.id === 'target-size' && n.html.includes('vm-dot')))
+          .map((n) => `${v.id}: ${n.target.join(' ')} (${v.help})`),
+      );
       expect(faults).toEqual([]);
     });
   }

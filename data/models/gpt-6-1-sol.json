@@ -39,5 +39,6 @@
     { "name": "Ultrafast", "mult": 6, "what": "Fastest output for 6× the token price." }
   ],
   "speedSource": "O5",
-  "benchmarkTable": "openai-gpt-6-1-sol"
+  "benchmarkTable": "openai-gpt-6-1-sol",
+  "scoreVersion": "v5.0.2"
 }

@@ -12,12 +12,12 @@ test('Astra search, effort, official results and comparison stay connected', asy
   await expect(page.locator('#cmd-opt-0')).toContainText('GPT-6.3 Astra');
   await search.press('Enter');
   await expect(page).toHaveURL(slug);
-  await expect(page.locator('.score-card-num')).toHaveText('64.0');
+  await expect(page.locator('.score-card-num')).toHaveText('61.5');
   await expect(page.locator('.fact-rates')).toContainText('$0.40');
   await expect(page.getByRole('radio', { name: / effort$/ })).toHaveCount(5);
   await page.locator('label.chip[for=effort-max]').click();
   await expect(page.getByRole('radio', { name: 'Max effort' })).toBeChecked();
-  await expect(page.locator('.effort-panel .effort-at:visible .kpi-tile').nth(1)).toContainText('$6.13');
+  await expect(page.locator('.effort-panel .effort-at:visible .kpi-tile').nth(1)).toContainText('$8.07');
   await page.getByRole('link', { name: 'Official benchmarks', exact: true }).first().click();
   const table = page.locator('#openai-gpt-6-3-astra');
   await expect(table.locator('tbody')).toBeVisible();

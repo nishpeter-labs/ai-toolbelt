@@ -16,7 +16,7 @@
   "license": "Muse Model License",
   "licenseUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
   "card": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
-  "aa": { "score": 25, "effort": null, "status": "snapshot" },
+"aa": { "score": 25, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": 0.9,
   "speedNote": "M3 Ultra 512 GB 2-bit 18 tok/s; oQ3e MLX ~21 (vendor/HF)",
   "watch": "The report’s 4-bit file (505.5 GB) and running memory (471.8 GB) come from different builds.",

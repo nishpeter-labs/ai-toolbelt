@@ -11,7 +11,7 @@
     { "from": "2026-11-20", "input": 4, "output": 20, "cached": 0.2, "batchOut": 10 }
   ],
   "tier": null,
-  "aa": { "index": 59.1, "effort": "Max · default fallback", "taskCost": 10.036, "taskMinutes": 24.5 },
+  "aa": { "index": 55.1, "effort": "Max · default fallback", "taskCost": 12.222, "taskMinutes": 28.8 },
   "context": 1000000,
   "maxInput": null,
   "maxOutput": 128000,
@@ -19,15 +19,15 @@
   "modalities": "Text + image → text",
   "access": "Anthropic’s API. Also in the Claude app, where limits depend on your plan.",
   "tasks": ["Coding", "Documents", "Research"],
-  "sources": ["A1", "A2", "B1", "B6", "B7"],
+  "sources": ["A1", "A2", "B1", "B7", "B11"],
   "priceSource": "A1",
   "longContext": null,
   "efforts": [
-    { "level": "max", "index": 59.1, "taskCost": 10.036, "reasoningTokens": 120460, "outputTokens": 173313, "taskMinutes": 24.5, "tps": 118 },
-    { "level": "xhigh", "index": 57.5, "taskCost": 6.047, "reasoningTokens": 63763, "outputTokens": 103395, "taskMinutes": 15.4, "tps": 108 },
-    { "level": "high", "index": 51.8, "taskCost": 3.465, "reasoningTokens": 31561, "outputTokens": 60071, "taskMinutes": 9, "tps": 107 },
-    { "level": "medium", "index": 48.3, "taskCost": 2.451, "reasoningTokens": 20676, "outputTokens": 43817, "taskMinutes": 6.5, "tps": 107 },
-    { "level": "low", "index": 34.8, "taskCost": 0.976, "reasoningTokens": 6864, "outputTokens": 19060, "taskMinutes": 2.9, "tps": 104 }
+    { "level": "max", "index": 55.1, "taskCost": 12.222, "reasoningTokens": 133879, "outputTokens": 201839, "taskMinutes": 28.8, "tps": 118 },
+    { "level": "xhigh", "index": 53.6, "taskCost": 7.398, "reasoningTokens": 74183, "outputTokens": 124859, "taskMinutes": 18.8, "tps": 108 },
+    { "level": "high", "index": 47.6, "taskCost": 4.167, "reasoningTokens": 37314, "outputTokens": 72909, "taskMinutes": 11.3, "tps": 107 },
+    { "level": "medium", "index": 44.7, "taskCost": 2.912, "reasoningTokens": 24629, "outputTokens": 53333, "taskMinutes": 8.2, "tps": 107 },
+    { "level": "low", "index": 31.8, "taskCost": 1.164, "reasoningTokens": 8485, "outputTokens": 23592, "taskMinutes": 3.6, "tps": 104 }
   ],
   "speed": { "tps": 118, "ttfa": 319.4 },
   "discounts": { "cacheRead": 0.05, "batch": 0.5 },

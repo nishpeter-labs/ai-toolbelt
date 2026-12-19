@@ -16,7 +16,7 @@
   "license": "MiniMax Community",
   "licenseUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/main/LICENSE",
   "card": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
-  "aa": { "score": 29, "effort": null, "status": "snapshot" },
+"aa": { "score": 29, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": 1,
   "speedNote": "M3 Ultra 4-bit MLX 28.9 tok/s (oMLX)",
   "ev": {

@@ -16,7 +16,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
   "card": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
-  "aa": { "score": 18, "effort": null, "status": "snapshot" },
+"aa": { "score": 18, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": 0.4,
   "ev": {
     "released": {

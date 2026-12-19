@@ -16,7 +16,7 @@
   "license": "OpenMDW-1.1",
   "licenseUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
   "card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
-  "aa": { "score": 6, "effort": null, "status": "snapshot" },
+"aa": { "score": 6, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": 0.1,
   "ev": {
     "released": {

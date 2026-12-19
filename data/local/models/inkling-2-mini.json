@@ -17,7 +17,7 @@
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
   "aupUrl": "https://thinkingmachines.ai/model-acceptable-use-policy/",
   "card": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
-  "aa": { "score": 20, "effort": null, "status": "snapshot" },
+"aa": { "score": 19, "effort": null, "status": "confirmed" },
   "kvPer8k": 0.4,
   "status": "new",
   "speedNote": "M3 Ultra oMLX 38.7; M5 Pro IQ4_NL 26.7 (llama.cpp PR); RTX 4090 59.7 (XQ custom quant)",
@@ -40,8 +40,8 @@
       "status": "confirmed"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "kv": {
       "src": ["aa", "hf"],
@@ -61,7 +61,7 @@
     "llr-inkling",
     "isdept",
     "rigbase",
-    "inkling-mini-card"
+    "inkling-mini-card", "aa-dec19"
   ],
   "benchmarkTable": "card-inkling-2-mini",
   "builds": [

@@ -157,14 +157,14 @@ test('quick search, model details, map and keyboard comparison agree at Low', as
   await page.keyboard.press('Control+k');
   const search = page.getByRole('combobox', { name: 'Search models, apps, and tools' });
   await search.fill('GPT-6.3 Astra');
-  await expect(page.locator('#cmd-opt-0')).toContainText('43.2');
+  await expect(page.locator('#cmd-opt-0')).toContainText('38.6');
   await search.press('Enter');
   // The model page opens at Low: its headline score stays the model's best, and the effort panel shows Low.
   await expect(page.getByRole('radio', { name: 'Low effort' })).toBeChecked();
-  await expect(page.locator('.effort-panel .effort-at:visible .kpi-tile').first()).toContainText('43.2');
+  await expect(page.locator('.effort-panel .effort-at:visible .kpi-tile').first()).toContainText('38.6');
   await page.getByRole('link', { name: 'See it on the map' }).click();
   await expect(page.locator('.map-inspector h2')).toHaveText('GPT-6.3 Astra');
-  await expect(page.locator('.map-inspector')).toContainText('43.2');
+  await expect(page.locator('.map-inspector')).toContainText('38.6');
   await page.keyboard.press('g');
   await page.keyboard.press('x');
   await expect(page.getByLabel('Comparison effort')).toHaveValue('low');
@@ -289,17 +289,19 @@ test('over-budget suggestions change the cap only on request and preserve usage'
 });
 
 test('comparison explains score reversals and never ranks absent measurements', async ({ page }) => {
-  await page.goto('/compare?m=astra63,astra');
+  await page.goto('/compare?m=opus,sol');
   const notes = page.locator('.compare-verdict');
-  await expect(notes).toContainText('GPT-6.3 Astra scores 1.8 points higher');
-  await expect(notes).toContainText('Both cost $1.20 per sample request');
-  await expect(notes).toContainText('GPT-6.2 Astra costs $2.13 less per benchmark task');
+  await expect(notes).toContainText('Claude Opus 5.5 scores 1.3 points higher');
+  await expect(notes).toContainText('GPT-6.2 Sol costs $0.30 less per sample request');
+  await expect(notes).toContainText('GPT-6.2 Sol costs $11.08 less per benchmark task');
   await page.getByLabel('Comparison effort').selectOption('low');
-  await expect(notes).toContainText('GPT-6.2 Astra scores 2.5 points higher');
-  await expect(notes).toContainText('GPT-6.3 Astra costs $0.28 less per benchmark task');
+  await expect(notes).toContainText('GPT-6.2 Sol scores 4.1 points higher');
+  await page.goto('/compare?m=astra63,astra');
   await page.getByLabel('Comparison effort').selectOption({ label: 'None effort' });
   await expect(page).toHaveURL(/effort=non-reasoning/);
   await expect(page.getByText(/No score without reasoning/)).toBeVisible();
+  // The older Astra's last score is from an earlier index, so it isn't set beside the new one.
+  await expect(page.getByText(/hasn’t rescored GPT-6\.2 Astra on v/)).toBeVisible();
   await expect(notes).toHaveText('Both cost $1.20 per sample request.');
 });
 

@@ -94,6 +94,11 @@
     "url": "https://ai.google.dev/gemini-api/docs/deprecations",
     "covers": "Official documentation"
   },
+  "B11": {
+    "title": "Artificial Analysis · Intelligence Index v5.1, each model’s own page (read 19 Dec 2026)",
+    "url": "https://artificialanalysis.ai/models",
+    "covers": "Independent benchmark"
+  },
   "B10": {
     "title": "Artificial Analysis · model pages, with cost at each effort level (read 17 Dec 2026)",
     "url": "https://artificialanalysis.ai/models",

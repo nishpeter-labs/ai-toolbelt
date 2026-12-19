@@ -16,7 +16,7 @@
   "license": "Tencent Hy License v1.0",
   "licenseUrl": "https://huggingface.co/tencent/Hy4-flash",
   "card": "https://huggingface.co/tencent/Hy4-flash",
-  "aa": { "effort": null, "status": "confirmed", "score": 24 },
+"aa": { "score": 24, "effort": null, "status": "confirmed", "version": "v5.0.2" },
   "kvPer8k": 0.3,
   "status": "new",
   "ev": {

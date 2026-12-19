@@ -16,7 +16,7 @@
   "license": "StepFun Model License 1.0",
   "licenseUrl": "https://huggingface.co/stepfun-ai/Step-5-Preview",
   "card": "https://huggingface.co/stepfun-ai/Step-5-Preview",
-  "aa": { "score": 29, "effort": null, "status": "snapshot" },
+"aa": { "score": 29, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": null,
   "status": "preview",
   "ev": {

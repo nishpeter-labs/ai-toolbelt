@@ -16,7 +16,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://ai.google.dev/gemma/docs/gemma_4_license",
   "card": "https://huggingface.co/google/gemma-4-31B-it",
-  "aa": { "score": 4, "effort": null, "status": "snapshot" },
+"aa": { "score": 4, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": 1.5,
   "speedNote": "RTX 5090 71.3; 4090 43.8; 3090 38.8; R9700 Q6 19.3; Strix Halo 8.8",
   "ev": {

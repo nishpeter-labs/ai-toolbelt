@@ -17,7 +17,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
   "card": "https://huggingface.co/Qwen/Qwen3.8-27B",
-  "aa": { "effort": "Xhigh", "status": "confirmed", "score": 20 },
+"aa": { "score": 20, "effort": "Xhigh", "status": "confirmed", "version": "v5.0.1" },
   "kvPer8k": 0.5,
   "speedNote": "RTX 5090 71.3; 4090 43.8; 3090 39.0 (Q4_K_M, llama.cpp b12158, 4K, llm-speed); R9700 30 (Ollama); Arc B70 27.8; 5060 Ti 25; M5 Ultra 47 (MXFP8); M5 Max 26; RTX Spark 15.2; Strix Halo 9.7–12.8; DGX Spark 11.0 (vLLM, 128K ctx)",
   "ev": {

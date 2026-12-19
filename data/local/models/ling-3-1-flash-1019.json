@@ -16,7 +16,7 @@
   "license": "MIT",
   "licenseUrl": "https://opensource.org/license/mit",
   "card": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
-  "aa": { "score": 30, "effort": null, "status": "snapshot" },
+"aa": { "score": 30, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": null,
   "ev": {
     "released": {

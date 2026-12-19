@@ -16,7 +16,7 @@
   "license": "MIT",
   "licenseUrl": "https://opensource.org/license/mit",
   "card": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
-  "aa": { "score": 27, "effort": null, "status": "snapshot" },
+"aa": { "score": 27, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": null,
   "ev": {
     "released": {

@@ -219,7 +219,7 @@ test.describe('crawl files for AI assistants', () => {
       slug: 'gpt-6-3-astra',
       max_input_tokens: 922000,
       price_usd_per_1m: { input: 8, output: 40, cached_input: 0.4 },
-      artificial_analysis: { index: 64, effort: 'Max', minutes_per_task: null },
+      artificial_analysis: { index: 61.5, effort: 'Max', minutes_per_task: 16.3 },
       official_benchmark_sources: ['openai-gpt-6-3-astra'],
     });
     for (const m of models.api_models)

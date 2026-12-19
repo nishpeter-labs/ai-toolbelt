@@ -15,19 +15,24 @@ pub fn price_at(m: &Model, day: &str) -> Option<&'static Price> {
     let all = m.prices?.0;
     all.iter().rev().find(|p| p.from.0 <= day).or(all.first())
 }
+/// A model's score on the current index. Scores from different versions can't be compared, so an older one is never
+/// ranked: only the model's own page shows it, through `aa`.
+pub fn score(m: &Model) -> Option<facts::Score> {
+    m.aa.filter(|_| m.score_version.is_none())
+}
 /// Has a score and a price, so it can stand beside others.
 pub fn comparable(m: &Model) -> bool {
-    m.kind == ModelKind::General && m.aa.is_some() && m.prices.is_some()
+    m.kind == ModelKind::General && score(m).is_some() && m.prices.is_some()
 }
 
 /// The newest model that replaced one you can still call, and the model it replaced.
 pub fn newest_upgrade() -> Option<(&'static Model, &'static Model)> {
     let mut all: Vec<_> = active().filter(|m| comparable(m)).collect();
     crate::sort(&mut all, |a, b| b.released.map(|d| d.0).cmp(&a.released.map(|d| d.0)));
-    all.iter().find_map(|now| {
-        all.iter()
-            .find(|was| was.superseded == Some(now.id))
-            .map(|was| (*now, *was))
+    all.into_iter().find_map(|now| {
+        active()
+            .find(|was| was.superseded == Some(now.id) && was.prices.is_some())
+            .map(|was| (now, was))
     })
 }
 /// "GPT-6.3 Astra vs 6.2": the older name keeps only what differs, when the names line up.
@@ -170,8 +175,8 @@ pub struct At {
     pub task_minutes: Option<f64>,
 }
 pub fn eff_at(m: &'static Model, level: &str) -> Option<At> {
+    let aa = score(m)?;
     if level.is_empty() || level == "best" {
-        let aa = m.aa?;
         let first = aa.effort.0.split('·').next().unwrap_or("").trim();
         let lower: &'static str = String::from(first).to_ascii_lowercase().leak();
         return Some(At {
@@ -248,7 +253,8 @@ pub fn rating(m: &Model) -> &'static str {
     if m.kind != ModelKind::General {
         return "Specialist";
     }
-    match m.aa {
+    match score(m) {
+        None if m.aa.is_some() => "Not yet rescored",
         None => "Not yet scored",
         Some(a) if a.index >= 60.0 => "Top tier",
         Some(a) if a.index >= 50.0 => "Strong",
@@ -317,7 +323,7 @@ pub fn comparisons() -> Vec<(&'static str, String, String, Vec<&'static str>)> {
         )
     };
     let mut all = vec![make("top", "The three top models".into(), flagships())];
-    if let Some((now, was)) = newest_upgrade() {
+    if let Some((now, was)) = newest_upgrade().filter(|(_, was)| comparable(was)) {
         all.push(make(
             "upgrade",
             crate::say!("The new ", family(now), " or the last one"),
@@ -413,10 +419,22 @@ mod tests {
     }
 
     #[test]
+    fn a_score_from_an_older_index_is_never_ranked() {
+        let old: Vec<&Model> = MODELS.iter().filter(|m| m.score_version.is_some()).collect();
+        for m in &old {
+            assert!(m.aa.is_some(), "{}: a version needs a score", m.name);
+            assert!(!comparable(m) && eff_at(m, "").is_none() && eff_at(m, "max").is_none());
+            assert_eq!(rating(m), "Not yet rescored");
+        }
+        let top = flagships();
+        assert!(top.iter().all(|m| !old.iter().any(|o| o.id == m.id)));
+    }
+
+    #[test]
     fn the_newest_upgrade_replaced_a_model_you_can_still_call() {
         let (now, was) = newest_upgrade().unwrap();
         assert_eq!(was.superseded, Some(now.id));
-        assert!(!retired(was, today()) && comparable(now) && comparable(was));
+        assert!(!retired(was, today()) && comparable(now) && was.prices.is_some());
         let newer = active()
             .filter(|m| comparable(m) && m.released > now.released)
             .find(|m| active().any(|w| w.superseded == Some(m.id)));
@@ -439,7 +457,7 @@ mod tests {
             .iter()
             .filter(|m| eff_at(m, "").is_some() && sample_cost(m, today()).is_some())
             .collect();
-        assert!(scored.len() > 20);
+        assert!(scored.len() > 15);
         for m in scored {
             let (score, cost) = (eff_at(m, "").unwrap().index, sample_cost(m, today()).unwrap());
             let others: Vec<f64> = live
@@ -488,7 +506,7 @@ mod tests {
                 )
                 .is_err()
             );
-            assert_eq!(eff_at(astra, "low").unwrap().index, 43.2, "the score stays");
+            assert_eq!(eff_at(astra, "low").unwrap().index, 38.6, "the score stays");
         });
     }
 }

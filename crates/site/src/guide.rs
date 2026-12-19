@@ -9,7 +9,7 @@ use crate::{
 use facts::{MODELS, Model, SHORTLISTS, Shortlist};
 use maud::{Html, html};
 use rules::{
-    models::{is_new, price_at, sample_cost},
+    models::{is_new, price_at, sample_cost, score},
     review::on_hold,
     today,
     words::{fixed, price, rate},
@@ -127,7 +127,7 @@ pub fn page(t: &'static Shortlist) -> Page {
     let facts = |m: &'static Model| {
         html! {
             dl {
-                @if let Some(a) = m.aa { div { dt { "Score" } dd { (fixed(a.index, 1)) } } }
+                @if let Some(a) = score(m) { div { dt { "Score" } dd { (fixed(a.index, 1)) } } }
                 @if let Some(c) = sample_cost(m, today()) { div { dt { "Sample request" } dd { (price(c)) } } }
                 div {
                     dt { "Input and output, per 1M" }

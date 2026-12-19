@@ -16,16 +16,16 @@
   "prices": [
     { "from": "2026-12-08", "input": 0.07, "output": 0.35, "cached": 0.002, "batchOut": null }
   ],
-  "aa": { "index": 40.8, "effort": "Max", "taskCost": 0.077, "taskMinutes": 4.8 },
+  "aa": { "index": 37.1, "effort": "Max", "taskCost": 0.0882, "taskMinutes": 7.4 },
   "context": 1048576,
   "maxOutput": 524288,
   "modalities": "Text + image + audio + video → text",
   "access": "Meta Model API (muse-ember-1.1) and Muse Code plans.",
   "tasks": ["Automation", "Coding"],
-  "sources": ["ME1", "ME2", "ME3", "ME4", "B9"],
+  "sources": ["ME1", "ME2", "ME3", "ME4", "B11"],
   "priceSource": "ME2",
   "efforts": [
-    { "level": "max", "index": 40.8, "taskCost": 0.077, "reasoningTokens": 66840, "outputTokens": 95920, "taskMinutes": 4.8, "tps": 333 }
+    { "level": "max", "index": 37.1, "taskCost": 0.0882, "reasoningTokens": 72272, "outputTokens": 108543, "taskMinutes": 7.4, "tps": 333 }
   ],
   "speed": { "tps": 333, "ttfa": 10 },
   "discounts": { "cacheRead": 0.029, "batch": null },

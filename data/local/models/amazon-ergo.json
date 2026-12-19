@@ -17,7 +17,7 @@
   "license": "Amazon Ergo Open-Weights License",
   "licenseUrl": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
   "card": "https://huggingface.co/Amazon-FMR/Ergo",
-  "aa": { "effort": null, "status": "confirmed", "score": 38 },
+"aa": { "score": 35, "effort": null, "status": "confirmed" },
   "kvPer8k": 0.6,
   "ev": {
     "released": {
@@ -40,7 +40,7 @@
       "status": "confirmed"
     },
     "aa": {
-      "src": ["aa-dec9"],
+      "src": ["aa-dec19"],
       "status": "confirmed"
     },
     "kv": {
@@ -54,7 +54,7 @@
       "note": "Tool calling in the chat template; AutomationBench-AA 69.0% (Terminal-Bench 4.1: 49.0%)."
     }
   },
-  "sources": ["hf-ergo", "hf-ergo-bf16", "amz-ergo", "gguf-ergo", "aa-dec9"],
+  "sources": ["hf-ergo", "hf-ergo-bf16", "amz-ergo", "gguf-ergo", "aa-dec9", "aa-dec19"],
   "minGB": 333.9,
   "benchmarkTable": "amazon-ergo",
   "builds": [

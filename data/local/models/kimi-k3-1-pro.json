@@ -16,7 +16,7 @@
   "license": "Kimi K3.1 Pro licence",
   "licenseUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
   "card": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-  "aa": { "effort": null, "status": "confirmed", "score": 47 },
+"aa": { "score": 43, "effort": "Max", "status": "confirmed" },
   "kvPer8k": 0.5,
   "watch": "Too big for any single desktop. The report’s 1.6–1.7 TB figure is a planning estimate, not a tested requirement.",
   "ev": {
@@ -37,7 +37,7 @@
       "status": "snapshot"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
+      "src": ["aa-dec19"],
       "status": "confirmed"
     },
     "kv": {
@@ -51,7 +51,7 @@
       "note": "Weights not released yet; tool use is shown by Artificial Analysis’s agentic scores."
     }
   },
-  "sources": ["aa", "hf-kimi-k3-1-pro", "llr-kimi", "isdept", "gpuwerk", "kimi-card", "aa-1129"],
+  "sources": ["aa", "hf-kimi-k3-1-pro", "llr-kimi", "isdept", "gpuwerk", "kimi-card", "aa-1129", "aa-dec19"],
   "agentic": { "automationBench": 73.3, "terminalBench": 67.2 },
   "benchmarkTable": "kimi-k3-1-pro",
   "builds": []

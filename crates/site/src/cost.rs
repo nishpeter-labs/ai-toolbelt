@@ -12,7 +12,7 @@ use maud::{Html, html};
 use rules::words::ParseNumber;
 use rules::{
     cost::{Estimate, Work, estimate, in_words, money_in, monthly_in},
-    models::{eff_at, price_at, price_days, retired},
+    models::{eff_at, price_at, price_days, retired, score},
     say, today,
     words::{date, fixed, grouped, rate},
 };
@@ -900,13 +900,9 @@ pub fn view(c: &Cost) -> Html {
     let tied = by_cost.len() > 1 && cost_of(&by_cost[0]) == cost_of(&by_cost[1]);
     let highest = pool
         .iter()
-        .filter(|x| x.0.aa.is_some())
-        .max_by(|a, b| {
-            a.0.aa
-                .map_or(0.0, |s| s.index)
-                .total_cmp(&b.0.aa.map_or(0.0, |s| s.index))
-        })
-        .map(|x| x.0.id.0);
+        .filter_map(|x| score(x.0).map(|s| (x.0.id.0, s.index)))
+        .max_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|x| x.0);
     let line = |x: &(&'static Model, Option<f64>, Result<Estimate, String>), notes: bool| {
         let (m, _, e) = x;
         Line {

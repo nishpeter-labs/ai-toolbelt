@@ -26,6 +26,14 @@
   {
     "date": "2026-12-19",
     "type": "atlas",
+    "title": "Scores moved to Artificial Analysis v5.1",
+    "body": "Artificial Analysis changed its tests on 18 December, so most scores are 1 to 5 points lower and cost per benchmark task is mostly higher. The models didn’t get worse. Five older API models haven’t been rescored, so they keep their last score on their own page and are no longer ranked.",
+    "models": [],
+    "source": "B11"
+  },
+  {
+    "date": "2026-12-19",
+    "type": "atlas",
     "title": "Local vs cloud costs take any number",
     "body": "That calculator ignored some typed numbers, such as a speed of 45 tokens a second or a price of $2,199, and kept its old answer. If you used it before today, check your result again. It now takes any number in range and says so when one isn’t. Search also forgives small typos.",
     "models": [],

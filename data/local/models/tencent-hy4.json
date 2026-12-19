@@ -16,7 +16,7 @@
   "license": "Tencent Hy License v1.0",
   "licenseUrl": "https://huggingface.co/tencent/Hy4",
   "card": "https://huggingface.co/tencent/Hy4",
-  "aa": { "score": 35, "effort": null, "status": "snapshot" },
+"aa": { "score": 32, "effort": null, "status": "confirmed" },
   "kvPer8k": null,
   "watch": "Tencent’s own smaller GGUFs need a patched llama.cpp.",
   "ev": {
@@ -37,8 +37,8 @@
       "status": "snapshot"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "tools": {
       "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
@@ -46,7 +46,7 @@
       "note": "Tool calling is built into the chat template (tencent/Hy4), checked 24 Nov 2026."
     }
   },
-  "sources": ["aa", "hf-tencent-hy4", "isdept", "hf-hy4-gguf"],
+  "sources": ["aa", "hf-tencent-hy4", "isdept", "hf-hy4-gguf", "aa-dec19"],
   "agentic": { "automationBench": 65.6, "terminalBench": 37.4 },
   "benchmarkTable": "card-tencent-hy4-t1",
   "builds": [

@@ -17,7 +17,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
   "card": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
-  "aa": { "effort": null, "status": "confirmed", "score": 20 },
+"aa": { "score": 20, "effort": null, "status": "confirmed", "version": "v5.0.2" },
   "kvPer8k": 1.7,
   "ev": {
     "released": {

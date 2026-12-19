@@ -39,5 +39,6 @@
   ],
   "speedSource": "O5",
   "superseded": "astra63",
-  "benchmarkTable": "openai-gpt-6-2-astra-sol"
+  "benchmarkTable": "openai-gpt-6-2-astra-sol",
+  "scoreVersion": "v5.0.2"
 }

@@ -16,7 +16,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
   "card": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-  "aa": { "effort": null, "status": "confirmed", "score": 11 },
+"aa": { "score": 11, "effort": null, "status": "confirmed", "version": "v5.0.2" },
   "kvPer8k": 0.2,
   "ev": {
     "released": {

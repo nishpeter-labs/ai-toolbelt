@@ -6,7 +6,7 @@ use crate::{
     icon::Icon,
     model::{lab_tile, path},
 };
-use facts::{MODELS, Model, TABLE_IDS};
+use facts::{DATES, MODELS, Model, TABLE_IDS};
 use maud::{Html, html};
 use rules::{
     models::{At, active, comparisons, eff_at, price_at, retired, sample_cost, tier_mult},
@@ -195,6 +195,8 @@ struct Measure<'a> {
     values: Vec<Option<f64>>,
     /// Whether more is better.
     more: bool,
+    /// Measured by Artificial Analysis, so a gap means it wasn't tested.
+    tested: bool,
     show: &'a dyn Fn(f64) -> String,
 }
 
@@ -212,6 +214,7 @@ fn head_to_head(models: &[&'static Model], effort: &str) -> Html {
             name: "Intelligence Index",
             values: models.iter().map(|m| eff_at(m, effort).map(|e| e.index)).collect(),
             more: true,
+            tested: true,
             show: &|v| fixed(v, 1),
         },
         Measure {
@@ -219,6 +222,7 @@ fn head_to_head(models: &[&'static Model], effort: &str) -> Html {
             name: "To read 75,000 words and write 7,500",
             values: models.iter().map(|m| sample_cost(m, today())).collect(),
             more: false,
+            tested: false,
             show: &price,
         },
         Measure {
@@ -226,6 +230,7 @@ fn head_to_head(models: &[&'static Model], effort: &str) -> Html {
             name: "Tokens a second",
             values: models.iter().map(|m| m.speed.and_then(|s| s.tps)).collect(),
             more: true,
+            tested: false,
             show: &|v| trim(v),
         },
         Measure {
@@ -233,12 +238,13 @@ fn head_to_head(models: &[&'static Model], effort: &str) -> Html {
             name: "Context window, in tokens",
             values: models.iter().map(|m| m.context.map(f64::from)).collect(),
             more: true,
+            tested: false,
             show: &ctx,
         },
     ];
     html! {
         section.h2h-grid aria-label="Selected models on each measure" {
-            @for Measure {ask, name, values, more, show} in &measures {
+            @for Measure {ask, name, values, more, tested, show} in &measures {
                 @let known: Vec<f64> = values.iter().flatten().copied().collect();
                 @let top = known.iter().copied().fold(f64::MIN, f64::max);
                 @let distinct = known.iter().any(|v| *v != known[0]);
@@ -262,7 +268,10 @@ fn head_to_head(models: &[&'static Model], effort: &str) -> Html {
                             li class=[(v.is_some() && *v == best).then_some("is-best")] {
                                 (lab_tile(&m.lab, Tile::Small))
                                 span { (m.name.0) }
-                                @match v { Some(v) => strong { (show(*v)) }, None => small { "Not published" } }
+                                @match v {
+                                    Some(v) => strong { (show(*v)) },
+                                    None => small { (if *tested {"Not tested"} else {"Not published"}) },
+                                }
                                 i aria-hidden="true" {
                                     b
                                         style={
@@ -313,7 +322,7 @@ fn rows(models: &[&'static Model], effort: &str) -> Vec<(&'static str, Vec<Row>)
                     "Intelligence Index",
                     num(&|m| eff_at(m, effort).map(|e| e.index), &|v, _| fixed(v, 1)),
                     1,
-                    false,
+                    true,
                 ),
                 row(
                     html! { "Benchmark minutes / task" },
@@ -322,7 +331,7 @@ fn rows(models: &[&'static Model], effort: &str) -> Vec<(&'static str, Vec<Row>)
                         say!(trim(v), " min")
                     }),
                     -1,
-                    false,
+                    true,
                 ),
                 row(
                     html! { "Inputs → output" },
@@ -397,7 +406,7 @@ fn rows(models: &[&'static Model], effort: &str) -> Vec<(&'static str, Vec<Row>)
                     "Benchmark cost / task",
                     num(&|m| eff_at(m, effort).map(|e| e.task_cost), &|v, _| price(v)),
                     -1,
-                    false,
+                    true,
                 ),
             ],
         ),
@@ -579,9 +588,23 @@ pub fn view(c: &Compare) -> Html {
             }
             @let untested: Vec<&str> = models
                 .iter()
-                .filter(|m| eff_at(m, c.effort).is_none())
+                .filter(|m| m.score_version.is_none() && eff_at(m, c.effort).is_none())
                 .map(|m| m.name.0)
                 .collect();
+            @let older: Vec<&str> = models
+                .iter()
+                .filter(|m| m.score_version.is_some())
+                .map(|m| m.name.0)
+                .collect();
+            @if !older.is_empty() {
+                p role="status" {
+                    "Artificial Analysis hasn’t rescored "
+                    (older.join(" or "))
+                    " on "
+                    (DATES.score_version.0)
+                    ". Older scores can’t be compared, so they’re left out."
+                }
+            }
             @if !c.effort.is_empty() && !untested.is_empty() {
                 p role="status" {
                     "No score "

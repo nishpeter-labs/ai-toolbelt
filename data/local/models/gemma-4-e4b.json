@@ -16,7 +16,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://ai.google.dev/gemma/docs/gemma_4_license",
   "card": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
-  "aa": { "score": 5, "effort": null, "status": "snapshot" },
+"aa": { "score": 5, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": null,
   "ev": {
     "released": {

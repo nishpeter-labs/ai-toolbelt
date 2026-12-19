@@ -16,16 +16,16 @@
   "prices": [
     { "from": "2026-11-30", "input": 1, "output": 2.7, "cached": 0.1, "batchOut": null }
   ],
-  "aa": { "index": 40.4, "effort": "Default", "taskCost": 1.478, "taskMinutes": 7.4 },
+  "aa": { "index": 36.5, "effort": "Default", "taskCost": 1.929, "taskMinutes": 7.5 },
   "context": 1000000,
   "maxOutput": 64000,
   "modalities": "Text + image + video → text",
   "access": "StepFun’s API (step-5).",
   "tasks": ["Coding"],
-  "sources": ["SF1", "SF2", "B9"],
+  "sources": ["SF1", "SF2", "B11"],
   "priceSource": "SF2",
   "efforts": [
-    { "level": "max", "index": 40.4, "taskCost": 1.478, "reasoningTokens": 29749, "outputTokens": 53184, "taskMinutes": 7.4, "tps": 119 }
+    { "level": "max", "index": 36.5, "taskCost": 1.929, "reasoningTokens": 32529, "outputTokens": 62068, "taskMinutes": 7.5, "tps": 119 }
   ],
   "speed": { "tps": 119, "ttfa": 28.3 },
   "discounts": { "cacheRead": 0.1, "batch": null },

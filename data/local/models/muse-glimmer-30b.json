@@ -16,7 +16,7 @@
   "license": "Apache-2.0",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
   "card": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
-  "aa": { "score": 6, "effort": null, "status": "snapshot" },
+"aa": { "score": 6, "effort": null, "status": "snapshot", "version": "v5.0.1" },
   "kvPer8k": 0.2,
   "speedNote": "RTX 4090 53.7 (UD-Q4_K_XL, llm-speed); RTX Spark 15.9",
   "ev": {

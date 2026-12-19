@@ -16,7 +16,7 @@
   "license": "Apache-2.0 + Thinking Machines Model AUP",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
   "card": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
-  "aa": { "score": 31, "effort": null, "status": "snapshot" },
+"aa": { "score": 28, "effort": null, "status": "confirmed" },
   "kvPer8k": null,
   "ev": {
     "released": {
@@ -36,8 +36,8 @@
       "status": "confirmed"
     },
     "aa": {
-      "src": ["aa", "aa-method"],
-      "status": "snapshot"
+      "src": ["aa-dec19"],
+      "status": "confirmed"
     },
     "tools": {
       "src": ["hf-chat-templates", "aa-automationbench", "aa-terminalbench"],
@@ -45,7 +45,7 @@
       "note": "Tool calling is built into the chat template (thinkingmachines/Inkling-2-Small), checked 24 Nov 2026."
     }
   },
-  "sources": ["aa", "hf-inkling-2-small", "unsloth-inkling-2-small", "isdept"],
+  "sources": ["aa", "hf-inkling-2-small", "unsloth-inkling-2-small", "isdept", "aa-dec19"],
   "aupUrl": "https://thinkingmachines.ai/model-acceptable-use-policy/",
   "agentic": { "automationBench": 45.6, "terminalBench": 13.1 },
   "benchmarkTable": "card-inkling-2-small",

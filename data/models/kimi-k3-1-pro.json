@@ -11,7 +11,7 @@
     { "from": "2026-11-29", "input": 2, "output": 10, "cached": 0.2, "batchOut": 6 }
   ],
   "tier": null,
-  "aa": { "index": 46.6, "effort": "Default", "taskCost": 3.681, "taskMinutes": 35.7 },
+  "aa": { "index": 43.1, "effort": "Default", "taskCost": 4.594, "taskMinutes": 38.2 },
   "context": 1048576,
   "maxInput": null,
   "maxOutput": null,
@@ -19,11 +19,11 @@
   "modalities": "Text + image → text",
   "access": "Kimi API Platform (kimi-k3.1-pro). Batch requests cost 40% less. Open weights on Hugging Face.",
   "tasks": ["Coding", "Automation"],
-  "sources": ["K1", "K2", "B6"],
+  "sources": ["K1", "K2", "B11"],
   "priceSource": "K2",
   "longContext": null,
   "efforts": [
-    { "level": "max", "index": 46.6, "taskCost": 3.681, "reasoningTokens": 44230, "outputTokens": 72239, "taskMinutes": 35.7, "tps": 34 }
+    { "level": "max", "index": 43.1, "taskCost": 4.594, "reasoningTokens": 46331, "outputTokens": 81184, "taskMinutes": 38.2, "tps": 34 }
   ],
   "speed": { "tps": 34, "ttfa": 148 },
   "discounts": { "cacheRead": 0.1, "batch": 0.4 },

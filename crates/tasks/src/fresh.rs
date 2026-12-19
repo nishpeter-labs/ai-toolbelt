@@ -1,7 +1,7 @@
 //! What needs re-reading, from the site's own data (the rules are in crates/rules/src/fresh.rs). With `--online`
 //! it also compares every score and benchmark cost with Artificial Analysis, and names newer releases listed there.
 //! Official price pages aren't compared: read those yourself.
-use facts::{Day, MODELS, Model};
+use facts::{DATES, Day, MODELS, Model};
 use std::{process::Command, thread, time::Duration};
 
 pub fn run(online: bool) {
@@ -42,8 +42,22 @@ fn compare_online(today: &str) {
         {
             notes.push(format!("a newer release is listed: {newer}"));
         }
-        for (level, index, cost) in ours(m) {
-            let Some((score, now_cost)) = live.iter().find(|(l, ..)| *l == level).map(|(_, s, c)| (*s, *c)) else {
+        if let (Some(v), true) = (m.score_version, live.is_empty() && page.contains(DATES.score_version.0)) {
+            println!("old   {}: still only scored on {v}", m.name);
+            continue;
+        }
+        let held = ours(m);
+        // A model with a single setting is the same run whatever each side calls it.
+        let only = held.len() == 1 && live.len() == 1;
+        for (level, index, cost) in held {
+            let Some((score, now_cost)) = live
+                .iter()
+                .find(|(l, ..)| only || *l == level)
+                .map(|(_, s, c)| (*s, *c))
+            else {
+                if !live.is_empty() {
+                    notes.push(format!("{level} is no longer scored"));
+                }
                 continue;
             };
             if (score - index).abs() > 0.06 {
@@ -127,7 +141,12 @@ fn live_scores(text: &str, m: &Model) -> Vec<(String, f64, f64)> {
         if !same(part).starts_with(&same(&m.name)) {
             continue;
         }
+        let plain = part
+            .split('"')
+            .next()
+            .is_some_and(|n| n.to_lowercase().contains("non-reasoning"));
         let level = after(part, "\"effort\":{\"slug\":\"", |c| c != '"')
+            .or(plain.then_some("non-reasoning"))
             .map(str::to_string)
             .or_else(|| m.aa.map(|a| a.effort.to_lowercase()));
         let number = |key| after(part, key, |c: char| c.is_ascii_digit() || c == '.').and_then(|v| v.parse().ok());
