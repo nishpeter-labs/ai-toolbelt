@@ -142,6 +142,24 @@ mod tests {
         }
     }
 
+    /// A `ch` is the width of a font's "0", which differs between the web font and its stand-in. A box sized that way
+    /// changes width when the font arrives, and its text wraps again and moves the page. An `em` stays the same.
+    #[test]
+    fn no_box_is_sized_by_a_letter() {
+        let styles = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../styles");
+        for entry in std::fs::read_dir(styles).unwrap() {
+            let path = entry.unwrap().path();
+            let source = std::fs::read_to_string(&path).unwrap();
+            for (n, line) in source.lines().enumerate() {
+                let sized = line.split(|c: char| !c.is_ascii_alphanumeric()).any(|w| {
+                    w.strip_suffix("ch")
+                        .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+                });
+                assert!(!sized, "{}:{}: size it in em, not ch", path.display(), n + 1);
+            }
+        }
+    }
+
     #[test]
     fn css_writes_out_named_widths() {
         let out = css("t", "@media (--phone){a{b:c}}@custom-media --phone (max-width: 760px);").unwrap();

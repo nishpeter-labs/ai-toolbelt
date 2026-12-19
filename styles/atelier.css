@@ -5,38 +5,56 @@
    Zero decorative purple gradients — color is surgical, factual, and rare.
    ========================================================================== */
 
-/* Metric-matched fallbacks. While the web fonts load, text renders in Arial scaled to the
-   same widths (measured against each family at its regular and bold weights), so lines wrap
-   identically and nothing shifts when the real font swaps in. Arial ships on macOS, iOS and
-   Windows; elsewhere local() fails and the system font is used as before. */
+/* Metric-matched fallbacks. While the web fonts load, text renders in a font the device already has, scaled to
+   the same widths, so lines wrap the same and nothing shifts when the real font swaps in. Each scale is the mean
+   over the site's own text, at each family's regular and bold weights. macOS, iOS and Windows have Arial; Linux has
+   Liberation Sans or Arimo, cut to Arial's widths; Android has Roboto, which needs scales of its own. */
 @font-face {
   font-family: 'Inter Fallback';
-  src: local('Arial'), local('ArialMT');
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
   font-weight: 100 549;
   size-adjust: 106.8%;
 }
 @font-face {
   font-family: 'Inter Fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT');
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
   font-weight: 550 900;
   size-adjust: 102%;
 }
 @font-face {
   font-family: 'Bricolage Fallback';
-  src: local('Arial'), local('ArialMT');
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
   font-weight: 100 549;
   size-adjust: 104.6%;
 }
 @font-face {
   font-family: 'Bricolage Fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT');
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
   font-weight: 550 900;
   size-adjust: 101%;
 }
+@font-face {
+  font-family: 'Inter on Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 549;
+  size-adjust: 107%;
+}
+@font-face {
+  font-family: 'Inter on Android';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 550 900;
+  size-adjust: 107.4%;
+}
+@font-face {
+  font-family: 'Bricolage on Android';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 100 900;
+  size-adjust: 108%;
+}
 
 :root {
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', 'Bricolage on Android', 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', 'Inter on Android', -apple-system, BlinkMacSystemFont, sans-serif;
   /* Figures use Inter's fixed-width digits. Commands use the system's own code font. */
   --font-mono: var(--font-sans);
   --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -151,7 +169,7 @@
   --z-toast: 100;
   --z-skip-link: 120;
   /* The longest comfortable line of running text. */
-  --measure: 75ch;
+  --measure: 47.3em;
   /* The space between two sections, the same on every page. */
   --section: clamp(48px, 5vw, 72px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -2227,7 +2245,7 @@ html:has(.compare-dock) { scroll-padding-bottom: 100px; }
 
 /* Shared reading rhythm and interaction states for guides and tools. */
 .page-title { font-size:clamp(33px, 4.1vw, calc(56px * var(--grow))); letter-spacing:-.045em; font-weight:690; line-height:1.03; text-wrap:balance }
-.page-lead { max-width:66ch; line-height:1.6; text-wrap:pretty; letter-spacing:-.01em }
+.page-lead { max-width:41.6em; line-height:1.6; text-wrap:pretty; letter-spacing:-.01em }
 
 /* Fixed-width digits also widen hyphens, so they're for columns of figures and never for names. */
 .data-table .num { font-variant-numeric:tabular-nums }

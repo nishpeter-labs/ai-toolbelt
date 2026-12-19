@@ -1,6 +1,6 @@
 /* Shared by every Local AI page, and linked only from them. */
 .pill-sky { background:var(--sky-soft); color:var(--sky) }
-.local-answer { margin:12px 0 0; max-width:66ch; font-size:var(--t4); line-height:1.6; color:var(--ink-2) }
+.local-answer { margin:12px 0 0; max-width:41.6em; font-size:var(--t4); line-height:1.6; color:var(--ink-2) }
 :is(.local-answer,.local-faq,.local-notsure) code { font-family:var(--font-code); font-size:.92em; overflow-wrap:anywhere }
 .local-hint { margin:0; font-size:var(--t2); line-height:1.5; color:var(--muted) }
 .local-note { margin:0 0 12px; padding:13px 17px; border-radius:var(--r-md); background:var(--surface-2); font-size:var(--t3) }

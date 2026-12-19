@@ -15,7 +15,7 @@
 .device-mark { flex:none; width:88px; margin:-8px 0 -10px -6px }
 .hw-name { font-size:var(--t5); font-weight:640; letter-spacing:-.022em }
 .hw-name:hover { color:var(--emerald) }
-.hw-row small { display:block; max-width:46ch; margin-top:1px; font-size:var(--t2); line-height:1.45; color:var(--muted) }
+.hw-row small { display:block; max-width:29em; margin-top:1px; font-size:var(--t2); line-height:1.45; color:var(--muted) }
 .local-fit-inline { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:var(--t2) }
 .local-mem-ladder { margin:12px 0 0; padding:0; list-style:none }
 .local-mem-ladder li { display:grid; grid-template-columns:70px 110px minmax(0,1fr); gap:2px 12px; align-items:baseline; padding:11px 0; border-top:1px solid var(--border); font-size:var(--t3) }

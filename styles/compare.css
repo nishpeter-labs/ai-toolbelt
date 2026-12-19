@@ -1,4 +1,4 @@
-.compare-verdict { margin:14px 0 0; max-width:46ch; font-size:clamp(18px, 1.9vw, calc(24px * var(--grow))); font-weight:560; letter-spacing:-.026em; line-height:1.32; text-wrap:pretty }
+.compare-verdict { margin:14px 0 0; max-width:30.1em; font-size:clamp(18px, 1.9vw, calc(24px * var(--grow))); font-weight:560; letter-spacing:-.026em; line-height:1.32; text-wrap:pretty }
 .compare-picks { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px }
 .compare-pick { display:flex; align-items:center; gap:11px; min-height:58px; padding:8px 8px 8px 10px; border-radius:18px; background:var(--surface); box-shadow:var(--shadow-sm); font-size:var(--t4); letter-spacing:-.018em }
 .compare-pick .brand-tile { width:40px; height:40px; border-radius:12px }

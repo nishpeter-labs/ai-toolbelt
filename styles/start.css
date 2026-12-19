@@ -55,7 +55,7 @@
 .doors { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:20px }
 .door { position:relative; display:flex; flex-direction:column; padding:clamp(24px,2.6vw,38px); border-radius:30px; overflow:hidden }
 .door h2 { font-size:clamp(27px, 2.7vw, calc(37px * var(--grow))); text-wrap:balance }
-.door>p { margin:12px 0 0; max-width:50ch; font-size:var(--t5); line-height:1.5; text-wrap:pretty }
+.door>p { margin:12px 0 0; max-width:31.5em; font-size:var(--t5); line-height:1.5; text-wrap:pretty }
 .door-models { --sky:clamp(124px,17vw,236px) }
 .door-models>p { color:var(--panel-muted) }
 .door-models .skyline { margin-top:auto; padding-top:26px }

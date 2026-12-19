@@ -101,7 +101,7 @@
   .vm-dot b { translate:calc(var(--nx)*1px) calc(var(--ny)*1px) }
   .vm-name { left:calc(13px + var(--nx)*1px); top:calc(13px + var(--ny)*1px); transform:translate(var(--ns),-50%) }
   .vm-key,.vm-axis { margin-left:-28px }
-  .vm-axis span:last-child { max-width:19ch; text-align:right }
+  .vm-axis span:last-child { max-width:12em; text-align:right }
   .value-map { border-radius:var(--r-xl) }
   .map-inspector { border-radius:var(--r-xl); padding:20px }
   .map-bar { gap:9px; align-items:center }

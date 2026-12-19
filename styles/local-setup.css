@@ -8,7 +8,7 @@
 .local-steps>li { position:relative; min-width:0; padding:21px 24px 21px 76px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-sm); counter-increment:step }
 .local-steps>li::before { content:counter(step); position:absolute; left:20px; top:18px; display:grid; place-items:center; width:38px; height:38px; border-radius:13px; background:var(--jade-field); color:#fff; box-shadow:inset 0 1px 0 #7ff0bd61; font:680 var(--t6) var(--font-display) }
 .local-steps h3 { display:flex; align-items:center; gap:9px; min-height:32px; margin:0 0 6px; font-size:var(--t6); font-weight:650; letter-spacing:-.03em }
-.local-steps p { margin:0 0 8px; max-width:72ch; font-size:var(--t4); line-height:1.55; color:var(--ink-2) }
+.local-steps p { margin:0 0 8px; max-width:45.4em; font-size:var(--t4); line-height:1.55; color:var(--ink-2) }
 .local-steps p.local-hint { font-size:var(--t3); color:var(--muted) }
 .local-steps p:last-child { margin-bottom:0 }
 .local-steps>.local-step-test { background:linear-gradient(var(--emerald-soft),var(--emerald-soft)),var(--surface) }

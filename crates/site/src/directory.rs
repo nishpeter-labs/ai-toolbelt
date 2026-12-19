@@ -547,8 +547,8 @@ pub fn view(d: &Dir) -> Html {
                     div {
                         h1.page-title { "All " (total) " API models" }
                         p.page-lead {
-                            "The models you can build with, by score and price. Tick up to four to compare them, or "
-                            a.text-link.inline-wrap-link href="/local/models" { "browse models you can run yourself" }
+                            "Models you can build with, by score and price. Tick up to four to compare, or "
+                            a.text-link.inline-wrap-link href="/local/models" { "browse ones you can run yourself" }
                             "."
                         }
                     }

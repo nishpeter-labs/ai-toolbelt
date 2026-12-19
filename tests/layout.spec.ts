@@ -90,6 +90,46 @@ test('a comparison opened from a link draws without moving the page', async ({ p
   expect(await moved()).toBeLessThan(0.01);
 });
 
+test('text keeps its lines when the web font arrives late', async ({ page }) => {
+  // Boxes sized by a letter's width used to change with the font, so their text wrapped again and moved the page.
+  const moved = await watchMoves(page);
+  await page.route('**/*.woff2', async (r) => {
+    await new Promise((done) => setTimeout(done, 600));
+    await r.continue();
+  });
+  for (const path of ['/benchmarks', '/models', '/local/models', '/local/setup']) {
+    await page.goto(path);
+    await ready(page);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    expect(await moved(), path).toBeLessThan(0.05);
+  }
+});
+
+test('the setup guide opens on the visitor’s own system without jumping', async ({ browser, isMobile }) => {
+  test.skip(isMobile, 'phones read the Mac steps');
+  const context = await browser.newContext({
+    viewport: { width: 1350, height: 940 },
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0',
+  });
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'platform', { get: () => 'Win32' });
+    Object.defineProperty(navigator, 'userAgentData', { get: () => ({ platform: 'Windows' }) });
+  });
+  const moved = await watchMoves(page);
+  await page.route('**/*.wasm', async (r) => {
+    await new Promise((done) => setTimeout(done, 600));
+    await r.continue();
+  });
+  await page.goto('/local/setup');
+  await ready(page);
+  await page.waitForTimeout(200);
+  await expect(page.getByRole('button', { name: 'Windows' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await moved()).toBeLessThan(0.02);
+  await context.close();
+});
+
 test('an app’s plans don’t jump open on a slow connection', async ({ page }) => {
   // Their lists used to open only once the script arrived, pushing the page down. Here it comes late.
   const moved = await watchMoves(page);

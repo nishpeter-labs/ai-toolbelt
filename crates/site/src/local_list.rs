@@ -301,7 +301,7 @@ pub fn view(l: &List) -> Html {
             div.container {
                 h1.page-title { (LOCAL_MODELS.len()) " open models you can run yourself" }
                 p.page-lead {
-                    "Each one is listed with the least memory it needs. Open a model for exact downloads, or "
+                    "Each shows the least memory it needs. Open one to see its downloads, or "
                     a.local-inline href="/local" { "check what fits your computer" }
                     "."
                 }

@@ -132,9 +132,10 @@ pub struct Assets {
     pub head: String,
 }
 
-/// Runs before anything is drawn: sets the theme, and marks a page whose address or saved work asks for more than the
-/// ready-made page shows, so its changing parts stay unseen until the tool draws them (see crates/site/boot/tool.js
-/// and popover.css). The security policy allows exactly this text, by fingerprint.
+/// Runs before anything is drawn: sets the theme, and marks a page that's about to change, so its changing parts stay
+/// unseen until the tool draws them (see crates/site/boot/tool.js and popover.css). That's a page whose address or
+/// saved work asks for more than the ready-made page shows, or the setup guide on Windows and Linux, since it's
+/// written for a Mac. The security policy allows exactly this text, by fingerprint.
 pub const THEME: &str = include_str!("../theme.js");
 
 pub fn emblem() -> Html {

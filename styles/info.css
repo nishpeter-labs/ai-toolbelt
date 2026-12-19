@@ -37,7 +37,7 @@
 .method { scroll-margin-top:64px; display:grid; grid-template-columns:minmax(0,1fr); padding:30px 0 22px; border-bottom:1px solid var(--border) }
 .method:last-child { border-bottom:0 }
 .method>h2 { margin:0 0 10px; font-size:var(--t7); font-weight:660; letter-spacing:-.035em }
-.method-text { max-width:70ch }
+.method-text { max-width:44.2em }
 .method-text :is(p,li) { font-size:var(--t4); line-height:1.65; color:var(--ink-2) }
 .method-text p { margin:0 0 14px }
 .method-text ul { margin:0 0 14px; padding-left:20px }
