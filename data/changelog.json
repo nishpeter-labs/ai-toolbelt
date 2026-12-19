@@ -34,6 +34,14 @@
   {
     "date": "2026-12-19",
     "type": "atlas",
+    "title": "A named tool and model for coding",
+    "body": "AI for coding now says where to start when you want AI to change files in your project: Antigravity with Gemini 4 Neon. It also says what else came close, and what each one costs.",
+    "models": ["neon"],
+    "source": null
+  },
+  {
+    "date": "2026-12-19",
+    "type": "atlas",
     "title": "Kiro, Zed and Devin Desktop added",
     "body": "Coding tools now covers nine, with plans and limits from each maker’s own pages. Looking for Windsurf? It’s been called Devin Desktop since June.",
     "models": [],

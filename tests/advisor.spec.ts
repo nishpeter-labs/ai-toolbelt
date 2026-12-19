@@ -15,7 +15,7 @@ test('stale setup links explain the problem before offering a different build', 
 test('free coding advice distinguishes chat from separately billed tools', async ({ page }) => {
   await page.goto('/find?job=coding&budget=0');
   await expect(page.locator('.pick-results')).toContainText('project files');
-  await page.locator('.task-limit a[href^="/tools"]').click();
+  await page.getByRole('link', { name: 'Compare coding tools' }).click();
   await expect(page.locator('.page-hero')).toContainText('free chat plan');
   await expect(page.locator('.tool-billing').first()).toBeVisible();
 });
@@ -78,4 +78,20 @@ test('keyboard inspection follows the map and search returns focus at narrow wid
   await expect(inspect).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.map-inspector')).toContainText('GPT-6.3 Astra');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('coding names a tool and a model, and links to both', async ({ page }) => {
+  await page.goto('/for/coding');
+  const pick = page.locator('.tool-pick');
+  await expect(pick.getByRole('heading')).toHaveText('Antigravity with Gemini 4 Neon');
+  await pick.getByRole('link', { name: 'See the model' }).click();
+  await expect(page.locator('h1')).toHaveText('Gemini 4 Neon');
+  await page.goBack();
+  await page.waitForSelector('html[data-ready]');
+  await pick.getByRole('link', { name: 'See the tool' }).click();
+  await expect(page.locator('#antigravity')).toBeInViewport();
+  // Other tasks keep their plain line of advice.
+  await page.goto('/for/writing');
+  await expect(page.locator('.tool-pick')).toHaveCount(0);
+  await expect(page.locator('.task-limit')).toBeVisible();
 });

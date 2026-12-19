@@ -28,8 +28,15 @@
     "limit": "Chat can explain an error. Need to edit project files or run tests?",
     "pay": "Try a small bug fix in your project. Check whether tool access is included and whether API use costs extra.",
     "tip": "A free chat app can explain an error or review a snippet. If you want it to edit files and run tests in your project, compare coding tools.",
-    "sources": ["OAI_63", "OAI_LEARN"],
-    "updated": "2026-12-13"
+    "pick": {
+      "tool": "antigravity",
+      "model": "gemini-4-neon",
+      "name": "Antigravity with Gemini 4 Neon",
+      "why": "It scored 58.6 in Artificial Analysis’s coding tests, the highest for a tool using one model. Neon comes with Google AI Pro, $19.99 a month.",
+      "also": "GitHub Copilot scored 60.1 by mixing models, but that setting needs its $39 plan. Claude Code with Claude Fable 5.2 scored 58.5, at more than twice the cost per task."
+    },
+    "sources": ["AA_CODE", "AG_MODELS", "GH_PLANS", "OAI_LEARN"],
+    "updated": "2026-12-19"
   },
   "images": {
     "trial": "Ask for two edits to one image. Check whether the parts you wanted to keep stay the same.",

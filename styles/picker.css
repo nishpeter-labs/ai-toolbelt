@@ -37,6 +37,7 @@
 .pick-cost strong { margin-right:3px; font-size:var(--t7); font-weight:660; letter-spacing:-.03em; color:var(--ink) }
 .pick-item.lowest .pick-cost strong { color:var(--emerald) }
 .pick-item>p { margin-top:14px }
+.tool-pick>span { display:block; margin-bottom:3px; font-size:var(--t3); color:var(--muted) }
 .pick-tags { display:flex; flex-wrap:wrap; gap:5px 14px; margin-top:10px; font-size:var(--t3); font-weight:560; color:var(--emerald) }
 .pick-tags span { display:flex; align-items:center; gap:5px }
 .pick-item>.pick-next { margin-top:12px; font-size:var(--t3); color:var(--muted) }

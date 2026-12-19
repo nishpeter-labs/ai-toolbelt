@@ -432,6 +432,24 @@ pub fn check(d: &All) -> Vec<String> {
                 if a.sources.is_empty() {
                     p.push(format!("data/advice.json: \"{}\" needs at least one source", j.id));
                 }
+                if let Some(pick) = a.pick {
+                    if !d.tools.iter().any(|t| t.id == pick.tool) {
+                        p.push(format!(
+                            "data/advice.json: \"{}\" picks \"{}\", which isn't in data/tools",
+                            j.id, pick.tool
+                        ));
+                    }
+                    if !d
+                        .models
+                        .iter()
+                        .any(|m| slug(m.name.0) == pick.model.0 && pick.name.contains(m.name.0))
+                    {
+                        p.push(format!(
+                            "data/advice.json: \"{}\" picks \"{}\", which isn't in data/models or in its name",
+                            j.id, pick.model
+                        ));
+                    }
+                }
                 for k in a.sources {
                     if !known(k.0) {
                         p.push(format!(

@@ -4,7 +4,7 @@ use crate::{
     frame::{Page, Section},
     icon::Icon,
 };
-use facts::{Advice, Band, DATES, advice, plan_source};
+use facts::{Advice, Band, DATES, ToolPick, advice, plan_source};
 use maud::{Html, html};
 use rules::{
     apps::{ANY_BUDGET, Feature, Miss, Need, Picks, Row, TASKS, Task, USAGE, covers, pick, task},
@@ -584,15 +584,11 @@ fn results(s: &Find, picks: &Picks, guide: &Advice, held: Option<&str>) -> Html 
             }
             @if picks.fit.is_empty() { (recovery(s, next, on_review.is_some(), quota)) }
             @if let Some(r) = lead { (card(s, r, &query, required, price, true, held.is_some(), guide)) }
-            @if held.is_none() && (!picks.fit.is_empty() || s.need.task.id == "coding") {
-                p.task-limit {
-                    (guide.limit.0)
-                    @if s.need.task.id == "coding" {
-                        " "
-                        a.text-link href=(if s.budget == Some(0) {"/tools?budget=0"} else {"/tools"}) {
-                            "Compare coding tools"
-                        }
-                    }
+            @if held.is_none() {
+                @if let Some(p) = guide.pick {
+                    (tool_pick(&p, s.budget == Some(0)))
+                } @else if !picks.fit.is_empty() {
+                    p.task-limit { (guide.limit.0) }
                 }
             }
             @if !chosen.is_empty() || !more.is_empty() {
@@ -672,6 +668,22 @@ fn results(s: &Find, picks: &Picks, guide: &Advice, held: Option<&str>) -> Html 
                     @if held.is_none() { p { (guide.pay.0) } }
                     (sources(guide.sources, 12))
                 }
+            }
+        }
+    }
+}
+/// The tool and model to start with when the task needs more than chat.
+fn tool_pick(p: &ToolPick, free: bool) -> Html {
+    html! {
+        div.pick-item.tool-pick {
+            span { "To change project files, use" }
+            h3.display { (p.name.0) }
+            p { (p.why.0) }
+            p.pick-next { (p.also.0) }
+            div.pick-foot {
+                a.text-link href={ "/tools#" (p.tool.0) } { "See the tool " (icon(Icon::ArrowRight, 14)) }
+                a.text-link href={ "/models/" (p.model.0) } { "See the model " (icon(Icon::ArrowRight, 14)) }
+                a.text-link href=(if free {"/tools?budget=0"} else {"/tools"}) { "Compare coding tools" }
             }
         }
     }

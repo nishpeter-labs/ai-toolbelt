@@ -64,7 +64,7 @@ test('a pick gives its reason, and unconfirmed allowances name no winner', async
   await expect(page.locator('.pick-top p').first()).toHaveText(
     `ChatGPT has the most generous allowance of the ${FREE_APPS} free plans that fit.`,
   );
-  await expect(page.locator('.pick-item:not([data-recommended])')).toHaveCount(FREE_APPS - 1);
+  await expect(page.locator('article.pick-item:not([data-recommended])')).toHaveCount(FREE_APPS - 1);
 });
 
 test('keyboard dialogs stay exclusive and sliders expose units', async ({ page }) => {

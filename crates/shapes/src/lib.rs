@@ -178,6 +178,19 @@ pub struct Job {
     pub evidence_source: List<Text>,
 }
 
+/// A tool and a model to start with, when a task needs more than chat.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct ToolPick {
+    /// An id in data/tools.
+    pub tool: Text,
+    /// A file name in data/models, which is also its page's address.
+    pub model: Text,
+    pub name: Text,
+    pub why: Text,
+    pub also: Text,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
 pub struct Advice {
@@ -185,6 +198,7 @@ pub struct Advice {
     pub limit: Text,
     pub pay: Text,
     pub tip: Text,
+    pub pick: Option<ToolPick>,
     pub sources: List<Text>,
     pub updated: Text,
 }
