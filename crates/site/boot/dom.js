@@ -16,6 +16,17 @@ export const elements = (html) => {
   return t.content;
 };
 
+// Folds the visitor opened or closed themselves. A redraw leaves them that way.
+const held = new WeakSet();
+addEventListener(
+  'click',
+  (e) => {
+    const fold = e.target.closest?.('summary')?.parentElement;
+    if (fold) held.add(fold);
+  },
+  true,
+);
+
 /** Makes `now` the same as `next`, touching only what differs, so focus, typing and open notes survive. */
 export function patch(now, next) {
   let at = now.firstChild;
@@ -41,7 +52,7 @@ export function patch(now, next) {
     for (const { name } of [...have.attributes])
       if (!want.hasAttribute(name) && !(name === 'open' && have.nodeName === 'DETAILS')) have.removeAttribute(name);
     for (const { name, value } of want.attributes)
-      if (have.getAttribute(name) !== value) have.setAttribute(name, value);
+      if (have.getAttribute(name) !== value && !(name === 'open' && held.has(have))) have.setAttribute(name, value);
     if (have.nodeName === 'INPUT') {
       have.checked = want.checked;
       if (have !== document.activeElement && have.value !== want.value) have.value = want.value;

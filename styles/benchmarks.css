@@ -85,6 +85,7 @@ details[open]>summary>.bm-chev { transform:rotate(180deg); color:var(--ink) }
 .coverage-labs button[aria-pressed=true] i:not([data-n='1'],[data-n='2'],[data-n='3']) { background:#0000000f }
 .coverage-labs span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .coverage-labs b { width:24px; text-align:right; font-weight:600; font-variant-numeric:tabular-nums }
+@media (--narrow) { .coverage i { width:13px } }
 .coverage-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; font-size:var(--t1); color:var(--panel-muted) }
 .coverage-foot p { margin:0 }
 .coverage-more { display:none; min-height:36px; padding:0 12px; border:0; border-radius:11px; background:#ffffff1a; color:var(--panel-ink); font-size:var(--t2); font-weight:560 }

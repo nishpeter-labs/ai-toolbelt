@@ -13,6 +13,8 @@ export const tool = () =>
     await m.default({ module_or_path: $('link[as=fetch]')?.href ?? $('meta[name=tool-wasm]').content });
     return m;
   }));
+// Without its tool a page still shows its answer, but nothing on it can change. Say so rather than sit still.
+const missing = () => say('This tool didn’t load. Check your connection, then reload the page.');
 // A plan card elsewhere on the page wears the fit the tool worked out.
 const fits = (at) => {
   const marks = new Map([...at.querySelectorAll('[data-fit]')].map((m) => [m.dataset.fit, m.dataset.fitLabel]));
@@ -27,6 +29,12 @@ const fits = (at) => {
     if (label && !matchMedia('(min-width:1001px)').matches) c.querySelector('details').open = true;
   }
   for (const a of document.querySelectorAll('a[data-keep-query]')) a.setAttribute('href', a.pathname + location.search);
+};
+// What a number box takes: "Use a number from 1 to 24."
+const allowed = (el) => {
+  const [least, most] = [el.min, el.max].map((n) => n && Number(n).toLocaleString('en-US')),
+    kind = el.step === 'any' ? 'number' : 'whole number';
+  return `Use a ${kind} ${most ? `from ${least || 0} to ${most}` : `of ${least} or more`}.`;
 };
 let sharing = false;
 export let redraw = null;
@@ -112,7 +120,7 @@ if (main) {
     return `?${q}`;
   };
   const start = (m) => show(m, m.open(location.pathname, opening(), today));
-  redraw = (k, v) => tool().then((m) => show(m, m.change(k, v)));
+  redraw = (k, v) => tool().then((m) => show(m, m.change(k, v)), missing);
   // Opened on the computer this visitor saved: say so, and let them forget it.
   if (!location.search && main.dataset.saved === 'local' && mine()) {
     const note = document.createElement('p'),
@@ -132,7 +140,7 @@ if (main) {
   const wait = () => delete root.dataset.wait;
   setTimeout(wait, 4000);
   // The page already shows the answer for a plain address. Settings in the address need the tool first.
-  tool().then((m) => {
+  const begin = (m) => {
     if (location.search || mine() || document.body.dataset.built !== today) start(m);
     else m.open(location.pathname, '', today);
     wait();
@@ -143,8 +151,12 @@ if (main) {
       if (os) show(m, m.change('os', os));
     }
     done();
+  };
+  tool().then(begin, () => {
+    wait();
+    missing();
   });
-  addEventListener('popstate', () => tool().then(start));
+  addEventListener('popstate', () => tool().then(start, missing));
   const change = (el, value) =>
     tool().then((m) => {
       const [key, set] = el.dataset.set.split('=');
@@ -182,7 +194,7 @@ if (main) {
         to.focus({ preventScroll: true });
         to.scrollIntoView({ block: 'start' });
       }
-    });
+    }, missing);
   main.addEventListener('click', (e) => {
     const el = e.target.closest('[data-set]');
     if (el && !/^(INPUT|SELECT)$/.test(el.nodeName))
@@ -195,6 +207,16 @@ if (main) {
   main.addEventListener('input', (e) => {
     const el = e.target;
     if (el.dataset.set) change(el, el.value);
+  });
+  // Once a number is settled its box shows the one in use, with a word on why when that isn't what was typed.
+  main.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.type !== 'number' || !el.dataset.set) return;
+    const why = el.validity.valid ? '' : allowed(el);
+    tool().then(() => {
+      if (why) say(why);
+      el.value = el.getAttribute('value') ?? '';
+    }, missing);
   });
   // Escape closes an open sheet, or an open menu and returns to its button.
   addEventListener('keydown', (e) => {

@@ -16,14 +16,14 @@ use rules::{
 };
 
 const DEVICES: [(Device, &str, &str, &str, &str, &str); 4] = [
-    (Device::Mac, "Mac", "Apple silicon", "laptop", "Mac", "Or pick your Mac"),
+    (Device::Mac, "Mac", "Apple silicon", "laptop", "Mac", "Pick your Mac"),
     (
         Device::Gpu,
         "PC with a graphics card",
         "NVIDIA, AMD or Intel",
         "card",
         "graphics card",
-        "Or pick your graphics card",
+        "Pick your graphics card",
     ),
     (
         Device::Shared,
@@ -31,7 +31,7 @@ const DEVICES: [(Device, &str, &str, &str, &str, &str); 4] = [
         "e.g. Ryzen AI Max, DGX Spark",
         "mini",
         "PC with shared graphics",
-        "Or pick your computer",
+        "Pick your computer",
     ),
     (
         Device::Cpu,
@@ -966,8 +966,8 @@ fn rail(s: &Local, pick: &str, fits: usize, query: &str) -> Html {
                                 inputmode="decimal"
                                 data-set="res"
                                 min="0"
-                                max=(gb(s.pc.gb))
-                                step="0.5"
+                                max=(gb(s.pc.gb).replace(',', ""))
+                                step="any"
                                 placeholder={ "About " (gb(s.pc.gb - Machine {reserve: None, ..s.pc}.usable())) }
                                 value=[s.pc.reserve.map(gb)];
                         }

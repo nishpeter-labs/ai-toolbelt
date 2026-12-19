@@ -665,7 +665,7 @@ fn results(s: &Find, picks: &Picks, guide: &Advice, held: Option<&str>) -> Html 
                 }
             }
             div.pick-evidence {
-                "Last updated "
+                "Checked "
                 (date(&guide.updated))
                 details {
                     summary { "Sources" }

@@ -18,7 +18,7 @@
   "GH_PLANS": { "title": "GitHub · Copilot plans", "url": "https://github.com/features/copilot/plans", "covers": "Official pricing" },
   "GH_DOCS": {
     "title": "GitHub Docs · Plans for GitHub Copilot",
-    "url": "https://docs.github.com/en/copilot/about-github-copilot/plans-for-github-copilot",
+    "url": "https://docs.github.com/en/copilot/get-started/plans",
     "covers": "Official documentation"
   },
   "CURSOR": { "title": "SpaceXSI (xAI) · Cursor is now Grok Build", "url": "https://grok.com/news/cursor-is-now-grok-build", "covers": "Official announcement, 30 Nov 2026" },

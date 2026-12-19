@@ -348,10 +348,6 @@ impl Cost {
                 self.near = MODELS.iter().find(|m| m.id == *v).map(|m| m.id.0);
                 return false;
             }
-            "more" => {
-                self.more = !self.more;
-                return false;
-            }
             "reset" => {
                 let (ids, asked) = (std::mem::take(&mut self.ids), std::mem::take(&mut self.asked));
                 *self = Cost {
@@ -1101,7 +1097,7 @@ pub fn view(c: &Cost) -> Html {
                         html! {},
                     ))
                     details open[c.more] {
-                        summary data-set="more=" {
+                        summary {
                             span { "Discounts, dates and currency" }
                             (icon(Icon::ChevronDown, 18))
                         }
@@ -1153,7 +1149,7 @@ pub fn view(c: &Cost) -> Html {
                                         #cRate
                                         .field-input
                                         type="number"
-                                        step="0.01"
+                                        step="any"
                                         min="0.0001"
                                         value=(raw_n(c.fx))
                                         data-set="fx";

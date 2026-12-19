@@ -50,6 +50,7 @@ const loadIndex = () =>
             .map((p) => p.split(':')),
         ),
         t: words(title),
+        tight: words(title).replaceAll(' ', ''),
         s: words(sub),
         hay: words(`${title} ${sub} ${find}`),
       })),
@@ -72,8 +73,48 @@ const head = (text, clear) => {
   row.append(cell);
   return row;
 };
+const holding = (terms) => found.filter((e) => terms.every((t) => e.hay.includes(t)));
+// How many slips turn one word into another: a letter missed, added, wrong, or swapped with the next.
+const slips = (a, b) => {
+  let before,
+    last = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        row[j] = Math.min(row[j], before[j - 2] + 1);
+    }
+    [before, last] = [last, row];
+  }
+  return last[b.length];
+};
+/** The word from a title that was probably meant. Short words and numbers have to be right. */
+const meant = (term) => {
+  if (found.some((e) => e.hay.includes(term))) return term;
+  if (term.length < 4 || /\d/.test(term)) return null;
+  let best = null,
+    least = term.length > 7 ? 3 : 2;
+  for (const word of new Set(found.flatMap((e) => e.t.split(' '))))
+    if (Math.abs(word.length - term.length) < least) {
+      const n = slips(term, word);
+      if (n < least) [best, least] = [word, n];
+    }
+  return best;
+};
+/** What a search finds: every word, else the name written as one word ("gpt6.2"), else the nearest spelling. */
+const look = (q) => {
+  const terms = q.split(' '),
+    tight = q.replaceAll(' ', '');
+  let hits = holding(terms);
+  if (!hits.length) hits = found.filter((e) => e.tight.includes(tight));
+  if (hits.length) return { q, hits };
+  const spelt = terms.map(meant);
+  return spelt.every(Boolean) ? { q: spelt.join(' '), hits: holding(spelt) } : { q, hits };
+};
 function draw() {
-  const q = words(box.value),
+  const typed = words(box.value),
+    { q, hits } = typed ? look(typed) : { q: typed },
     rows = [];
   if (!q) {
     const r = recent(),
@@ -87,10 +128,8 @@ function draw() {
       ...acts,
     );
   } else {
-    const terms = q.split(' ');
-    const scored = found
-      .flatMap((e) => {
-        if (!terms.every((t) => e.hay.includes(t))) return [];
+    const scored = hits
+      .map((e) => {
         let s = 10 + (BONUS[e.kind] ?? 0);
         s +=
           e.t === q
@@ -104,11 +143,12 @@ function draw() {
                   : e.s.includes(q)
                     ? 25
                     : 0;
-        return [{ e, s }];
+        return { e, s };
       })
       .sort((a, b) => b.s - a.s || a.e.title.localeCompare(b.e.title))
       .slice(0, 18)
       .map((x) => x.e);
+    if (q !== typed) rows.push(head(`Showing results for “${q}”`));
     rows.push(...scored);
   }
   const items = rows.filter((r) => !(r instanceof Element));

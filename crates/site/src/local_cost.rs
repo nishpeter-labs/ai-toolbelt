@@ -11,7 +11,6 @@ use facts::{DATES, FITS, HARDWARE, Hardware, KWH_CENTS, MODELS, Model, ModelKind
 use maud::{Html, html};
 use rules::{
     cost::{Estimate, Work, estimate, in_words, money_in, monthly_in},
-    local::gb,
     models::{price_days, retired},
     say, today,
     words::{ParseNumber, date, fixed, grouped, price},
@@ -26,12 +25,39 @@ fn buyable() -> impl Iterator<Item = &'static Hardware> {
     HARDWARE.iter().filter(|h| h.offer.usd.is_some())
 }
 fn num(v: Option<&str>, d: f64, lo: f64, hi: f64) -> f64 {
-    v.and_then(rules::words::ParseNumber::parse_number)
-        .filter(|n| *n >= lo && *n <= hi && !t_empty(v))
+    v.and_then(ParseNumber::parse_number)
+        .filter(|n| (lo..=hi).contains(n))
         .unwrap_or(d)
 }
-fn t_empty(v: Option<&str>) -> bool {
-    v.is_none_or(str::is_empty)
+
+/// What each number setting takes: the least, the most, and the step its box allows. The boxes on the page, the
+/// address and every change read this one list, so a box never offers a number the estimate would turn down.
+const LIMITS: [(&str, f64, f64, &str); 12] = [
+    ("in", 0.0, 2e6, "1"),
+    ("out", 0.0, 2e6, "1"),
+    ("req", 0.0, 1e7, "1"),
+    ("cin", 0.0, 1e6, "any"),
+    ("cout", 0.0, 1e6, "any"),
+    ("price", 0.0, 1e7, "any"),
+    ("w", 0.0, 5000.0, "any"),
+    ("idle", 0.0, 1000.0, "any"),
+    ("hrs", 1.0, 24.0, "any"),
+    ("tps", 0.1, 5000.0, "any"),
+    ("kwh", 0.0, 200.0, "any"),
+    ("share", 0.0, 100.0, "1"),
+];
+fn limits(key: &str) -> (f64, f64, &'static str) {
+    let (_, least, most, step) = LIMITS
+        .iter()
+        .find(|l| l.0 == key)
+        .expect("every number setting has limits");
+    (*least, *most, step)
+}
+/// The number typed for a setting, when the setting takes it.
+fn typed(key: &str, text: Option<&str>) -> Option<f64> {
+    let (least, most, _) = limits(key);
+    text.and_then(ParseNumber::parse_number)
+        .filter(|n| (least..=most).contains(n))
 }
 fn plain(v: f64) -> String {
     if v.fract() == 0.0 {
@@ -74,7 +100,6 @@ pub struct Bill {
     kwh: f64,
     share: f64,
     model: Option<&'static str>,
-    power: bool,
 }
 impl Bill {
     pub fn read(query: &str) -> Bill {
@@ -109,39 +134,37 @@ impl Bill {
                 choices.push(String::from(id).leak());
             }
         }
-        let mut b = Bill {
+        let number = |key: &str| typed(key, get(key));
+        Bill {
             pricing,
             choices,
             sample: get("example") == Some("1"),
-            input: num(get("in"), 150_000.0, 0.0, 2e6),
-            output: num(get("out"), 12000.0, 0.0, 2e6),
-            req: num(get("req"), 1500.0, 0.0, 1e7),
+            input: number("in").unwrap_or(150_000.0),
+            output: number("out").unwrap_or(12000.0),
+            req: number("req").unwrap_or(1500.0),
             cloud: match linked {
                 Some(c) if known(c) || c == "custom" => c.into(),
                 Some(_) => "choose".into(),
                 None => OPEN_RATES[0].id.0.into(),
             },
-            cin: get("cin").and_then(rules::words::ParseNumber::parse_number),
-            cout: get("cout").and_then(rules::words::ParseNumber::parse_number),
+            cin: number("cin"),
+            cout: number("cout"),
             buy: get("own") == Some("new"),
             hw: get("hw")
                 .and_then(|id| buyable().find(|h| h.id == id))
                 .map_or("framework-desktop-128", |h| h.id.0),
-            price: get("price").and_then(rules::words::ParseNumber::parse_number),
-            watts: num(get("w"), 150.0, 0.0, 5000.0),
-            idle: num(get("idle"), 10.0, 0.0, 1000.0),
+            price: number("price"),
+            watts: number("w").unwrap_or(150.0),
+            idle: number("idle").unwrap_or(10.0),
             on: get("on") == Some("1"),
-            hrs: num(get("hrs"), 8.0, 1.0, 24.0),
-            tps: num(get("tps"), 30.0, 0.1, 5000.0),
-            kwh: num(get("kwh"), KWH_CENTS, 0.0, 200.0),
-            share: num(get("share"), 0.0, 0.0, 100.0),
+            hrs: number("hrs").unwrap_or(8.0),
+            tps: number("tps").unwrap_or(30.0),
+            kwh: number("kwh").unwrap_or(KWH_CENTS),
+            share: number("share").unwrap_or(0.0),
             model: get("model")
                 .and_then(|id| FITS.iter().find(|m| m.id == id))
                 .map(|m| m.id.0),
-            power: false,
-        };
-        b.power = false;
-        b
+        }
     }
     fn get(&self, k: &str) -> Option<&str> {
         self.pricing.iter().find(|(x, _)| x == k).map(|(_, v)| v.as_str())
@@ -221,7 +244,8 @@ impl Bill {
         address("/local/cost", &self.query())
     }
     pub fn change(&mut self, k: &str, v: &str) -> bool {
-        let n = |lo: f64, hi: f64| v.parse_number().filter(|x| *x >= lo && *x <= hi);
+        // A number the setting doesn't take changes nothing.
+        let set = |now: &mut f64| *now = typed(k, Some(v)).unwrap_or(*now);
         match k {
             "preset" => {
                 if let Some(p) = v.parse::<usize>().ok().and_then(|i| PRESETS.get(i)) {
@@ -231,25 +255,17 @@ impl Bill {
                     self.sample = false;
                 }
             }
-            "in" => {
-                if let Some(x) = n(0.0, 2e6) {
-                    self.input = x;
-                }
-            }
-            "out" => {
-                if let Some(x) = n(0.0, 2e6) {
-                    self.output = x;
-                }
-            }
+            "in" => set(&mut self.input),
+            "out" => set(&mut self.output),
             "req" => {
-                if let Some(x) = n(0.0, 1e7) {
-                    self.req = x;
+                if let Some(n) = typed(k, Some(v)) {
+                    self.req = n;
                     self.sample = false;
                 }
             }
             "cloud" => self.cloud = v.into(),
-            "cin" => self.cin = n(0.0, 1e6),
-            "cout" => self.cout = n(0.0, 1e6),
+            "cin" => self.cin = typed(k, Some(v)),
+            "cout" => self.cout = typed(k, Some(v)),
             "own" => self.buy = v == "new",
             "hw" => {
                 if let Some(h) = buyable().find(|h| h.id == v) {
@@ -260,42 +276,14 @@ impl Bill {
                     }
                 }
             }
-            "price" => self.price = n(0.0, 1e7),
-            "w" => {
-                if let Some(x) = n(0.0, 5000.0) {
-                    self.watts = x;
-                }
-            }
-            "idle" => {
-                if let Some(x) = n(0.0, 1000.0) {
-                    self.idle = x;
-                }
-            }
+            "price" => self.price = typed(k, Some(v)),
+            "w" => set(&mut self.watts),
+            "idle" => set(&mut self.idle),
             "on" => self.on = !self.on,
-            "hrs" => {
-                if let Some(x) = n(1.0, 24.0) {
-                    self.hrs = x;
-                }
-            }
-            "tps" => {
-                if let Some(x) = n(0.1, 5000.0) {
-                    self.tps = x;
-                }
-            }
-            "kwh" => {
-                if let Some(x) = n(0.0, 200.0) {
-                    self.kwh = x;
-                }
-            }
-            "share" => {
-                if let Some(x) = n(0.0, 100.0) {
-                    self.share = x;
-                }
-            }
-            "power" => {
-                self.power = !self.power;
-                return false;
-            }
+            "hrs" => set(&mut self.hrs),
+            "tps" => set(&mut self.tps),
+            "kwh" => set(&mut self.kwh),
+            "share" => set(&mut self.share),
             _ => return false,
         }
         true
@@ -403,19 +391,16 @@ fn over_time(cloud: f64, local: f64, purchase: f64, break_even: Option<f64>, mon
     }
 }
 
-/// A number box with its label, its unit and its limits.
+/// A number box with its label and its unit. Its limits come from [`LIMITS`].
 struct Field<'a> {
     label: Html,
     /// The setting it changes, as named in the address.
     key: &'a str,
     value: Option<f64>,
-    step: &'a str,
     suffix: &'a str,
     /// Its name for screen readers, when the label isn't enough.
     name: Option<&'a str>,
     hint: Option<String>,
-    min: &'a str,
-    max: Option<&'a str>,
 }
 
 fn field(f: Field) -> Html {
@@ -423,13 +408,11 @@ fn field(f: Field) -> Html {
         label,
         key,
         value,
-        step,
         suffix,
         name,
         hint,
-        min,
-        max,
     } = f;
+    let (least, most, step) = limits(key);
     let v = value.unwrap_or(f64::NAN);
     let body = html! {
         span.local-label { (label) @if let Some(h) = hint { small { (h) } } }
@@ -439,8 +422,8 @@ fn field(f: Field) -> Html {
                 inputmode="decimal"
                 aria-label=[name]
                 value=(value.map_or(String::new(), plain))
-                min=(min)
-                max=[max]
+                min=(plain(least))
+                max=(plain(most))
                 step=(step)
                 data-set=(key);
             @if v >= 1000.0 { b.field-shown aria-hidden="true" { (grouped_n(v)) } }
@@ -602,12 +585,9 @@ pub fn view(b: &Bill) -> Html {
                                 label: html! {"Each request reads"},
                                 key: "in",
                                 value: Some(b.input),
-                                step: "1",
                                 suffix: "tokens",
                                 name: Some("Input tokens per request"),
                                 hint: Some(in_words(b.input)),
-                                min: "0",
-                                max: Some("2000000"),
                             },
                         ))
                         (field(
@@ -615,12 +595,9 @@ pub fn view(b: &Bill) -> Html {
                                 label: html! {"And writes"},
                                 key: "out",
                                 value: Some(b.output),
-                                step: "1",
                                 suffix: "tokens",
                                 name: Some("Output tokens per request"),
                                 hint: Some(in_words(b.output)),
-                                min: "0",
-                                max: Some("2000000"),
                             },
                         ))
                         (field(
@@ -628,12 +605,9 @@ pub fn view(b: &Bill) -> Html {
                                 label: html! {"Requests a month"},
                                 key: "req",
                                 value: (!b.sample).then_some(b.req),
-                                step: "1",
                                 suffix: "",
                                 name: None,
                                 hint: None,
-                                min: "0",
-                                max: Some("10000000"),
                             },
                         ))
                     }
@@ -688,12 +662,9 @@ pub fn view(b: &Bill) -> Html {
                                         label: html! {"Input, $ per 1M tokens"},
                                         key: "cin",
                                         value: b.cin,
-                                        step: "0.01",
                                         suffix: "",
                                         name: None,
                                         hint: None,
-                                        min: "0",
-                                        max: None,
                                     },
                                 ))
                                 (field(
@@ -701,12 +672,9 @@ pub fn view(b: &Bill) -> Html {
                                         label: html! {"Output, $ per 1M tokens"},
                                         key: "cout",
                                         value: b.cout,
-                                        step: "0.01",
                                         suffix: "",
                                         name: None,
                                         hint: None,
-                                        min: "0",
-                                        max: None,
                                     },
                                 ))
                             }
@@ -771,17 +739,14 @@ pub fn view(b: &Bill) -> Html {
                                     label: html! {"Purchase price, US$"},
                                     key: "price",
                                     value: Some(b.price.unwrap_or(hw.offer.usd.unwrap_or(0.0))),
-                                    step: "10",
                                     suffix: "",
                                     name: None,
                                     hint: None,
-                                    min: "0",
-                                    max: None,
                                 },
                             ))
                         }
-                        details.local-power data-full open[b.power] {
-                            summary data-set="power=" {
+                        details.local-power data-full {
+                            summary {
                                 span {
                                     "Speed, power and electricity"
                                     small {
@@ -800,24 +765,18 @@ pub fn view(b: &Bill) -> Html {
                                     label: term("decode", "Writing speed"),
                                     key: "tps",
                                     value: Some(b.tps),
-                                    step: "1",
                                     suffix: "tokens/s",
                                     name: Some("Speed, tokens per second"),
                                     hint: None,
-                                    min: "0.1",
-                                    max: None,
                                 }))
                                 (field(
                                     Field {
                                         label: html! {"Hours it can run a day"},
                                         key: "hrs",
                                         value: Some(b.hrs),
-                                        step: "1",
                                         suffix: "",
                                         name: None,
                                         hint: None,
-                                        min: "1",
-                                        max: Some("24"),
                                     },
                                 ))
                                 (field(
@@ -825,12 +784,9 @@ pub fn view(b: &Bill) -> Html {
                                         label: html! {"Power while working"},
                                         key: "w",
                                         value: Some(b.watts),
-                                        step: "1",
                                         suffix: "W",
                                         name: None,
                                         hint: None,
-                                        min: "0",
-                                        max: None,
                                     },
                                 ))
                                 (field(
@@ -838,12 +794,9 @@ pub fn view(b: &Bill) -> Html {
                                         label: html! {"Power when idle"},
                                         key: "idle",
                                         value: Some(b.idle),
-                                        step: "1",
                                         suffix: "W",
                                         name: None,
                                         hint: None,
-                                        min: "0",
-                                        max: None,
                                     },
                                 ))
                                 (field(
@@ -851,12 +804,9 @@ pub fn view(b: &Bill) -> Html {
                                         label: html! {"Electricity"},
                                         key: "kwh",
                                         value: Some(b.kwh),
-                                        step: "0.5",
                                         suffix: "¢/kWh",
                                         name: None,
                                         hint: None,
-                                        min: "0",
-                                        max: None,
                                     },
                                 ))
                             }
@@ -1174,6 +1124,40 @@ pub fn page() -> Page {
         body: html! { div data-tool="localcost" { (view(&Bill::read(""))) } },
     }
 }
-pub fn _unused() -> f64 {
-    gb(1.0).len() as f64
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn everyday_numbers_change_the_estimate() {
+        for (key, text) in [
+            ("price", "2199"),
+            ("tps", "45"),
+            ("kwh", "17.3"),
+            ("hrs", "7.5"),
+            ("w", "123"),
+            ("cin", "0.075"),
+        ] {
+            let mut b = Bill::read("own=new&cloud=custom");
+            b.change(key, text);
+            assert!(b.query().contains(&say!(key, "=", text)), "{key}={text}: {}", b.query());
+        }
+    }
+
+    #[test]
+    fn a_number_out_of_range_changes_nothing() {
+        for (key, text) in [
+            ("hrs", "45"),
+            ("tps", "0"),
+            ("kwh", "2199"),
+            ("in", "-5"),
+            ("req", "lots"),
+        ] {
+            let mut b = Bill::read("");
+            let before = b.query();
+            b.change(key, text);
+            assert_eq!(b.query(), before, "{key}={text}");
+        }
+    }
 }

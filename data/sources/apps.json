@@ -1,5 +1,5 @@
 {
-  "OAI_SEARCH": { "title": "OpenAI · ChatGPT search", "url": "https://help.openai.com/en/articles/9237897-chatgpt-search", "covers": "Search access by plan" },
+  "OAI_SEARCH": { "title": "OpenAI · ChatGPT search", "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt", "covers": "Search access by plan" },
   "ANT_FILES": { "title": "Anthropic · Upload files", "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude", "covers": "Documents and images in chats" },
   "GOO_FILES": { "title": "Google · Gemini files", "url": "https://support.google.com/gemini/answer/14903178?hl=en", "covers": "Upload and analysis limits" },
   "GOO_LIMITS": { "title": "Google · Gemini limits", "url": "https://support.google.com/gemini/answer/16275805?hl=en", "covers": "Shared usage allowances" },
@@ -111,7 +111,7 @@
     "url": "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription",
     "covers": "Official help, as of 13 Dec 2026"
   },
-  "PPLX_APP": { "title": "Perplexity · App Store listing", "url": "https://apps.apple.com/us/app/perplexity-ask-anything/id1668000334", "covers": "Perplexity’s own listing; Pro $20 and $200" },
+  "PPLX_APP": { "title": "Perplexity · App Store listing", "url": "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334", "covers": "Perplexity’s own listing; Pro $20 and $200" },
   "PPLX_FILES": { "title": "Perplexity Help · File uploads", "url": "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads", "covers": "Official help; file sizes by plan" },
   "PPLX_VOICE": {
     "title": "Perplexity Help · Voice mode",

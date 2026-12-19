@@ -66,3 +66,5 @@ p.setup-found { display:grid; grid-template-columns:1fr auto; gap:2px 12px; alig
 @media (--phone) { .setup-display { min-height:170px; margin:0 4% } }
 @media (prefers-reduced-motion:no-preference) { .setup-line u { animation:caret 1.1s steps(1) 6 } }
 @keyframes caret { 50% { opacity:0 } }
+/* The list of tools follows the agents at the same distance they keep from each other. */
+#tools { margin-top:10px }

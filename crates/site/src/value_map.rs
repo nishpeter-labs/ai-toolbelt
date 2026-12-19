@@ -12,7 +12,7 @@ const TICKS: [f64; 13] = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0,
 const WIDE: (f64, f64) = (620.0, 430.0);
 const NARROW: (f64, f64) = (262.0, 360.0);
 /// Offsets to try for a label, nearest first: x, y, and how far it shifts left (0, half or all of its width).
-const TRIES: [[f64; 3]; 16] = [
+const TRIES: [[f64; 3]; 18] = [
     [12., 0., 0.],
     [-12., 0., 1.],
     [12., 10., 0.],
@@ -29,6 +29,9 @@ const TRIES: [[f64; 3]; 16] = [
     [-13., -27., 1.],
     [13., 27., 0.],
     [-13., 27., 1.],
+    // Where dots crowd, a line further out: under the name of the dot just above it.
+    [13., 36., 0.],
+    [-13., 36., 1.],
 ];
 /// Two models at one point: the second name goes straight under the first.
 const UNDER: [f64; 3] = [12., 17., 0.];
@@ -75,6 +78,16 @@ fn short(m: &Model) -> &str {
         .strip_prefix("Claude ")
         .or_else(|| m.name.0.strip_prefix("Gemini 4 "))
         .unwrap_or(m.name.0)
+}
+/// About how wide a name is drawn at its boldest, in pixels. An M takes more than twice the room of a full stop.
+fn width(name: &str) -> f64 {
+    let letter = |c: char| match c {
+        '.' | ' ' | 'i' | 'l' | 'I' => 3.5,
+        '-' | '1' | 'r' | 't' | 'f' => 5.5,
+        'M' | 'W' | 'Q' | 'O' | 'G' | 'm' | 'w' => 10.0,
+        _ => 7.6,
+    };
+    name.chars().map(letter).sum()
 }
 fn pct(v: f64) -> String {
     [fixed(v * 100.0, 2).replace(',', "").as_str(), "%"].concat()
@@ -157,7 +170,7 @@ fn place(
     }
     let mut spots = vec![];
     for d in order {
-        let width = short(d.m).chars().count() as f64 * 6.7 + 4.0;
+        let width = width(short(d.m));
         let twin = all
             .iter()
             .any(|o| o.m.id != d.m.id && (x(o) - x(d)).hypot(y(o) - y(d)) < 3.0);
@@ -174,6 +187,12 @@ fn place(
                 } else {
                     0.0
                 };
+            // Above or below its dot, a name that would run off the right edge slides back inside.
+            let dx = if shift == 0.0 && dy.abs() >= 14.0 {
+                dx.min(size.0 - 2.0 - width - x(d))
+            } else {
+                dx
+            };
             let l = x(d) + dx - shift * width;
             let b = Box4 {
                 l,

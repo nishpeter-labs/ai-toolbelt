@@ -68,8 +68,8 @@ test('the hardware menus sit side by side', async ({ page }) => {
   expect(await top(menus.nth(1))).toBe(await top(menus.nth(0)));
 });
 
-test('a comparison opened from a link draws without moving the page', async ({ page }) => {
-  // The footer used to show under the empty page, then jump away once the comparison drew.
+/** Adds up how far things moved by themselves while a page loads. Call before opening it. */
+const watchMoves = async (page: Page) => {
   await page.addInitScript(() => {
     (globalThis as unknown as { moved: number }).moved = 0;
     new PerformanceObserver((list) => {
@@ -78,8 +78,29 @@ test('a comparison opened from a link draws without moving the page', async ({ p
       }
     }).observe({ type: 'layout-shift', buffered: true });
   });
+  return () => page.evaluate(() => (globalThis as unknown as { moved: number }).moved);
+};
+
+test('a comparison opened from a link draws without moving the page', async ({ page }) => {
+  // The footer used to show under the empty page, then jump away once the comparison drew.
+  const moved = await watchMoves(page);
   await page.goto(`/compare?m=${RULES.comparisons[0].ids.join(',')}`);
   await ready(page);
   await page.waitForTimeout(300);
-  expect(await page.evaluate(() => (globalThis as unknown as { moved: number }).moved)).toBeLessThan(0.01);
+  expect(await moved()).toBeLessThan(0.01);
+});
+
+test('an app’s plans don’t jump open on a slow connection', async ({ page }) => {
+  // Their lists used to open only once the script arrived, pushing the page down. Here it comes late.
+  const moved = await watchMoves(page);
+  await page.route('**/assets/boot-*.js', async (r) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await r.continue();
+  });
+  for (const app of ['copilot', 'chatgpt']) {
+    await page.goto(`/apps/${app}`);
+    await ready(page);
+    await page.waitForTimeout(200);
+    expect(await moved(), app).toBeLessThan(0.02);
+  }
 });

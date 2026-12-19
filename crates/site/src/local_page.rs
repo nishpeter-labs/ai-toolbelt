@@ -185,8 +185,8 @@ pub fn page() -> Page {
                 div {
                     h2.local-h2 #h-usable { "Installed memory isn’t usable memory" }
                     p {
-                        "A model has to fit in the memory it can actually use. On a "
-                        (term("unified-memory", "Mac or a mini PC with shared memory"))
+                        "A model has to fit in the memory it can actually use. On a Mac or a mini PC with "
+                        (term("unified-memory", "shared memory"))
                         ", the system keeps part for itself: a 128 GB Mac gives a model about 96 GB by default, and a "
                         "128 GB Ryzen AI Max box can give its graphics up to 96 GB. On a PC with a graphics card, what "
                         "counts is the card’s "

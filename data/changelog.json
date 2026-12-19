@@ -26,6 +26,14 @@
   {
     "date": "2026-12-19",
     "type": "atlas",
+    "title": "Local vs cloud costs take any number",
+    "body": "That calculator ignored some typed numbers, such as a speed of 45 tokens a second or a price of $2,199, and kept its old answer. If you used it before today, check your result again. It now takes any number in range and says so when one isn’t. Search also forgives small typos.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-19",
+    "type": "atlas",
     "title": "AI Toolbelt 1.0, rebuilt in Rust",
     "body": "The whole site is now written in Rust. A typical page sends less than half the code it used to, and on a slow phone its main content appears in about half the time. Home now asks how often you’ll use AI and shows ties as ties, and plan prices no longer assume a budget you didn’t pick.",
     "models": [],

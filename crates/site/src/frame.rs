@@ -437,7 +437,14 @@ pub fn document(p: &Page, a: &Assets) -> String {
                 div.app-shell #root {
                     a.skip-link href="#main-content" { "Skip to main content" }
                     (header(p))
-                    main #main-content tabindex="-1" { (p.body) }
+                    main #main-content tabindex="-1" {
+                        @if a.tool.is_some() {
+                            noscript {
+                                p.container.needs-script { "Turn on JavaScript to change anything on this page." }
+                            }
+                        }
+                        (p.body)
+                    }
                     (footer(p))
                     (terms(p.terms))
                     (search_box())

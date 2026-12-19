@@ -122,11 +122,9 @@ if (resume) {
   }
 }
 
-// Side by side there's room to read every plan at once.
-if (matchMedia('(min-width:1001px)').matches && location.pathname.startsWith('/apps/')) {
-  for (const d of document.querySelectorAll('.plans-grid .plan-card details')) d.open = true;
-  for (const g of document.querySelectorAll('.plans-grid')) g.classList.add('is-wide');
-}
+// Side by side there's room to read every plan at once. Until this runs, plans.css shows them open, so nothing moves.
+if (matchMedia('(min-width:1001px)').matches)
+  for (const d of document.querySelectorAll('.plans-grid.is-wide details')) d.open = true;
 
 // Home's two questions live in the address, so a link, a reload or Back shows the same answer.
 {

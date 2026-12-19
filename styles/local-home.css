@@ -270,4 +270,6 @@ b.local-speed-none { font-size:var(--t3); font-weight:500; color:var(--muted) }
 @media (--phone) { .local-vs tbody th { width:auto; white-space:normal } }
 /* The computer and memory choices repeat in the phone sheet only. */
 .rail-phone-only { display:none }
+/* Away from phones the group before this one is hidden, so it opens the panel and needs no line above it. */
+@media (--tablet-up) { .rail-phone-only+.rail-group { padding-top:0; border-top:0 } }
 @media (--phone) { .local-rail.is-mobile-open .rail-phone-only { display:grid; gap:10px } }

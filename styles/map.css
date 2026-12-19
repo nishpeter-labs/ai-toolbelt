@@ -40,7 +40,7 @@
 .vm-dot.is-on::before { inset:5.5px; box-shadow:0 0 0 2px #191b1a,0 0 0 4px var(--ink) }
 .vm-dot.is-on b { box-shadow:0 0 0 2px #191b1a,0 0 0 4px var(--ink) }
 /* A halo in the plate's own colour keeps a name readable where a line runs behind it. */
-.vm-name { text-shadow:0 0 2px #1a1d1c,0 0 3px #1a1d1c,0 0 5px #1a1d1c; position:absolute; left:calc(13px + var(--x)*1px); top:calc(13px + var(--y)*1px); transform:translate(var(--s),-50%); color:var(--ink-2); font-weight:540; line-height:1.2; white-space:nowrap; pointer-events:none }
+.vm-name { text-shadow:0 0 2px #1a1d1c,0 0 3px #1a1d1c,0 0 5px #1a1d1c; position:absolute; left:calc(13px + var(--x)*1px); top:calc(13px + var(--y)*1px); transform:translate(var(--s),-50%); color:var(--ink-2); font-weight:540; line-height:1.2; white-space:nowrap }
 .vm-dot.is-best .vm-name { color:var(--ink) }
 .vm-dot.is-on .vm-name { color:var(--ink); font-weight:680 }
 /* Hairlines from the chosen model to both rulers, with its values where they land. */
@@ -83,7 +83,8 @@
   background: var(--emerald-soft);
 }
 @media (--tablet-up) { .no-wide { display:none } }
-@media (--tablet) { .map-layout { grid-template-columns:minmax(0,1fr) } }
+/* Names are placed for a chart at least 620px wide (value_map.rs), so the panel sits beside it only where that fits. */
+@media (--laptop) { .map-layout { grid-template-columns:minmax(0,1fr) } }
 /* Beside the title there's room for Filters, which leaves the tasks a whole row. */
 @media (--laptop-up) { .map-bar { position:relative } .map-bar>.btn { position:absolute; right:0; bottom:calc(100% + clamp(18px,2.1vw,30px)) } }
 @media (--phone) {

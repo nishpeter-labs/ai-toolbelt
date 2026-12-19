@@ -184,7 +184,7 @@ pub fn page(a: &'static App) -> Page {
                         }
                         div data-part="status" {}
                     }
-                    div.plans-grid {
+                    div.plans-grid.is-wide {
                         @for (i, t) in all.iter().enumerate() { (plan_card(&a.id, t, i + 1, None, i == 0)) }
                     }
                     @if let Some(b) = a.bundle {

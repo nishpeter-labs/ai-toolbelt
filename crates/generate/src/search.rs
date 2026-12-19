@@ -44,6 +44,21 @@ fn model_entry(kind: &str, title: &str, sub: &str, to: &str, find: &str, model: 
     )
 }
 
+/// Everyday words for each task, which its own name and advice don't use.
+const EVERYDAY: [(&str, &str); 8] = [
+    ("writing", "email letter essay blog edit rewrite grammar"),
+    (
+        "learning",
+        "student students school college university homework exam tutor",
+    ),
+    ("search", "facts news report paper"),
+    ("coding", "programming programmer developer software app website"),
+    ("images", "picture photo logo art video design"),
+    ("work", "office excel word powerpoint spreadsheet pdf meeting"),
+    ("planning", "travel trip holiday vacation itinerary recipe"),
+    ("advice", "decision opinion chat question"),
+];
+
 pub fn index(today: &str) -> String {
     let active = MODELS.iter().filter(|m| !retired(m, today)).count();
     let mut all = vec![
@@ -52,7 +67,7 @@ pub fn index(today: &str) -> String {
             "Find an app",
             "Plans that fit your task and budget",
             "/find",
-            "home picker apps budget find my ai compare",
+            "home picker apps budget find my ai compare best cheapest free chatbot assistant which",
             "",
         ),
         entry(
@@ -136,7 +151,7 @@ pub fn index(today: &str) -> String {
             "How it works",
             "How we work out scores and costs",
             "/methods",
-            "methods sources privacy about how it works",
+            "methods sources privacy about how it works open source github contact",
             "",
         ),
         entry(
@@ -144,7 +159,8 @@ pub fn index(today: &str) -> String {
             "What AI can I run on my computer?",
             "Find open models that fit your Mac, PC or graphics card",
             "/local",
-            "local ai run my computer offline private mac pc gpu vram memory fit ollama lm studio",
+            "local ai run runs on my computer laptop offline private mac pc gpu vram ram memory fit ollama lm studio \
+             8gb 16gb 24gb 32gb 64gb 128gb",
             "",
         ),
         entry(
@@ -324,12 +340,13 @@ pub fn index(today: &str) -> String {
     }
     for t in &rules::apps::TASKS {
         let name = JOBS.iter().find(|j| j.id == t.id).map_or(t.phrase, |j| j.name.0);
+        let everyday = EVERYDAY.iter().find(|w| w.0 == t.id).map_or("", |w| w.1);
         all.push(entry(
             "Use case",
             &format!("Best AI for {}", name.to_lowercase()),
             t.phrase,
             &format!("/for/{}", t.id),
-            &format!("for job {} {} {}", name, t.short, t.phrase),
+            &format!("for job {} {} {} {everyday}", name, t.short, t.phrase),
             "",
         ));
     }

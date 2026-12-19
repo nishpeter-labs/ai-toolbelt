@@ -301,7 +301,7 @@ pub fn page() -> Page {
                         type="search"
                         name="q"
                         data-filter="benchmarks"
-                        placeholder="Search model, lab or benchmark"
+                        placeholder="Search models or labs"
                         aria-label="Search benchmark tables";
                 }
                 button.btn.filter-btn

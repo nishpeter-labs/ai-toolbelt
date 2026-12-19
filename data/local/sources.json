@@ -327,7 +327,7 @@
     "url": "https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php",
     "date": "2026-11-10"
   },
-  "openrouter-models": { "title": "OpenRouter: models and prices API", "url": "https://openrouter.ai/docs/api/api-reference/models/get-models", "date": "2026-11-23" },
+  "openrouter-models": { "title": "OpenRouter: models and prices API", "url": "https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties", "date": "2026-11-23" },
   "apple-us-studio": {
     "title": "Apple US store: Mac Studio (from $2,499; M5 Max 40-core from $3,099; M5 Ultra from $5,499)",
     "url": "https://www.apple.com/shop/buy-mac/mac-studio",

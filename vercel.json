@@ -15,6 +15,7 @@
     },
     { "source": "/map", "destination": "/pro", "permanent": true },
     { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/favicon.ico", "destination": "/apple-touch-icon.png", "permanent": true },
     { "source": "/models/microsoft-specialist-models", "destination": "/models/specialist-models", "permanent": true }
   ],
   "headers": [

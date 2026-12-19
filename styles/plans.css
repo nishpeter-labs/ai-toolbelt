@@ -52,9 +52,12 @@
   .plans-grid.is-wide { align-items:stretch; row-gap:14px }
   .plans-grid.is-wide:has(>:nth-child(5)) { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .plans-grid.is-wide .plan-card { display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:0; align-content:start }
+  /* The loader opens each list (crates/site/boot/page.js). Before it runs they already show, so the page doesn't jump. */
+  html:not([data-ready]) .plans-grid.is-wide details::details-content { content-visibility:visible }
 }
 /* An open card takes two rows, so the ones after it fill the space beside it. */
 @media (--tablet-up) { .plans-grid { grid-auto-flow:dense } .plans-grid:not(.is-wide) .plan-card:has([open]) { grid-row:span 2 } }
+@media (--tablet-up) and (--tablet) { .plans-grid.is-wide .plan-card:has([open]) { grid-row:span 2 } }
 .plan-card.is-fit { box-shadow:0 0 0 2px var(--emerald),var(--shadow-card) }
 .plan-top { display:flex; justify-content:space-between; gap:12px }
 .plan-card h3 { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:0; font-size:var(--t7); font-weight:660; letter-spacing:-.035em; line-height:1.2 }

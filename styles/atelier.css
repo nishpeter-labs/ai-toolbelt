@@ -831,6 +831,13 @@ input[type='checkbox']:active {
   height: 13.5px;
 }
 
+/* What a tool's page says to a visitor without JavaScript. */
+.needs-script {
+  margin-block: 16px 0;
+  font-size: var(--t3);
+  color: var(--muted);
+}
+
 /* ---------- Glossary & Modals ---------- */
 .gl-btn {
   display: inline;
@@ -1195,6 +1202,29 @@ section:not(.band,.page-hero)+.band { padding-top:var(--section) }
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
   overflow-x: auto;
+}
+/* A row wider than its box fades at the edge that has more, until it's scrolled there. One that fits has nothing to
+   scroll, so the timeline never starts and nothing fades. */
+@property --more {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes more-beside {
+  from {
+    --more: 30px;
+    mask-image: linear-gradient(to left, transparent, #000 var(--more));
+  }
+  to {
+    --more: 0px;
+    mask-image: linear-gradient(to left, transparent, #000 var(--more));
+  }
+}
+@supports (animation-timeline: scroll()) {
+  :is(.table-shell, .guide-switch) {
+    animation: more-beside linear both;
+    animation-timeline: scroll(self inline);
+  }
 }
 
 .data-table {

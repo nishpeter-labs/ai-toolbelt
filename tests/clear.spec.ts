@@ -88,6 +88,8 @@ test('artwork is visible from the first frame, before anything moves', async ({ 
     await page.waitForSelector('main');
     const hidden = await page.evaluate(() => {
       for (const a of document.getAnimations()) {
+        // One that follows scrolling, like the fade on a wide table, has no first moment to go back to.
+        if (a.timeline !== document.timeline) continue;
         a.pause();
         a.currentTime = 0;
       }

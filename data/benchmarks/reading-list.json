@@ -61,7 +61,7 @@
   {
     "area": "API models & apps",
     "title": "Perplexity · App Store listing",
-    "url": "https://apps.apple.com/us/app/perplexity-ask-anything/id1668000334",
+    "url": "https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334",
     "type": "Official product page",
     "checked": "2026-12-17"
   },
@@ -1161,7 +1161,7 @@
     "type": "",
     "checked": "2026-11-10"
   },
-  { "area": "Local AI", "title": "OpenRouter: models and prices API", "url": "https://openrouter.ai/docs/api/api-reference/models/get-models", "type": "", "checked": "2026-11-23" },
+  { "area": "Local AI", "title": "OpenRouter: models and prices API", "url": "https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties", "type": "", "checked": "2026-11-23" },
   {
     "area": "Local AI",
     "title": "Apple US store: Mac Studio (from $2,499; M5 Max 40-core from $3,099; M5 Ultra from $5,499)",

@@ -45,23 +45,23 @@ const moved = $('#moved'),
 if (to) location.replace(to + location.search + location.hash);
 if (location.pathname === '/' && ['job', 'budget', 'need', 'usage'].some((k) => asked.has(k)))
   location.replace(`/find${location.search}`);
-// What a visitor saved before, as an address. Their own computer is kept where today's site keeps it.
+// A computer saved before tasks were kept as addresses.
+const savedComputer = () => {
+  const v = JSON.parse(localStorage.getItem('aitb.local.computer'));
+  if (!v?.device || !(v.gb >= 2)) return null;
+  const q = new URLSearchParams({ pc: v.device, mem: Math.round(v.gb) });
+  if (v.os) q.set('os', v.os);
+  if (v.presetId) q.set('hw', v.presetId);
+  if (v.chipId) q.set('chip', v.chipId);
+  if (typeof v.reserveGB === 'number') q.set('res', v.reserveGB);
+  return q.toString();
+};
+// What a visitor saved before, as the address it had.
 export const savedQuery = (task) => {
-  if (task === 'local')
-    try {
-      const v = JSON.parse(localStorage.getItem('aitb.local.computer'));
-      if (v?.device && v.gb >= 2) {
-        const q = new URLSearchParams({ pc: v.device, mem: Math.round(v.gb) });
-        if (v.os) q.set('os', v.os);
-        if (v.presetId) q.set('hw', v.presetId);
-        if (v.chipId) q.set('chip', v.chipId);
-        if (typeof v.reserveGB === 'number') q.set('res', v.reserveGB);
-        return q.toString();
-      }
-    } catch {}
   try {
     const v = JSON.parse(localStorage.getItem(`tb-task-v1-${task}`));
     if (v && typeof v.query === 'string') return v.query;
+    if (task === 'local') return savedComputer();
     // Comparisons saved before tasks were kept this way.
     const old = task === 'models' && JSON.parse(localStorage.getItem('tb-compare') || '[]');
     return Array.isArray(old) && old.length
