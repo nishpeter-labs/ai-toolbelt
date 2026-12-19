@@ -535,3 +535,18 @@ test.skip('going Back while a page is loading never leaves a blank page', async 
   await page.waitForTimeout(300);
   await expect(page.locator('h1')).toHaveText(/What can AI/);
 });
+
+test('a coding tool is found by the name it used to have', async ({ page }) => {
+  for (const [old, now, id] of [
+    ['windsurf', 'Devin Desktop', 'devin-desktop'],
+    ['cursor', 'Grok Build', 'grok-build'],
+  ]) {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Search models, apps, and tools' }).click();
+    const search = page.getByRole('combobox', { name: 'Search models, apps, and tools' });
+    await search.fill(old);
+    await expect(page.locator('#cmd-opt-0')).toContainText(now);
+    await search.press('Enter');
+    await expect(page).toHaveURL(`/tools#${id}`);
+  }
+});

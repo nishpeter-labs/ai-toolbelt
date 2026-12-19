@@ -25,6 +25,9 @@ pub fn tool_tile(id: &str, size: Tile) -> Html {
         "gemini-cli" => ("gemini", "#2563EB"),
         "github-copilot" => ("githubcopilot", "currentColor"),
         "grok-build" => ("grok", "currentColor"),
+        "devin-desktop" => ("devin", "currentColor"),
+        "kiro" => ("kiro", "currentColor"),
+        "zed" => ("zed", "currentColor"),
         _ => ("", "currentColor"),
     };
     tile(name, color, size)

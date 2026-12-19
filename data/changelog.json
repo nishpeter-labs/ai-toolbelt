@@ -34,8 +34,8 @@
   {
     "date": "2026-12-19",
     "type": "atlas",
-    "title": "Local vs cloud costs take any number",
-    "body": "That calculator ignored some typed numbers, such as a speed of 45 tokens a second or a price of $2,199, and kept its old answer. If you used it before today, check your result again. It now takes any number in range and says so when one isn’t. Search also forgives small typos.",
+    "title": "Kiro, Zed and Devin Desktop added",
+    "body": "Coding tools now covers nine, with plans and limits from each maker’s own pages. Looking for Windsurf? It’s been called Devin Desktop since June.",
     "models": [],
     "source": null
   },
@@ -46,6 +46,14 @@
     "body": "Meta’s most capable API model, out since 12 October, costs $4 / $20 per 1M tokens and scores 39.9. The stronger Muse Wonder Full comes only with a Muse Code subscription.",
     "models": ["wonder"],
     "source": "ME5"
+  },
+  {
+    "date": "2026-12-19",
+    "type": "atlas",
+    "title": "Local vs cloud costs take any number",
+    "body": "That calculator ignored some typed numbers, such as a speed of 45 tokens a second or a price of $2,199, and kept its old answer. If you used it before today, check your result again. It now takes any number in range and says so when one isn’t. Search also forgives small typos.",
+    "models": [],
+    "source": null
   },
   {
     "date": "2026-12-19",

@@ -1,0 +1,17 @@
+{
+  "id": "devin-desktop",
+  "name": "Devin Desktop (was Windsurf)",
+  "maker": "Cognition",
+  "surface": "both",
+  "surfaces": ["Desktop app and editor (Mac, Windows and Linux)", "Terminal", "Cloud agents"],
+  "pricing": [
+    { "name": "Free", "monthlyUSD": 0, "yearlyUSD": null, "note": "A light allowance with fewer models. Unlimited Tab completions." },
+    { "name": "Pro", "monthlyUSD": 20, "yearlyUSD": null, "note": "Every model, a bigger allowance and cloud agents." },
+    { "name": "Max", "monthlyUSD": 200, "yearlyUSD": null, "note": "A much bigger allowance." },
+    { "name": "Teams", "monthlyUSD": 80, "yearlyUSD": null, "note": "One price for up to 100 people, who share the credits it buys." }
+  ],
+  "models": ["SWE (its own)", "Claude, GPT, Gemini and Grok models (Pro and above)"],
+  "limits": "Cognition doesn’t publish numbers. Pro refreshes daily and weekly, Max weekly. After that you can pay for more at API prices.",
+  "note": "Windsurf was renamed Devin Desktop on 2 June 2026. It’s the same editor, and old settings carry over.",
+  "sources": ["DEVIN_PRICING", "DEVIN_DESKTOP", "DEVIN_FAQ", "DEVIN_INSTALL"]
+}

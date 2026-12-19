@@ -28,5 +28,16 @@
   "AG_HOME": { "title": "Google · Antigravity", "url": "https://antigravity.google/", "covers": "Official product page; where it runs" },
   "AG_PRICING": { "title": "Google · Antigravity pricing", "url": "https://antigravity.google/pricing", "covers": "Official pricing; what each plan includes" },
   "AG_PLANS": { "title": "Google · Antigravity plans and limits", "url": "https://antigravity.google/docs/plans", "covers": "Official docs; how limits refresh" },
-  "AG_MODELS": { "title": "Google · Antigravity models", "url": "https://antigravity.google/docs/models", "covers": "Official docs; models by plan" }
+  "AG_MODELS": { "title": "Google · Antigravity models", "url": "https://antigravity.google/docs/models", "covers": "Official docs; models by plan" },
+  "KIRO_PRICING": { "title": "Kiro · Pricing", "url": "https://kiro.dev/pricing/", "covers": "Official pricing" },
+  "KIRO_MODELS": { "title": "Kiro docs · Models", "url": "https://kiro.dev/docs/models/", "covers": "Official docs; models and credit rates by plan" },
+  "KIRO_DOCS": { "title": "Kiro docs · Overview", "url": "https://kiro.dev/docs/", "covers": "Official docs; where it runs" },
+  "ZED_PRICING": { "title": "Zed · Pricing", "url": "https://zed.dev/pricing", "covers": "Official pricing" },
+  "ZED_PLANS": { "title": "Zed docs · Plans and pricing", "url": "https://zed.dev/docs/account/plans-and-pricing", "covers": "Official docs; what each plan includes" },
+  "ZED_MODELS": { "title": "Zed docs · Zed-hosted models", "url": "https://zed.dev/docs/account/zed-hosted-models", "covers": "Official docs; models and prices" },
+  "ZED_INSTALL": { "title": "Zed docs · Installation", "url": "https://zed.dev/docs/installation", "covers": "Official docs; where it runs" },
+  "DEVIN_PRICING": { "title": "Devin · Plans and pricing", "url": "https://devin.ai/pricing", "covers": "Official pricing" },
+  "DEVIN_DESKTOP": { "title": "Devin · Devin Desktop", "url": "https://devin.ai/desktop", "covers": "Official product page" },
+  "DEVIN_FAQ": { "title": "Devin docs · Devin Desktop FAQ (the change from Windsurf)", "url": "https://docs.devin.ai/desktop/devin-desktop-faq", "covers": "Official docs; what changed with the name" },
+  "DEVIN_INSTALL": { "title": "Devin docs · Set up Devin Desktop", "url": "https://docs.devin.ai/desktop/getting-started", "covers": "Official docs; where it runs" }
 }

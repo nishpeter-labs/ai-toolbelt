@@ -1,0 +1,19 @@
+{
+  "id": "kiro",
+  "name": "Kiro",
+  "maker": "Amazon (AWS)",
+  "surface": "both",
+  "surfaces": ["Its own editor", "VS Code", "Terminal", "Web", "iOS", "Android"],
+  "pricing": [
+    { "name": "Free", "monthlyUSD": 0, "yearlyUSD": null, "note": "50 credits. Claude Sonnet 4.5, Claude Haiku 4.5 and open models." },
+    { "name": "Pro", "monthlyUSD": 20, "yearlyUSD": null, "note": "1,000 credits and the newer models." },
+    { "name": "Pro+", "monthlyUSD": 40, "yearlyUSD": null, "note": "2,000 credits." },
+    { "name": "Pro Max", "monthlyUSD": 100, "yearlyUSD": null, "note": "5,000 credits." },
+    { "name": "Power", "monthlyUSD": 200, "yearlyUSD": null, "note": "10,000 credits." },
+    { "name": "Teams", "monthlyUSD": 20, "yearlyUSD": null, "note": "Per seat, with 500 credits each in a shared pool. Two seats or more." }
+  ],
+  "models": ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5", "GPT-5.6 Sol, Terra and Luna", "Grok 4.7", "Amazon Ergo", "Open models"],
+  "limits": "Credits reset each month and don’t roll over. Harder tasks and dearer models use more: Opus 5.5 uses twice as many as the automatic choice. Extra credits cost $0.04 each on paid plans. Prices exclude tax.",
+  "note": "Plans a feature as written requirements and tasks before it codes, if you want it to.",
+  "sources": ["KIRO_PRICING", "KIRO_MODELS", "KIRO_DOCS"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "zed",
+  "name": "Zed",
+  "maker": "Zed Industries",
+  "surface": "IDE",
+  "surfaces": ["Its own editor (Mac, Windows and Linux)"],
+  "pricing": [
+    { "name": "Personal", "monthlyUSD": 0, "yearlyUSD": null, "note": "The whole editor. Bring your own API key, or an agent such as Claude or Codex." },
+    { "name": "Pro", "monthlyUSD": 10, "yearlyUSD": null, "note": "Unlimited edit predictions and $5 of model use a month." },
+    { "name": "Business", "monthlyUSD": 30, "yearlyUSD": null, "note": "Per seat, with controls for admins. Model use is billed on top." }
+  ],
+  "models": ["Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon", "Gemini 4 Carbon", "Local models"],
+  "limits": "After the $5 in Pro, models cost their API price plus 10%. Pro stops at $10 of extra use a month unless you change that limit.",
+  "note": "An open source editor that also works with no AI at all.",
+  "sources": ["ZED_PRICING", "ZED_PLANS", "ZED_MODELS", "ZED_INSTALL"]
+}

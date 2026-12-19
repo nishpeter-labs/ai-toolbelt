@@ -6,7 +6,7 @@ This project includes work by other people. It stays under their licences, not o
 |---|---|---|
 | [Lucide](https://lucide.dev) icons | `crates/site/src/icon.rs` | ISC and MIT, below |
 | [Lobe Icons](https://github.com/lobehub/lobe-icons) brand icons | `art/logos.json`, `crates/site/src/logo.rs`, most of `public/local-marks/` | MIT, below |
-| [Simple Icons](https://simpleicons.org) brand icons | Some of `public/local-marks/` | CC0 1.0 |
+| [Simple Icons](https://simpleicons.org) brand icons | Some of `public/local-marks/`, and Zed’s in `art/logos.json` | CC0 1.0 |
 | Other brand marks | The rest of `public/local-marks/` | Their owners'. `crates/site/src/marks.rs` says where each came from. |
 | [Inter](https://github.com/rsms/inter) and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) fonts | Added to the site when it's built | SIL Open Font License 1.1 |
 | Rust and JavaScript libraries | Listed in `Cargo.lock` and `package-lock.json` | Each library's own |
