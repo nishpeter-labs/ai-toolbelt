@@ -31,6 +31,29 @@ pub fn plan_source(key: &str) -> Option<&'static Source> {
 pub fn local_source(key: &str) -> Option<&'static LocalSource> {
     find(LOCAL_SOURCES, key)
 }
+/// The address of a page cited by Local AI, looked up while compiling: `const RATE: &str = local_url("boc-fx");`.
+/// A tool that links to one page then carries that address, not the whole list.
+pub const fn local_url(key: &str) -> &'static str {
+    const fn same(a: &[u8], b: &[u8]) -> bool {
+        let mut i = 0;
+        while i < a.len() && i < b.len() && a[i] == b[i] {
+            i += 1;
+        }
+        i == a.len() && i == b.len()
+    }
+    let mut i = 0;
+    while i < LOCAL_SOURCES.len() {
+        if same(LOCAL_SOURCES[i].0.as_bytes(), key.as_bytes()) {
+            return LOCAL_SOURCES[i].1.url.0;
+        }
+        i += 1;
+    }
+    panic!("no Local AI source has this key")
+}
+/// Where a computer's price came from. A short list of its own, for the same reason.
+pub fn offer_url(key: &str) -> Option<&'static str> {
+    find(OFFER_URLS, key).copied()
+}
 pub fn advice(job: &str) -> &'static Advice {
     find(ADVICE, job).unwrap_or(&ADVICE[0].1)
 }

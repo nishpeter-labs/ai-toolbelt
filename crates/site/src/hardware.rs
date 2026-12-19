@@ -607,7 +607,7 @@ pub fn view(s: &Shop) -> Html {
                     (rules::words::trim(CAD_PER_USD))
                     " C$ per US$ ("
                     a
-                        href=(facts::local_source("boc-fx").map_or("", |s| s.url.0))
+                        href=(const { facts::local_url("boc-fx") })
                         target="_blank"
                         rel="noopener noreferrer" {
                         "Bank of Canada"

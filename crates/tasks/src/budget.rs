@@ -1,12 +1,12 @@
 //! Size limits: what each page makes the browser download before it can be used. For every built page it
 //! adds up the gzipped HTML (styles included), any linked stylesheet and the code the page loads up front (the
-//! loader, plus its tool's glue and compiled code), and fails when any page is over. Raise a limit only on
-//! purpose, in the same change that needs it.
+//! loader, plus its tool's glue and compiled code, all as packed by the build), and fails when any page is over.
+//! Raise a limit only on purpose, in the same change that needs it.
 use crate::Result;
 use flate2::{Compression, write::GzEncoder};
 use std::{collections::HashMap, fs, io::Write, path::Path};
 
-/// Kilobytes, gzipped: today's sizes plus a little headroom. If a page can't fit, take something off the page
+/// Kilobytes as sent: today's sizes plus a little headroom. If a page can't fit, take something off the page
 /// before raising its limit. /benchmarks and /sources carry their own data, so they get their own limits.
 mod limit {
     /// Ready-made markup with its styles written in.
@@ -22,15 +22,15 @@ mod limit {
     /// The loader, plus a page's tool: its glue and compiled code.
     pub fn code(route: &str) -> f64 {
         match route {
-            "/" | "/benchmarks" | "/sources" => 14.0,
-            r if r == "/local" || r.starts_with("/local/") => 95.0,
-            _ => 85.0,
+            "/" | "/benchmarks" | "/sources" => 11.0,
+            r if r == "/local" || r.starts_with("/local/") => 78.0,
+            _ => 71.0,
         }
     }
     /// Stylesheets linked rather than written in.
     pub const CSS: f64 = 5.0;
-    /// The two Latin variable fonts.
-    pub const FONTS: f64 = 90.0;
+    /// The small copies of the two fonts, which every page loads (scripts/fonts.py).
+    pub const FONTS: f64 = 45.0;
 }
 
 struct Row {
@@ -47,7 +47,8 @@ pub fn run() -> Result {
         if let Some(kb) = sizes.get(file) {
             return Ok(*kb);
         }
-        let kb = gzipped(&fs::read(dist.join(file))?)?;
+        // The build packs code itself, so the file is already the size that's sent.
+        let kb = fs::metadata(dist.join(file))?.len() as f64 / 1024.0;
         sizes.insert(file.to_string(), kb);
         Ok(kb)
     };
@@ -90,11 +91,11 @@ pub fn run() -> Result {
         rows.push(row);
     }
 
-    // The Latin font files every page can ask for.
+    // The fonts every page loads.
     let mut fonts = 0.0;
     for f in fs::read_dir(dist.join("assets"))?.flatten() {
         let name = f.file_name().to_string_lossy().into_owned();
-        if name.contains("-latin-wght-normal-") && has_extension(&name, "woff2") {
+        if !name.contains("-latin-") && has_extension(&name, "woff2") {
             fonts += f.metadata()?.len() as f64 / 1024.0;
         }
     }
@@ -163,7 +164,7 @@ fn gzipped(body: &[u8]) -> Result<f64> {
 
 fn report(rows: &[Row], fonts: f64) {
     let line = |label: &str, r: &Row| println!("{label:<34}{:>6.1}  {:>6.1}  {:>6.1}", r.html, r.css, r.code);
-    println!("{:<34}{:<8}{:<8}JS", "Largest per page (gzipped KB)", "HTML", "CSS");
+    println!("{:<34}{:<8}{:<8}JS", "Largest per page (KB as sent)", "HTML", "CSS");
     let worst = |by: fn(&Row) -> f64| rows.iter().max_by(|a, b| by(a).total_cmp(&by(b)));
     if let Some(r) = worst(|r| r.html) {
         line(&format!("HTML: {}", r.route), r);
@@ -174,10 +175,7 @@ fn report(rows: &[Row], fonts: f64) {
     if let Some(home) = rows.iter().find(|r| r.route == "/") {
         line("Home: /", home);
     }
-    println!(
-        "Fonts (Latin, 2 families): {fonts:.1} KB · pages checked: {}",
-        rows.len()
-    );
+    println!("Fonts: {fonts:.1} KB · pages checked: {}", rows.len());
 }
 
 #[cfg(test)]
@@ -201,7 +199,7 @@ mod tests {
 
     #[test]
     fn local_ai_pages_have_their_own_code_limit() {
-        assert!((limit::code("/local/models/x") - 95.0).abs() < f64::EPSILON);
-        assert!((limit::code("/localish") - 85.0).abs() < f64::EPSILON);
+        assert!((limit::code("/local/models/x") - 78.0).abs() < f64::EPSILON);
+        assert!((limit::code("/localish") - 71.0).abs() < f64::EPSILON);
     }
 }

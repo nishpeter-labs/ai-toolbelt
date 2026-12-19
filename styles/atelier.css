@@ -276,6 +276,9 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Bold text is 700, even inside text that's already bold, where browsers would reach for 900. */
+b, strong { font-weight: 700 }
+
 body {
   margin: 0;
   font-family: var(--font-sans);

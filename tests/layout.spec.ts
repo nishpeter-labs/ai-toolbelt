@@ -106,6 +106,32 @@ test('text keeps its lines when the web font arrives late', async ({ page }) => 
   }
 });
 
+test('pages draw with the small fonts alone', async ({ page }) => {
+  // The full ones stand behind them for letters they leave out. A page that asks for one sends twice the fonts.
+  const full = new Set<string>();
+  page.on('request', (r) => {
+    if (/-latin-.*\.woff2/.test(r.url()))
+      full.add(`${new URL(page.url()).pathname} asks for ${r.url().split('/').pop()}`);
+  });
+  for (const path of [
+    '/',
+    '/apps',
+    '/models',
+    '/models/claude-opus-5-5',
+    '/pro',
+    '/guide/coding',
+    '/benchmarks',
+    '/local',
+  ]) {
+    await page.goto(path);
+    await ready(page);
+    for (const fold of await page.locator('main details').all())
+      await fold.evaluate((d: HTMLDetailsElement) => (d.open = true));
+    await page.evaluate(() => document.fonts.ready);
+  }
+  expect([...full]).toEqual([]);
+});
+
 test('the setup guide opens on the visitor’s own system without jumping', async ({ browser, isMobile }) => {
   test.skip(isMobile, 'phones read the Mac steps');
   const context = await browser.newContext({

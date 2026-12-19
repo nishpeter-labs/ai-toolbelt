@@ -174,6 +174,8 @@ The starter's `Cargo.toml` has all but `wasm-opt`, which comes from npm's `binar
 
 You mostly pay once per tool, however often you use it, so a tool that truly needs one can have it. The replacements are in [`words.rs`](../crates/rules/src/words.rs) and [`lib.rs`](../crates/rules/src/lib.rs) in `crates/rules`. Use the ordinary versions freely in the build program, where size doesn't matter.
 
+**Carry only the facts you show.** Two tools linked to three sources between them and carried a list of 230. Looking those addresses up with a `const fn` while compiling leaves the list out, which saved 12% ([`facts`](../crates/facts/src/lib.rs)).
+
 **Look things up where they're used.** Every tool used to carry all 49 icons, because one shared function could return any of them. Marking the lookup `#[inline(always)]` let the compiler see which icon each call wanted and drop the rest, saving 1.8 to 5.3 KB a tool ([`bits.rs`](../crates/site/src/bits.rs)).
 
 **Weigh frameworks before choosing one.** We built the same counter button two ways. With Leptos it came to 68.5 KB compressed, and with plain functions 8.2 KB. Leptos suits apps that are interactive throughout. For pages with one interactive part, it cost more than the part itself.
@@ -185,6 +187,9 @@ You mostly pay once per tool, however often you use it, so a tool that truly nee
 - **Put the styles in the page.** Each page carries only the styles it needs, so there's no second request before it can draw.
 - **Show the real answer in the HTML.** A plain address never waits for the tool. Only an address with settings does.
 - **Hide what's about to change.** When an address has settings, the ready-made answer would show for a moment and then jump. A tiny script in the page's head marks it as waiting before the first paint ([`theme.js`](../crates/site/theme.js)).
+- **Cut fonts down to what you draw.** Ours were half of every page. Keeping only the letters and weights the site uses took them from 88 KB to 43 KB, with no visible change ([`fonts.py`](../scripts/fonts.py)). The full files stay behind them for any letter left out.
+- **Pack files yourself.** Hosts compress as they send, so they do it quickly rather than well. Packing our tools with Brotli at full strength while building made them about 17% smaller ([`files.rs`](../crates/generate/src/files.rs)).
+- **Fetch the next page early.** Pointing at a link or touching it starts loading its page, so a click shows it in about 40 ms, even on a slow connection ([`navigation.js`](../crates/site/boot/navigation.js)).
 - **Ask for the tool early** with `<link rel="preload">`, ahead of the fonts ([`frame.rs`](../crates/site/src/frame.rs)).
 - **Name files after their contents**, such as `cost-3fa9….wasm`. A browser can keep one for a year, because any change gives it a new name.
 - **Pass today's date in.** Prices that change on a set day are worked out twice: by the build, and by the visitor's browser. If the two dates differ, the tool redraws the page.

@@ -6,6 +6,11 @@ use std::{
     path::{Path, PathBuf},
 };
 
+/// Kinds of file written already packed, with Brotli at its strongest. Vercel packs the rest as it sends them, but
+/// quickly, so its files come out about a fifth bigger. vercel.json tells browsers these are packed. Only files a
+/// page's own code and pictures ask for are: anything else on the web may ask for a page without knowing Brotli.
+const PACKED: [&str; 4] = ["js", "wasm", "json", "svg"];
+
 /// dist/, where the site is written.
 pub struct Out(PathBuf);
 
@@ -36,10 +41,27 @@ impl Out {
 
     /// A file that can be kept forever, because its name changes whenever its contents do. Returns its address.
     pub fn asset(&self, name: &str, ext: &str, body: impl AsRef<[u8]>) -> Result<String> {
-        let to = format!("/assets/{name}-{}.{ext}", fingerprint(body.as_ref()));
-        self.write(&to[1..], body)?;
+        let body = body.as_ref();
+        let to = format!("/assets/{name}-{}.{ext}", fingerprint(body));
+        if PACKED.contains(&ext) {
+            self.write(&to[1..], packed(body)?)?;
+        } else {
+            self.write(&to[1..], body)?;
+        }
         Ok(to)
     }
+}
+
+fn packed(body: &[u8]) -> io::Result<Vec<u8>> {
+    let params = brotli::enc::BrotliEncoderParams {
+        quality: 11,
+        lgwin: 22,
+        size_hint: body.len(),
+        ..Default::default()
+    };
+    let mut out = vec![];
+    brotli::BrotliCompress(&mut &*body, &mut out, &params)?;
+    Ok(out)
 }
 
 pub fn sha256(body: &[u8]) -> String {

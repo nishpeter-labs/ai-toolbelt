@@ -94,70 +94,60 @@ mod tests {
         }
     }
 
-    /// Lightning CSS drops a standard property written before its own `-webkit-` copy, so the styles leave
-    /// prefixes to it. Prefixes on a browser's own parts, such as `::-webkit-slider-thumb`, stay.
-    #[test]
-    fn the_styles_leave_prefixes_to_lightning_css() {
+    /// Stops at the first line of any stylesheet that `wrong` has something to say about.
+    fn read_every_line(wrong: impl Fn(&str, &str) -> Option<String>) {
         let styles = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../styles");
         for entry in std::fs::read_dir(styles).unwrap() {
             let path = entry.unwrap().path();
-            let source = std::fs::read_to_string(&path).unwrap();
-            for (n, line) in source.lines().enumerate().filter(|(_, l)| !l.contains("::-webkit-")) {
-                for prefixed in [
-                    "-webkit-backdrop-filter",
-                    "-webkit-appearance",
-                    "-moz-appearance",
-                    "-webkit-mask",
-                ] {
-                    assert!(
-                        !line.contains(prefixed),
-                        "{}:{}: drop {prefixed}",
-                        path.display(),
-                        n + 1
-                    );
+            if path.extension().is_none_or(|e| e != "css") {
+                continue;
+            }
+            let name = path.file_name().unwrap().to_string_lossy().into_owned();
+            for (n, line) in std::fs::read_to_string(&path).unwrap().lines().enumerate() {
+                if let Some(why) = wrong(&name, line) {
+                    panic!("styles/{name}:{}: {why}", n + 1);
                 }
             }
         }
     }
 
+    /// Lightning CSS drops a standard property written before its own `-webkit-` copy, so the styles leave
+    /// prefixes to it. Prefixes on a browser's own parts, such as `::-webkit-slider-thumb`, stay.
+    #[test]
+    fn the_styles_leave_prefixes_to_lightning_css() {
+        read_every_line(|_, line| {
+            let prefixes = [
+                "-webkit-backdrop-filter",
+                "-webkit-appearance",
+                "-moz-appearance",
+                "-webkit-mask",
+            ];
+            let found = prefixes.into_iter().find(|p| line.contains(p))?;
+            (!line.contains("::-webkit-")).then(|| format!("drop {found}"))
+        });
+    }
+
     /// Layouts change only at the widths styles/media.css names, so every page breaks in the same places.
     #[test]
     fn the_styles_use_named_widths() {
-        let styles = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../styles");
-        for entry in std::fs::read_dir(styles).unwrap() {
-            let path = entry.unwrap().path();
-            if path.file_name().is_some_and(|n| n == "media.css") {
-                continue;
-            }
-            let source = std::fs::read_to_string(&path).unwrap();
-            for (n, line) in source.lines().enumerate().filter(|(_, l)| l.contains("@media")) {
-                let compact = line.replace(' ', "");
-                assert!(
-                    !compact.contains("(min-width:") && !compact.contains("(max-width:"),
-                    "{}:{}: use a width named in media.css",
-                    path.display(),
-                    n + 1
-                );
-            }
-        }
+        read_every_line(|name, line| {
+            let compact = line.replace(' ', "");
+            let own = line.contains("@media") && (compact.contains("(min-width:") || compact.contains("(max-width:"));
+            (own && name != "media.css").then(|| "use a width named in media.css".into())
+        });
     }
 
     /// A `ch` is the width of a font's "0", which differs between the web font and its stand-in. A box sized that way
     /// changes width when the font arrives, and its text wraps again and moves the page. An `em` stays the same.
     #[test]
     fn no_box_is_sized_by_a_letter() {
-        let styles = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../styles");
-        for entry in std::fs::read_dir(styles).unwrap() {
-            let path = entry.unwrap().path();
-            let source = std::fs::read_to_string(&path).unwrap();
-            for (n, line) in source.lines().enumerate() {
-                let sized = line.split(|c: char| !c.is_ascii_alphanumeric()).any(|w| {
-                    w.strip_suffix("ch")
-                        .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
-                });
-                assert!(!sized, "{}:{}: size it in em, not ch", path.display(), n + 1);
-            }
-        }
+        read_every_line(|_, line| {
+            let sized = line.split(|c: char| !c.is_ascii_alphanumeric()).any(|w| {
+                w.strip_suffix("ch")
+                    .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+            });
+            sized.then(|| "size it in em, not ch".into())
+        });
     }
 
     #[test]

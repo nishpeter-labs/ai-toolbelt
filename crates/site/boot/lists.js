@@ -13,6 +13,12 @@ export const words = (s) =>
     .replace(/\bchat gpt\b/g, 'chatgpt')
     .replace(/\bopen ai\b/g, 'openai')
     .trim();
+// What a row says, worked out once. Typing asks again on every key, and Benchmarks has two thousand rows.
+const known = new WeakMap();
+const says = (el) => {
+  if (!known.has(el)) known.set(el, words(el.dataset.find || el.textContent));
+  return known.get(el);
+};
 const picks = (id) => {
   const by = new Map();
   for (const b of document.querySelectorAll(`[data-pick^="${id}="][aria-pressed=true]`))
@@ -26,16 +32,18 @@ function narrow(list) {
     q = words(box?.value ?? ''),
     terms = q.split(' '),
     by = picks(id),
-    only = list.hasAttribute('data-only');
+    only = list.hasAttribute('data-only'),
+    // One or two letters match almost everything, and opening it all would be slow and no help.
+    opens = q.length > 2 || by.length > 0;
   const shown = [];
   for (const row of list.querySelectorAll('[data-find]')) {
-    const hay = words(row.dataset.find || row.textContent);
+    const hay = says(row);
     const ok =
       terms.every((t) => hay.includes(t)) && by.every(([k, v]) => (row.dataset[k] ?? '').split('|').includes(v));
     row.hidden = !ok;
     if (ok) shown.push(row);
     // While narrowing, what matches opens. Whatever the narrowing opened closes again when it ends.
-    if (ok && (q || by.length))
+    if (ok && opens)
       for (const d of row.querySelectorAll('details'))
         if (!d.open) {
           d.open = true;
@@ -46,7 +54,7 @@ function narrow(list) {
         all = 0;
       for (const tr of row.querySelectorAll(list.dataset.rows)) {
         all++;
-        const hit = !!q && terms.every((t) => words(tr.cells[0].textContent).includes(t));
+        const hit = !!q && terms.every((t) => says(tr.cells[0]).includes(t));
         tr.classList.toggle('bm-row-match', hit);
         hits += hit;
         tr.hidden = only && !hit;
@@ -63,12 +71,12 @@ function narrow(list) {
   }
   for (const g of list.querySelectorAll('[data-group]')) {
     g.hidden = !g.querySelector('[data-find]:not([hidden])');
-    if ((q || by.length) && !g.hidden && !g.open) {
+    if (opens && !g.hidden && !g.open) {
       g.open = true;
       g.dataset.auto = '';
     }
   }
-  if (!q && !by.length)
+  if (!opens)
     for (const d of list.querySelectorAll('details[data-auto]')) {
       d.open = false;
       delete d.dataset.auto;

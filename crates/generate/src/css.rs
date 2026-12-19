@@ -55,18 +55,21 @@ impl Css {
     }
 }
 
-/// fonts.css with each `url(@fontsource/…)` replaced by the font's fingerprinted copy in dist/assets.
+/// fonts.css with each font replaced by its fingerprinted copy in dist/assets: `url(./…)` is one of the small copies in
+/// styles/, and `url(@…)` a full one from npm. Every page starts fetching the two small text fonts at once.
 fn fonts(root: &Path, out: &Out, css: &str) -> Result<(String, Vec<String>)> {
     let (mut css, mut preload) = (css.to_string(), vec![]);
-    while let Some(at) = css.find("url(@") {
+    while let Some(at) = css.find("url(@").or_else(|| css.find("url(.")) {
         let end = at + css[at..].find(')').ok_or("styles/fonts.css: a url( is never closed")?;
         let from = css[at + 4..end].to_string();
         let name = Path::new(&from)
             .file_stem()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let to = out.asset(&name, "woff2", fs::read(root.join("node_modules").join(&from))?)?;
-        if name.ends_with("latin-wght-normal") && !name.contains("ext") {
+        let small = from.starts_with('.');
+        let folder = root.join(if small { "styles" } else { "node_modules" });
+        let to = out.asset(&name, "woff2", fs::read(folder.join(&from))?)?;
+        if small && !name.ends_with("dagger") {
             preload.push(to.clone());
         }
         css.replace_range(at + 4..end, &to);

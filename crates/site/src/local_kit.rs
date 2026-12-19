@@ -112,7 +112,7 @@ pub fn offer_cell(o: &Offer, compact: bool) -> Html {
         OfferKind::Converted => "Converted",
         OfferKind::None => "",
     };
-    let src = o.src.and_then(|k| facts::local_source(&k));
+    let src = o.src.and_then(|k| facts::offer_url(&k));
     html! {
         span.offer-cell title={ (o.label.0) @if let Some(n) = o.note { ". " (n.0) } } {
             b.mono { (usd(v)) }
@@ -120,10 +120,10 @@ pub fn offer_cell(o: &Offer, compact: bool) -> Html {
                 small {
                     (word)
                     @if o.kind == OfferKind::Converted { " from C$" }
-                    @if let Some(s) = src {
+                    @if let Some(url) = src {
                         ", "
                         a
-                            href=(s.url.0)
+                            href=(url)
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={ "Source: " (o.label.0) } {

@@ -4,6 +4,15 @@ import { $ } from './dom.js';
 import { carry } from './addresses.js';
 
 // Each section tab returns to the page, settings and scroll position the visitor last had in that section.
+const lastIn = (tab) => {
+  tab.dataset.tab ??= tab.getAttribute('href');
+  try {
+    const v = JSON.parse(sessionStorage.getItem(`tb-tab:${tab.dataset.tab}`));
+    return typeof v?.url === 'string' && v.url.startsWith('/') && !v.url.startsWith('//') ? v : null;
+  } catch {
+    return null;
+  }
+};
 {
   const mine = $('.mode-switcher a.mode-btn.active')?.getAttribute('href');
   const remember = () => {
@@ -22,31 +31,57 @@ import { carry } from './addresses.js';
       const a = e.target.closest?.('.mode-switcher a.mode-btn');
       if (!a || a.classList.contains('active') || e.defaultPrevented) return;
       remember();
+      const v = lastIn(a);
+      if (!v) return;
+      a.href = v.url;
       try {
-        a.dataset.tab ??= a.getAttribute('href');
-        const v = JSON.parse(sessionStorage.getItem(`tb-tab:${a.dataset.tab}`));
-        if (typeof v?.url === 'string' && v.url.startsWith('/') && !v.url.startsWith('//')) {
-          a.href = v.url;
-          sessionStorage.setItem('tb-return', JSON.stringify(v));
-        }
+        sessionStorage.setItem('tb-return', JSON.stringify(v));
       } catch {}
     },
     true,
   );
 }
 
+// Where a link leads once it carries the visitor's settings. Worked out from the link as written, so coming Back to
+// this page never leaves old settings on it. Nothing for links that open elsewhere, or the section tabs above.
+const leadsTo = (a) => {
+  if (!a || a.target || a.download || a.closest('.mode-switcher')) return null;
+  a.dataset.href ??= a.getAttribute('href');
+  return carry(new URL(a.dataset.href, location.href));
+};
 addEventListener(
   'click',
   (e) => {
-    const a = e.target.closest?.('a[href]');
-    if (!a || e.defaultPrevented || a.target || a.download || a.closest('.mode-switcher')) return;
-    // Worked out from the link as written, so coming Back to this page never leaves old settings on it.
-    a.dataset.href ??= a.getAttribute('href');
-    const u = carry(new URL(a.dataset.href, location.href));
-    a.setAttribute('href', u.origin === location.origin ? u.pathname + u.search + u.hash : u.href);
+    const a = e.target.closest?.('a[href]'),
+      u = e.defaultPrevented ? null : leadsTo(a);
+    if (u) a.setAttribute('href', u.origin === location.origin ? u.pathname + u.search + u.hash : u.href);
   },
   true,
 );
+
+// Pointing at a link, or touching it, starts fetching its page, so the click finds it here already: a page may be
+// reused for a minute (vercel.json). Only the page itself, about 30 KB, and not for someone saving data. The browser's
+// own rules for this (speculationrules) reached only Chrome, and rechecked every link whenever a page changed.
+if (!navigator.connection?.saveData) {
+  const asked = new Map(),
+    minute = 60_000;
+  let soon;
+  const reach = (e) => {
+    clearTimeout(soon);
+    const a = e.target.closest?.('a[href^="/"]'),
+      u = a?.matches('.mode-btn') ? new URL(lastIn(a)?.url ?? a.dataset.tab, location.href) : leadsTo(a),
+      to = u && u.pathname + u.search;
+    if (!u || u.pathname === location.pathname || u.pathname.includes('.')) return;
+    if (Date.now() - (asked.get(to) ?? 0) < minute) return;
+    soon = setTimeout(() => {
+      asked.set(to, Date.now());
+      fetch(to).catch(() => {});
+    }, 50);
+  };
+  for (const on of ['mouseover', 'touchstart']) addEventListener(on, reach, { passive: true });
+  // A finger that moves is scrolling.
+  for (const off of ['touchmove', 'touchcancel']) addEventListener(off, () => clearTimeout(soon), { passive: true });
+}
 
 // A model page opened from a searched or filtered directory leads back to those results, through reloads and tabs.
 addEventListener(

@@ -819,7 +819,7 @@ pub fn view(b: &Bill) -> Html {
                                 (plain(KWH_CENTS))
                                 "¢/kWh, "
                                 a
-                                    href=(facts::local_source("eia-steo").map_or("", |s| s.url.0))
+                                    href=(const { facts::local_url("eia-steo") })
                                     target="_blank"
                                     rel="noopener noreferrer" {
                                     "EIA’s 2026 US average"
@@ -1086,7 +1086,7 @@ pub fn view(b: &Bill) -> Html {
                                 } @else {
                                     "Cloud rates from "
                                     a
-                                        href=(facts::local_source("openrouter-models").map_or("", |s| s.url.0))
+                                        href=(const { facts::local_url("openrouter-models") })
                                         target="_blank"
                                         rel="noopener noreferrer" {
                                         "OpenRouter"

@@ -443,6 +443,7 @@ dependencies = [
 name = "generate"
 version = "1.0.0"
 dependencies = [
+ "brotli",
  "facts",
  "lightningcss",
  "oxc",

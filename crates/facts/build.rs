@@ -345,6 +345,12 @@ fn main() {
     f.write_list("GLOSSARY", "Term", &terms);
     f.write_keyed("SOURCES", "Source", &sources);
     f.write_keyed("LOCAL_SOURCES", "LocalSource", &local_sources);
+    let offers: BTreeMap<String, &str> = hardware
+        .iter()
+        .filter_map(|h| h.offer.src)
+        .filter_map(|key| Some((key.0.to_string(), local_sources.get(key.0)?.url.0)))
+        .collect();
+    f.write_keyed("OFFER_URLS", "&str", &offers);
     f.write_list("RUNS", "Run", &runs);
     f.write_list("LOCAL_FAQ", "Question", &questions);
     f.write_list("CHIPS", "Chip", &chips.chips);

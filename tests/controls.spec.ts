@@ -150,3 +150,29 @@ test('every model on the map has its own name, and the name picks it', async ({ 
   });
   expect(faults).toEqual([]);
 });
+
+test('pointing at a link fetches its page, so the click opens it from here', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a finger has nothing to point with');
+  const how = () =>
+    page.evaluate(
+      () =>
+        (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming & { deliveryType: string })
+          .deliveryType,
+    );
+  await open(page, '/models');
+  // A link, and a section's tab.
+  for (const link of [
+    page.locator('main a[href="/models/claude-opus-5-5"]').first(),
+    page.getByRole('link', { name: 'Local AI', exact: true }).first(),
+  ]) {
+    const here = page.url(),
+      fetched = page.waitForResponse(
+        (r) => r.request().resourceType() === 'fetch' && /^\/(models|local)/.test(new URL(r.url()).pathname),
+      );
+    await link.hover();
+    await (await fetched).finished();
+    await link.click();
+    await expect(page).not.toHaveURL(here);
+    expect(await how()).toBe('cache');
+  }
+});

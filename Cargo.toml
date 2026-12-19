@@ -54,3 +54,8 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 panic = "abort"
+
+# The build program packs every file at full strength, which takes ten times longer unoptimised.
+[profile.dev.package]
+brotli = { opt-level = 3 }
+generate = { opt-level = 1 }
