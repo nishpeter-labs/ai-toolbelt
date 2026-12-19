@@ -50,13 +50,7 @@
       "note": "Tool calling is built into the chat template (nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4), checked 24 Nov 2026."
     }
   },
-  "sources": [
-    "aa",
-    "hf-nemotron-3-5-lightning-30b",
-    "unsloth-nemotron-3-5-lightning-30b",
-    "llr-lightning",
-    "ggml-lightning"
-  ],
+  "sources": ["aa", "hf-nemotron-3-5-lightning-30b", "unsloth-nemotron-3-5-lightning-30b", "llr-lightning", "ggml-lightning"],
   "benchmarkTable": "card-nemotron-3-5-lightning-30b",
   "builds": [
     {
@@ -88,7 +82,7 @@
       "runtimes": ["llamacpp", "lmstudio", "ollama"],
       "pref": 1,
       "ev": {
-        "src": ["unsloth-gguf"],
+        "src": ["unsloth-nemotron-3-5-lightning-30b"],
         "status": "confirmed",
         "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
       }

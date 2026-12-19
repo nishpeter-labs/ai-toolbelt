@@ -4,7 +4,7 @@
   "kind": "Engine",
   "platforms": "All (CUDA, ROCm, Vulkan, Metal, SYCL, CPU)",
   "license": "MIT",
-  "version": "v1.1.1 (Dec 4) · build b13120 or later (Dec 9)",
+  "version": "v1.2.0 (Dec 16)",
   "url": "https://github.com/ggml-org/llama.cpp",
   "what": "The reference engine for GGUF models. Offloads MoE experts, supports an FP8 KV cache and speculative decoding, and includes llama-server with an OpenAI-compatible API and MCP."
 }

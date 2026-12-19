@@ -67,7 +67,7 @@
       "runtimes": ["llamacpp", "lmstudio", "ollama"],
       "pref": 0,
       "ev": {
-        "src": ["unsloth-gguf"],
+        "src": ["unsloth-nemotron-3-5-super-vl"],
         "status": "confirmed",
         "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
       }
@@ -102,7 +102,7 @@
       "runtimes": ["llamacpp", "lmstudio", "ollama"],
       "pref": 2,
       "ev": {
-        "src": ["unsloth-gguf"],
+        "src": ["unsloth-nemotron-3-5-super-vl"],
         "status": "confirmed",
         "note": "File sizes added up from the Hugging Face repository on 17 Dec 2026."
       }

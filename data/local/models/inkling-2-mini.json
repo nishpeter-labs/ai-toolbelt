@@ -54,15 +54,7 @@
       "note": "Tool calling is built into the chat template (thinkingmachines/Inkling-2-Mini), checked 24 Nov 2026."
     }
   },
-  "sources": [
-    "aa",
-    "hf-inkling-2-mini",
-    "unsloth-inkling-2-mini",
-    "llr-inkling",
-    "isdept",
-    "rigbase",
-    "inkling-mini-card", "aa-dec19"
-  ],
+  "sources": ["aa", "hf-inkling-2-mini", "unsloth-inkling-2-mini", "llr-inkling", "isdept", "rigbase", "inkling-mini-card", "aa-dec19"],
   "benchmarkTable": "card-inkling-2-mini",
   "builds": [
     {
@@ -95,7 +87,7 @@
       "runtimes": [],
       "pref": 1,
       "ev": {
-        "src": ["unsloth-gguf"],
+        "src": ["unsloth-inkling-2-mini"],
         "status": "snapshot",
         "note": "Community build. Runtime support and 24 GB fit not yet tested."
       }

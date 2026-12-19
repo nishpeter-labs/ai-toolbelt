@@ -79,7 +79,7 @@
       "runtimes": ["llamacpp", "lmstudio", "ollama"],
       "pref": 1,
       "ev": {
-        "src": ["unsloth-gguf"],
+        "src": ["unsloth-gpt-oss-20b"],
         "status": "snapshot",
         "note": "Labelled F16, but it is a mixed-precision export of the native MXFP4 weights."
       }

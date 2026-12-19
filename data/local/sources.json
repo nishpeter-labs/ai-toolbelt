@@ -507,6 +507,7 @@
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "date": "2026-12-09"
   },
+  "gguf-ggml-org-mimo-v2-6-flash": { "title": "Hugging Face · ggml-org/MiMo-V2.6-Flash-RL-GGUF (MiMo-V2.6-Flash downloads, file sizes)", "url": "https://huggingface.co/ggml-org/MiMo-V2.6-Flash-RL-GGUF", "date": "2026-12-17" },
   "aa-dec19": {
     "title": "Artificial Analysis — Intelligence Index v5.1, each model’s own page",
     "url": "https://artificialanalysis.ai/models",

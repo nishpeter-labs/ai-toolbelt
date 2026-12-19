@@ -599,6 +599,24 @@ pub fn check(d: &All) -> Vec<String> {
         if b.repo.is_some_and(|r| !https(r.0)) {
             p.push(format!("{who}: \"repo\" needs an https address"));
         }
+        // File sizes come from the download's own page, so a source from the same publisher must be that page.
+        if let Some(repo) = b.repo
+            && let Some((folder, _)) = repo.0.rsplit_once('/')
+            && folder.starts_with("https://huggingface.co/")
+        {
+            for k in b.ev.src {
+                if let Some(s) = d.local_sources.get(k.0)
+                    && s.url.0.starts_with(&format!("{folder}/"))
+                    && s.url.0.ends_with("-GGUF")
+                    && !s.url.0.eq_ignore_ascii_case(repo.0)
+                {
+                    p.push(format!(
+                        "{who}: cites \"{k}\" ({}), which is another download's page",
+                        s.url
+                    ));
+                }
+            }
+        }
         evidence(&mut p, &who, &b.ev);
     }
     unique(
