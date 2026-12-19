@@ -22,7 +22,7 @@ test.describe('without scripts', () => {
       page.locator('svg[role=img][aria-label^="16 GB of memory: Kept for the system 4 GB, "]'),
     ).toBeAttached();
     await page.goto('/models/gpt-6-3-astra');
-    await expect(page.locator('#h-score')).toContainText('2nd of 20 models');
+    await expect(page.locator('#h-score')).toContainText(`2nd of ${RULES.scored.length} models`);
     await expect(page.locator('.model-plain')).toHaveText(
       'One of the smartest models we track, but it’s one of the most expensive.',
     );
@@ -35,12 +35,15 @@ test('the skyline names the model under the pointer, and its bars are in proport
   await page.goto('/models/claude-opus-5-5');
   await page.waitForSelector('html[data-ready]');
   const bars = page.locator('.sky-bars i');
-  await expect(bars).toHaveCount(20);
+  const opus = RULES.scored.find((m) => m.id === 'opus')!;
+  await expect(bars).toHaveCount(RULES.scored.length);
   const heights = await bars.evaluateAll((all) => all.map((b) => b.getBoundingClientRect().height));
   expect([...heights].sort((a, b) => a - b)).toEqual(heights);
   // Bars start at zero: the lowest score, 24.4, is 40% of the highest, 61.6.
-  expect(heights[0] / heights[19]).toBeCloseTo(24.4 / 61.6, 1);
-  expect(await bars.evaluateAll((all) => all.findIndex((b) => b.className === 'is-lit'))).toBe(16);
+  expect(heights[0] / heights[heights.length - 1]).toBeCloseTo(24.4 / 61.6, 1);
+  expect(await bars.evaluateAll((all) => all.findIndex((b) => b.className === 'is-lit'))).toBe(
+    RULES.scored.findLastIndex((m) => m.score === opus.score),
+  );
   if (isMobile) return;
   const box = (await page.locator('.sky-bars').boundingBox())!;
   await page.mouse.move(box.x + box.width - 3, box.y + 4);

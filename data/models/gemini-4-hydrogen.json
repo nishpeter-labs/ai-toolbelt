@@ -6,7 +6,7 @@
   "released": "2026-11-12",
   "role": "Fast everyday execution",
   "summary": "Everyday coding, multimodal work and agents.",
-  "caution": "The only Gemini 4 model with a free API tier, where Google may use what you send to improve its products. High effort scores 47 for $2.17 a task. From 12 January 2027, saving a prompt to the cache costs 1.25× the input price. Reading it back stays 95% off.",
+  "caution": "It has a free API tier, where Google may use what you send to improve its products. High effort scores 47 for $2.17 a task. From 12 January 2027, saving a prompt to the cache costs 1.25× the input price. Reading it back stays 95% off.",
   "prices": [
     { "from": "2026-11-20", "input": 1.5, "output": 7.5, "cached": 0.075, "batchOut": 3.75 }
   ],
@@ -36,5 +36,6 @@
     { "name": "Priority", "mult": 1.8, "what": "Served first at busy times, for 1.8× the token price." }
   ],
   "speedSource": "G1",
+  "superseded": "helium",
   "benchmarkTable": "google-gemini-4-hydrogen"
 }

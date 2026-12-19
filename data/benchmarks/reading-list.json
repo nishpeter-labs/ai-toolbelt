@@ -534,6 +534,34 @@
   },
   {
     "area": "API models & apps",
+    "title": "Google · Gemini Helium model page (limits, prices, features)",
+    "url": "https://aistudio.google.com/docs/models/gemini-helium",
+    "type": "Official documentation",
+    "checked": "2026-12-19"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Google · Gemini API release notes (Helium succeeds Hydrogen, 18 Dec 2026)",
+    "url": "https://aistudio.google.com/docs/changelog",
+    "type": "Official announcement",
+    "checked": "2026-12-19"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Meta Model API docs · Muse Wonder (context window, effort, availability)",
+    "url": "https://dev.meta.ai/docs/muse-wonder",
+    "type": "Official documentation",
+    "checked": "2026-12-19"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Meta · Muse Wonder model page (Muse Wonder Full, plans)",
+    "url": "https://dev.meta.ai/models/muse-wonder",
+    "type": "Official model page",
+    "checked": "2026-12-19"
+  },
+  {
+    "area": "API models & apps",
     "title": "Artificial Analysis · Intelligence Index v5.0.2 leaderboard and model pages (snapshot 9 Dec 2026)",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "type": "Independent benchmark",

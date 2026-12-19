@@ -208,7 +208,10 @@ fn place(
                 && !all.iter().any(|o| {
                     o.m.id != d.m.id && x(o) > b.l - 7.0 && x(o) < b.r + 7.0 && y(o) > b.t - 5.0 && y(o) < b.b + 5.0
                 });
-            if !clear {
+            // A name closer to another number would read as that model's, so it's better left off.
+            let gap = |o: &Dot| (b.l - x(o)).max(x(o) - b.r).max(0.0).hypot(y(d) + dy - y(o));
+            let own = !large(d) || order.iter().all(|o| o.m.id == d.m.id || !large(o) || gap(d) <= gap(o));
+            if !clear || !own {
                 continue;
             }
             taken.push(b);

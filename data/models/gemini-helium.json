@@ -1,0 +1,40 @@
+{
+  "id": "helium",
+  "name": "Gemini Helium",
+  "lab": "Google",
+  "kind": "General",
+  "released": "2026-12-18",
+  "verified": "2026-12-19",
+  "role": "Fast everyday execution",
+  "summary": "Google’s successor to Gemini 4 Hydrogen for everyday work, coding and large batches. It costs the same per token and scores higher at the same settings.",
+  "caution": "High effort, its default, scores 50 for $2.28 a task. It has a free API tier, where Google may use what you send to improve its products. One answer is capped at 64K tokens unless you ask for more.",
+  "prices": [
+    { "from": "2026-12-18", "input": 1.5, "output": 7.5, "cached": 0.075, "batchOut": 3.75 }
+  ],
+  "tier": null,
+  "aa": { "index": 54.8, "effort": "Xhigh", "taskCost": 3.8, "taskMinutes": 10.8 },
+  "context": 1048576,
+  "maxInput": null,
+  "maxOutput": 65536,
+  "longDecode": true,
+  "modalities": "Text, image, audio, video → text",
+  "access": "Google’s Gemini API. Also in the Gemini app, where limits depend on your plan.",
+  "tasks": ["Everyday", "Coding", "Automation", "Multimodal"],
+  "sources": ["G11", "G1", "G12", "B11"],
+  "priceSource": "G1",
+  "longContext": null,
+  "efforts": [
+    { "level": "xhigh", "index": 54.8, "taskCost": 3.8, "reasoningTokens": 81660, "outputTokens": 165826, "taskMinutes": 10.8, "tps": 256 },
+    { "level": "high", "index": 49.8, "taskCost": 2.28, "reasoningTokens": 38101, "outputTokens": 96988, "taskMinutes": 6.4, "tps": 253 },
+    { "level": "medium", "index": 39.9, "taskCost": 0.909, "reasoningTokens": 14915, "outputTokens": 44277, "taskMinutes": 2.9, "tps": 255 },
+    { "level": "low", "index": 25.1, "taskCost": 0.209, "reasoningTokens": 3783, "outputTokens": 13916, "taskMinutes": 1, "tps": 224 }
+  ],
+  "speed": { "tps": 256, "ttfa": 25.9 },
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/gemini-helium",
+  "speedTiers": [
+    { "name": "Priority", "mult": 1.8, "what": "Served first at busy times, for 1.8× the token price." }
+  ],
+  "speedSource": "G1"
+}

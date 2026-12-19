@@ -1,0 +1,36 @@
+{
+  "id": "wonder",
+  "name": "Muse Wonder",
+  "lab": "Meta",
+  "kind": "General",
+  "released": "2026-10-12",
+  "verified": "2026-12-19",
+  "role": "Long coding and agent runs",
+  "summary": "Meta’s most capable API model, in preview. Built for changes across many files, agents that run for hours and using a computer from screenshots.",
+  "caution": "The stronger Muse Wonder Full isn’t on the API. It comes only with a Muse Code subscription, from $50 a month. Neither is available in South Korea.",
+  "prices": [
+    { "from": "2026-10-12", "input": 4, "output": 20, "cached": 0.2, "batchOut": null }
+  ],
+  "tier": null,
+  "aa": { "index": 39.9, "effort": "Max", "taskCost": 7.826, "taskMinutes": 14.8 },
+  "context": 1048576,
+  "maxInput": null,
+  "maxOutput": null,
+  "longDecode": false,
+  "modalities": "Text + image + audio + video → text",
+  "access": "Meta Model API (muse-wonder-1.0) and every Muse Code plan.",
+  "tasks": ["Coding", "Automation"],
+  "sources": ["ME5", "ME2", "ME6", "B11"],
+  "priceSource": "ME2",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 39.9, "taskCost": 7.826, "reasoningTokens": 62783, "outputTokens": 108182, "taskMinutes": 14.8, "tps": 121 },
+    { "level": "high", "index": 36.1, "taskCost": 5.21, "reasoningTokens": 42525, "outputTokens": 78231, "taskMinutes": 10.6, "tps": 123 }
+  ],
+  "speed": { "tps": 121, "ttfa": 21.9 },
+  "discounts": { "cacheRead": 0.05, "batch": null },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/muse-wonder",
+  "speedTiers": [],
+  "speedSource": null
+}

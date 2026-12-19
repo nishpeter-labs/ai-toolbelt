@@ -42,10 +42,26 @@
   {
     "date": "2026-12-19",
     "type": "atlas",
+    "title": "Muse Wonder added",
+    "body": "Meta’s most capable API model, out since 12 October, costs $4 / $20 per 1M tokens and scores 39.9. The stronger Muse Wonder Full comes only with a Muse Code subscription.",
+    "models": ["wonder"],
+    "source": "ME5"
+  },
+  {
+    "date": "2026-12-19",
+    "type": "atlas",
     "title": "AI Toolbelt 1.0, rebuilt in Rust",
     "body": "The whole site is now written in Rust. A typical page sends less than half the code it used to, and on a slow phone its main content appears in about half the time. Home now asks how often you’ll use AI and shows ties as ties, and plan prices no longer assume a budget you didn’t pick.",
     "models": [],
     "source": null
+  },
+  {
+    "date": "2026-12-18",
+    "type": "market",
+    "title": "Google launches Gemini Helium",
+    "body": "It replaces Gemini 4 Hydrogen at the same price, $1.50 / $7.50 per 1M tokens. Artificial Analysis scores it 54.8 against 49.9, and measures it writing about 30% faster.",
+    "models": ["helium", "hydrogen"],
+    "source": "G12"
   },
   {
     "date": "2026-12-17",
