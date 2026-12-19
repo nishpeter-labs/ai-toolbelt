@@ -375,13 +375,14 @@ fn rail(s: &Find, picks: &Picks) -> Html {
                     (icon(Icon::X, 16))
                 }
             }
-            div role="group" aria-label="Task" {
+            // On a phone the bar above already sets the task and budget, so the panel leaves them out.
+            div.in-bar role="group" aria-label="Task" {
                 div.rail-label { "What do you want to do?" }
                 div.pick-grid { @for t in &TASKS { (choice("job", t.id, t.short, t.id == s.need.task.id)) } }
             }
-            div role="group" aria-label="Monthly budget" {
+            div class=[(!s.custom).then_some("in-bar")] role="group" aria-label="Monthly budget" {
                 div.rail-label { "Monthly budget" }
-                div.pick-grid.prices {
+                div.pick-grid.prices.in-bar {
                     @for (n, label) in BUDGETS {
                         (choice("budget", &n.to_string(), label, s.chosen && !s.custom && s.budget == Some(n)))
                     }

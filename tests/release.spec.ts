@@ -79,18 +79,23 @@ test('filtered exports contain the selected version and keep keyboard focus', as
 
 test('picker retains a task change from a landing page on reload', async ({ page, isMobile }) => {
   await page.goto('/for/writing?budget=20');
-  const change = page.locator('.mobile-sum-bar button');
+  // Each size has one set of task and budget controls: the bar on a phone, the panel on a computer.
+  await expect(page.getByRole('group', { name: 'Task' })).toHaveCount(isMobile ? 0 : 1);
+  await expect(page.getByRole('combobox', { name: 'Task' })).toHaveCount(isMobile ? 1 : 0);
   if (isMobile) {
+    const change = page.locator('.mobile-sum-bar button');
     await change.click();
     await expect(page.getByRole('dialog', { name: 'Your needs' })).toBeVisible();
     await expect(page.getByLabel('Close filters')).toBeFocused();
-  }
-  await page.locator('#app-filters').getByRole('button', { name: 'Coding' }).click();
-  await expect(page).toHaveURL(/\/for\/coding\?budget=20/);
-  if (isMobile) {
+    await expect(page.getByRole('group', { name: 'Task' })).toHaveCount(0);
+    await expect(page.getByRole('group', { name: 'Monthly budget' })).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(change).toBeFocused();
+    await page.getByRole('combobox', { name: 'Task' }).selectOption('coding');
+  } else {
+    await page.locator('#app-filters').getByRole('button', { name: 'Coding' }).click();
   }
+  await expect(page).toHaveURL(/\/for\/coding\?budget=20/);
   await page.reload();
   await expect(page.locator('h1')).toContainText(/coding/i);
 });

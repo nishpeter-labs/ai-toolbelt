@@ -94,6 +94,7 @@
   .picker.workbench-wrap { padding-top:14px }
   .picker .split-workbench { grid-template-columns:minmax(0,1fr) }
   .picker .criteria-rail { position:fixed; padding-block:0 }
+  .picker .in-bar { display:none }
   .picker .mobile-sum-bar { margin-bottom:20px; padding:9px 9px 9px 15px; gap:10px; border:0; border-radius:20px; box-shadow:var(--shadow-card) }
   .picker .mobile-sum-bar label { flex:1; min-width:0; font-size:var(--t1); font-weight:500; color:var(--muted) }
   .picker .mobile-sum-bar label+label { padding-left:13px; border-left:1px solid var(--border) }

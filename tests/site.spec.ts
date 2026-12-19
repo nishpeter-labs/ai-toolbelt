@@ -93,14 +93,18 @@ test.describe('journeys', () => {
     const problems = watchForProblems(page);
     await page.goto('/');
     await page.getByRole('link', { name: 'Find an app' }).first().click();
-    // On phones the picker lives in a sheet behind the "Filters" button.
-    if (isMobile) await page.getByRole('button', { name: /Change/ }).click();
-    await page
-      .getByRole('button', { name: /Coding/ })
-      .first()
-      .click();
-    await expect(page).toHaveURL(/job=coding/);
-    await page.getByRole('button', { name: '$20', exact: true }).first().click();
+    if (isMobile) {
+      await page.getByRole('combobox', { name: 'Task' }).selectOption('coding');
+      await expect(page).toHaveURL(/job=coding/);
+      await page.getByRole('combobox', { name: 'Monthly budget' }).selectOption('20');
+    } else {
+      await page
+        .getByRole('button', { name: /Coding/ })
+        .first()
+        .click();
+      await expect(page).toHaveURL(/job=coding/);
+      await page.getByRole('button', { name: '$20', exact: true }).first().click();
+    }
     await expect(page).toHaveURL(/budget=20/);
     expect(problems).toEqual([]);
   });
