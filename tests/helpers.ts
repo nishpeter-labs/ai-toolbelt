@@ -118,3 +118,7 @@ export async function hasSidewaysScroll(page: Page): Promise<boolean> {
 /** How many apps have a free plan, and how many of those take file uploads. Adding an app changes both. */
 export const FREE_APPS = RULES.free.writing.fit.length;
 export const FREE_WITH_UPLOADS = RULES.freeWithUploads.fit.length;
+
+/** Stops pages loading ahead of a click. With it on, the test recorder takes 15 times as long on a page full of links;
+ *  people's browsers don't slow down. */
+export const withoutLoadingAhead = (page: Page) => page.route('**/ahead.json', (route) => route.abort());

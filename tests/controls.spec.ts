@@ -151,7 +151,7 @@ test('every model on the map has its own name, and the name picks it', async ({ 
   expect(faults).toEqual([]);
 });
 
-test('pointing at a link fetches its page, so the click opens it from here', async ({ page, isMobile }) => {
+test('pointing at a link loads its page, so the click needs nothing from the server', async ({ page, isMobile }) => {
   test.skip(isMobile, 'a finger has nothing to point with');
   const how = () =>
     page.evaluate(
@@ -165,14 +165,18 @@ test('pointing at a link fetches its page, so the click opens it from here', asy
     page.locator('main a[href="/models/claude-opus-5-5"]').first(),
     page.getByRole('link', { name: 'Local AI', exact: true }).first(),
   ]) {
-    const here = page.url(),
-      fetched = page.waitForResponse(
-        (r) => r.request().resourceType() === 'fetch' && /^\/(models|local)/.test(new URL(r.url()).pathname),
-      );
+    const here = page.url();
     await link.hover();
-    await (await fetched).finished();
+    await expect(link).toHaveClass(/\bahead\b/);
+    await page.waitForTimeout(400); // Nothing on the page says when Chrome has finished loading ahead.
     await link.click();
     await expect(page).not.toHaveURL(here);
-    expect(await how()).toBe('cache');
+    expect(await how()).toBe('navigational-prefetch');
   }
+  // A link to part of a page still leads there, in a new tab too.
+  await open(page, '/for/coding');
+  const part = page.getByRole('link', { name: 'See the tool' });
+  await part.hover();
+  await expect(part).toHaveClass(/\bahead\b/);
+  await expect(part).toHaveAttribute('href', /^\/tools.*#antigravity$/);
 });

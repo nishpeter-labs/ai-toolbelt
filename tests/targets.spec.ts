@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { withoutLoadingAhead } from './helpers';
 
 /** Every control is at least 24px in both directions. Links inside a sentence are exempt, as in WCAG 2.5.8. */
 const PAGES = [
@@ -64,6 +65,7 @@ test('tabbing keeps the focused control clear of the fixed header, and using the
   isMobile,
 }) => {
   test.skip(isMobile, 'keyboard');
+  await withoutLoadingAhead(page);
   const covered = () =>
     page.evaluate(() => {
       const el = document.activeElement!;

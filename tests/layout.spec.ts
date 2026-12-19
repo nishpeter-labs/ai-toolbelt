@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { withoutLoadingAhead } from './helpers';
 import { RULES } from './rules';
 
 /**
@@ -108,6 +109,7 @@ test('text keeps its lines when the web font arrives late', async ({ page }) => 
 
 test('pages draw with the small fonts alone', async ({ page }) => {
   // The full ones stand behind them for letters they leave out. A page that asks for one sends twice the fonts.
+  await withoutLoadingAhead(page);
   const full = new Set<string>();
   page.on('request', (r) => {
     if (/-latin-.*\.woff2/.test(r.url()))

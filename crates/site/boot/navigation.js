@@ -59,12 +59,13 @@ addEventListener(
   true,
 );
 
-// Pointing at a link, or touching it, starts fetching its page, so the click finds it here already: a page may be
-// reused for a minute (vercel.json). Only the page itself, about 30 KB, and not for someone saving data. The browser's
-// own rules for this (speculationrules) reached only Chrome, and rechecked every link whenever a page changed.
+// Pointing at a link, or touching it, starts loading its page. Chrome keeps that page for the click: the link is marked,
+// and public/ahead.json tells Chrome to load marked links. Elsewhere it's fetched into the browser's cache, so the click
+// only has to ask whether it changed. Just the page itself, about 30 KB, and not for someone saving data.
 if (!navigator.connection?.saveData) {
   const asked = new Map(),
-    minute = 60_000;
+    minute = 60_000,
+    keeps = HTMLScriptElement.supports?.('speculationrules');
   let soon;
   const reach = (e) => {
     clearTimeout(soon);
@@ -75,7 +76,10 @@ if (!navigator.connection?.saveData) {
     if (Date.now() - (asked.get(to) ?? 0) < minute) return;
     soon = setTimeout(() => {
       asked.set(to, Date.now());
-      fetch(to).catch(() => {});
+      if (keeps) {
+        a.setAttribute('href', to + u.hash);
+        a.classList.add('ahead');
+      } else fetch(to).catch(() => {});
     }, 50);
   };
   for (const on of ['mouseover', 'touchstart']) addEventListener(on, reach, { passive: true });

@@ -147,7 +147,11 @@ fn answer(mut stream: TcpStream, dist: &Path, rules: &Rules, cache: &Cache) -> i
         .unwrap_or_default()
         .to_string();
     let mut headers = rules.headers_for(&p);
-    headers.push(("Content-Type".into(), kind(&ext).into()));
+    if !headers.iter().any(|(key, _)| key == "Content-Type") {
+        headers.push(("Content-Type".into(), kind(&ext).into()));
+    }
+    // Vercel counts a file's age from when it was published, so a page is past its minute before it reaches anyone.
+    headers.push(("Age".into(), "86400".into()));
     // Text is compressed as Vercel does, so sizes and speeds measured here are realistic. Some files come packed.
     let packed = headers.iter().any(|(key, _)| key == "Content-Encoding");
     let body = if brotli_ok && !packed && ext != "woff2" && ext != "png" {
