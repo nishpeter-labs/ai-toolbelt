@@ -1,5 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: Report a security problem
-    url: https://github.com/nishpeter-labs/ai-toolbelt/security/advisories/new
-    about: Privately, so it can be fixed before others find it.
