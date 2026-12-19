@@ -11,7 +11,7 @@ A few times a week, or whenever a maker announces something:
 3. Edit the facts in `data/` ([where they live](#where-the-facts-live)), and add an entry to the top of `data/changelog.json`, under the upcoming ones.
 4. Set `updated` in `data/dates.json` to today. Every page shows it in the footer, and the build stops if it’s older than the newest entry.
 5. Run `npm run check`. Some browser tests work through examples with today's prices, to prove the arithmetic. When a price they use changes, update the example.
-6. Commit and push to `main`. Vercel publishes it within a few minutes.
+6. Commit to a new branch, push it and open a pull request. Merge it once `check` passes, in about five minutes. Vercel then publishes it within a few minutes.
 
 No Rust is needed to change a fact: edit the JSON, and the build checks it.
 
@@ -73,7 +73,7 @@ Each task's advice, its sources and its review date are together in `data/advice
 
 ## Deploying
 
-Vercel deploys this repository automatically with `scripts/vercel.sh`, which installs the C compiler and Rust, then keeps the last build's work between builds, slimmed to fit Vercel's build cache. Its log says how long each step took. A push to `main` publishes to `https://aitoolbelt.site`, and any other branch gets a private preview. `dist/` is never committed.
+Vercel deploys this repository automatically with `scripts/vercel.sh`, which installs the C compiler and Rust, then keeps the last build's work between builds, slimmed to fit Vercel's build cache. Its log says how long each step took. Merging into `main` publishes to `https://aitoolbelt.site`, and any other branch gets a private preview. GitHub protects `main`: every change needs a pull request whose `check` has passed, with no exceptions. The rule is in the repository's settings, under Rules. `dist/` is never committed.
 
 The version number lives in `Cargo.toml` only. A release gets an entry in `data/changelog.json` and, once it's live, a tag such as `v1.0.0` on its commit.
 
