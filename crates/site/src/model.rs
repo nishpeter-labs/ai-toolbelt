@@ -13,12 +13,7 @@ use rules::{
 };
 
 pub fn slug(m: &Model) -> String {
-    m.name
-        .to_ascii_lowercase()
-        .split(|c: char| !c.is_ascii_alphanumeric())
-        .filter(|p| !p.is_empty())
-        .collect::<Vec<_>>()
-        .join("-")
+    rules::models::slug(&m.name)
 }
 pub fn path(m: &Model) -> String {
     if m.kind == ModelKind::Specialist {
@@ -678,7 +673,7 @@ pub fn page(m: &'static Model) -> Page {
                             "On our shortlists for "
                             @for (i, l) in lists.iter().enumerate() {
                                 @if i > 0 { (if i + 1 == lists.len() {" and "} else {", "}) }
-                                a href={ "/guide/" (l.id.0) } { (l.name.to_lowercase()) }
+                                a href={ "/best/" (l.id.0) } { (l.name.to_lowercase()) }
                             }
                             "."
                         }

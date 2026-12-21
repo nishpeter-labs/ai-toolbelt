@@ -17,6 +17,8 @@ fn local_recipe(id: &str) -> Option<&'static str> {
         _ => None,
     }
 }
+pub const PATH: &str = "/coding/tools";
+
 pub fn tool_tile(id: &str, size: Tile) -> Html {
     let (name, color) = match id {
         "claude-code" => ("claude", "#CC623F"),
@@ -57,7 +59,10 @@ pub fn page() -> Page {
             div.container {
                 h1.page-title { "Coding tools, compared" }
                 p.page-lead data-unless="budget=0" {
-                    "Compare where each tool runs, which models it supports and what the provider charges."
+                    "Compare where each tool runs, which models it supports and what the provider charges. To build "
+                    "an app without writing code, "
+                    a.text-link.inline-wrap-link href=(crate::builders::PATH) { "compare app builders" }
+                    "."
                 }
                 p.page-lead data-if="budget=0" hidden {
                     "A free chat plan may exclude project tools. Check the entry price and any API charges before "
@@ -166,7 +171,7 @@ pub fn page() -> Page {
         }
     };
     Page {
-        path: "/tools".into(),
+        path: PATH.into(),
         title: "AI coding tools compared".into(),
         description: format!(
             "{} AI coding agents and CLIs compared: where each runs, what it costs, which models it uses and how its \
@@ -174,7 +179,7 @@ pub fn page() -> Page {
             TOOLS.len()
         ),
         section: Section::Models,
-        active: "",
+        active: crate::coding::PATH,
         styles: &["tools"],
         terms: &[],
         tool: None,

@@ -8,6 +8,8 @@
     "dev": "npm run build && npm run preview",
     "preview": "cargo run --quiet -p tasks -- serve",
     "fresh": "cargo run --quiet -p tasks -- fresh",
+    "boards": "cargo run --quiet -p tasks -- boards",
+    "prices": "cargo run --quiet -p tasks -- prices",
     "budget": "cargo run --quiet -p tasks -- budget",
     "icons": "cargo run --quiet -p tasks -- icons",
     "art": "cargo run --quiet -p tasks -- art",

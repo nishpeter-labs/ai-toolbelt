@@ -1,0 +1,37 @@
+{
+  "id": "v0",
+  "name": "v0",
+  "maker": "Vercel",
+  "mark": "v0",
+  "summary": "Builds web apps and pages from a chat and publishes them on Vercel.",
+  "includes": [
+    "Publishing to Vercel.",
+    "Syncing the code with GitHub.",
+    "Design Mode, for changing the look by hand."
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "monthlyUSD": 0,
+      "yearlyUSD": null,
+      "grants": [
+        { "amount": 5, "unit": "usd", "every": "once" },
+        { "amount": 7, "unit": "messages", "every": "day" }
+      ],
+      "note": "The $5 is for new accounts."
+    },
+    {
+      "name": "Plus",
+      "monthlyUSD": 30,
+      "yearlyUSD": null,
+      "perSeat": true,
+      "grants": [
+        { "amount": 30, "unit": "usd", "every": "month" },
+        { "amount": 2, "unit": "usd", "every": "day" }
+      ],
+      "note": "The $2 a day arrives when you sign in. The page shows this price reduced from $90."
+    }
+  ],
+  "note": "Credit is spent by the token at each model’s rate: v0 Mini costs $0.10 per million tokens in and $0.50 out, v0 Max $4 and $20. Prices exclude tax.",
+  "sources": ["V0_PRICING"]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "grok-bot",
+  "name": "Grok Bot",
+  "maker": "SpaceXSI (xAI)",
+  "mark": "GB",
+  "summary": "Always-on agents that work inside your apps on a shared cloud computer and come back only when something needs your approval.",
+  "runs": "cloud",
+  "apps": [
+    "Mac",
+    "iPhone"
+  ],
+  "plans": [
+    {
+      "name": "Premium",
+      "monthlyUSD": 30,
+      "note": "Also on Super and Ultra. Grok Bot has its own usage, apart from your plan's."
+    }
+  ],
+  "app": "grok",
+  "code": null,
+  "regions": "In beta. xAI doesn't list countries.",
+  "asks": "Comes back to you for approvals and judgment calls. xAI doesn't describe other controls.",
+  "goodFor": "Running jobs across your apps if you already pay for The X Subscription.",
+  "sources": [
+    "GROK_BOT",
+    "XAI_PRICING"
+  ]
+}

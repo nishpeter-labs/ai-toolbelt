@@ -24,6 +24,30 @@
     "source": "G1"
   },
   {
+    "date": "2026-12-20",
+    "type": "atlas",
+    "title": "AI agents, compared",
+    "body": "Eight agents that do the work for you, from ChatGPT, Claude, Gemini, Grok, Meta and Perplexity, plus two open-source ones you run yourself. Each card says what it costs, where you use it and when it asks first. No independent test covers them all yet, so we don’t name a winner.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-20",
+    "type": "atlas",
+    "title": "AI for coding, on one page",
+    "body": "The best coding tool, the best free start, the best app builder and the best model for front-end work, each with a runner-up and the test behind it. Coding tools moved to /coding/tools, and old links still work.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-20",
+    "type": "atlas",
+    "title": "App builders compared",
+    "body": "Lovable, v0, Bolt and Replit, plan by plan, with every credit and token also shown in dollars.",
+    "models": [],
+    "source": null
+  },
+  {
     "date": "2026-12-19",
     "type": "atlas",
     "title": "Scores moved to Artificial Analysis v5.1",

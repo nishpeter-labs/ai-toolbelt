@@ -112,7 +112,11 @@ fn answer(mut stream: TcpStream, dist: &Path, rules: &Rules, cache: &Cache) -> i
     let p = decode(raw_path);
     let go = |stream: &mut TcpStream, status, to: String| send(stream, status, &[("Location".into(), to)], b"", false);
 
-    if let Some((_, to, permanent)) = rules.redirects.iter().find(|(from, ..)| *from == p) {
+    if let Some((to, permanent)) = rules
+        .redirects
+        .iter()
+        .find_map(|(from, to, permanent)| Some((redirected(from, to, &p)?, permanent)))
+    {
         return go(&mut stream, if *permanent { 308 } else { 307 }, format!("{to}{search}"));
     }
     if p.len() > 1 && p.ends_with('/') {
@@ -246,6 +250,15 @@ fn decode(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
+/// Where a redirect sends a path. A last part written ":name" stands for any one part, and carries over.
+fn redirected(from: &str, to: &str, path: &str) -> Option<String> {
+    let Some((folder, name)) = from.rsplit_once("/:") else {
+        return (from == path).then(|| to.to_string());
+    };
+    let part = path.strip_prefix(folder)?.strip_prefix('/')?;
+    (!part.is_empty() && !part.contains('/')).then(|| to.replace(&format!(":{name}"), part))
+}
+
 /// Whether a vercel.json `source` matches the whole path. The sources here are text with groups: `(.*)` for
 /// anything, `(a|b|c)` for one of several, and a dot for any character, as in a regular expression.
 fn matches(source: &str, path: &str) -> bool {
@@ -296,7 +309,7 @@ fn matches(source: &str, path: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{decode, matches};
+    use super::{decode, matches, redirected};
 
     #[test]
     fn sources_match_like_vercel() {
@@ -305,6 +318,14 @@ mod tests {
         assert!(matches("/(og.png|og-local.png|favicon.svg)", "/og-local.png"));
         assert!(!matches("/(og.png|favicon.svg)", "/og.png.map"));
         assert!(matches("/revision.json", "/revision.json") && !matches("/revision.json", "/revision.jsonx"));
+    }
+
+    #[test]
+    fn a_moved_folder_keeps_its_pages() {
+        let to = |path| redirected("/guide/:job", "/best/:job", path);
+        assert_eq!(to("/guide/coding").as_deref(), Some("/best/coding"));
+        assert_eq!((to("/guide"), to("/guide/a/b"), to("/guides/a")), (None, None, None));
+        assert_eq!(redirected("/map", "/pro", "/map").as_deref(), Some("/pro"));
     }
 
     #[test]

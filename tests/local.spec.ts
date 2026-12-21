@@ -193,7 +193,7 @@ test.describe('Local AI helpers', () => {
 });
 
 test('a Coding CLIs card opens its local recipe in view', async ({ page }) => {
-  await page.goto('/tools');
+  await page.goto('/coding/tools');
   await page.getByRole('link', { name: 'Run it with a local model' }).first().click();
   await expect(page).toHaveURL(/\/local\/setup(\?os=\w+)?#claude-code-ollama$/); // Windows and Linux visitors get ?os=
   await expect(page.locator('#claude-code-ollama')).toBeInViewport();

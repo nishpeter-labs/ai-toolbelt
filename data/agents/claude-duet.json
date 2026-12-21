@@ -1,0 +1,30 @@
+{
+  "id": "claude-duet",
+  "name": "Claude Duet",
+  "maker": "Anthropic",
+  "mark": "CD",
+  "summary": "A proactive agent for work that starts conversations itself and keeps tasks moving while you're away.",
+  "runs": "cloud",
+  "apps": [
+    "iPhone",
+    "Android",
+    "Mac",
+    "web"
+  ],
+  "plans": [
+    {
+      "name": "Pro",
+      "monthlyUSD": 20,
+      "note": "Also on Max, Ultra and Team plans."
+    }
+  ],
+  "app": "claude",
+  "code": null,
+  "regions": "More than 150 countries, but not yet the EEA, the UK or Switzerland.",
+  "asks": "Checks with you before a sensitive message or a payment. You can tell it once what it may do without asking.",
+  "goodFor": "Keeping work moving: a morning brief from your mail, calendar and Slack, and a message first when something needs you.",
+  "sources": [
+    "DUET",
+    "DUET_GA"
+  ]
+}

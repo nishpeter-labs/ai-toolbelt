@@ -1,0 +1,79 @@
+name: Weekly check
+
+# Each Monday: what needs re-reading, in one issue called "Weekly review". It reads today's leaderboards, scores and
+# price pages, but changes nothing in the repository. A person reads the list and edits data/.
+#
+# It does nothing in a public repository, where the issue would be public too.
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Two runs at once could each open an issue.
+concurrency:
+  group: weekly-check
+
+jobs:
+  review:
+    name: Weekly review
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: See whether this repository is private
+        id: repo
+        run: echo "private=$(gh repo view "$GH_REPO" --json isPrivate --jq .isPrivate)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        if: steps.repo.outputs.private == 'true'
+      - uses: ./.github/actions/setup
+        if: steps.repo.outputs.private == 'true'
+        with:
+          rust: daily
+
+      # The list is checked against the leaderboards as they are now. A board or page that can't be read is named in the
+      # list, so it doesn't stop the rest.
+      - name: Read the leaderboards, scores and price pages
+        if: steps.repo.outputs.private == 'true'
+        run: |
+          cargo build --quiet -p tasks
+          npm run --silent boards > boards.txt 2>&1 || true
+          npm run --silent fresh -- --online > review.txt
+          cat boards.txt review.txt
+
+      # Page names and prices come from other sites, so they stay inside a code block, where nothing is a link or a mention.
+      - name: Write the issue
+        if: steps.repo.outputs.private == 'true'
+        run: |
+          {
+            echo "What \`npm run fresh -- --online\` found on $(date -u '+%-d %B %Y at %H:%M UTC'). This replaces the last list."
+            echo
+            echo '~~~~text'
+            grep -v '^same ' review.txt | sed 's/~~~~/~~~/g'
+            echo '~~~~'
+            echo
+            echo '<details><summary>Leaderboards</summary>'
+            echo
+            echo '~~~~text'
+            sed 's/~~~~/~~~/g' boards.txt
+            echo '~~~~'
+            echo
+            echo '</details>'
+            echo
+            echo "[This run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          } | head -c 60000 > issue.md
+
+          number=$(gh api --paginate "repos/$GH_REPO/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq '.[] | select(.title == "Weekly review" and (.pull_request | not)) | .number' | sort -n | head -n 1)
+          if [ -n "$number" ]; then
+            gh api --silent --method PATCH "repos/$GH_REPO/issues/$number" -f state=open -F body=@issue.md
+          else
+            number=$(gh api --method POST "repos/$GH_REPO/issues" -f title='Weekly review' -F body=@issue.md --jq .number)
+          fi
+          echo "Issue $number is up to date." | tee -a "$GITHUB_STEP_SUMMARY"

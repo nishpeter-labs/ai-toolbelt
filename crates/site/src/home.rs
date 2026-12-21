@@ -2,7 +2,7 @@
 //! browser shows the one that matches, so Home needs no code of its own.
 use crate::{
     bits::{Tile, app_tile, icon, stack, task_art},
-    frame::{Page, SPECIALISTS, Section, active_models},
+    frame::{Page, Section, active_models},
     icon::Icon,
 };
 use facts::{APPS, Band, CHANGES, DATES, LOCAL_MODELS, Model, advice, source};
@@ -106,7 +106,10 @@ fn answer(t: &'static Task, usage: Band, often: &str) -> Html {
                     (icon(Icon::ArrowRight, 16))
                 }
                 @if t.id == "coding" {
-                    a.text-link.project-link href="/tools" { "Project tools " (icon(Icon::ArrowRight, 15)) }
+                    a.text-link.project-link href=(crate::coding::PATH) {
+                        "AI for coding "
+                        (icon(Icon::ArrowRight, 15))
+                    }
                 }
                 (why)
             }
@@ -177,9 +180,9 @@ pub fn page() -> Page {
         ("Cost calculator", "/cost"),
         ("Capability map", "/pro"),
         ("Benchmarks", "/benchmarks"),
-        ("Model shortlists", "/guide"),
-        ("Specialist models", SPECIALISTS),
-        ("Coding tools", "/tools"),
+        ("Model shortlists", "/best"),
+        ("AI for coding", crate::coding::PATH),
+        ("AI agents", crate::agents::PATH),
         ("All plans", "/apps"),
         ("Local models", "/local/models"),
         ("Hardware", "/local/hardware"),

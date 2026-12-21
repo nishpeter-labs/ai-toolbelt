@@ -1,0 +1,111 @@
+[
+  {
+    "job": "everyday",
+    "label": "General work",
+    "lead": "Your everyday starting point.",
+    "advice": "Run the same real prompts through each candidate. Choose by useful answers and editing time, not only the overall index.",
+    "models": ["sol", "opus", "sonnet", "helium"]
+  },
+  {
+    "job": "coding",
+    "label": "Coding",
+    "lead": "Match the model to the change.",
+    "advice": "Scoped fixes and open-ended engineering are different jobs. Neon at high effort is a strong value test. Microsoft’s MAI cost claims use promotional prices and its own coding tests. Review changes and run your own tests.",
+    "models": ["sonnet", "neon", "opus", "astra63", "fable", "code", "codeflash", "ergo"]
+  },
+  {
+    "job": "frontend",
+    "label": "Front-end and UI",
+    "board": "arena-webdev",
+    "mustHave": ["priceKnown", "publicAccess"],
+    "pick": "gpt-6-3-astra",
+    "runnerUp": "claude-opus-5-5",
+    "decided": "2026-12-19",
+    "why": "First on Arena’s WebDev board, by 123 points.",
+    "source": "arena-webdev"
+  },
+  {
+    "job": "coding-agent",
+    "label": "Change code in your project",
+    "board": "aa-coding-agents",
+    "of": "toolModel",
+    "mustHave": ["publicAccess"],
+    "pick": "antigravity/gemini-4-neon",
+    "runnerUp": "claude-code/claude-fable-5-2",
+    "decided": "2026-12-19",
+    "why": "First on the Coding Agent Index at 59, a point ahead of Claude Code with Claude Fable 5.2, at less than half the cost per task: $6.86 against $15.47. Neon comes with Google AI Pro, $19.99 a month.",
+    "also": "Tools that mix models score 60: GitHub Copilot’s Copilot Fusion, and Perplexity’s command line tool with Gemini 4 Carbon checked by Claude Opus 5.5.",
+    "source": "aa-coding-agents"
+  },
+  {
+    "job": "coding-free",
+    "label": "Start coding for free",
+    "of": "toolModel",
+    "pick": "antigravity/gemini-4-hydrogen",
+    "runnerUp": "antigravity/gemini-helium",
+    "decided": "2026-12-19",
+    "why": "Antigravity’s free plan comes with Gemini 4 Hydrogen, which scores 52 on the Coding Agent Index, 7 points behind the leader.",
+    "also": "Google doesn’t publish the free allowance, which refreshes each week.",
+    "source": "aa-coding-agents"
+  },
+  {
+    "job": "app-builder",
+    "label": "Build an app without code",
+    "of": "builder",
+    "pick": "lovable",
+    "runnerUp": "bolt",
+    "decided": "2026-12-19",
+    "why": "Free to start with no card, $25 a month for Pro with credits that roll over, and the code is yours.",
+    "also": "Bolt’s free plan gives more to build with each month, but apps on it carry Bolt’s branding.",
+    "source": "LOVABLE_PRICING"
+  },
+  {
+    "job": "research",
+    "label": "Research & analysis",
+    "lead": "Go deep, and check the sources.",
+    "advice": "Fable leads the overall index, not every research task. Tool access and source checking still decide quality. Carbon is positioned for long, deep work even though Neon scores higher overall.",
+    "models": ["fable", "astra63", "carbon", "neon"],
+    "board": "aa-text",
+    "mustHave": ["priceKnown", "publicAccess"],
+    "pick": "claude-fable-5-2",
+    "runnerUp": "gpt-6-3-astra",
+    "decided": "2026-12-19",
+    "why": "First on the Intelligence Index, by 0.16 points.",
+    "source": "aa-text"
+  },
+  {
+    "job": "writing",
+    "label": "Writing",
+    "lead": "Make it sound like you.",
+    "advice": "Style is subjective, and no benchmark here measures it. Test voice, factual accuracy and how much you end up rewriting.",
+    "models": ["sonnet", "opus", "terra", "neon"]
+  },
+  {
+    "job": "documents",
+    "label": "Documents & office",
+    "lead": "The app matters as much as the model.",
+    "advice": "Reasoning over documents is different from editing live workbooks or decks. Check the app’s integrations and permissions. MAI Work Flash is built into Microsoft products.",
+    "models": ["astra63", "opus", "neon", "work"]
+  },
+  {
+    "job": "agents",
+    "label": "Agents & automation",
+    "lead": "Start with a cheaper model and move up when it fails.",
+    "advice": "Terra is the low-price visual and computer-use option among mid-tier models. Haiku 5.5 is the budget browser-use option. Complex agents may need stronger models, supervision and actions you can undo.",
+    "models": ["terra", "haiku", "sol", "helium", "astra63"]
+  },
+  {
+    "job": "volume",
+    "label": "High-volume pipelines",
+    "lead": "Cheap and fast, at scale.",
+    "advice": "For classification, extraction, routing and subagents, token price dominates. Haiku 5.5 and Luna cost the same up to 100K prompt tokens, but Haiku scores higher. Above 100K, Haiku’s price rises 5×.",
+    "models": ["haiku", "luna", "helium", "codeflash"]
+  },
+  {
+    "job": "multimodal",
+    "label": "Audio & video input",
+    "lead": "Models that read audio and video.",
+    "advice": "For recorded meetings, try the same clip on Gemini 4 and GPT-6.3 Astra. Astra accepts audio directly and inspects video through a tool in the Responses API. Check whether the answer cites the right moment.",
+    "models": ["neon", "astra63", "helium", "carbon"]
+  }
+]

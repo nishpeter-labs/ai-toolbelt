@@ -1,0 +1,33 @@
+{
+  "id": "bolt",
+  "name": "Bolt",
+  "maker": "StackBlitz",
+  "mark": "B",
+  "summary": "Builds a web app from a chat in your browser, with hosting and databases.",
+  "includes": [
+    "Website hosting and unlimited databases on every plan.",
+    "Your own domain from Pro.",
+    "Up to 3 people working with you on the free plan."
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "monthlyUSD": 0,
+      "yearlyUSD": null,
+      "grants": [
+        { "amount": 1000000, "unit": "tokens", "every": "month" },
+        { "amount": 300000, "unit": "tokens", "every": "day" }
+      ],
+      "note": "Bolt counts the daily limit as about 3 prompts. Apps carry Bolt’s branding."
+    },
+    {
+      "name": "Pro",
+      "monthlyUSD": 25,
+      "yearlyUSD": null,
+      "grants": [{ "amount": 10000000, "unit": "tokens", "every": "month" }],
+      "note": "Unused tokens roll over, with no daily limit and the newest models."
+    }
+  ],
+  "note": "Paying for a year saves up to 28%. Teams costs $30 a month for each paid seat.",
+  "sources": ["BOLT_PRICING"]
+}

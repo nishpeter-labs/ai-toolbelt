@@ -1,0 +1,11 @@
+{
+  "aa-text": { "title": "Artificial Analysis · Intelligence Index", "url": "https://artificialanalysis.ai/models", "covers": "Independent benchmark of language models" },
+  "aa-coding-agents": { "title": "Artificial Analysis · Coding Agent Index v2.1", "url": "https://artificialanalysis.ai/agents/coding-agents", "covers": "Independent tests of coding tools, each with the model it runs, on real software tasks" },
+  "aa-image": { "title": "Artificial Analysis · Text to image arena", "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image", "covers": "People compare two images without knowing who made them" },
+  "aa-video": { "title": "Artificial Analysis · Text to video arena", "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video", "covers": "People compare two clips without knowing who made them" },
+  "aa-voice": { "title": "Artificial Analysis · Text to speech arena", "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice", "covers": "People compare two voices without knowing who made them" },
+  "aa-transcription": { "title": "Artificial Analysis · Word error rate", "url": "https://artificialanalysis.ai/speech-to-text/non-streaming", "covers": "Share of words transcribed wrongly, in percent" },
+  "arena-webdev": { "title": "Arena · WebDev leaderboard (dataset, CC BY 4.0)", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "covers": "People compare two web pages built from one request" },
+  "arena-image": { "title": "Arena · Text to image leaderboard (dataset, CC BY 4.0)", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "covers": "People compare two images" },
+  "arena-video": { "title": "Arena · Text to video leaderboard (dataset, CC BY 4.0)", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "covers": "People compare two clips" }
+}

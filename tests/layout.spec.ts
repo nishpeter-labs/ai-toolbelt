@@ -12,7 +12,7 @@ const ready = (page: Page) => page.waitForSelector('html[data-ready]');
 const top = async (l: Locator) => Math.round((await l.boundingBox())!.y);
 
 test('3D icons keep their shape on every page that draws them', async ({ page }) => {
-  for (const path of ['/', '/guide', '/apps', '/apps/claude']) {
+  for (const path of ['/', '/best', '/apps', '/apps/claude']) {
     await page.goto(path);
     const art = page.locator('.tool-art').first();
     await expect(art, path).toHaveCSS('display', 'grid');
@@ -121,15 +121,16 @@ test('pages draw with the small fonts alone', async ({ page }) => {
     '/models',
     '/models/claude-opus-5-5',
     '/pro',
-    '/guide/coding',
+    '/best/coding',
     '/benchmarks',
     '/local',
   ]) {
     await page.goto(path);
     await ready(page);
-    for (const fold of await page.locator('main details').all())
-      await fold.evaluate((d: HTMLDetailsElement) => (d.open = true));
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => {
+      for (const fold of document.querySelectorAll<HTMLDetailsElement>('main details')) fold.open = true;
+      return document.fonts.ready.then(() => {});
+    });
   }
   expect([...full]).toEqual([]);
 });

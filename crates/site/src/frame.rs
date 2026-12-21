@@ -72,6 +72,7 @@ impl Section {
                 let mut all = vec![
                     link("/find", "Find an app", "Pick a task and a budget"),
                     link("/apps", "All plans", "Every plan and price, side by side"),
+                    link(crate::agents::PATH, "Agents", "AI that does the work for you"),
                 ];
                 all.extend(ABOUT);
                 all
@@ -85,8 +86,8 @@ impl Section {
                 link("/benchmarks", "Benchmarks", "Results the labs published"),
                 link("/compare", "Compare", "Up to four models side by side"),
                 CALCULATOR,
-                link("/tools", "Coding tools", "AI that works in your project"),
-                link("/guide", "Shortlists", "Which model to try for each task"),
+                link(crate::coding::PATH, "Coding", "Tools, models and app builders"),
+                link("/best", "Shortlists", "Which model to try for each task"),
             ],
             Section::Local => vec![
                 link("/local", "My computer", "See what your computer can run"),
@@ -325,7 +326,11 @@ fn footer(p: &Page) -> Html {
             .map(|(a, b)| (a.to_string(), b.to_string()))
             .collect::<Vec<_>>()
     };
-    let mut apps = own(&[("/find", "Find an app"), ("/apps", "All plans")]);
+    let mut apps = own(&[
+        ("/find", "Find an app"),
+        ("/apps", "All plans"),
+        (crate::agents::PATH, "AI agents"),
+    ]);
     apps.extend(
         APPS.iter()
             .map(|a| (["/apps/", &a.id].concat(), [&a.name, " plans"].concat())),
@@ -379,8 +384,10 @@ fn footer(p: &Page) -> Html {
                             ),
                             ("/compare".into(), "Compare models".into()),
                             ("/cost".into(), "Cost calculator".into()),
-                            ("/tools".into(), "Coding tools".into()),
-                            ("/guide".into(), "Shortlists".into()),
+                            (crate::coding::PATH.into(), "AI for coding".into()),
+                            (crate::tools_page::PATH.into(), "Coding tools".into()),
+                            (crate::builders::PATH.into(), "App builders".into()),
+                            ("/best".into(), "Shortlists".into()),
                             (SPECIALISTS.into(), "Specialist models".into()),
                         ],
                     ))

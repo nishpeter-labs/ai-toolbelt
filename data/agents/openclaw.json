@@ -1,0 +1,36 @@
+{
+  "id": "openclaw",
+  "name": "OpenClaw",
+  "maker": "OpenClaw Foundation",
+  "mark": "OC",
+  "summary": "An open-source personal agent that runs on your own computer and answers in the chat apps you already use.",
+  "runs": "yours",
+  "apps": [
+    "WhatsApp",
+    "iMessage",
+    "Telegram",
+    "Slack",
+    "Teams",
+    "Discord",
+    "Signal"
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "monthlyUSD": 0,
+      "note": "The software is free. You pay for the model it uses."
+    }
+  ],
+  "app": null,
+  "code": {
+    "license": "MIT",
+    "url": "https://github.com/openclaw/openclaw"
+  },
+  "regions": "Anywhere you can run it: Mac, Windows, Linux, iPhone and Android.",
+  "asks": "Runs its tools on your computer itself unless you set up a sandbox. It asks you to approve people it doesn't know before they can message it.",
+  "goodFor": "A personal agent you run and control yourself, run by a nonprofit foundation.",
+  "sources": [
+    "OPENCLAW",
+    "OPENCLAW_CODE"
+  ]
+}

@@ -1,5 +1,7 @@
 //! What each page says about itself to search engines and link previews: head tags and one schema.org graph.
-use facts::{APPS, DATES, HARDWARE, LOCAL_MODELS, MODELS, ModelKind, PLANS, READING, SHORTLISTS, TABLES};
+use facts::{
+    AGENTS, APPS, BUILDERS, DATES, HARDWARE, LOCAL_MODELS, MODELS, ModelKind, PLANS, READING, SHORTLISTS, TABLES,
+};
 use serde_json::{Value, json};
 use site::{
     frame::{Page, SITE},
@@ -215,7 +217,7 @@ fn nodes(
             )],
             None,
         ),
-        ("/guide", _) => (
+        ("/best", _) => (
             "CollectionPage",
             None,
             vec![item_list(
@@ -223,7 +225,31 @@ fn nodes(
                 "Model shortlists by task",
                 SHORTLISTS
                     .iter()
-                    .map(|t| (t.name.0.into(), format!("/guide/{}", t.id.0))),
+                    .map(|t| (t.name.0.into(), format!("/best/{}", t.id.0))),
+            )],
+            None,
+        ),
+        (site::agents::PATH, _) => (
+            "CollectionPage",
+            None,
+            vec![item_list(
+                u,
+                "AI agents compared",
+                AGENTS
+                    .iter()
+                    .map(|a| (a.name.0.into(), format!("{}#{}", site::agents::PATH, a.id.0))),
+            )],
+            None,
+        ),
+        (site::builders::PATH, _) => (
+            "CollectionPage",
+            None,
+            vec![item_list(
+                u,
+                "AI app builders compared",
+                BUILDERS
+                    .iter()
+                    .map(|b| (b.name.0.into(), format!("{}#{}", site::builders::PATH, b.id.0))),
             )],
             None,
         ),
@@ -569,8 +595,8 @@ fn nodes(
             }
             None => ("WebPage", None, vec![], None),
         },
-        (_, ["guide", id]) => match SHORTLISTS.iter().find(|t| t.id == *id) {
-            Some(t) if site::guide::hold(t).is_none() => (
+        (_, ["best", id]) => match SHORTLISTS.iter().find(|t| t.id == *id) {
+            Some(t) if site::best::hold(t).is_none() => (
                 "WebPage",
                 None,
                 vec![item_list(
@@ -581,13 +607,13 @@ fn nodes(
                         .filter_map(|id| MODELS.iter().find(|m| m.id == *id))
                         .map(|m| (m.name.0.into(), path(m))),
                 )],
-                crumb(&[("Shortlists", "/guide".into()), (&t.name, p.path.clone())]),
+                crumb(&[("Shortlists", "/best".into()), (&t.name, p.path.clone())]),
             ),
             Some(t) => (
                 "CollectionPage",
                 None,
                 vec![],
-                crumb(&[("Shortlists", "/guide".into()), (&t.name, p.path.clone())]),
+                crumb(&[("Shortlists", "/best".into()), (&t.name, p.path.clone())]),
             ),
             None => ("WebPage", None, vec![], None),
         },

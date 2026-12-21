@@ -1,8 +1,9 @@
 //! What needs re-reading, from the site's own data (the rules are in crates/rules/src/fresh.rs). With `--online`
 //! it also compares every score and benchmark cost with Artificial Analysis, and names newer releases listed there.
-//! Official price pages aren't compared: read those yourself.
+//! Then it says which price pages show different amounts from the last time someone read them.
+use crate::fetch;
 use facts::{DATES, Day, MODELS, Model};
-use std::{process::Command, thread, time::Duration};
+use std::{thread, time::Duration};
 
 pub fn run(online: bool) {
     rules::set_today(&std::env::var("TODAY").unwrap_or_else(|_| Day::today().iso()));
@@ -18,6 +19,7 @@ pub fn run(online: bool) {
     }
     if online {
         compare_online(today);
+        crate::prices::compare();
     }
 }
 
@@ -81,29 +83,7 @@ fn compare_online(today: &str) {
         println!("{mark} {}{tail}", m.name);
         thread::sleep(Duration::from_millis(400));
     }
-    println!(
-        "\n{differ} to check, {unread} unreadable. Read the official price pages yourself: they aren’t compared here."
-    );
-}
-
-/// The page, or nothing when it can't be read. curl comes with macOS, Linux and Windows.
-fn fetch(url: &str) -> String {
-    Command::new("curl")
-        .args([
-            "--silent",
-            "--location",
-            "--fail",
-            "--max-time",
-            "30",
-            "--user-agent",
-            "Mozilla/5.0",
-            url,
-        ])
-        .output()
-        .ok()
-        .filter(|o| o.status.success())
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default()
+    println!("\n{differ} to check, {unread} unreadable.");
 }
 
 /// Our figures for each effort level: (level, score, cost per task).

@@ -3,9 +3,9 @@
 mod checks;
 use serde::de::DeserializeOwned;
 use shapes::{
-    Advice, App, BenchTable, Build, Change, Chip, Conflict, Dates, Device, FitBuild, Fits, Format, Hardware, Input,
-    Job, List, LocalModel, LocalSource, LocalTool, Model, OpenRate, Plan, Plans, Pool, Preset, Question, Reading, Run,
-    Shortlist, Source, Term, Text, Tool,
+    Advice, Agent, App, BenchTable, Board, Build, Builder, Change, Chip, Conflict, Dates, Device, FitBuild, Fits,
+    Format, Hardware, Input, Job, List, LocalModel, LocalSource, LocalTool, Model, OpenRate, Pick, Plan, Plans, Pool,
+    Preset, Question, Reading, Run, Shortlist, Source, Term, Text, Tool, ToolPick,
 };
 use std::{
     collections::BTreeMap,
@@ -123,17 +123,35 @@ fn main() {
     let dates: Option<Dates> = f.read("dates.json");
     let apps: Vec<App> = f.folder("apps", |a: &App| a.id.to_string());
     let tools: Vec<Tool> = f.folder("tools", |t: &Tool| t.id.to_string());
+    let builders: Vec<Builder> = f.folder("builders", |b: &Builder| b.id.to_string());
+    let agents: Vec<Agent> = f.folder("agents", |a: &Agent| a.id.to_string());
     let models: Vec<Model> = f.folder("models", |m: &Model| slug(&m.name));
     let local: Vec<LocalModel> = f.folder("local/models", |m: &LocalModel| m.id.to_string());
     let hardware: Vec<Hardware> = f.folder("local/hardware", |h: &Hardware| h.id.to_string());
     let jobs: Vec<Job> = f.list("jobs.json");
     let advice: BTreeMap<String, Advice> = f.keyed("advice.json");
-    let shortlists: Vec<Shortlist> = f.list("shortlists.json");
+    let picks: Vec<Pick> = f.list("picks.json");
+    let boards: Vec<Board> = f.folder("boards", |b: &Board| b.board.to_string());
+    let board_sources: BTreeMap<String, Source> = f.keyed("sources/boards.json");
+    // A job with a shortlist has a page.
+    let shortlists: Vec<Shortlist> = picks
+        .iter()
+        .filter(|p| !p.models.is_empty())
+        .map(|p| Shortlist {
+            id: p.job,
+            name: p.label,
+            lead: p.lead,
+            advice: p.advice,
+            models: p.models,
+        })
+        .collect();
     let changes: Vec<Change> = f.list("changelog.json");
     let terms: Vec<Term> = f.list("glossary.json");
     let mut sources: BTreeMap<String, Source> = f.keyed("sources/models.json");
     sources.extend(f.keyed("sources/apps.json"));
     sources.extend(f.keyed("sources/tools.json"));
+    sources.extend(f.keyed("sources/builders.json"));
+    sources.extend(f.keyed("sources/agents.json"));
     let runs: Vec<Run> = f.list("local/runs.json");
     let questions: Vec<Question> = f.list("local/faq.json");
     let mut local_sources: BTreeMap<String, LocalSource> = f.keyed("local/sources.json");
@@ -184,12 +202,16 @@ fn main() {
             dates,
             apps: &apps,
             tools: &tools,
+            builders: &builders,
+            agents: &agents,
             models: &models,
             local: &local,
             hardware: &hardware,
             jobs: &jobs,
             advice: &advice,
-            shortlists: &shortlists,
+            picks: &picks,
+            boards: &boards,
+            board_sources: &board_sources,
             changes: &changes,
             sources: &sources,
             runs: &runs,
@@ -255,6 +277,31 @@ fn main() {
         .collect();
     f.write_keyed("PLAN_SOURCES", "Source", &backing);
     f.write_list("TOOLS", "Tool", &tools);
+    // The tool and model each task's advice suggests, written out from its pick so the two can't disagree.
+    let tool_picks: BTreeMap<String, ToolPick> = advice
+        .values()
+        .filter_map(|a| a.pick)
+        .filter_map(|job| {
+            let x = picks.iter().find(|x| x.job == job)?;
+            let (tool, model) = x.pick?.0.split_once('/')?;
+            let t = tools.iter().find(|t| t.id == tool)?;
+            let m = models.iter().find(|m| slug(&m.name) == model)?;
+            let name = Text(format!("{} with {}", t.name.0.split(" (").next()?, m.name).leak());
+            Some((
+                job.to_string(),
+                ToolPick {
+                    tool: t.id,
+                    model: Text(model),
+                    name,
+                    why: x.why?,
+                    also: x.also,
+                },
+            ))
+        })
+        .collect();
+    f.write_keyed("TOOL_PICKS", "ToolPick", &tool_picks);
+    f.write_list("BUILDERS", "Builder", &builders);
+    f.write_list("AGENTS", "Agent", &agents);
     f.write_list("MODELS", "Model", &models);
     f.write_list("LOCAL_MODELS", "LocalModel", &local);
     let text = |s: String| Text(s.leak());
@@ -341,6 +388,9 @@ fn main() {
     f.write_list("JOBS", "Job", &jobs);
     f.write_keyed("ADVICE", "Advice", &advice);
     f.write_list("SHORTLISTS", "Shortlist", &shortlists);
+    f.write_list("PICKS", "Pick", &picks);
+    f.write_list("BOARDS", "Board", &boards);
+    f.write_keyed("BOARD_SOURCES", "Source", &board_sources);
     f.write_list("CHANGES", "Change", &changes);
     f.write_list("GLOSSARY", "Term", &terms);
     f.write_keyed("SOURCES", "Source", &sources);

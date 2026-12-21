@@ -2,8 +2,9 @@
 use facts::{MODELS, ModelKind, SHORTLISTS};
 use rules::apps::TASKS;
 use site::{
-    app, benchmarks, compare, cost, directory, find, frame::Page, guide, hardware, hardware_detail, home, info,
-    local_cost, local_list, local_model, local_page, map, model, plans, setup, sources, tools_page,
+    agents, app, benchmarks, best, builders, coding, compare, cost, directory, find, frame::Page, hardware,
+    hardware_detail, home, info, local_cost, local_list, local_model, local_page, map, model, plans, setup, sources,
+    tools_page,
 };
 
 /// The models with a page of their own.
@@ -16,10 +17,18 @@ pub fn all() -> Vec<Page> {
     pages.extend(TASKS.iter().map(|t| find::page(Some(t))));
     pages.push(plans::page());
     pages.extend(app::all());
+    pages.push(agents::page());
     pages.extend([map::page(), directory::page(), model::specialists()]);
     pages.extend(general().map(model::page));
-    pages.extend([compare::page(), cost::page(), tools_page::page(), guide::index()]);
-    pages.extend(SHORTLISTS.iter().map(guide::page));
+    pages.extend([
+        compare::page(),
+        cost::page(),
+        coding::page(),
+        tools_page::page(),
+        builders::page(),
+        best::index(),
+    ]);
+    pages.extend(SHORTLISTS.iter().map(best::page));
     pages.extend([info::changelog(), info::methods(), benchmarks::page(), sources::page()]);
     pages.extend([local_page::page(), local_list::page()]);
     pages.extend(local_model::all());

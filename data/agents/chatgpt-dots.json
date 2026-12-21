@@ -1,0 +1,28 @@
+{
+  "id": "chatgpt-dots",
+  "name": "ChatGPT dots",
+  "maker": "OpenAI",
+  "mark": "d",
+  "summary": "Always-on agents that work in the background on a cloud computer and browser of their own, and connect to over 4,000 apps.",
+  "runs": "both",
+  "apps": [
+    "ChatGPT on desktop, web and phone",
+    "Slack",
+    "Teams"
+  ],
+  "plans": [
+    {
+      "name": "Plus",
+      "monthlyUSD": 20,
+      "note": "Also on Pro and every Business plan. Your first dot comes at no extra cost."
+    }
+  ],
+  "app": "chatgpt",
+  "code": null,
+  "regions": "Worldwide, including the EEA, the UK and Switzerland.",
+  "asks": "You set rules to allow an action, ask first or block it. Changing a password always stays with you.",
+  "goodFor": "Long errands that run while you're away, and work in Slack or Teams. It can also use your laptop if you let it.",
+  "sources": [
+    "DOTS"
+  ]
+}

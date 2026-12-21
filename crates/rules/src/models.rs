@@ -1,6 +1,14 @@
 //! API models: which are current, and which replaced which.
 use facts::{DATES, MODELS, Model, ModelKind, Price};
 
+/// A name as it appears in an address and in a file's name: "GPT-6.3 Astra" is "gpt-6-3-astra".
+pub fn slug(name: &str) -> String {
+    name.to_ascii_lowercase()
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|p| !p.is_empty())
+        .collect::<Vec<_>>()
+        .join("-")
+}
 pub fn retired(m: &Model, on: &str) -> bool {
     m.retired.is_some_and(|day| day.0 <= on)
 }

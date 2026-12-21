@@ -1,0 +1,82 @@
+{
+  "DUET": {
+    "title": "Anthropic · Claude Duet",
+    "url": "https://claude.com/product/claude-duet",
+    "covers": "Official product page; what it does, where it runs, which plans include it"
+  },
+  "DUET_GA": {
+    "title": "Anthropic · Claude Duet is out of research preview",
+    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+    "covers": "Official changelog, 10 Dec 2026; plans and where it's offered"
+  },
+  "DOTS": {
+    "title": "OpenAI · Introducing dots",
+    "url": "https://openai.com/index/introducing-dots/",
+    "covers": "Official announcement, updated 14 Dec 2026; plans, where it runs, approvals"
+  },
+  "GEMINI_AGENT": {
+    "title": "Google · Gemini agent",
+    "url": "https://gemini.google/overview/agent/",
+    "covers": "Official product page; where it runs, who gets it, approvals"
+  },
+  "GEMINI_AGENT_BLOG": {
+    "title": "Google · Meet the new Gemini agent",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+    "covers": "Official announcement, 14 Dec 2026"
+  },
+  "GROK_BOT": {
+    "title": "SpaceXSI (xAI) · Introducing Grok Bot",
+    "url": "https://grok.com/news/introducing-grok-bot",
+    "covers": "Official announcement, 11 Aug 2026; what it does, where it runs"
+  },
+  "MUSE": {
+    "title": "Meta · Introducing Muse",
+    "url": "https://about.fb.com/news/2026/09/introducing-muse-persona",
+    "covers": "Official announcement, updated 18 Dec 2026; what it does, where it runs, safety"
+  },
+  "MUSE_PLANS": {
+    "title": "Meta · About Muse subscriptions",
+    "url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+    "covers": "Official help page; plans, prices and weekly allowances"
+  },
+  "PPLX_PC": {
+    "title": "Perplexity · Personal Computer is here",
+    "url": "https://perplexity.ai/hub/blog/personal-computer-is-here",
+    "covers": "Official announcement, 16 Apr 2026; what it does, safety"
+  },
+  "PPLX_PC_MAC": {
+    "title": "Perplexity · Personal Computer for all Mac users",
+    "url": "https://perplexity.ai/hub/blog/personal-computer-is-available-to-all-mac-users",
+    "covers": "Official announcement; Pro and Max use it with their credits"
+  },
+  "PPLX_PC_WIN": {
+    "title": "Perplexity · Personal Computer is coming to Windows",
+    "url": "https://perplexity.ai/hub/blog/personal-computer-is-coming-to-windows",
+    "covers": "Official announcement; Windows, Max first"
+  },
+  "HERMES": {
+    "title": "Nous Research · Hermes Agent docs",
+    "url": "https://hermes-agent.nousresearch.com/docs",
+    "covers": "Official documentation; where it runs, chat apps, model providers"
+  },
+  "HERMES_CODE": {
+    "title": "Nous Research · Hermes Agent on GitHub",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "covers": "Official code; MIT licence, systems it runs on"
+  },
+  "OPENCLAW": {
+    "title": "OpenClaw Foundation · About the foundation",
+    "url": "https://openclaw.ai/foundation",
+    "covers": "Official page, 8 Jul 2026; who runs it, MIT licence"
+  },
+  "OPENCLAW_CODE": {
+    "title": "OpenClaw · OpenClaw on GitHub",
+    "url": "https://github.com/openclaw/openclaw",
+    "covers": "Official code; chat apps and systems it runs on"
+  },
+  "HERMES_SECURITY": {
+    "title": "Nous Research · Hermes Agent security",
+    "url": "https://hermes-agent.nousresearch.com/docs/user-guide/security/",
+    "covers": "Official documentation; approvals and the 5-minute timeout"
+  }
+}

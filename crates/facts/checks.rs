@@ -2,9 +2,9 @@
 //! after reading data/, and a single problem stops the build, so a slip in data/ never reaches the site.
 //! Each problem names the file to fix.
 use shapes::{
-    Advice, App, Band, BenchTable, Build, Change, Chip, Dates, Day, Evidence, Hardware, Job, LocalModel, LocalSource,
-    LocalTask, LocalTool, Model, ModelKind, News, OfferKind, OpenRate, Question, Reading, Run, Shortlist, Source,
-    Status, Tool,
+    Advice, Agent, App, Band, BenchTable, Board, Build, Builder, Change, Chip, Dates, Day, Evidence, Hardware, Job,
+    LocalModel, LocalSource, LocalTask, LocalTool, Model, ModelKind, News, Of, OfferKind, OpenRate, Pick, Question,
+    Reading, Run, Source, Status, Tool,
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -13,12 +13,16 @@ pub struct All<'a> {
     pub dates: &'a Dates,
     pub apps: &'a [App],
     pub tools: &'a [Tool],
+    pub builders: &'a [Builder],
+    pub agents: &'a [Agent],
     pub models: &'a [Model],
     pub local: &'a [LocalModel],
     pub hardware: &'a [Hardware],
     pub jobs: &'a [Job],
     pub advice: &'a BTreeMap<String, Advice>,
-    pub shortlists: &'a [Shortlist],
+    pub picks: &'a [Pick],
+    pub boards: &'a [Board],
+    pub board_sources: &'a BTreeMap<String, Source>,
     pub changes: &'a [Change],
     pub sources: &'a BTreeMap<String, Source>,
     pub runs: &'a [Run],
@@ -207,6 +211,12 @@ pub fn check(d: &All) -> Vec<String> {
     for t in d.tools {
         visitors(format!("data/tools/{}.json", t.id), format!("{t:?}"));
     }
+    for b in d.builders {
+        visitors(format!("data/builders/{}.json", b.id), format!("{b:?}"));
+    }
+    for a in d.agents {
+        visitors(format!("data/agents/{}.json", a.id), format!("{a:?}"));
+    }
     for c in d.changes {
         visitors("data/changelog.json".into(), format!("{c:?}"));
     }
@@ -383,23 +393,140 @@ pub fn check(d: &All) -> Vec<String> {
         }
     }
 
-    // ---------- Shortlists, What's new and advice ----------
+    // ---------- App builders ----------
     unique(
         &mut p,
-        "data/shortlists.json: shortlist id",
-        d.shortlists.iter().map(|s| s.id.0).collect(),
+        "data/builders: builder id",
+        d.builders.iter().map(|b| b.id.0).collect(),
     );
-    for s in d.shortlists {
-        if s.models.is_empty() {
-            p.push(format!("data/shortlists.json: {} has no models", s.id));
+    for b in d.builders {
+        p.extend(builder(b, known));
+    }
+
+    // ---------- Agents ----------
+    unique(
+        &mut p,
+        "data/agents: agent id",
+        d.agents.iter().map(|a| a.id.0).collect(),
+    );
+    unique(
+        &mut p,
+        "data/agents: agent name",
+        d.agents.iter().map(|a| a.name.0).collect(),
+    );
+    for a in d.agents {
+        p.extend(agent(a, known, d.apps));
+    }
+
+    // ---------- Picks, What's new and advice ----------
+    unique(
+        &mut p,
+        "data/picks.json: job",
+        d.picks.iter().map(|x| x.job.0).collect(),
+    );
+    let is_model = |name: &str| d.models.iter().any(|m| slug(&m.name) == name);
+    for x in d.picks {
+        let who = format!("data/picks.json: {}", x.job);
+        // A pick by hand, with no board behind it, still says what it is, why, when and where to check.
+        let by_hand = x.of.is_some() && x.board.is_none();
+        if x.models.is_empty() && x.board.is_none() && !by_hand {
+            p.push(format!("{who} needs \"models\", a \"board\", or both"));
         }
-        for id in s.models {
+        if !x.models.is_empty() && (x.lead.is_empty() || x.advice.is_empty()) {
+            p.push(format!("{who} has a page, so it needs a lead and advice"));
+        }
+        for id in x.models {
             if !ids.contains(id.0) {
+                p.push(format!("{who} names \"{id}\", which isn't a model"));
+            }
+        }
+        for name in [x.pick, x.runner_up].into_iter().flatten() {
+            let found = match x.of.unwrap_or(Of::Model) {
+                Of::Model => is_model(name.0),
+                Of::ToolModel => name
+                    .0
+                    .split_once('/')
+                    .is_some_and(|(tool, model)| d.tools.iter().any(|t| t.id == tool) && is_model(model)),
+                Of::Builder => d.builders.iter().any(|b| b.id == name),
+            };
+            if !found {
                 p.push(format!(
-                    "data/shortlists.json: {} names \"{id}\", which isn't a model",
-                    s.id
+                    "{who} names \"{name}\", which isn't {}",
+                    match x.of.unwrap_or(Of::Model) {
+                        Of::Model => "in data/models",
+                        Of::ToolModel => "a tool in data/tools and a model in data/models, as \"tool/model\"",
+                        Of::Builder => "in data/builders",
+                    }
                 ));
             }
+        }
+        if by_hand {
+            if x.pick.is_none() || x.why.is_none() || !x.decided.is_some_and(|day| iso(day.0)) {
+                p.push(format!(
+                    "{who} is picked by hand, so it needs a pick, a why and the day it was decided"
+                ));
+            }
+            if !x
+                .source
+                .is_some_and(|k| d.board_sources.contains_key(k.0) || known(k.0))
+            {
+                p.push(format!("{who} needs a \"source\" from data/sources"));
+            }
+            continue;
+        }
+        let Some(board) = x.board else { continue };
+        if !d.boards.iter().any(|b| b.board == board) {
+            p.push(format!("{who} uses the board \"{board}\", which isn't in data/boards"));
+        }
+        if x.pick.is_none() || x.why.is_none() || !x.decided.is_some_and(|day| iso(day.0)) {
+            p.push(format!(
+                "{who} has a board, so it needs a pick, a why and the day it was decided"
+            ));
+        }
+        if !x.source.is_some_and(|k| d.board_sources.contains_key(k.0)) {
+            p.push(format!("{who} needs a \"source\" from data/sources/boards.json"));
+        }
+    }
+    // Advice that suggests a tool names a pick of a tool and a model.
+    for (job, a) in d.advice {
+        let Some(pick) = a.pick else { continue };
+        if !d
+            .picks
+            .iter()
+            .any(|x| x.job == pick && x.of == Some(Of::ToolModel) && x.pick.is_some())
+        {
+            p.push(format!(
+                "data/advice.json: \"{job}\" suggests \"{pick}\", which isn't a pick of a tool and model in \
+                 data/picks.json"
+            ));
+        }
+    }
+    for b in d.boards {
+        let who = format!("data/boards/{}.json", b.board);
+        if !iso(b.read.0) {
+            p.push(format!("{who}: \"read\" isn't YYYY-MM-DD"));
+        }
+        if !d.board_sources.contains_key(b.source.0) {
+            p.push(format!(
+                "{who} cites \"{}\", which isn't in data/sources/boards.json",
+                b.source
+            ));
+        }
+        if b.scores.is_empty() || b.scores.iter().any(|(_, s)| !positive(*s)) {
+            p.push(format!("{who}: every score must be above 0"));
+        }
+        for (name, _) in b.labels {
+            if !b.scores.iter().any(|(s, _)| s == name) {
+                p.push(format!("{who}: \"labels\" names \"{name}\", which has no score"));
+            }
+        }
+        if !b.labels.is_empty() && !b.by_hand {
+            p.push(format!(
+                "{who}: only a board read by hand keeps \"labels\", since `npm run boards` rewrites the rest"
+            ));
+        }
+        if b.margin.is_some_and(|m| !positive(m)) {
+            p.push(format!("{who}: \"margin\" must be above 0, or left out"));
         }
     }
     for c in d.changes {
@@ -431,24 +558,6 @@ pub fn check(d: &All) -> Vec<String> {
                 }
                 if a.sources.is_empty() {
                     p.push(format!("data/advice.json: \"{}\" needs at least one source", j.id));
-                }
-                if let Some(pick) = a.pick {
-                    if !d.tools.iter().any(|t| t.id == pick.tool) {
-                        p.push(format!(
-                            "data/advice.json: \"{}\" picks \"{}\", which isn't in data/tools",
-                            j.id, pick.tool
-                        ));
-                    }
-                    if !d
-                        .models
-                        .iter()
-                        .any(|m| slug(m.name.0) == pick.model.0 && pick.name.contains(m.name.0))
-                    {
-                        p.push(format!(
-                            "data/advice.json: \"{}\" picks \"{}\", which isn't in data/models or in its name",
-                            j.id, pick.model
-                        ));
-                    }
                 }
                 for k in a.sources {
                     if !known(k.0) {
@@ -745,9 +854,223 @@ pub fn check(d: &All) -> Vec<String> {
     p
 }
 
+/// What's wrong with one app builder: its id, its mark, its sources, and plans that run from cheapest to dearest,
+/// each paid one saying what it gives.
+fn builder(b: &Builder, known: impl Fn(&str) -> bool) -> Vec<String> {
+    let who = format!("data/builders/{}.json", b.id);
+    let mut p = vec![];
+    if !slug_id(b.id.0) {
+        p.push(format!("{who}: the id must be lowercase letters, digits and dashes"));
+    }
+    if b.mark.is_empty() || b.mark.chars().count() > 3 {
+        p.push(format!("{who}: the mark must be 1 to 3 characters"));
+    }
+    if b.sources.is_empty() {
+        p.push(format!("{who}: needs at least one source"));
+    }
+    for k in b.sources {
+        if !known(k.0) {
+            p.push(format!("{who}: cites \"{k}\", which isn't in data/sources"));
+        }
+    }
+    if b.plans.is_empty() {
+        p.push(format!("{who}: needs at least one plan"));
+    }
+    if b.plans.windows(2).any(|w| w[0].monthly_usd > w[1].monthly_usd) {
+        p.push(format!("{who}: list the plans from cheapest to dearest"));
+    }
+    for plan in b.plans {
+        let tier = plan.name;
+        if !price_ok(plan.monthly_usd) {
+            p.push(format!("{who}: {tier} price must be a number, 0 or more"));
+        }
+        if plan.yearly_usd.is_some_and(|y| !price_ok(y) || y > plan.monthly_usd) {
+            p.push(format!(
+                "{who}: {tier} yearly price is the monthly price when paid for a year, so it can't be more"
+            ));
+        }
+        if plan.monthly_usd > 0.0 && plan.grants.is_empty() {
+            p.push(format!(
+                "{who}: {tier} is paid, so it needs what it gives under \"grants\""
+            ));
+        }
+        for g in plan.grants {
+            if !(g.amount.is_finite() && positive(g.amount)) {
+                p.push(format!("{who}: {tier} gives an amount that must be above 0"));
+            }
+        }
+    }
+    p
+}
+
+/// What's wrong with one agent: its id, mark and sources, plans from cheapest to dearest that match the app it
+/// names, and open code with a licence and a link.
+fn agent(a: &Agent, known: impl Fn(&str) -> bool, apps: &[App]) -> Vec<String> {
+    let who = format!("data/agents/{}.json", a.id);
+    let mut p = vec![];
+    if !slug_id(a.id.0) {
+        p.push(format!("{who}: the id must be lowercase letters, digits and dashes"));
+    }
+    if a.mark.is_empty() || a.mark.chars().count() > 3 {
+        p.push(format!("{who}: the mark must be 1 to 3 characters"));
+    }
+    if a.apps.is_empty() {
+        p.push(format!("{who}: say where you talk to it under \"apps\""));
+    }
+    if a.sources.is_empty() {
+        p.push(format!("{who}: needs at least one source"));
+    }
+    for k in a.sources {
+        if !known(k.0) {
+            p.push(format!("{who}: cites \"{k}\", which isn't in data/sources"));
+        }
+    }
+    if a.plans.is_empty() {
+        p.push(format!("{who}: needs at least one plan, even a free one"));
+    }
+    if a.plans.windows(2).any(|w| w[0].monthly_usd > w[1].monthly_usd) {
+        p.push(format!("{who}: list the plans from cheapest to dearest"));
+    }
+    for plan in a.plans {
+        if !price_ok(plan.monthly_usd) {
+            p.push(format!("{who}: {} price must be a number, 0 or more", plan.name));
+        }
+    }
+    if let Some(id) = a.app {
+        match apps.iter().find(|x| x.id == id) {
+            None => p.push(format!("{who}: names the app \"{id}\", which isn't in data/apps")),
+            Some(app) => {
+                for plan in a.plans {
+                    let listed = if plan.monthly_usd == 0.0 {
+                        app.free_tier.is_some()
+                    } else {
+                        app.paid_tiers
+                            .iter()
+                            .any(|t| t.name == plan.name && t.monthly_usd == plan.monthly_usd)
+                    };
+                    if !listed {
+                        p.push(format!(
+                            "{who}: {} at ${} isn't a plan of data/apps/{id}.json",
+                            plan.name, plan.monthly_usd
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    if let Some(c) = a.code
+        && (c.license.is_empty() || !https(c.url.0))
+    {
+        p.push(format!("{who}: open code needs a licence and an https link"));
+    }
+    p
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use shapes::{BuilderPlan, Every, Grant, List, Text, Unit};
+
+    fn plan(name: &'static str, monthly: f64, grants: &'static [Grant]) -> BuilderPlan {
+        BuilderPlan {
+            name: Text(name),
+            monthly_usd: monthly,
+            yearly_usd: None,
+            per_seat: false,
+            grants: List(grants),
+            note: None,
+        }
+    }
+    const CREDITS: &[Grant] = &[Grant {
+        amount: 100.0,
+        unit: Unit::Credits,
+        every: Every::Month,
+    }];
+    fn maker(plans: &'static [BuilderPlan]) -> Builder {
+        Builder {
+            id: Text("maker"),
+            name: Text("Maker"),
+            maker: Text("Maker"),
+            mark: Text("M"),
+            summary: Text("Builds apps."),
+            includes: List(&[]),
+            plans: List(plans),
+            note: None,
+            sources: List(&[Text("MAKER_PRICING")]),
+        }
+    }
+    #[test]
+    fn a_sound_builder_passes() {
+        let plans = vec![plan("Free", 0.0, &[]), plan("Pro", 25.0, CREDITS)].leak();
+        assert!(builder(&maker(plans), |k| k == "MAKER_PRICING").is_empty());
+    }
+    #[test]
+    fn builder_slips_are_caught() {
+        const NOTHING: &[Grant] = &[Grant {
+            amount: 0.0,
+            unit: Unit::Usd,
+            every: Every::Once,
+        }];
+        let plans = vec![plan("Pro", 25.0, &[]), plan("Free", 0.0, &[])].leak();
+        let found = builder(&maker(plans), |_| false).join("\n");
+        assert!(found.contains("cheapest to dearest"), "{found}");
+        assert!(found.contains("Pro is paid"), "{found}");
+        assert!(found.contains("isn't in data/sources"), "{found}");
+        let mut dear = plan("Pro", 20.0, NOTHING);
+        dear.yearly_usd = Some(24.0);
+        let found = builder(&maker(vec![dear].leak()), |_| true).join("\n");
+        assert!(found.contains("can't be more") && found.contains("above 0"), "{found}");
+    }
+    fn helper(plans: &'static [shapes::AgentPlan], app: Option<&'static str>) -> Agent {
+        Agent {
+            id: Text("helper"),
+            name: Text("Helper"),
+            maker: Text("Maker"),
+            mark: Text("H"),
+            summary: Text("Does errands."),
+            runs: shapes::Runs::Cloud,
+            apps: List(&[Text("Web")]),
+            plans: List(plans),
+            app: app.map(Text),
+            code: None,
+            regions: Text("Anywhere."),
+            asks: Text("Before paying."),
+            good_for: Text("Errands."),
+            sources: List(&[Text("MAKER")]),
+        }
+    }
+    fn tier(name: &'static str, monthly: f64) -> shapes::AgentPlan {
+        shapes::AgentPlan {
+            name: Text(name),
+            monthly_usd: monthly,
+            note: None,
+        }
+    }
+    #[test]
+    fn a_sound_agent_passes() {
+        let plans = vec![tier("Free", 0.0), tier("Power", 20.0)].leak();
+        assert!(agent(&helper(plans, None), |k| k == "MAKER", &[]).is_empty());
+    }
+    #[test]
+    fn agent_slips_are_caught() {
+        let plans = vec![tier("Power", 20.0), tier("Free", 0.0)].leak();
+        let mut a = helper(plans, Some("nowhere"));
+        a.mark = Text("FOUR");
+        a.code = Some(shapes::Code {
+            license: Text("MIT"),
+            url: Text("http://example.com"),
+        });
+        let found = agent(&a, |_| false, &[]).join("\n");
+        for slip in [
+            "cheapest to dearest",
+            "1 to 3",
+            "isn't in data/sources",
+            "isn't in data/apps",
+            "https link",
+        ] {
+            assert!(found.contains(slip), "{slip}: {found}");
+        }
+    }
     #[test]
     fn notes_to_self_are_caught() {
         assert!(note_to_self("No token price; the price field is left blank.").is_some());

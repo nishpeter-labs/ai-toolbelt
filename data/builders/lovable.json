@@ -1,0 +1,30 @@
+{
+  "id": "lovable",
+  "name": "Lovable",
+  "maker": "Lovable",
+  "mark": "L",
+  "summary": "Builds a web app from a chat and puts it online at a lovable.app address.",
+  "includes": [
+    "Hosting, covered by the free grant for small apps. Busy apps use credits.",
+    "Up to 5 lovable.app addresses on the free plan, and your own domain on Pro.",
+    "The code and the app are yours."
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "monthlyUSD": 0,
+      "yearlyUSD": null,
+      "grants": [{ "amount": 5, "unit": "credits", "every": "day" }],
+      "note": "Up to 30 credits a month, and no card needed."
+    },
+    {
+      "name": "Pro",
+      "monthlyUSD": 25,
+      "yearlyUSD": null,
+      "grants": [{ "amount": 100, "unit": "credits", "every": "month" }],
+      "note": "Unused credits roll over, and you can buy more. Adds your own domain and removes the Lovable badge."
+    }
+  ],
+  "note": "Paying for a year gives you 2 months free. A Business plan costs $50 a month for the same 100 credits.",
+  "sources": ["LOVABLE_PRICING"]
+}

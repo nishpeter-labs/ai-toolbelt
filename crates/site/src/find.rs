@@ -4,7 +4,7 @@ use crate::{
     frame::{Page, Section},
     icon::Icon,
 };
-use facts::{Advice, Band, DATES, ToolPick, advice, plan_source};
+use facts::{Advice, Band, DATES, ToolPick, advice, plan_source, tool_pick};
 use maud::{Html, html};
 use rules::{
     apps::{ANY_BUDGET, Feature, Miss, Need, Picks, Row, TASKS, Task, USAGE, covers, pick, task},
@@ -586,8 +586,8 @@ fn results(s: &Find, picks: &Picks, guide: &Advice, held: Option<&str>) -> Html 
             @if picks.fit.is_empty() { (recovery(s, next, on_review.is_some(), quota)) }
             @if let Some(r) = lead { (card(s, r, &query, required, price, true, held.is_some(), guide)) }
             @if held.is_none() {
-                @if let Some(p) = guide.pick {
-                    (tool_pick(&p, s.budget == Some(0)))
+                @if let Some(p) = guide.pick.and_then(|job| tool_pick(&job)) {
+                    (suggest_tool(p, s.budget == Some(0)))
                 } @else if !picks.fit.is_empty() {
                     p.task-limit { (guide.limit.0) }
                 }
@@ -674,17 +674,20 @@ fn results(s: &Find, picks: &Picks, guide: &Advice, held: Option<&str>) -> Html 
     }
 }
 /// The tool and model to start with when the task needs more than chat.
-fn tool_pick(p: &ToolPick, free: bool) -> Html {
+fn suggest_tool(p: &ToolPick, free: bool) -> Html {
     html! {
         div.pick-item.tool-pick {
             span { "To change project files, use" }
             h3.display { (p.name.0) }
             p { (p.why.0) }
-            p.pick-next { (p.also.0) }
+            @if let Some(also) = p.also { p.pick-next { (also.0) } }
             div.pick-foot {
-                a.text-link href={ "/tools#" (p.tool.0) } { "See the tool " (icon(Icon::ArrowRight, 14)) }
+                a.text-link href={ (crate::tools_page::PATH) "#" (p.tool.0) } {
+                    "See the tool "
+                    (icon(Icon::ArrowRight, 14))
+                }
                 a.text-link href={ "/models/" (p.model.0) } { "See the model " (icon(Icon::ArrowRight, 14)) }
-                a.text-link href=(if free {"/tools?budget=0"} else {"/tools"}) { "Compare coding tools" }
+                a.text-link href={ (crate::tools_page::PATH) @if free { "?budget=0" } } { "Compare coding tools" }
             }
         }
     }

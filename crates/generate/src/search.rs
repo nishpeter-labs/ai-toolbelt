@@ -1,6 +1,8 @@
 //! What quick search looks through: every page, model, app, computer, tool, shortlist and term, as one small file
 //! the browser fetches the first time someone opens search.
-use facts::{APPS, GLOSSARY, HARDWARE, JOBS, LOCAL_MODELS, MODELS, MachineKind, ModelKind, SHORTLISTS, TOOLS};
+use facts::{
+    AGENTS, APPS, BUILDERS, GLOSSARY, HARDWARE, JOBS, LOCAL_MODELS, MODELS, MachineKind, ModelKind, SHORTLISTS, TOOLS,
+};
 use rules::models::{comparisons, eff_at, retired};
 use site::model::path;
 
@@ -128,14 +130,38 @@ pub fn index(today: &str) -> String {
         ),
         entry(
             "Page",
+            "AI for coding",
+            "The best coding tool, free start, app builder and front-end model",
+            site::coding::PATH,
+            "coding code programming developer vibe coding best ai for coding front end web",
+            "",
+        ),
+        entry(
+            "Page",
             "Coding tools",
             &TOOLS
                 .iter()
                 .map(|t| t.name.0.split(" (").next().unwrap_or(""))
                 .collect::<Vec<_>>()
                 .join(", "),
-            "/tools",
+            site::tools_page::PATH,
             "coding tools cli ide agent",
+            "",
+        ),
+        entry(
+            "Page",
+            "AI agents",
+            &AGENTS.iter().map(|a| a.name.0).collect::<Vec<_>>().join(", "),
+            site::agents::PATH,
+            "agents ai agent assistant errands automation personal computer use open source",
+            "",
+        ),
+        entry(
+            "Page",
+            "App builders",
+            &BUILDERS.iter().map(|b| b.name.0).collect::<Vec<_>>().join(", "),
+            site::builders::PATH,
+            "app builders vibe coding no code website builder credits tokens",
             "",
         ),
         entry(
@@ -308,6 +334,26 @@ pub fn index(today: &str) -> String {
             &scores,
         ));
     }
+    for a in AGENTS {
+        all.push(entry(
+            "AI agent",
+            &a.name,
+            &format!("{} · {}", a.maker.0, a.summary.0),
+            &format!("{}#{}", site::agents::PATH, a.id.0),
+            &format!("{} {} agent {}", a.name.0, a.maker.0, a.summary.0),
+            "",
+        ));
+    }
+    for b in BUILDERS {
+        all.push(entry(
+            "App builder",
+            &b.name,
+            &format!("{} · {}", b.maker.0, b.summary.0),
+            &format!("{}#{}", site::builders::PATH, b.id.0),
+            &format!("{} {} app builder {}", b.name.0, b.maker.0, b.summary.0),
+            "",
+        ));
+    }
     for t in TOOLS {
         all.push(entry(
             "Coding tool",
@@ -317,7 +363,7 @@ pub fn index(today: &str) -> String {
                 t.maker.0,
                 t.surfaces.iter().take(3).map(|s| s.0).collect::<Vec<_>>().join(", ")
             ),
-            &format!("/tools#{}", t.id.0),
+            &format!("{}#{}", site::tools_page::PATH, t.id.0),
             &format!(
                 "{} {} {} {}",
                 t.name.0,
@@ -333,7 +379,7 @@ pub fn index(today: &str) -> String {
             "Shortlist",
             &s.name,
             &s.lead,
-            &format!("/guide/{}", s.id.0),
+            &format!("/best/{}", s.id.0),
             &format!("shortlist guide {} {} {}", s.name.0, s.lead.0, s.advice.0),
             "",
         ));

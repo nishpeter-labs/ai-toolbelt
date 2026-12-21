@@ -10,6 +10,8 @@
 |---|---|
 | Pick an app, such as ChatGPT or Claude, for what you do and what you'll pay | [Find an app](https://aitoolbelt.site/find) |
 | Compare models you can build with, by price and independent score | [Models](https://aitoolbelt.site/models) |
+| Code with AI, or build an app without code | [AI for coding](https://aitoolbelt.site/coding) |
+| Hand tasks to an AI agent | [AI agents](https://aitoolbelt.site/agents) |
 | Work out what a project would cost to run | [Calculator](https://aitoolbelt.site/cost) |
 | Run AI on your own computer | [Local AI](https://aitoolbelt.site/local) |
 | See where every number comes from | [Sources](https://aitoolbelt.site/sources) and [How it works](https://aitoolbelt.site/methods) |
@@ -42,6 +44,8 @@ This builds the site and serves it at `http://127.0.0.1:4174/`, as its host woul
 | `npm run build` | Checks every fact in `data/`, writes every page, the interactive tools, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` and `/data/{models,benchmarks,sources}.json` into `dist/`. |
 | `npm run preview` | Serves `dist/` at `http://127.0.0.1:4174/` like Vercel: clean URLs, redirects, Brotli, the real security headers and real 404s. |
 | `npm run fresh` | Lists data that needs re-reading. Add `-- --online` to compare scores with Artificial Analysis. |
+| `npm run boards` | Reads the leaderboards behind each pick into `data/boards/`. |
+| `npm run prices` | Saves the dollar amounts on each price page, so the next `fresh` can say which pages changed. |
 | `npm run budget` | Fails if any page's HTML, CSS or up-front code (the loader and its tool) is over its size limit (`crates/tasks/src/budget.rs`). |
 | `npm run lint` | Fails on Rust that isn't formatted (`rustfmt.toml`), on any Clippy warning (pedantic, with the exceptions in `Cargo.toml`), on a Rust line over 120 characters, and on JavaScript, TypeScript or CSS that [Biome](https://biomejs.dev) flags (`biome.jsonc`). `npx biome check --write` formats the loader and tests. |
 | `npm run icons` | Rewrites `crates/site/src/icon.rs` and `logo.rs` after you use a new `Icon::` name or add a logo to `art/logos.json`. |

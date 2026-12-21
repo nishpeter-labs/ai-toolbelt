@@ -95,9 +95,19 @@ test('chart text stays readable on a phone', async ({ page }) => {
     ['/cost?m=astra63,neon,haiku,ember11', ['.bill']],
     ['/apps', ['.app-row']],
     ['/apps/gemini', ['.plans-grid']],
-    ['/guide', ['.guide-grid']],
-    ['/guide/coding', ['.guide-picks']],
-    ['/tools', ['.tool-grid']],
+    ['/best', ['.guide-grid']],
+    ['/best/coding', ['.guide-picks']],
+    [
+      '/coding',
+      [
+        '.coding-picks',
+        'section[aria-labelledby="h-agents"] .coding-board',
+        'section[aria-labelledby="h-webdev"] .coding-board',
+      ],
+    ],
+    ['/coding/tools', ['.tool-grid']],
+    ['/coding/builders', ['.summary-table', '.pair-grid']],
+    ['/agents', ['.summary-table', '#hosted', '#yours']],
   ] as const) {
     await page.goto(path);
     await page.waitForSelector('html[data-ready]');
@@ -314,7 +324,7 @@ test('the price timeline shows past and coming changes from the catalogue', asyn
 });
 
 test('each numbered pick keeps its own name beside it, even where picks coincide', async ({ page }) => {
-  for (const path of ['/guide/coding', '/guide/everyday', '/guide/agents']) {
+  for (const path of ['/best/coding', '/best/everyday', '/best/agents']) {
     await page.goto(path);
     await page.waitForSelector('html[data-ready]');
     const wrong = await page.evaluate(() => {
