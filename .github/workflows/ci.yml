@@ -1,11 +1,16 @@
 name: CI
 
-# Every push and pull request, in parallel: the code and its tests, the built site, then the browser tests against
-# that site, split between machines. `npm run check` does the same on one computer.
+# Every pull request, and every push to main in the public repository, in parallel: the code and its tests, the built
+# site, then the browser tests against that site, split between machines. `npm run check` does the same on one
+# computer. A private repository pays for its minutes, so there a change is checked once, on its pull request, and
+# changes to prose alone aren't checked at all.
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'LICENSE']
   pull_request:
+    paths-ignore: ['**.md', 'LICENSE']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,6 +22,7 @@ concurrency:
 jobs:
   code:
     name: Code (format, lints, Rust tests, starter)
+    if: github.event_name != 'push' || !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -40,6 +46,7 @@ jobs:
 
   site:
     name: Site (facts checked, every page written, sizes)
+    if: github.event_name != 'push' || !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -103,7 +110,7 @@ jobs:
   # One result for everything above, so a rule that protects main needs to name only this.
   check:
     needs: [code, site, browser, journeys]
-    if: always()
+    if: always() && (github.event_name != 'push' || !github.event.repository.private)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

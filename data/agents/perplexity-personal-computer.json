@@ -1,0 +1,30 @@
+{
+  "id": "perplexity-personal-computer",
+  "name": "Perplexity Personal Computer",
+  "maker": "Perplexity",
+  "mark": "PC",
+  "summary": "Works across the files and apps on your own computer, its connectors and the web, and can keep going on a Mac mini around the clock.",
+  "runs": "both",
+  "apps": [
+    "Mac",
+    "Windows",
+    "iPhone, to start tasks"
+  ],
+  "plans": [
+    {
+      "name": "Pro",
+      "monthlyUSD": 20,
+      "note": "Uses your plan's credits. Windows comes to Max first."
+    }
+  ],
+  "app": "perplexity",
+  "code": null,
+  "regions": "Perplexity doesn't list countries.",
+  "asks": "Warns you before deleting files or sending email. Its actions are logged and can be undone.",
+  "goodFor": "Work in the files and apps on your own Mac.",
+  "sources": [
+    "PPLX_PC",
+    "PPLX_PC_MAC",
+    "PPLX_PC_WIN"
+  ]
+}

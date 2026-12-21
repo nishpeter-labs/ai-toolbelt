@@ -1,0 +1,39 @@
+{
+  "id": "meta-muse",
+  "name": "Meta Muse",
+  "maker": "Meta",
+  "mark": "M",
+  "summary": "A personal agent that sends email, books travel and fills in forms on a secure cloud computer with its own browser.",
+  "runs": "cloud",
+  "apps": [
+    "Muse app on iPhone and Android",
+    "web",
+    "WhatsApp"
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "monthlyUSD": 0,
+      "note": "Free up to a usage limit that refreshes."
+    },
+    {
+      "name": "Power",
+      "monthlyUSD": 20,
+      "note": "500 million Muse tokens a week and 10 phone calls a day."
+    },
+    {
+      "name": "Maximum",
+      "monthlyUSD": 100,
+      "note": "3 billion Muse tokens a week and 20 phone calls a day."
+    }
+  ],
+  "app": null,
+  "code": null,
+  "regions": "The US and Singapore.",
+  "asks": "Asks before emails and purchases, and a separate checking agent approves anything it sends online. It can't see your passwords or payment cards.",
+  "goodFor": "Everyday errands, bookings and phone calls, started from WhatsApp.",
+  "sources": [
+    "MUSE",
+    "MUSE_PLANS"
+  ]
+}

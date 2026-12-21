@@ -103,16 +103,19 @@ pub fn llms(pages: &[Page]) -> String {
         ),
         String::new(),
     ]);
-    let sections: [Section; 8] = [
-        ("Choose an AI app", &|p| {
-            p == "/" || p == "/find" || p.starts_with("/for/") || p.starts_with("/apps")
+    let sections: [Section; 9] = [
+        ("Choose an AI app or agent", &|p| {
+            p == "/" || p == "/find" || p.starts_with("/for/") || p.starts_with("/apps") || p == "/agents"
         }),
         ("API models and costs", &|p| {
-            ["/models", "/pro", "/compare", "/cost", "/tools"]
+            ["/models", "/pro", "/compare", "/cost"]
                 .iter()
                 .any(|s| p == *s || p.starts_with(&format!("{s}/")))
         }),
-        ("Model shortlists by task", &|p| p.starts_with("/guide")),
+        ("Coding: tools, app builders and picks", &|p| {
+            p == "/coding" || p.starts_with("/coding/")
+        }),
+        ("Model shortlists by task", &|p| p.starts_with("/best")),
         ("Local AI: run AI on your own computer", &|p| {
             p == "/local"
                 || (p.starts_with("/local/") && !p.starts_with("/local/models/") && !p.starts_with("/local/hardware/"))

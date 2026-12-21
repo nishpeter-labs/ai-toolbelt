@@ -1,9 +1,9 @@
 //! The Capability Map (`/pro`): every scored model by score and price, with one picked out.
 use crate::{
+    best::{compare_button, hold},
     bits::{Tile, address, encode, fold, icon, settings, term},
     directory::{EFFORTS, effort_label},
     frame::{Page, Section},
-    guide::{compare_button, hold},
     icon::Icon,
     model::{lab_tile, path},
     value_map::{Map, value_map},
@@ -374,7 +374,7 @@ pub fn view(v: &MapView) -> Html {
                                 None => { "Not on our " (t.name.to_ascii_lowercase()) " shortlist." },
                             }
                             " "
-                            a.text-link href={ "/guide/" (t.id.0) } { "See why" }
+                            a.text-link href={ "/best/" (t.id.0) } { "See why" }
                         }
                     }
                     div.map-model {

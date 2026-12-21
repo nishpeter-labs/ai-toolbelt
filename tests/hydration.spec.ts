@@ -11,7 +11,7 @@ const paths = [
   '/models/gemini-4-argon',
   '/models/specialist-models',
   '/apps/chatgpt',
-  '/guide/coding',
+  '/best/coding',
   '/for/coding',
   '/local/models',
   '/local/models/qwen3-8-27b',

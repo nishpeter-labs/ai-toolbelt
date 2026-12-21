@@ -1,0 +1,35 @@
+/* Directories of things you sign up for, such as app builders and agents: a summary table, then a card for each
+   with its plans and where its facts come from. */
+.summary-table { margin-bottom:24px }
+/* A row's name reads as the row's first cell, not as a column heading. */
+.summary-table .data-table tbody th { padding:13px 15px; background:var(--surface); vertical-align:middle; font-size:inherit; color:var(--ink) }
+.summary-table tbody tr:last-child th { border-bottom:0 }
+.summary-table td.num { white-space:nowrap }
+.summary-table th[scope=row] a { display:inline-block; min-width:24px; padding-block:4px; font-weight:640; color:var(--ink); text-decoration:underline; text-decoration-color:var(--border-strong); text-underline-offset:3px }
+.summary-table small, .plan-list b small { font-size:var(--t2); font-weight:450; color:var(--muted) }
+/* Cards sit two by two rather than three and one. */
+.pair-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)) }
+.pair-grid .tool-card dl { margin-bottom:0 }
+/* A short mark of a name, for makers whose logos we don't carry. */
+.letter-mark { font-family:var(--font-display); font-size:24px; font-weight:720; letter-spacing:-.06em; color:var(--ink) }
+.plan-list { margin:18px 0 0; padding:0; list-style:none; border-top:1px solid var(--border) }
+.plan-list li { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:12px 0; font-size:var(--t3) }
+.plan-list li+li { border-top:1px solid var(--border) }
+.plan-list strong { font-weight:600 }
+.plan-list b { font-weight:640; font-variant-numeric:tabular-nums; text-align:end }
+.plan-list span { grid-column:1/-1; font-size:var(--t2); line-height:1.55; color:var(--muted) }
+.card-source { margin:0 0 12px; font-size:var(--t2); line-height:1.6; color:var(--muted) }
+.card-source a { padding-block:4px; text-decoration:underline; text-underline-offset:3px }
+.page-note { max-width:46em; margin:28px 0 0; font-size:var(--t3); line-height:1.6; color:var(--muted) }
+@media (--phone) {
+  .letter-mark { font-size:21px }
+  /* On a phone each row reads down, each figure beside its own label, so nothing runs off the side. */
+  .summary-table :is(table,tbody,tr,th,td) { display:block }
+  .summary-table thead { display:none }
+  .summary-table tbody tr { padding:14px 16px }
+  .summary-table tbody tr+tr { border-top:1px solid var(--border) }
+  .summary-table .data-table tbody :is(th,td) { position:static; padding:0; border:0; background:none; box-shadow:none; text-align:start; white-space:normal }
+  .summary-table .data-table tbody th { margin-bottom:6px; font-size:var(--t4) }
+  .summary-table .data-table tbody td { display:grid; grid-template-columns:7.5em minmax(0,1fr); gap:10px; padding-block:3px; font-size:var(--t3) }
+  .summary-table td::before { content:attr(data-label); color:var(--muted) }
+}

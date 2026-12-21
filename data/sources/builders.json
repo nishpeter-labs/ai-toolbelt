@@ -1,0 +1,6 @@
+{
+  "LOVABLE_PRICING": { "title": "Lovable · Pricing", "url": "https://lovable.dev/pricing", "covers": "Official plans, credits and hosting" },
+  "V0_PRICING": { "title": "v0 · Pricing", "url": "https://v0.app/pricing", "covers": "Official plans, credits and model rates" },
+  "BOLT_PRICING": { "title": "Bolt · Pricing", "url": "https://bolt.new/pricing", "covers": "Official plans and token allowances" },
+  "REPLIT_PRICING": { "title": "Replit · Pricing", "url": "https://replit.com/pricing", "covers": "Official plans and credits" }
+}

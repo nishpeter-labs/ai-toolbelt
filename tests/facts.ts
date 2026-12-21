@@ -19,9 +19,17 @@ export const MODELS_BY_ID = new Map(MODELS.map((m) => [m.id as string, m]));
 export const isRetired = (m: Fact, on = ANCHOR) => !!m.retired && m.retired <= on;
 export const ACTIVE_MODELS = MODELS.filter((m) => !isRetired(m));
 export const APPS: Fact[] = folder('apps');
+export const BUILDERS: Fact[] = folder('builders');
+export const AGENTS: Fact[] = folder('agents');
+export const TOOLS: Fact[] = folder('tools');
+export const PICKS: Fact[] = read('picks.json');
+export const BOARDS: Fact[] = folder('boards');
 export const JOBS: Fact[] = read('jobs.json');
 export const CHANGELOG: Fact[] = read('changelog.json');
-export const SHORTLISTS: Fact[] = read('shortlists.json');
+/** A job with a shortlist has a page. */
+export const SHORTLISTS: Fact[] = (read('picks.json') as Fact[])
+  .filter((p) => p.models)
+  .map((p) => ({ ...p, id: p.job, name: p.label }));
 export const GLOSSARY: Fact[] = read('glossary.json');
 export const LOCAL_MODELS: Fact[] = folder('local/models');
 export const HARDWARE: Fact[] = folder('local/hardware');

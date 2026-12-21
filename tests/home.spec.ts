@@ -39,7 +39,7 @@ test('coding advice offers a choice of free chat or project tools before any que
   await page.goto('/?guide=coding');
   await expect(page.locator('.answer:visible')).toContainText('edit files');
   await page.locator('.project-link:visible').press('Enter');
-  await expect(page).toHaveURL(/\/tools$/);
+  await expect(page).toHaveURL(/\/coding$/);
   await page.goBack();
   await page.getByRole('link', { name: 'Compare free plans' }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/for\/coding\?budget=0/);
@@ -56,9 +56,9 @@ test('default advice and professional tools are available in the initial HTML', 
     '/cost',
     '/pro',
     '/benchmarks',
-    '/guide',
-    '/models/specialist-models',
-    '/tools',
+    '/best',
+    '/coding',
+    '/agents',
     '/apps',
     '/local/models',
     '/local/hardware',

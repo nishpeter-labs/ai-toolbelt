@@ -1,0 +1,31 @@
+{
+  "id": "gemini-agent",
+  "name": "Gemini agent",
+  "maker": "Google",
+  "mark": "G",
+  "summary": "One ongoing conversation in the Gemini app that hands work off to run in the background, on a computer kept for your account.",
+  "runs": "cloud",
+  "apps": [
+    "Android",
+    "iPhone",
+    "web",
+    "Mac",
+    "Windows"
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "monthlyUSD": 0,
+      "note": "Free for people 18 and over with a personal Google account. Google says limits apply."
+    }
+  ],
+  "app": "gemini",
+  "code": null,
+  "regions": "The US, Canada, Australia and South Korea, with more countries promised early next year.",
+  "asks": "Always asks before it sends a message, edits your calendar, books or pays.",
+  "goodFor": "A free start if your mail and calendar are on Gmail and Google Calendar.",
+  "sources": [
+    "GEMINI_AGENT",
+    "GEMINI_AGENT_BLOG"
+  ]
+}

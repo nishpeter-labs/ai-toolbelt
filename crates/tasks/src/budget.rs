@@ -7,12 +7,13 @@ use flate2::{Compression, write::GzEncoder};
 use std::{collections::HashMap, fs, io::Write, path::Path};
 
 /// Kilobytes as sent: today's sizes plus a little headroom. If a page can't fit, take something off the page
-/// before raising its limit. /benchmarks and /sources carry their own data, so they get their own limits.
+/// before raising its limit. /benchmarks and /sources carry their own data, and /cost a bill for every model, so
+/// they get their own limits.
 mod limit {
     /// Ready-made markup with its styles written in.
     pub fn html(route: &str) -> f64 {
         match route {
-            "/" => 34.0,
+            "/" | "/cost" => 34.0,
             "/apps" => 37.0,
             "/benchmarks" => 101.0,
             "/sources" => 54.0,

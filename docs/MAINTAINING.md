@@ -11,7 +11,7 @@ A few times a week, or whenever a maker announces something:
 3. Edit the facts in `data/` ([where they live](#where-the-facts-live)), and add an entry to the top of `data/changelog.json`, under the upcoming ones.
 4. Set `updated` in `data/dates.json` to today. Every page shows it in the footer, and the build stops if it’s older than the newest entry.
 5. Run `npm run check`. Some browser tests work through examples with today's prices, to prove the arithmetic. When a price they use changes, update the example.
-6. Commit to a new branch, push it and open a pull request. Merge it once `check` passes, in about five minutes. Vercel then publishes it within a few minutes.
+6. Commit to a new branch, push it and open a pull request. Merge it once `check` passes, in about five minutes. In a private copy, where Actions minutes are paid for, checks run on pull requests only, so run `npm run check` first and push a finished batch once. Vercel then publishes it within a few minutes.
 
 No Rust is needed to change a fact: edit the JSON, and the build checks it.
 
@@ -24,11 +24,15 @@ Every fact is in `data/`, one small JSON file per thing. `crates/facts` reads it
 | `data/models/` | API models: token rates, scheduled price changes, scores and effort settings. |
 | `data/apps/` | Chat apps: each plan's price, what it includes, and its `allowance`, which the app finder compares. |
 | `data/tools/` | Coding tools: where they work, plans and limits. |
+| `data/builders/` | App builders: each plan's price and what it gives, in credits, tokens or dollars. |
+| `data/agents/` | AI agents: what each costs, where it works and when it asks first. A plan named after an app must match that app's plan in `data/apps/`. |
 | `data/local/models/` | Models you can run yourself, each with its downloads (`builds`). |
 | `data/local/hardware/`, `data/local/tools/` | Computers and graphics cards, and the apps that run local models. |
 | `data/benchmarks/tables/` | Lab benchmark tables, one file each, with the model pages they belong to. |
 | `data/sources/`, `data/local/sources.json` | The pages every fact cites, by key. |
-| `data/changelog.json`, `data/shortlists.json`, `data/advice.json` | What's new, task shortlists, and the advice for each everyday task. |
+| `data/changelog.json`, `data/advice.json` | What's new, and the advice for each everyday task. |
+| `data/picks.json` | Each job's shortlist and, where one leaderboard can settle it, the model we pick and why. |
+| `data/boards/` | The last reading of each leaderboard. `npm run boards` writes the scores; only `margin` is set by hand. |
 | `data/dates.json` | When each part was last checked. |
 
 Each folder's `_order.json` lists its files in the order the site shows them. A new file needs a line there. Name a file after the `id` inside it, or after the model's name in `data/models/`. Every value cites a source key, and unknown values are `null`.
@@ -56,8 +60,26 @@ Then:
 
 ## Staying current
 
-- `npm run fresh` lists what needs re-reading: reviews past their limit (14 days for prices), changes due in the next ten days, models still waiting for a score, and shortlists that suggest a replaced model. The limits are in `crates/rules/src/fresh.rs`.
-- `npm run fresh -- --online` also compares every score and benchmark cost with Artificial Analysis and names newer releases it lists. It doesn't read price pages, so check those yourself.
+- `npm run fresh` lists what needs re-reading: reviews past their limit, changes due in the next ten days, models still waiting for a score, shortlists that suggest a replaced model, and picks to look at again. The limits are in `crates/rules/src/fresh.rs`: 7 days for leaderboards, 14 for prices, plans and coding tools, 21 for benchmark tables, and 30 for hardware and local models.
+- `npm run fresh -- --online` also compares every score and benchmark cost with Artificial Analysis, names newer releases it lists, and says which price pages show different dollar amounts from last time. Read those pages, fix what changed, then run `npm run prices` to save the new amounts. It names the pages a person has to read: those that show a program nothing, and those set to `null` in `data/sources/prices.json` because their prices vary by country or visit.
+- `npm run boards` reads the leaderboards. Run it before `npm run fresh`, so picks are checked against today's scores.
+
+## The weekly review
+
+In a private copy of this repository, `.github/workflows/weekly-check.yml` runs each Monday at 12:00 UTC, or when you press **Run workflow** under Actions. It reads that day's leaderboards, scores and price pages, then puts what it found in one issue called "Weekly review", replacing the last list. It changes nothing else: the new board readings are only used to write the list. To keep them, run `npm run boards` and commit the result. In a public repository it does nothing.
+
+## Changing a pick
+
+A pick changes only when someone edits `data/picks.json`. `npm run fresh` lists a **pick review** when another model:
+
+1. leads the job's board by more than its `margin`, which is 20 points unless the board's file sets its own,
+2. has been public for 7 days, or leads a second board too, and
+3. has everything in the job's `mustHave`.
+
+It also names a leader that isn't on the site yet, and a pick that has left its board. Read the board before changing anything, then update `pick`, `runnerUp`, `decided`, `why` and `source` together.
+
+## Notes and dates
+
 - Visitors read every note in the data, so write them in plain language.
 - If a review is more than six weeks old, the pages say so beside its date.
 

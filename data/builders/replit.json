@@ -1,0 +1,29 @@
+{
+  "id": "replit",
+  "name": "Replit",
+  "maker": "Replit",
+  "mark": "R",
+  "summary": "Its Agent builds an app from a chat, then publishes and hosts it with a database.",
+  "includes": [
+    "Publishing, hosting and databases, paid from your monthly credits.",
+    "Use past your credits, billed up to a budget you set."
+  ],
+  "plans": [
+    {
+      "name": "Core",
+      "monthlyUSD": 20,
+      "yearlyUSD": 18,
+      "grants": [{ "amount": 20, "unit": "usd", "every": "month" }],
+      "note": "Credits reset each month. Also up to 30 hours of chat in Replit’s Free Mode."
+    },
+    {
+      "name": "Pro",
+      "monthlyUSD": 100,
+      "yearlyUSD": 90,
+      "grants": [{ "amount": 100, "unit": "usd", "every": "month" }],
+      "note": "At least $100 of credits, for up to 15 collaborators."
+    }
+  ],
+  "note": "The pricing page lists no free plan.",
+  "sources": ["REPLIT_PRICING"]
+}

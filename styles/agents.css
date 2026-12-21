@@ -1,0 +1,10 @@
+/* AI agents: what each costs, where you use it and when it asks first, in two groups. */
+.agent-honest { max-width:40em; margin-top:12px; font-size:var(--t3); line-height:1.6; color:var(--muted) }
+.agent-group { margin-top:44px; scroll-margin-top:80px }
+.agent-group .section-head { margin-bottom:18px }
+.agent-good { margin:12px 0 0; font-size:var(--t3); line-height:1.6 }
+.agent-good strong { font-weight:640 }
+.agent-plans { margin:0 0 6px; font-size:var(--t3) }
+.agent-plans a { display:inline-block; padding-block:4px }
+.agent-jump { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px }
+.agent-jump .chip { background:var(--surface); box-shadow:var(--shadow-xs) }

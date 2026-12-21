@@ -261,7 +261,17 @@ pub fn page(a: &'static App) -> Page {
                             "For coding: "
                             @for (i, t) in tools.iter().enumerate() {
                                 @if i > 0 { " · " }
-                                a.text-link href={ "/tools#" (t.id.0) } { (t.name.0) }
+                                a.text-link href={ (crate::tools_page::PATH) "#" (t.id.0) } { (t.name.0) }
+                            }
+                        }
+                    }
+                    @let agents: Vec<_> = facts::AGENTS.iter().filter(|g| g.app == Some(a.id)).collect();
+                    @if !agents.is_empty() {
+                        p.plans-note {
+                            "Its agent: "
+                            @for (i, g) in agents.iter().enumerate() {
+                                @if i > 0 { " · " }
+                                a.text-link href={ (crate::agents::PATH) "#" (g.id.0) } { (g.name.0) }
                             }
                         }
                     }

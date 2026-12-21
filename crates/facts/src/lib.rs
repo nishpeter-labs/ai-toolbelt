@@ -23,6 +23,10 @@ pub fn find<T>(list: &'static [(&'static str, T)], key: &str) -> Option<&'static
 pub fn source(key: &str) -> Option<&'static Source> {
     find(SOURCES, key)
 }
+/// The page a leaderboard is read from.
+pub fn board_source(key: &str) -> Option<&'static Source> {
+    find(BOARD_SOURCES, key)
+}
 /// A page that backs up a plan's limits or the advice for a task.
 pub fn plan_source(key: &str) -> Option<&'static Source> {
     find(PLAN_SOURCES, key)
@@ -53,6 +57,10 @@ pub const fn local_url(key: &str) -> &'static str {
 /// Where a computer's price came from. A short list of its own, for the same reason.
 pub fn offer_url(key: &str) -> Option<&'static str> {
     find(OFFER_URLS, key).copied()
+}
+/// The tool and model a task's advice suggests, from the pick it names.
+pub fn tool_pick(job: &str) -> Option<&'static ToolPick> {
+    find(TOOL_PICKS, job)
 }
 pub fn advice(job: &str) -> &'static Advice {
     find(ADVICE, job).unwrap_or(&ADVICE[0].1)

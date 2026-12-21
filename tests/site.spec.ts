@@ -30,6 +30,12 @@ test.describe('hosting', () => {
     const map = await request.get('/map', { maxRedirects: 0 });
     expect(map.status()).toBe(308);
     expect(map.headers().location).toContain('/pro');
+    const shortlist = await request.get('/guide/coding', { maxRedirects: 0 });
+    expect(shortlist.status()).toBe(308);
+    expect(shortlist.headers().location).toMatch(/\/best\/coding$/);
+    const tools = await request.get('/tools', { maxRedirects: 0 });
+    expect(tools.status()).toBe(308);
+    expect(tools.headers().location).toMatch(/\/coding\/tools$/);
     const slash = await request.get('/models/', { maxRedirects: 0 });
     expect(slash.headers().location).toMatch(/\/models$/);
   });
@@ -467,6 +473,10 @@ test.describe('journeys', () => {
     await page.keyboard.press('g');
     await page.keyboard.press('b');
     await expect(page).toHaveURL(/\/benchmarks$/);
+    // The second key has to follow within 1.5 seconds. On a page as long as Benchmarks, the test recorder can take longer
+    // than that between two keys, so the next shortcut starts from a short one.
+    await page.goto('/changelog');
+    await page.waitForSelector('html[data-ready]');
     await page.keyboard.press('g');
     await page.keyboard.press('l');
     await expect(page).toHaveURL(/\/local$/);
@@ -530,8 +540,8 @@ test.skip('going Back while a page is loading never leaves a blank page', async 
   });
   await page.goto('/');
   await page.waitForSelector('html[data-ready]');
-  await page.locator('.tool-index a[href="/tools"]').click();
-  await expect(page).toHaveURL('/tools');
+  await page.locator('.tool-index a[href="/coding"]').click();
+  await expect(page).toHaveURL('/coding');
   await expect(page.locator('h1')).toHaveText(/What can AI/);
   await page.goBack();
   release();
@@ -551,6 +561,6 @@ test('a coding tool is found by the name it used to have', async ({ page }) => {
     await search.fill(old);
     await expect(page.locator('#cmd-opt-0')).toContainText(now);
     await search.press('Enter');
-    await expect(page).toHaveURL(`/tools#${id}`);
+    await expect(page).toHaveURL(`/coding/tools#${id}`);
   }
 });

@@ -256,7 +256,7 @@ test('homepage topics keep the right advice and links through refresh and Back',
   await page.goBack();
   await expect(chosen('search')).toBeChecked();
   await topic('Coding').click();
-  await expect(page.locator('.project-link:visible')).toHaveAttribute('href', '/tools');
+  await expect(page.locator('.project-link:visible')).toHaveAttribute('href', '/coding');
   await page.goto('/?guide=unknown');
   await expect(chosen('writing')).toBeChecked();
 });

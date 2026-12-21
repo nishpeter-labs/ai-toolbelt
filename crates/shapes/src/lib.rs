@@ -82,6 +82,24 @@ mod load {
             Ok(Text(String::deserialize(d)?.leak()))
         }
     }
+    /// A JSON object as a list of pairs, in the file's order.
+    pub fn pairs<'de, D: Deserializer<'de>, T: Deserialize<'de>>(d: D) -> Result<List<(Text, T)>, D::Error> {
+        struct Pairs<T>(std::marker::PhantomData<T>);
+        impl<'de, T: Deserialize<'de>> serde::de::Visitor<'de> for Pairs<T> {
+            type Value = Vec<(Text, T)>;
+            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                f.write_str("names and values")
+            }
+            fn visit_map<M: serde::de::MapAccess<'de>>(self, mut map: M) -> Result<Self::Value, M::Error> {
+                let mut out = vec![];
+                while let Some(pair) = map.next_entry()? {
+                    out.push(pair);
+                }
+                Ok(out)
+            }
+        }
+        Ok(List(d.deserialize_map(Pairs(std::marker::PhantomData))?.leak()))
+    }
     impl<'de, T: Deserialize<'de>> Deserialize<'de> for List<T> {
         fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
             Ok(List(Vec::deserialize(d)?.leak()))
@@ -150,6 +168,16 @@ words! {
     }
     Freshness { Preview = "preview", New = "new" }
     News { Market = "market", Atlas = "atlas", Upcoming = "upcoming" }
+    /// What a model needs before it can be picked: a price we list, and an API anyone can use today.
+    MustHave { PriceKnown = "priceKnown", PublicAccess = "publicAccess" }
+    /// What an app builder's plan hands out: dollars of use, the maker's own credits, tokens or messages.
+    Unit { Usd = "usd", Credits = "credits", Tokens = "tokens", Messages = "messages" }
+    /// How often a grant arrives. "once" is a welcome amount for a new account.
+    Every { Day = "day", Month = "month", Once = "once" }
+    /// What a pick names: an API model, a coding tool with the model it runs, or an app builder.
+    Of { Model = "model", ToolModel = "toolModel", Builder = "builder" }
+    /// Where an agent does its work: on the maker's computers, on one you run, or both.
+    Runs { Cloud = "cloud", Yours = "yours", Both = "both" }
 }
 
 // ---------- Dates, words and news ----------
@@ -178,9 +206,9 @@ pub struct Job {
     pub evidence_source: List<Text>,
 }
 
-/// A tool and a model to start with, when a task needs more than chat.
+/// A tool and a model to start with, when a task needs more than chat. The build writes it from a pick in
+/// data/picks.json, so the tool, the model and the reason are said in one place.
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
 pub struct ToolPick {
     /// An id in data/tools.
     pub tool: Text,
@@ -188,7 +216,7 @@ pub struct ToolPick {
     pub model: Text,
     pub name: Text,
     pub why: Text,
-    pub also: Text,
+    pub also: Option<Text>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -198,7 +226,8 @@ pub struct Advice {
     pub limit: Text,
     pub pay: Text,
     pub tip: Text,
-    pub pick: Option<ToolPick>,
+    /// A job in data/picks.json whose tool and model to suggest, for a task that needs more than chat.
+    pub pick: Option<Text>,
     pub sources: List<Text>,
     pub updated: Text,
 }
@@ -215,9 +244,67 @@ pub struct Change {
     pub source: Option<Text>,
 }
 
+/// One job in data/picks.json. `models` is its shortlist, in order, and gives it a page. `board` and `pick` name the
+/// leaderboard that decides its best model and the model picked from it, for a job that one leaderboard can settle.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct Pick {
+    pub job: Text,
+    pub label: Text,
+    #[cfg_attr(feature = "load", serde(default))]
+    pub lead: Text,
+    #[cfg_attr(feature = "load", serde(default))]
+    pub advice: Text,
+    #[cfg_attr(feature = "load", serde(default))]
+    pub models: List<Text>,
+    pub board: Option<Text>,
+    #[cfg_attr(feature = "load", serde(default))]
+    pub must_have: List<MustHave>,
+    /// What `pick` and `runner_up` name. A model when not given.
+    pub of: Option<Of>,
+    /// File names in data/models, as the boards name them; a tool's id in data/tools and a model's file name
+    /// ("claude-code/claude-fable-5-2"); or an id in data/builders, as `of` says.
+    pub pick: Option<Text>,
+    pub runner_up: Option<Text>,
+    pub decided: Option<Text>,
+    pub why: Option<Text>,
+    /// A line on the runner-up, or on what else is worth knowing.
+    pub also: Option<Text>,
+    /// The page that shows why, in data/sources/boards.json.
+    pub source: Option<Text>,
+}
+
+/// One reading of a leaderboard, best first. `npm run boards` writes the scores; only the margin is set by hand.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct Board {
+    pub board: Text,
+    pub name: Text,
+    pub read: Text,
+    pub source: Text,
+    /// How far ahead a model must be to count as better. 20 when not given, which suits Arena-style ratings.
+    pub margin: Option<f64>,
+    /// For error rates.
+    #[cfg_attr(feature = "load", serde(default))]
+    pub lower_is_better: bool,
+    /// Read by a person from the board's own page, because it publishes no data to read. `npm run boards` leaves it
+    /// alone, and `npm run fresh` asks for a new reading each week like any other board.
+    #[cfg_attr(feature = "load", serde(default))]
+    pub by_hand: bool,
+    #[cfg_attr(feature = "load", serde(deserialize_with = "load::pairs"))]
+    pub scores: List<(Text, f64)>,
+    /// Release days the board itself gives.
+    #[cfg_attr(feature = "load", serde(default, deserialize_with = "load::pairs"))]
+    pub released: List<(Text, Text)>,
+    /// Names as the board writes them, for entries the site has no page for, or that pair a tool with a model.
+    #[cfg_attr(feature = "load", serde(default, deserialize_with = "load::pairs"))]
+    pub labels: List<(Text, Text)>,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 #[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
 pub struct Shortlist {
+    /// The job's name in the page's address.
     pub id: Text,
     pub name: Text,
     pub lead: Text,
@@ -374,6 +461,94 @@ pub struct Tool {
     pub limits: Text,
     pub status: Option<Text>,
     pub note: Option<Text>,
+    pub sources: List<Text>,
+}
+
+// ---------- App builders ----------
+/// What a plan gives, such as 100 credits a month or $5 once.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct Grant {
+    pub amount: f64,
+    pub unit: Unit,
+    pub every: Every,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct BuilderPlan {
+    pub name: Text,
+    #[cfg_attr(feature = "load", serde(rename = "monthlyUSD"))]
+    pub monthly_usd: f64,
+    /// The monthly price when paid for a year, where the maker states it.
+    #[cfg_attr(feature = "load", serde(rename = "yearlyUSD"))]
+    pub yearly_usd: Option<f64>,
+    /// The price is for each person on the plan.
+    #[cfg_attr(feature = "load", serde(default))]
+    pub per_seat: bool,
+    pub grants: List<Grant>,
+    pub note: Option<Text>,
+}
+
+/// A service that builds and hosts an app from a description, for people who don't write the code themselves.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct Builder {
+    pub id: Text,
+    pub name: Text,
+    pub maker: Text,
+    /// A short mark for its tile, such as "v0", since we don't carry these logos.
+    pub mark: Text,
+    pub summary: Text,
+    /// What the plans include besides building: hosting, a database, a domain, the code.
+    pub includes: List<Text>,
+    pub plans: List<BuilderPlan>,
+    pub note: Option<Text>,
+    pub sources: List<Text>,
+}
+
+// ---------- Agents ----------
+/// A plan an agent comes with, such as Claude Pro at $20 a month. A free plan costs $0.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct AgentPlan {
+    pub name: Text,
+    #[cfg_attr(feature = "load", serde(rename = "monthlyUSD"))]
+    pub monthly_usd: f64,
+    pub note: Option<Text>,
+}
+
+/// Where an open-source agent's code is published, and under which licence.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct Code {
+    pub license: Text,
+    pub url: Text,
+}
+
+/// An AI agent: it does the work, not just the talking, on a computer of its own or one you run.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct Agent {
+    pub id: Text,
+    pub name: Text,
+    pub maker: Text,
+    /// A short mark for its tile, for makers whose logos we don't carry.
+    pub mark: Text,
+    pub summary: Text,
+    pub runs: Runs,
+    /// Where you talk to it: its apps, and chat apps such as Slack.
+    pub apps: List<Text>,
+    /// The plans it comes with, cheapest first.
+    pub plans: List<AgentPlan>,
+    /// The app in data/apps whose plans these are, when they are that app's plans.
+    pub app: Option<Text>,
+    pub code: Option<Code>,
+    /// Where it's offered, in the maker's words, or where you can run it.
+    pub regions: Text,
+    /// When it checks with you before acting.
+    pub asks: Text,
+    pub good_for: Text,
     pub sources: List<Text>,
 }
 

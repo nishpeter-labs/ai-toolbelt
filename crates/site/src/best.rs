@@ -75,7 +75,7 @@ pub fn index() -> Page {
                 @for t in SHORTLISTS.iter() {
                     @let held = hold(t);
                     @let models = if held.is_some() {vec![]} else {models_of(t)};
-                    a href={ "/guide/" (t.id.0) } {
+                    a href={ "/best/" (t.id.0) } {
                         (art(&t.id))
                         h2.display { (t.name.0) }
                         p { (held.unwrap_or(&t.lead)) }
@@ -100,7 +100,7 @@ pub fn index() -> Page {
         }
     };
     Page {
-        path: "/guide".into(),
+        path: "/best".into(),
         title: "Best AI models by task".into(),
         description: format!(
             "Shortlists of the best API models for {} kinds of work, ranked on independent benchmarks and official \
@@ -148,7 +148,7 @@ pub fn page(t: &'static Shortlist) -> Page {
                 p.page-lead { (held.unwrap_or(&t.lead)) }
                 nav.guide-switch aria-label="Switch shortlist" {
                     @for s in SHORTLISTS.iter() {
-                        a.chip href={ "/guide/" (s.id.0) } aria-current=[(s.id == t.id).then_some("page")] {
+                        a.chip href={ "/best/" (s.id.0) } aria-current=[(s.id == t.id).then_some("page")] {
                             (s.name.0)
                         }
                     }
@@ -201,11 +201,11 @@ pub fn page(t: &'static Shortlist) -> Page {
         }
     };
     Page {
-        path: ["/guide/", &t.id].concat(),
+        path: ["/best/", &t.id].concat(),
         title: ["Best API models for ", &t.name.to_lowercase()].concat(),
         description: held.map_or_else(|| [t.lead.0, " ", t.advice.0].concat(), String::from),
         section: Section::Models,
-        active: "/guide",
+        active: "/best",
         styles: &["guide", "map"],
         terms: &[],
         tool: None,

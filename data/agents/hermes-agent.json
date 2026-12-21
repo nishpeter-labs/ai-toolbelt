@@ -1,0 +1,37 @@
+{
+  "id": "hermes-agent",
+  "name": "Hermes Agent",
+  "maker": "Nous Research",
+  "mark": "H",
+  "summary": "An open-source agent that learns new skills and keeps a memory, on your own computer, a small server or cloud machines.",
+  "runs": "yours",
+  "apps": [
+    "Telegram",
+    "WhatsApp",
+    "Slack",
+    "Discord",
+    "Signal",
+    "email",
+    "its command line"
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "monthlyUSD": 0,
+      "note": "The software is free. You pay for the model it uses: Nous Portal, OpenRouter, OpenAI or any other."
+    }
+  ],
+  "app": null,
+  "code": {
+    "license": "MIT",
+    "url": "https://github.com/NousResearch/hermes-agent"
+  },
+  "regions": "Anywhere you can run it: Linux, Mac, Windows, or Android through Termux.",
+  "asks": "Asks you to approve risky commands, and refuses one if you don't answer within 5 minutes. A few destructive commands are always refused.",
+  "goodFor": "Running your own agent with any model, and talking to it from the chat apps you already use.",
+  "sources": [
+    "HERMES",
+    "HERMES_SECURITY",
+    "HERMES_CODE"
+  ]
+}

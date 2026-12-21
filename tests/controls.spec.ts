@@ -178,5 +178,5 @@ test('pointing at a link loads its page, so the click needs nothing from the ser
   const part = page.getByRole('link', { name: 'See the tool' });
   await part.hover();
   await expect(part).toHaveClass(/\bahead\b/);
-  await expect(part).toHaveAttribute('href', /^\/tools.*#antigravity$/);
+  await expect(part).toHaveAttribute('href', /^\/coding\/tools.*#antigravity$/);
 });
