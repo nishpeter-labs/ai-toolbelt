@@ -174,8 +174,11 @@ words! {
     Unit { Usd = "usd", Credits = "credits", Tokens = "tokens", Messages = "messages" }
     /// How often a grant arrives. "once" is a welcome amount for a new account.
     Every { Day = "day", Month = "month", Once = "once" }
-    /// What a pick names: an API model, a coding tool with the model it runs, or an app builder.
-    Of { Model = "model", ToolModel = "toolModel", Builder = "builder" }
+    /// What a pick names: an API model, a coding tool with the model it runs, an app builder, or a model that makes
+    /// images, video or speech.
+    Of { Model = "model", ToolModel = "toolModel", Builder = "builder", Media = "media" }
+    /// What a media model makes: images, video, speech from text, or text from speech.
+    Makes { Images = "images", Video = "video", Voice = "voice", Transcripts = "transcripts" }
     /// Where an agent does its work: on the maker's computers, on one you run, or both.
     Runs { Cloud = "cloud", Yours = "yours", Both = "both" }
 }
@@ -296,7 +299,8 @@ pub struct Board {
     /// Release days the board itself gives.
     #[cfg_attr(feature = "load", serde(default, deserialize_with = "load::pairs"))]
     pub released: List<(Text, Text)>,
-    /// Names as the board writes them, for entries the site has no page for, or that pair a tool with a model.
+    /// Names as the board writes them: "GPT Image 2.6 Sunburst" for "gpt-image-2-6-sunburst". `npm run boards` writes
+    /// them; a board read by hand names the entries the site has no page for, or that pair a tool with a model.
     #[cfg_attr(feature = "load", serde(default, deserialize_with = "load::pairs"))]
     pub labels: List<(Text, Text)>,
 }
@@ -549,6 +553,103 @@ pub struct Agent {
     /// When it checks with you before acting.
     pub asks: Text,
     pub good_for: Text,
+    pub sources: List<Text>,
+}
+
+/// A long guide to one agent: how to start, what it can do, where it runs and what changed in each release.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct AgentGuide {
+    /// The agent's id in data/agents.
+    pub agent: Text,
+    pub lead: Text,
+    /// Ways to start, from the simplest.
+    pub starts: List<GuideStart>,
+    pub abilities: List<GuideAbility>,
+    pub places: List<GuidePlace>,
+    /// How it keeps you safe, one point each.
+    pub safety: List<Text>,
+    /// Stable releases, newest first.
+    pub releases: List<GuideRelease>,
+    pub sources: List<Text>,
+}
+
+/// One way to start, for one kind of person.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct GuideStart {
+    pub who: Text,
+    pub title: Text,
+    pub text: Text,
+    /// Commands to type, in order, each with what it is for.
+    #[cfg_attr(feature = "load", serde(default))]
+    pub commands: List<GuideCommand>,
+    /// A button to the maker's page for this way in.
+    pub link: Option<GuideLink>,
+    pub source: Text,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct GuideLink {
+    pub label: Text,
+    /// The page it opens, by its key in data/sources.
+    pub source: Text,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct GuideCommand {
+    pub label: Text,
+    pub text: Text,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct GuideAbility {
+    pub title: Text,
+    pub text: Text,
+    pub source: Text,
+}
+
+/// Somewhere it runs, and what that needs.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct GuidePlace {
+    pub name: Text,
+    pub needs: Text,
+    pub how: Text,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct GuideRelease {
+    pub version: Text,
+    /// The maker's own name for it, when it has one.
+    pub name: Option<Text>,
+    /// The release date, as YYYY-MM-DD.
+    pub date: Text,
+    pub lead: Text,
+    pub points: List<Text>,
+    pub source: Text,
+}
+
+/// A model that makes images, video or speech, or turns speech into text, named as its leaderboard names it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "load", derive(serde::Deserialize), serde(rename_all = "camelCase", deny_unknown_fields))]
+pub struct Media {
+    /// Its name on its leaderboard, as a file name: "gpt-image-2-6-sunburst".
+    pub id: Text,
+    pub name: Text,
+    pub maker: Text,
+    /// A short mark for its tile, for makers whose logos we don't carry.
+    pub mark: Text,
+    pub makes: Makes,
+    pub summary: Text,
+    /// Where you can use it without writing code. Empty when only its API offers it.
+    pub apps: List<Text>,
+    /// What it costs through its API, in the maker's units, or as a named source gives it.
+    pub cost: Text,
     pub sources: List<Text>,
 }
 

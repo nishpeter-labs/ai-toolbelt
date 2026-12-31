@@ -68,3 +68,10 @@
 .model-turn svg { flex:none; color:var(--muted); transition:translate var(--t-fast) }
 @media (hover:hover) { .model-turn a:hover { color:var(--emerald) } .model-turn a:first-child:hover svg { translate:-3px } .model-turn a+a:hover svg { translate:3px } }
 @media (--phone) { .model-turn a { min-height:60px; padding:10px 14px; gap:10px; font-size:var(--t3) } }
+
+/* What changed: the model's entries on What's new, newest first. */
+.model-changes { max-width:var(--measure); margin:0; padding:0; list-style:none }
+.model-changes li { display:grid; grid-template-columns:8em minmax(0,1fr); gap:4px 16px; padding:10px 0; border-top:1px solid var(--border); font-size:var(--t2); line-height:1.5 }
+.model-changes time { color:var(--muted); font-variant-numeric:tabular-nums }
+.model-changes a { display:inline-block; padding-block:3px; color:var(--ink); text-decoration:underline; text-underline-offset:3px }
+@media (--phone) { .model-changes li { grid-template-columns:minmax(0,1fr) } }

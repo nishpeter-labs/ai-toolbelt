@@ -229,7 +229,7 @@ pub fn effort_example() -> Option<String> {
     crate::sort(&mut all, |a, b| b.index.total_cmp(&a.index));
     let part = |e: &facts::Effort| {
         say!(
-            crate::words::fixed(e.index, 1),
+            crate::words::fixed(e.index, 0),
             " at ",
             crate::models::effort_name(&e.level),
             " effort, for ",

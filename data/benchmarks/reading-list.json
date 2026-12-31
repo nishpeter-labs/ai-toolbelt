@@ -1,6 +1,55 @@
 [
   {
     "area": "API models & apps",
+    "title": "Hugging Face · zai-org/GLM-5.4 (open weights)",
+    "url": "https://huggingface.co/zai-org/GLM-5.4",
+    "type": "Official model card",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenRouter · Google models and prices",
+    "url": "https://openrouter.ai/google",
+    "type": "Price check",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenRouter · Meta models and prices",
+    "url": "https://openrouter.ai/meta",
+    "type": "Price check",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "OpenRouter · GLM 5.4 providers and prices",
+    "url": "https://openrouter.ai/z-ai/glm-5.4",
+    "type": "Price check",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Kimi · K3.2 Flash release post",
+    "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+    "type": "Official announcement",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Kimi API Platform · K3.2 Flash quickstart (prices, limits)",
+    "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+    "type": "Official pricing",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Anthropic · Introducing Claude Opus 5.6 and Sonnet 5.6",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "type": "Vendor announcement",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
     "title": "Google · Introducing Gemini Titanium",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
     "type": "Vendor announcement",

@@ -1,0 +1,11 @@
+{
+  "id": "nano-banana-3",
+  "name": "Nano Banana 3",
+  "maker": "Google",
+  "mark": "G",
+  "makes": "images",
+  "summary": "Google’s newest image model, for making and editing images.",
+  "apps": ["The Gemini app, for everyone 18 and over, with limits that depend on your plan"],
+  "cost": "Through the Gemini API’s paid tier. Artificial Analysis lists it at about $0.034 an image.",
+  "sources": ["NANO_BANANA_3", "NANO_BANANA_3_API", "AA_IMAGE_PRICES"]
+}

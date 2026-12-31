@@ -8,12 +8,14 @@
 //! - `prices`: saves the prices each price page shows, once its changes have been read (`npm run prices`)
 //! - `icons`: rewrites crates/site/src/icon.rs and logo.rs from lucide-static and art/logos.json (`npm run icons`)
 //! - `art`: redraws the five computers in art/ (`npm run art`)
+//! - `indexnow`: tells search engines that share `IndexNow` about every page, after a release (`npm run indexnow`)
 //! - `lines`: fails if a line of Rust is over 120 characters (part of `npm run lint`)
 mod art;
 mod boards;
 mod budget;
 mod fresh;
 mod icons;
+mod indexnow;
 mod lines;
 mod prices;
 mod serve;
@@ -71,8 +73,10 @@ fn main() -> ExitCode {
         Some("icons") => icons::run(),
         Some("art") => art::run(),
         Some("lines") => lines::run(),
+        Some("indexnow") => indexnow::run(),
         _ => Err(
-            "usage: cargo run -q -p tasks -- serve | budget | fresh [--online] | boards | prices | icons | art | lines"
+            "usage: cargo run -q -p tasks -- serve | budget | fresh [--online] | boards | prices | icons | art | lines \
+            | indexnow"
                 .into(),
         ),
     };

@@ -4,6 +4,7 @@
   "lab": "OpenAI",
   "kind": "General",
   "released": null,
+  "verified": "2026-12-31",
   "role": "Lowest-cost OpenAI",
   "summary": "Simple, high-volume text and image tasks where price matters most.",
   "caution": "Scores lowest of OpenAI’s current models. Prompts over 272K tokens cost 2× for input and 1.5× for output.",

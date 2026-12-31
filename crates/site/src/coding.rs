@@ -2,6 +2,7 @@
 //! runner-up, the test behind it and the day it was decided, and the two leaderboards behind the picks are drawn below.
 use crate::{
     bits::{Tile, icon, out},
+    board::{bars, score},
     builders,
     frame::{Page, Section},
     icon::Icon,
@@ -19,8 +20,6 @@ pub const PATH: &str = "/coding";
 
 /// The jobs shown as picks, in the order a newcomer meets them.
 const JOBS: [&str; 4] = ["coding-agent", "coding-free", "app-builder", "frontend"];
-/// Entries drawn on each leaderboard.
-const SHOWN: usize = 10;
 
 /// What a pick names, as the page shows it: its name, its page on the site and its tile.
 struct Named {
@@ -55,6 +54,8 @@ fn named(of: Option<Of>, key: &str) -> Option<Named> {
             href: [builders::PATH, "#", b.id.0].concat(),
             tile: builders::mark(b),
         }),
+        // Models that make images, video and voice have a page of their own.
+        Of::Media => None,
     }
 }
 
@@ -62,9 +63,6 @@ fn named(of: Option<Of>, key: &str) -> Option<Named> {
 fn board(p: &Pick) -> Option<&'static Board> {
     let key = p.board.or(p.source)?;
     BOARDS.iter().find(|b| b.board == key)
-}
-fn score(b: &Board, key: &str) -> Option<f64> {
-    b.scores.iter().find(|(k, _)| *k == *key).map(|(_, s)| *s)
 }
 
 /// Where a pick's evidence lives, and when it was read or decided.
@@ -161,39 +159,6 @@ fn local_card() -> Html {
     }
 }
 
-/// A leaderboard's top entries as bars, the picks lit. Bars start from just below the last one shown, so the gaps
-/// that decide a pick are visible; the numbers are the board's own.
-fn bars(b: &Board, lit: &[&str], name: impl Fn(&str) -> (String, Option<String>)) -> Html {
-    let shown = &b.scores[..b.scores.len().min(SHOWN)];
-    let top = shown.iter().map(|(_, s)| *s).fold(f64::MIN, f64::max);
-    let low = shown.iter().map(|(_, s)| *s).fold(f64::MAX, f64::min);
-    let floor = low - (top - low) / 6.0;
-    let page = board_source(&b.source);
-    html! {
-        figure.coding-board {
-            ol {
-                @for (key, s) in shown {
-                    @let (label, href) = name(key);
-                    li.is-lit[lit.contains(&key.0)] {
-                        span.coding-bar-name {
-                            @if let Some(h) = href { a href=(h) { (label) } } @else { (label) }
-                        }
-                        span.coding-bar style={ "--w:" (trim((s - floor) / (top - floor) * 100.0)) "%" } {
-                            b { (trim(*s)) }
-                        }
-                    }
-                }
-            }
-            figcaption {
-                @if let Some(s) = page { (out(&s.url, html! { (s.title.0) })) } @else { (b.name.0) }
-                ", read "
-                (date(&b.read))
-                ". Higher is better."
-            }
-        }
-    }
-}
-
 fn job(id: &str) -> Option<&'static Pick> {
     PICKS.iter().find(|p| p.job == id)
 }
@@ -203,7 +168,7 @@ pub fn page() -> Page {
     let go = |p: &Pick| match p.of.unwrap_or(Of::Model) {
         Of::ToolModel => "See the tool",
         Of::Builder => "Compare app builders",
-        Of::Model => "See the model",
+        Of::Model | Of::Media => "See the model",
     };
     let lit = |id: &str| job(id).and_then(|p| p.pick).map(|k| k.0);
     let agents = BOARDS.iter().find(|b| b.board == "aa-coding-agents");

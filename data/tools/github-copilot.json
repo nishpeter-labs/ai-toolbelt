@@ -29,13 +29,13 @@
   ],
   "models": [
     "Claude Haiku 5.5",
-    "Claude Sonnet 5.5",
-    "Claude Opus 5.5 (Pro+ and above)",
+    "Claude Sonnet 5.6 and 5.5",
+    "Claude Opus 5.6 and 5.5 (5.5 on Pro+ and above)",
     "Claude Fable (Pro+ and above; admin must enable on Business/Enterprise)",
     "GPT-5.3-Codex to GPT-6.3 Astra",
     "Gemini 4 models",
     "Grok 4.5 and 4.7",
-    "Kimi K3 and K3.1 Pro",
+    "Kimi K3.1 Pro",
     "MAI Code 2 and Code 2 Flash"
   ],
   "limits": "Usage is metered in GitHub AI Credits (1 credit = $0.01); overage $0.01/credit. Inline completions unlimited on paid plans. Cloud agent on Pro, Pro+ and Max, not Free. Pro and above can also run Claude Code and Codex as agents.",

@@ -37,6 +37,11 @@
 .vm-dot b { translate:calc(var(--px)*1px) calc(var(--py)*1px); position:absolute; inset:2px; border-radius:50%; background:var(--c); color:#111; line-height:22px; box-shadow:0 0 0 2px #191b1a }
 .vm-dot.is-dim { opacity:.3 }
 .vm-dot.is-on { z-index:2 }
+.vm-field[role=listbox] .vm-dot { cursor:pointer }
+.vm-field:focus-visible { outline:2px solid var(--ink); outline-offset:6px }
+.vm-field:focus-visible .vm-dot.is-active { z-index:3 }
+.vm-field:focus-visible .is-active::before { inset:5.5px }
+.vm-field:focus-visible .is-active::before,.vm-field:focus-visible .is-active b { box-shadow:0 0 0 2px #191b1a,0 0 0 4px var(--emerald) }
 .vm-dot.is-on::before { inset:5.5px; box-shadow:0 0 0 2px #191b1a,0 0 0 4px var(--ink) }
 .vm-dot.is-on b { box-shadow:0 0 0 2px #191b1a,0 0 0 4px var(--ink) }
 /* A halo in the plate's own colour keeps a name readable where a line runs behind it. */

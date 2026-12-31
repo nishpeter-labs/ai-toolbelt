@@ -12,7 +12,7 @@ test.describe('without scripts', () => {
     const [low, high] = [scored[0], scored[scored.length - 1]];
     await expect(
       page.getByRole('img', {
-        name: `Scores of ${scored.length} models, from ${low.name} at ${low.score.toFixed(1)} to ${high.name} at ${high.score.toFixed(1)}. ${high.name} scores ${high.score.toFixed(1)}.`,
+        name: `Scores of ${scored.length} models, from ${low.name} at ${Math.round(low.score)} to ${high.name} at ${Math.round(high.score)}. ${high.name} scores ${Math.round(high.score)}.`,
       }),
     ).toBeVisible();
     await expect(page.locator('.shelf-apps a').first()).toContainText('Paid from $8 a month');
@@ -22,7 +22,7 @@ test.describe('without scripts', () => {
       page.locator('svg[role=img][aria-label^="16 GB of memory: Kept for the system 4 GB, "]'),
     ).toBeAttached();
     await page.goto('/models/gpt-6-3-astra');
-    await expect(page.locator('#h-score')).toContainText(`2nd of ${RULES.scored.length} models`);
+    await expect(page.locator('#h-score')).toContainText(`3rd of ${RULES.scored.length} models`);
     await expect(page.locator('.model-plain')).toHaveText(
       'One of the smartest models we track, but it’s one of the most expensive.',
     );
@@ -39,8 +39,8 @@ test('the skyline names the model under the pointer, and its bars are in proport
   await expect(bars).toHaveCount(RULES.scored.length);
   const heights = await bars.evaluateAll((all) => all.map((b) => b.getBoundingClientRect().height));
   expect([...heights].sort((a, b) => a - b)).toEqual(heights);
-  // Bars start at zero: the lowest score, 24.4, is 40% of the highest, 61.6.
-  expect(heights[0] / heights[heights.length - 1]).toBeCloseTo(24.4 / 61.6, 1);
+  // Bars start at zero: the lowest score, 24.4, is 38% of the highest, 65.
+  expect(heights[0] / heights[heights.length - 1]).toBeCloseTo(24.4 / 65, 1);
   expect(await bars.evaluateAll((all) => all.findIndex((b) => b.className === 'is-lit'))).toBe(
     RULES.scored.findLastIndex((m) => m.score === opus.score),
   );
@@ -48,10 +48,10 @@ test('the skyline names the model under the pointer, and its bars are in proport
   const box = (await page.locator('.sky-bars').boundingBox())!;
   await page.mouse.move(box.x + box.width - 3, box.y + 4);
   await expect(page.locator('.sky-bars i').last().locator('b')).toBeVisible();
-  await expect(page.locator('.sky-bars i').last().locator('b')).toContainText('Claude Fable 5.2');
+  await expect(page.locator('.sky-bars i').last().locator('b')).toContainText('Claude Opus 5.6');
   await expect(page.locator('.sky-ends')).toBeHidden();
   await page.mouse.move(box.x, box.y - 60);
-  await expect(page.locator('.sky-ends')).toContainText('GPT-6 Luna 24.4');
+  await expect(page.locator('.sky-ends')).toContainText('GPT-6 Luna 24');
 });
 
 test('the memory stack follows the computer you pick', async ({ page }) => {
@@ -108,6 +108,7 @@ test('chart text stays readable on a phone', async ({ page }) => {
     ['/coding/tools', ['.tool-grid']],
     ['/coding/builders', ['.summary-table', '.pair-grid']],
     ['/agents', ['.summary-table', '#hosted', '#yours']],
+    ['/make', ['.coding-picks', 'section[aria-labelledby="h-make-voice"] .coding-board']],
   ] as const) {
     await page.goto(path);
     await page.waitForSelector('html[data-ready]');
@@ -203,7 +204,7 @@ test('the comparison bars are drawn to scale and light the best answer', async (
   // Bars start at zero, so their lengths keep the same proportions as the figures beside them.
   expect(
     (await bar('How smart is it?', 'Gemini 4 Neon')) / (await bar('How smart is it?', 'GPT-6.3 Astra')),
-  ).toBeCloseTo(59.1 / 61.5, 1);
+  ).toBeCloseTo(59.1 / 61.46, 1);
   // Astra scores higher than Haiku but costs more.
   expect(await bar('How smart is it?', 'GPT-6.3 Astra')).toBeGreaterThan(
     await bar('How smart is it?', 'Claude Haiku 5.5'),
@@ -211,13 +212,9 @@ test('the comparison bars are drawn to scale and light the best answer', async (
   expect(await bar('What does it cost?', 'GPT-6.3 Astra')).toBeGreaterThan(
     await bar('What does it cost?', 'Claude Haiku 5.5'),
   );
-  await expect(score.locator('.is-best')).toHaveText(/GPT-6\.3 Astra61\.5/);
+  await expect(score.locator('.is-best')).toHaveText(/GPT-6\.3 Astra61/);
   await expect(price.locator('.is-best')).toHaveText(/Claude Haiku 5\.5\$[\d.]+/);
-  await expect(score.locator('li')).toHaveText([
-    /GPT-6\.3 Astra61\.5/,
-    /Gemini 4 Neon59\.1/,
-    /Claude Haiku 5\.5[\d.]+/,
-  ]);
+  await expect(score.locator('li')).toHaveText([/GPT-6\.3 Astra61/, /Gemini 4 Neon59/, /Claude Haiku 5\.5[\d.]+/]);
 });
 
 test('the bill follows the form, splits each cost and places it among every model', async ({ page, isMobile }) => {

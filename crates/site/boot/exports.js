@@ -70,7 +70,8 @@ const nearest = (e, reach) => {
       reach = away;
     }
   }
-  if (best && best.getAttribute('aria-pressed') !== 'true' && !best.classList.contains('is-near')) best.click();
+  const on = best?.getAttribute('aria-pressed') ?? best?.getAttribute('aria-selected');
+  if (best && on !== 'true' && !best.classList.contains('is-near')) best.click();
 };
 addEventListener(
   'pointermove',
@@ -80,6 +81,39 @@ addEventListener(
   { passive: true },
 );
 addEventListener('pointerdown', (e) => nearest(e, 60), { passive: true });
+// A chart that lists its marks takes the keyboard as one stop: across by price, up and down by score, Enter to pick.
+const steps = { ArrowRight: ['x', 1], ArrowLeft: ['x', -1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] };
+const chartList = (e) => e.target.getAttribute?.('role') === 'listbox' && e.target.matches('[data-near]') && e.target;
+const mark = (field, to) => {
+  field.querySelector('.is-active')?.classList.remove('is-active');
+  to?.classList.add('is-active');
+  if (to) field.setAttribute('aria-activedescendant', to.id);
+};
+addEventListener('focusin', (e) => {
+  const field = chartList(e);
+  if (field) mark(field, document.getElementById(field.getAttribute('aria-activedescendant')));
+});
+addEventListener('keydown', (e) => {
+  const field = chartList(e);
+  if (!field) return;
+  const all = [...field.querySelectorAll('[role=option]')],
+    now = document.getElementById(field.getAttribute('aria-activedescendant')) ?? all[0];
+  if (!now) return;
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    return now.click();
+  }
+  let to;
+  if (e.key === 'Home') to = all[0];
+  else if (e.key === 'End') to = all.at(-1);
+  else if (steps[e.key]) {
+    const [k, way] = steps[e.key],
+      line = all.toSorted((a, b) => a.dataset[k] - b.dataset[k]);
+    to = line[line.indexOf(now) + way];
+  } else return;
+  e.preventDefault();
+  if (to) mark(field, to);
+});
 // A table as CSV, read from the page itself.
 actions.csv = (el) => {
   const cell = (v) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);

@@ -1,0 +1,11 @@
+{
+  "id": "pixverse-v7",
+  "name": "PixVerse V7",
+  "maker": "PixVerse",
+  "mark": "PV",
+  "makes": "video",
+  "summary": "Makes video with sound at up to 2K, and up to 60 seconds in one go in a test mode.",
+  "apps": ["PixVerse’s web and phone apps"],
+  "cost": "Through PixVerse’s API. Artificial Analysis lists it at $8.45 a minute of video.",
+  "sources": ["PIXVERSE_V7", "AA_VIDEO_PRICES"]
+}

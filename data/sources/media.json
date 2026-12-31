@@ -1,0 +1,16 @@
+{
+  "IMAGES_26": { "title": "OpenAI · Introducing Images 2.6", "url": "https://openai.com/index/introducing-images-2-6/", "covers": "Official announcement, 4 Nov 2026; Sunburst and Flare, and where it's available" },
+  "NANO_BANANA_3": { "title": "Google · Introducing Nano Banana 3 in Gemini", "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/", "covers": "Official announcement, 8 Dec 2026; who can use it in the Gemini app" },
+  "NANO_BANANA_3_API": { "title": "Google · Nano Banana 3 brings precise creative control", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/", "covers": "Official announcement; API on the Gemini paid tier" },
+  "MUSE_VIDEO_2": { "title": "Meta · New Muse Image and Video features", "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/", "covers": "Official announcement, 16 Dec 2026; clip length, apps and API" },
+  "PIXVERSE_V7": { "title": "PixVerse · PixVerse unveils V7", "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7", "covers": "Official announcement, 15 Dec 2026; length, resolution and where to use it" },
+  "QWEN_TTS_4": { "title": "Alibaba Cloud · Qwen speech synthesis", "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-tts", "covers": "Official model guide; qwen-audio-4-tts, its regions and dialects" },
+  "QWEN_TTS_31": { "title": "Alibaba Cloud · qwen-audio-3.1-tts-plus", "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-tts-plus", "covers": "Official model page; price and languages" },
+  "ELEVEN_V4": { "title": "ElevenLabs · Eleven v4", "url": "https://elevenlabs.io/blog/eleven-v4", "covers": "Official announcement, 28 Sep 2026; languages and where it's available" },
+  "SCRIBE_V3": { "title": "ElevenLabs · Introducing Scribe v3", "url": "https://elevenlabs.io/blog/scribe-v3", "covers": "Official announcement, 10 Nov 2026; accuracy, languages and where it's available" },
+  "ELEVEN_API_PRICING": { "title": "ElevenLabs · API pricing", "url": "https://elevenlabs.io/pricing/api", "covers": "Official pricing" },
+  "AA_IMAGE_PRICES": { "title": "Artificial Analysis · Text to image leaderboard", "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image", "covers": "Independent leaderboard; lists each model's API price per 1,000 images" },
+  "AA_VIDEO_PRICES": { "title": "Artificial Analysis · Text to video leaderboard", "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video", "covers": "Independent leaderboard; lists each model's API price per minute" },
+  "KLING_45": { "title": "Kling AI · Kling 4.5 Preview is now live", "url": "https://kling.ai/release-note/release-notes/Kling_4_5_Preview", "covers": "Official release note: length, resolution, sound" },
+  "KLING_45_FEATURE": { "title": "Kling AI · Kling 4.5 Preview", "url": "https://kling.ai/feature/kling-4-5-preview", "covers": "Official product page: free drafts, credits, length" }
+}

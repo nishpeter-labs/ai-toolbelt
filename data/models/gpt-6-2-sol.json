@@ -4,6 +4,7 @@
   "lab": "OpenAI",
   "kind": "General",
   "released": "2026-11-17",
+  "verified": "2026-12-31",
   "role": "Everyday generalist",
   "summary": "Everyday coding, general work and tool-using agents.",
   "caution": "Same token prices as GPT-6.1 Sol. Prompts over 272K tokens cost 2× for input and 1.5× for output.",

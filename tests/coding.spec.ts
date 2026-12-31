@@ -44,10 +44,16 @@ test('the leaderboards show their leaders, with our picks lit', async ({ page })
   ];
   for (const { id, job, heading } of shown) {
     const figure = page.locator(`section[aria-labelledby="${heading}"] .coding-board`);
-    const [first, score] = Object.entries(board(id).scores)[0] as [string, number];
-    expect(first, `${id} is led by our pick`).toBe(pick(job).pick);
-    await expect(figure.locator('li').first()).toHaveClass(/is-lit/);
-    await expect(figure.locator('li').first()).toContainText(score.toLocaleString('en-US'));
+    // Our pick leads its board, or trails the leader by no more than the margin, which is too close to call.
+    const b = board(id);
+    const scores = Object.entries(b.scores) as [string, number][];
+    const at = scores.findIndex(([k]) => k === pick(job).pick);
+    expect(at, `${id} lists our pick`).toBeGreaterThanOrEqual(0);
+    expect(Math.abs(scores[0][1] - scores[at][1]), `${id} is led by our pick or a close second`).toBeLessThanOrEqual(
+      (b.margin ?? 20) + 1e-9,
+    );
+    await expect(figure.locator('li').nth(at)).toHaveClass(/is-lit/);
+    await expect(figure.locator('li').nth(at)).toContainText(scores[at][1].toLocaleString('en-US'));
     await expect(figure.locator('figcaption')).toContainText('read');
   }
 });

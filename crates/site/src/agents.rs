@@ -102,6 +102,11 @@ fn card(a: &Agent) -> Html {
                     dd { (c.license.0) " licence, " (out(c.url.0, html! { "on GitHub" })) }
                 }
             }
+            @if crate::agent_guide::of(a.id.0).is_some() {
+                p.agent-plans {
+                    a.text-link href=(crate::agent_guide::path(a.id.0)) { "Read the full " (a.name.0) " guide" }
+                }
+            }
             @if let Some(id) = a.app {
                 p.agent-plans {
                     a.text-link href={ "/apps/" (id) } { "Compare every " (app_name(a).unwrap_or(id.0)) " plan" }

@@ -4,14 +4,14 @@
   "lab": "OpenAI",
   "kind": "General",
   "released": "2026-12-11",
-  "verified": "2026-12-11",
+  "verified": "2026-12-31",
   "role": "Coding and visual design",
   "summary": "Analyze audio, review a screen recording or test a code change. Persistent mode supports longer tasks in Codex and the Responses API.",
   "caution": "Prompts over 272K tokens cost 2× for input and 1.5× for output, for the whole request. Fast mode costs 2×. There is no Ultrafast mode.",
   "prices": [
     { "from": "2026-12-11", "input": 8, "output": 40, "cached": 0.4, "batchOut": 20 }
   ],
-  "aa": { "index": 61.5, "effort": "Max", "taskCost": 8.065, "taskMinutes": 16.3 },
+  "aa": { "index": 61.46, "effort": "Max", "taskCost": 8.065, "taskMinutes": 16.3 },
   "aaNote": "Persistent mode is a separate option. The dial compares fixed efforts only.",
   "context": 1050000,
   "maxInput": 922000,
@@ -24,7 +24,7 @@
   "priceSource": "O63",
   "longContext": { "over": 272000, "inputMult": 2, "outputMult": 1.5 },
   "efforts": [
-    { "level": "max", "index": 61.5, "taskCost": 8.065, "reasoningTokens": 26468, "outputTokens": 52586, "taskMinutes": 16.3, "tps": null },
+    { "level": "max", "index": 61.46, "taskCost": 8.065, "reasoningTokens": 26468, "outputTokens": 52586, "taskMinutes": 16.3, "tps": null },
     { "level": "xhigh", "index": 58.9, "taskCost": 3.367, "reasoningTokens": 7430, "outputTokens": 23932, "taskMinutes": 7.3, "tps": null },
     { "level": "high", "index": 57.6, "taskCost": 2.392, "reasoningTokens": 3852, "outputTokens": 17061, "taskMinutes": 5.1, "tps": null },
     { "level": "medium", "index": 53.7, "taskCost": 1.205, "reasoningTokens": 1322, "outputTokens": 9845, "taskMinutes": 3, "tps": null },

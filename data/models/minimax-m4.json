@@ -10,9 +10,10 @@
   "lab": "MiniMax",
   "kind": "General",
   "released": "2026-12-04",
-  "role": "Highest index outside the US labs",
-  "summary": "MiniMax’s natively multimodal MoE with 2.74T total and 66B active parameters and a 1M-token window; the top Artificial Analysis score among non-US labs.",
-  "caution": "It takes about 22 minutes a benchmark task. MiniMax plans to release the weights after safety tests, but they aren’t out yet.",
+  "verified": "2026-12-31",
+  "role": "Low-cost multimodal agents",
+  "summary": "MiniMax’s natively multimodal MoE with 2.74T total and 66B active parameters and a 1M-token window.",
+  "caution": "It takes about 37 minutes a benchmark task. MiniMax plans to release the weights after safety tests, but they aren’t out yet.",
   "prices": [
     { "from": "2026-12-04", "input": 0.8, "output": 3.1, "cached": 0.05, "batchOut": null }
   ],

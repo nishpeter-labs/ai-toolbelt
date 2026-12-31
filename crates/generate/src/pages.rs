@@ -2,9 +2,9 @@
 use facts::{MODELS, ModelKind, SHORTLISTS};
 use rules::apps::TASKS;
 use site::{
-    agents, app, benchmarks, best, builders, coding, compare, cost, directory, find, frame::Page, hardware,
-    hardware_detail, home, info, local_cost, local_list, local_model, local_page, map, model, plans, setup, sources,
-    tools_page,
+    agent_guide, agents, app, benchmarks, best, builders, coding, compare, cost, directory, find, frame::Page,
+    hardware, hardware_detail, home, info, local_cost, local_list, local_model, local_page, make, map, model, plans,
+    setup, sources, tools_page,
 };
 
 /// The models with a page of their own.
@@ -18,6 +18,7 @@ pub fn all() -> Vec<Page> {
     pages.push(plans::page());
     pages.extend(app::all());
     pages.push(agents::page());
+    pages.extend(agent_guide::all());
     pages.extend([map::page(), directory::page(), model::specialists()]);
     pages.extend(general().map(model::page));
     pages.extend([
@@ -26,6 +27,7 @@ pub fn all() -> Vec<Page> {
         coding::page(),
         tools_page::page(),
         builders::page(),
+        make::page(),
         best::index(),
     ]);
     pages.extend(SHORTLISTS.iter().map(best::page));

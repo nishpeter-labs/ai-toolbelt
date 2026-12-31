@@ -10,6 +10,7 @@
   "lab": "Amazon",
   "kind": "General",
   "released": "2026-12-01",
+  "verified": "2026-12-31",
   "role": "Fast open-weights coding agent",
   "summary": "Amazon’s first open-weights frontier model, built for software engineering and agents. It has a 1M-token window and writes up to 128K tokens.",
   "caution": "It scores 35 but it’s quick, at about 345 tokens a second, and cheap, at $2.12 a benchmark task. Keeping requests in the US costs 10% more ($1.10 in, $3.30 out).",

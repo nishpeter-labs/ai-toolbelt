@@ -125,7 +125,7 @@ pub fn best_effort(m: &Model) -> Option<(&'static facts::Effort, String)> {
     } else {
         crate::say!(
             "It scores ",
-            crate::words::fixed(best.index, 1),
+            crate::words::fixed(best.index, 0),
             " against ",
             crate::words::trim(top),
             " at the top setting, for ",
@@ -139,7 +139,9 @@ pub fn best_effort(m: &Model) -> Option<(&'static facts::Effort, String)> {
 pub fn in_plain(score: f64, others: &[f64], cost: Option<f64>, costs: &[f64]) -> String {
     let share = |n: usize, of: usize| if of > 0 { n as f64 / of as f64 } else { 0.0 };
     let below = share(others.iter().filter(|s| **s < score).count(), others.len());
-    let smart = if below >= 0.85 {
+    let smart = if below >= 1.0 {
+        "The smartest model we track"
+    } else if below >= 0.85 {
         "One of the smartest models we track"
     } else if below >= 0.5 {
         "Smarter than most models we track"
@@ -333,7 +335,7 @@ pub fn comparisons() -> Vec<(&'static str, String, String, Vec<&'static str>)> {
             models.iter().map(|m| m.id.0).collect::<Vec<_>>(),
         )
     };
-    let mut all = vec![make("top", "The three top models".into(), flagships())];
+    let mut all = vec![make("top", "The best of the top three labs".into(), flagships())];
     if let Some((now, was)) = newest_upgrade().filter(|(_, was)| comparable(was)) {
         all.push(make(
             "upgrade",

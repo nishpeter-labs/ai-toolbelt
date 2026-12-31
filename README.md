@@ -12,6 +12,7 @@
 | Compare models you can build with, by price and independent score | [Models](https://aitoolbelt.site/models) |
 | Code with AI, or build an app without code | [AI for coding](https://aitoolbelt.site/coding) |
 | Hand tasks to an AI agent | [AI agents](https://aitoolbelt.site/agents) |
+| Make images or video, or work with voice | [Images, video and voice](https://aitoolbelt.site/make) |
 | Work out what a project would cost to run | [Calculator](https://aitoolbelt.site/cost) |
 | Run AI on your own computer | [Local AI](https://aitoolbelt.site/local) |
 | See where every number comes from | [Sources](https://aitoolbelt.site/sources) and [How it works](https://aitoolbelt.site/methods) |

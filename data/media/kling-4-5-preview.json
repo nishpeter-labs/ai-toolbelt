@@ -1,0 +1,11 @@
+{
+  "id": "kling-4-5-preview",
+  "name": "Kling 4.5 Preview",
+  "maker": "Kling AI",
+  "mark": "K",
+  "makes": "video",
+  "summary": "Makes clips from 3 to 45 seconds in one go, in 1080p, with dialogue, music and sound effects in stereo.",
+  "apps": ["Kling AI’s website, where you can make 480p drafts without paying"],
+  "cost": "Each clip uses credits from your Kling account. Kling hasn’t published a price for each clip.",
+  "sources": ["KLING_45", "KLING_45_FEATURE"]
+}

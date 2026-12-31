@@ -13,6 +13,7 @@
     "budget": "cargo run --quiet -p tasks -- budget",
     "icons": "cargo run --quiet -p tasks -- icons",
     "art": "cargo run --quiet -p tasks -- art",
+    "indexnow": "cargo run --quiet -p tasks -- indexnow",
     "og": "node scripts/og.mjs",
     "lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets --quiet -- -D warnings && cargo run --quiet -p tasks -- lines && biome check",
     "starter": "cd docs/starter && cmp ../../rust-toolchain.toml rust-toolchain.toml && cargo fmt --all --check && cargo clippy --workspace --all-targets --quiet -- -D warnings && cargo test --quiet --workspace && cargo run --quiet -p generate",

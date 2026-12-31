@@ -115,4 +115,5 @@
   .price-steps { margin-top:18px; padding:20px 16px 16px; border-radius:var(--r-xl) }
   .price-steps ul { gap:8px }
   .price-steps li { flex-flow:row wrap; align-items:center; gap:4px 12px; padding:12px 14px; border-radius:15px }
+  .price-steps .steps-change { margin-left:auto }
 }

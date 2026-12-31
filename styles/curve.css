@@ -15,7 +15,9 @@
 .curve-point[aria-pressed=true] span { color:var(--ink); font-weight:680 }
 .curve-point:hover::before { inset:8px }
 /* On the narrowest phones the first labels go under the line, clear of the scale and each other. */
+.curve-point.is-below span { bottom:auto; top:21px }
 @media (--phone) { .curve-point.is-early span { right:auto; left:23px; bottom:-1px } }
+@media (--phone) { .curve-point.is-early.is-below span { top:21px; bottom:auto } }
 
 /* ---------- Beside it: the chosen setting, in numbers and in a sentence ---------- */
 .effort { display:grid; grid-template-columns:minmax(0,1fr); gap:12px }

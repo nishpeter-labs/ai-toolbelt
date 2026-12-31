@@ -232,7 +232,7 @@ pub fn page(a: &'static App) -> Page {
                                         tr {
                                             td { a href=(path(m)) { (m.name.0) } small { (m.role.0) } }
                                             td { (rating(m)) }
-                                            td.num { @match score(m) { Some(s) => (fixed(s.index, 1)), None => "—" } }
+                                            td.num { @match score(m) { Some(s) => (fixed(s.index, 0)), None => "—" } }
                                             td.num.wide {
                                                 @match sample_cost(m, today()) { Some(c) => (price(c)), None => "—" }
                                             }

@@ -127,7 +127,7 @@ pub fn page(t: &'static Shortlist) -> Page {
     let facts = |m: &'static Model| {
         html! {
             dl {
-                @if let Some(a) = score(m) { div { dt { "Score" } dd { (fixed(a.index, 1)) } } }
+                @if let Some(a) = score(m) { div { dt { "Score" } dd { (fixed(a.index, 0)) } } }
                 @if let Some(c) = sample_cost(m, today()) { div { dt { "Sample request" } dd { (price(c)) } } }
                 div {
                     dt { "Input and output, per 1M" }

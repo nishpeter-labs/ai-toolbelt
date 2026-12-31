@@ -1,15 +1,16 @@
 //! Files beside the pages: the site map, robots.txt, the plain-text sheets for AI assistants, and the open data.
-use crate::meta::{clip, full_title, modified, url};
-use facts::{APPS, DATES, HARDWARE, LOCAL_MODELS, MODELS, ModelKind};
+use crate::meta::{clip, full_title, listed, modified, url};
+use facts::{APPS, CHANGES, Change, DATES, HARDWARE, LOCAL_MODELS, MODELS, ModelKind, News, source};
 use serde_json::{Map, Value, json};
 use site::{
     frame::{Page, SITE, SPECIALISTS},
+    info::change_id,
     local_answers::{SETUP_FIXES, machine_answer, memory_hold, model_answer, quick_setup},
     local_kit::machine,
     model::{path, slug},
     plans::{plan_hold, summary},
 };
-use std::{fs, path::Path};
+use std::{fmt::Write, fs, path::Path};
 
 const CC_BY: &str = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)";
 const AI_CRAWLERS: [&str; 16] = [
@@ -44,7 +45,117 @@ pub fn sitemap(pages: &[Page]) -> String {
     }
     out + "</urlset>\n"
 }
+/// The changes that have happened, newest first: announced ones wait until their day.
+fn happened() -> Vec<&'static Change> {
+    let mut all: Vec<_> = CHANGES.iter().filter(|c| c.date.0 <= rules::today()).collect();
+    all.sort_by(|a, b| b.date.0.cmp(a.date.0));
+    all
+}
+
+fn xml(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+}
+
+/// What's new as an Atom feed, for feed readers. Each entry links to its place on What's new and to its source.
+pub fn atom() -> String {
+    let all = happened();
+    let updated = all.first().map_or(DATES.updated.0, |c| c.date.0);
+    let mut out = format!(
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n\
+        <title>{FEED_TITLE}</title>\n<subtitle>{}</subtitle>\n<id>{SITE}/changelog</id>\n\
+        <link rel=\"alternate\" type=\"text/html\" href=\"{SITE}/changelog\"/>\n\
+        <link rel=\"self\" type=\"application/atom+xml\" href=\"{SITE}/feed.xml\"/>\n\
+        <updated>{updated}T00:00:00Z</updated>\n<author><name>AI Toolbelt</name><uri>{SITE}/</uri></author>\n\
+        <rights>CC BY 4.0</rights>\n",
+        xml(FEED_ABOUT)
+    );
+    for c in all {
+        let link = format!("{SITE}/changelog#{}", change_id(c));
+        let _ = write!(
+            out,
+            "<entry>\n<id>{link}</id>\n<title>{}</title>\n\
+            <link rel=\"alternate\" type=\"text/html\" href=\"{link}\"/>\n",
+            xml(&clean(c))
+        );
+        if let Some(src) = c.source.and_then(|k| source(&k)) {
+            let _ = writeln!(
+                out,
+                "<link rel=\"related\" href=\"{}\" title=\"{}\"/>",
+                xml(src.url.0),
+                xml(src.title.0)
+            );
+        }
+        let _ = write!(
+            out,
+            "<updated>{}T00:00:00Z</updated>\n<category term=\"{}\"/>\n<summary>{}</summary>\n</entry>\n",
+            c.date.0,
+            kind(c),
+            xml(c.body.0)
+        );
+    }
+    out + "</feed>\n"
+}
+
+/// The same changes as a JSON Feed (jsonfeed.org, version 1.1). `external_url` is the source each change was read from.
+pub fn json_feed() -> String {
+    let items: Vec<Value> = happened()
+        .into_iter()
+        .map(|c| {
+            let mut item = json!({
+                "id": format!("{SITE}/changelog#{}", change_id(c)),
+                "url": format!("{SITE}/changelog#{}", change_id(c)),
+                "title": clean(c),
+                "content_text": c.body.0,
+                "date_published": format!("{}T00:00:00Z", c.date.0),
+                "tags": std::iter::once(kind(c).to_string())
+                    .chain(
+                        c.models
+                            .iter()
+                            .filter_map(|id| MODELS.iter().find(|m| m.id == *id))
+                            .map(|m| m.name.0.into()),
+                    )
+                    .collect::<Vec<String>>(),
+            });
+            if let Some(src) = c.source.and_then(|k| source(&k)) {
+                item["external_url"] = json!(src.url.0);
+            }
+            item
+        })
+        .collect();
+    let feed = json!({
+        "version": "https://jsonfeed.org/version/1.1",
+        "title": FEED_TITLE,
+        "description": FEED_ABOUT,
+        "home_page_url": format!("{SITE}/changelog"),
+        "feed_url": format!("{SITE}/feed.json"),
+        "language": "en",
+        "authors": [{ "name": "AI Toolbelt", "url": format!("{SITE}/") }],
+        "items": items,
+    });
+    serde_json::to_string_pretty(&feed).expect("a feed is plain JSON") + "\n"
+}
+
+pub const FEED_TITLE: &str = "AI Toolbelt: what’s new";
+const FEED_ABOUT: &str =
+    "Model releases, price changes and updates to AI Toolbelt, each checked against the company’s own page.";
+
+fn clean(c: &Change) -> String {
+    c.title.0.replace(" (sources disagree)", " (sources disagree on this)")
+}
+
+fn kind(c: &Change) -> &'static str {
+    if c.kind == News::Atlas { "Site update" } else { "Models" }
+}
+
 pub fn robots() -> String {
+    if !listed() {
+        return format!(
+            "# A working copy of AI Toolbelt. The site itself is at {SITE}/\n\nUser-agent: *\nDisallow: /\n"
+        );
+    }
     let mut l = vec![
         "# AI Toolbelt welcomes search engines and AI assistants. Data is CC BY 4.0.".to_string(),
         format!("# Site map for AI assistants: {SITE}/llms.txt (full fact sheet: {SITE}/llms-full.txt)"),
@@ -103,9 +214,14 @@ pub fn llms(pages: &[Page]) -> String {
         ),
         String::new(),
     ]);
-    let sections: [Section; 9] = [
+    let sections: [Section; 10] = [
         ("Choose an AI app or agent", &|p| {
-            p == "/" || p == "/find" || p.starts_with("/for/") || p.starts_with("/apps") || p == "/agents"
+            p == "/"
+                || p == "/find"
+                || p.starts_with("/for/")
+                || p.starts_with("/apps")
+                || p == "/agents"
+                || p.starts_with("/agents/")
         }),
         ("API models and costs", &|p| {
             ["/models", "/pro", "/compare", "/cost"]
@@ -115,6 +231,7 @@ pub fn llms(pages: &[Page]) -> String {
         ("Coding: tools, app builders and picks", &|p| {
             p == "/coding" || p.starts_with("/coding/")
         }),
+        ("Images, video and voice", &|p| p == "/make"),
         ("Model shortlists by task", &|p| p.starts_with("/best")),
         ("Local AI: run AI on your own computer", &|p| {
             p == "/local"
@@ -217,7 +334,7 @@ pub fn llms_full() -> String {
             rules::models::score(m).map(|a| {
                 format!(
                     "Artificial Analysis Intelligence Index {}",
-                    rules::words::fixed(a.index, 1)
+                    rules::words::fixed(a.index, 0)
                 )
             }),
             m.context

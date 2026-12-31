@@ -10,6 +10,7 @@
   "lab": "StepFun",
   "kind": "General",
   "released": "2026-11-30",
+  "verified": "2026-12-31",
   "role": "Quick, low-cost reasoning",
   "summary": "StepFun’s flagship multimodal reasoning model with text, image and video input, a 1M-token window and up to 64K output.",
   "caution": "You can’t download it. Artificial Analysis gives its size as 600B parameters with 27B active, which StepFun hasn’t confirmed.",

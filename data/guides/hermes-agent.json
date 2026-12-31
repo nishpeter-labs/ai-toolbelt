@@ -1,0 +1,240 @@
+{
+  "agent": "hermes-agent",
+  "lead": "Hermes Agent is Nous Research’s free, open-source agent. It remembers what you work on, writes its own skills, runs jobs on a schedule and answers in the chat apps you already use. You can run it on your own computer, a server, an Android phone or Nous Research’s cloud, with almost any model.",
+  "starts": [
+    {
+      "who": "New to agents",
+      "title": "Get the desktop app",
+      "text": "Hermes Desktop runs on Mac, Windows and Linux. The first time it opens, a short setup chat on a free model walks you through it, so you need no account or API key to start.",
+      "source": "HERMES_V0220",
+      "link": {
+        "label": "Download Hermes Desktop",
+        "source": "HERMES_SITE"
+      }
+    },
+    {
+      "who": "Comfortable in a terminal",
+      "title": "Install it with one line",
+      "text": "The installer brings everything it needs. Setup then asks one question: how you want to power Hermes. Pick the free model to start, or sign in to Nous Portal for its paid models and tools.",
+      "commands": [
+        {
+          "label": "Mac, Linux or WSL2",
+          "text": "curl -fsSL https://hermesagent.com/install.sh | bash"
+        },
+        {
+          "label": "Windows PowerShell",
+          "text": "iex (irm https://hermesagent.com/install.ps1)"
+        },
+        {
+          "label": "Then set it up",
+          "text": "hermes setup"
+        }
+      ],
+      "source": "HERMES_INSTALL"
+    },
+    {
+      "who": "Running it all day",
+      "title": "Put it on a server",
+      "text": "Run the Docker image on a server, then connect the chat apps you want it to answer in. It keeps running when your laptop is closed, and updates by pulling a new image.",
+      "commands": [
+        {
+          "label": "Get the stable image",
+          "text": "docker pull nousresearch/hermes-agent:stable"
+        },
+        {
+          "label": "Connect chat apps",
+          "text": "hermes gateway setup"
+        }
+      ],
+      "source": "HERMES_V112"
+    }
+  ],
+  "abilities": [
+    {
+      "title": "Lives in your chat apps",
+      "text": "Talk to the same agent, with the same memory, from Telegram, Discord, Slack, WhatsApp, Signal, email or the command line.",
+      "source": "HERMES_SITE"
+    },
+    {
+      "title": "Remembers and learns",
+      "text": "It learns your projects, turns what worked into skills of its own, and keeps how it solved a problem for the next time.",
+      "source": "HERMES_SITE"
+    },
+    {
+      "title": "Runs jobs on a schedule",
+      "text": "Ask in plain words for a daily report, a backup or a briefing, and it runs unattended. It can suggest jobs too, and saves none until you approve.",
+      "source": "HERMES_V110"
+    },
+    {
+      "title": "Helpers that work in parallel",
+      "text": "It hands parts of a task to helper agents, each with its own chat and terminal. A helper stopped by a crash can pick up where it left off.",
+      "source": "HERMES_V100"
+    },
+    {
+      "title": "Uses your computer and the web",
+      "text": "It browses, fills in forms and drives your screen. Computer use now plans several clicks at a time: a drawing test went from 337 to 132 seconds.",
+      "source": "HERMES_V110"
+    },
+    {
+      "title": "Talk to it out loud",
+      "text": "Voice Chat runs on GPT-Live, Grok Voice, Gemini Live or ElevenLabs Realtime, and starts answering 1.2 to 2.2 seconds after you stop talking.",
+      "source": "HERMES_V110"
+    },
+    {
+      "title": "Makes images and video",
+      "text": "Give it photos of a person, a product or a place and it directs a video with them in it, up to six shots. It needs a paid Nous plan or your own FAL key.",
+      "source": "HERMES_V110"
+    },
+    {
+      "title": "Runs models on your own machine",
+      "text": "It installs llama.cpp for your hardware, rates each model against your graphics card and memory, and picks the best one that fits. Nothing leaves your computer.",
+      "source": "HERMES_V0220"
+    },
+    {
+      "title": "Works inside your apps",
+      "text": "Connect apps such as Linear and Notion with one sign-in, or add any MCP server, and manage them all from one screen.",
+      "source": "HERMES_V100"
+    },
+    {
+      "title": "One agent on all your machines",
+      "text": "Save a server by name and one chat can work on it. A cloud agent stays on when your computer is off, and the phone app reaches it from anywhere.",
+      "source": "HERMES_V110"
+    },
+    {
+      "title": "Thousands of plugins",
+      "text": "The plugin catalog grew to 2,918 entries in 1.0, with a Verified tier for plugins their own makers built.",
+      "source": "HERMES_V100"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mac",
+      "needs": "macOS 13 Ventura or later on Apple Silicon. Intel Macs use the command line.",
+      "how": "Desktop app or the command line"
+    },
+    {
+      "name": "Windows",
+      "needs": "Windows 11 22H2 or later for the app. Older Windows uses the command line or WSL2.",
+      "how": "Microsoft Store, desktop app or the command line"
+    },
+    {
+      "name": "Linux",
+      "needs": "Ubuntu 22.04, Debian 12 or newer for the app. Servers use the command line.",
+      "how": "AppImage or the command line"
+    },
+    {
+      "name": "Android",
+      "needs": "An arm64 phone with Termux. Supported on a best-effort basis.",
+      "how": "pkg install hermes-agent"
+    },
+    {
+      "name": "Docker",
+      "needs": "x86_64 or arm64. Update by pulling a new image.",
+      "how": "The nousresearch/hermes-agent image"
+    },
+    {
+      "name": "Nous Research’s cloud",
+      "needs": "Comes with a paid Nous Portal plan, one cloud agent per plan.",
+      "how": "Stays on when your computer is off"
+    },
+    {
+      "name": "Your phone",
+      "needs": "iOS or Android.",
+      "how": "The Hermes Mobile app talks to your agent"
+    }
+  ],
+  "safety": [
+    "Before a risky command, a helper model lets low-risk ones through, refuses clearly dangerous ones and asks you about the rest.",
+    "If you don’t answer within 5 minutes, the command is refused.",
+    "A short list of commands, such as deleting everything from the top of the disk, is always refused, even in YOLO mode.",
+    "When nobody is watching, as in a scheduled job, it won’t merge, publish a release or push to the main branch.",
+    "You can allow, ask or deny each tool, down to a single recipient or action.",
+    "Commands it runs can’t see your API keys, and it won’t read your .env files.",
+    "Inside Docker, Modal and other sandboxes, the container is the safety boundary, so it skips those command checks."
+  ],
+  "releases": [
+    {
+      "version": "1.1.2",
+      "date": "2026-12-27",
+      "lead": "A roll-up of 343 changes for the desktop apps, the command line, Docker and the cloud. The full notes come with 1.2.",
+      "points": [
+        "Version history for files in the desktop app, with preview, compare and restore.",
+        "Group chats that span your machines, with no setup.",
+        "A review screen for changes it wants to make to its memory.",
+        "An opt-in fallback when you reach a Nous plan limit.",
+        "Faster long chats, chat switching and busy gateways."
+      ],
+      "source": "HERMES_V112"
+    },
+    {
+      "version": "1.1",
+      "name": "The Marquee Release",
+      "date": "2026-12-23",
+      "lead": "Video you direct, a toolkit for plugin makers, and much faster computer use and voice.",
+      "points": [
+        "Videos starring the people and products in your photos, storyboards of up to six shots, and edits to your own footage. Video models grew from 21 to 49.",
+        "Computer use plans several clicks at a time, and three office tasks ran 17% faster for 19% less estimated API cost.",
+        "Voice Chat answers in 1.2 to 2.2 seconds, down from 8.8 to 12.5.",
+        "Long chats no longer stop for 10 to 40 seconds to compact.",
+        "A dropped connection no longer loses your work, for up to 6 hours, and goals can run 250 turns.",
+        "Allow, ask or deny for each tool. Skills no longer install from skills.sh or ClawHub."
+      ],
+      "source": "HERMES_V110"
+    },
+    {
+      "version": "1.0",
+      "name": "The Olympus Release",
+      "date": "2026-12-08",
+      "lead": "The first 1.0: a redesigned desktop app and an agent you can leave running.",
+      "points": [
+        "A redesigned desktop app and Webapp, with your cloud agents appearing once you sign in.",
+        "It starts at login, connects a new chat app without a restart and waits for your work before it restarts.",
+        "Setup asks one question and can start on a free model, with no account or key.",
+        "It keeps the prompt cache warm only while that saves you money.",
+        "A remote or cloud agent can use your own computer, only when you allow it.",
+        "The plugin catalog nearly tripled, from 1,051 to 2,918."
+      ],
+      "source": "HERMES_V100"
+    },
+    {
+      "version": "0.23",
+      "name": "The Hearth Release",
+      "date": "2026-11-05",
+      "lead": "One place for every conversation, and the desktop workspace in a browser tab.",
+      "points": [
+        "The Webapp serves the whole desktop workspace in a browser, off until you turn it on.",
+        "One gateway owns each chat, so the command line, desktop, editors and bots share one history.",
+        "Pictures show right in the terminal, and you can rewind a chat to an earlier message.",
+        "Paid tools show their price per call, with a spend limit for each chat.",
+        "The built-in skills were cut from 58 to 44."
+      ],
+      "source": "HERMES_V0230"
+    },
+    {
+      "version": "0.22",
+      "name": "The Threshold Release",
+      "date": "2026-10-13",
+      "lead": "The first tested stable release, built so a newcomer can start in minutes.",
+      "points": [
+        "A first launch that sets itself up in a short chat on a free model.",
+        "Connectors for apps such as Linear and Notion, with no account needed to start.",
+        "Local models in one click, sized to your graphics card and memory.",
+        "Signed desktop apps, including in the Microsoft Store.",
+        "A catalog of 600 reviewed plugins.",
+        "Sign in to websites with 1Password, Bitwarden or its own vault, without the model seeing the password."
+      ],
+      "source": "HERMES_V0220"
+    }
+  ],
+  "sources": [
+    "HERMES_SITE",
+    "HERMES_PORTAL",
+    "HERMES_PORTAL_DOCS",
+    "HERMES_INSTALL",
+    "HERMES_PLATFORMS",
+    "HERMES_DESKTOP",
+    "HERMES_SECURITY",
+    "HERMES_RELEASES",
+    "HERMES_CODE"
+  ]
+}

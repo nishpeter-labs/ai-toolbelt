@@ -8,8 +8,9 @@ use std::{
 
 /// Kinds of file written already packed, with Brotli at its strongest. Vercel packs the rest as it sends them, but
 /// quickly, so its files come out about a fifth bigger. vercel.json tells browsers these are packed. Only files a
-/// page's own code and pictures ask for are: anything else on the web may ask for a page without knowing Brotli.
-const PACKED: [&str; 4] = ["js", "wasm", "json", "svg"];
+/// page's own code asks for are: anything else on the web may ask for a page without knowing Brotli. Pictures are
+/// left to Vercel, since some browsers and proxies fail to show a packed picture.
+const PACKED: [&str; 3] = ["js", "wasm", "json"];
 
 /// dist/, where the site is written.
 pub struct Out(PathBuf);

@@ -4,9 +4,9 @@
   "lab": "Anthropic",
   "kind": "General",
   "released": "2026-09-28",
-  "role": "Scoped coding & writing",
-  "summary": "Everyday coding and agents; a writing-workflow candidate.",
-  "caution": "At max effort it costs about $10 per benchmark task, the same as Opus 5.5. Its lower token price only helps at lower effort.",
+  "role": "Previous Sonnet",
+  "summary": "Everyday coding and agents. Sonnet 5.6 replaced it on 21 December, at the same price.",
+  "caution": "At max effort it costs about $12 per benchmark task, about the same as Opus 5.5. Its lower token price only helps at lower effort.",
   "prices": [
     { "from": "2026-11-20", "input": 2, "output": 10, "cached": 0.1, "batchOut": 5 }
   ],
@@ -33,5 +33,6 @@
   "discounts": { "cacheRead": 0.05, "batch": 0.5 },
   "caps": { "tools": true, "structured": true, "computerUse": true },
   "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-  "benchmarkTable": "anthropic-claude-sonnet-5-5"
+  "benchmarkTable": "anthropic-claude-sonnet-5-5",
+  "superseded": "sonnet56"
 }

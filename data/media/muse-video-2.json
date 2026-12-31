@@ -1,0 +1,11 @@
+{
+  "id": "muse-video-2",
+  "name": "Muse Video 2",
+  "maker": "Meta",
+  "mark": "M",
+  "makes": "video",
+  "summary": "Makes clips up to 30 seconds long, with sound that matches what’s on screen.",
+  "apps": ["Instagram, Edits, WhatsApp and Messenger"],
+  "cost": "Through Meta’s API. Artificial Analysis lists it at $4.80 a minute of video.",
+  "sources": ["MUSE_VIDEO_2", "AA_VIDEO_PRICES"]
+}

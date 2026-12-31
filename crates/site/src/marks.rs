@@ -117,6 +117,8 @@ pub fn maker_mark(name: &str) -> &'static str {
         _ => "",
     }
 }
+/// Tools shown with their initials until their maker offers a logo file we can use.
+pub const TOOLS_WITHOUT_LOGO: &[&str] = &["botdev"];
 pub fn tool_mark(id: &str) -> &'static str {
     match id {
         "llama-cpp" => "llamacpp.svg",

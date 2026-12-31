@@ -10,9 +10,10 @@
   "lab": "Z.ai",
   "kind": "General",
   "released": "2026-12-02",
+  "verified": "2026-12-31",
   "role": "Loop Transformer with three effort levels",
   "summary": "Z.ai’s first Loop Transformer model: about 750B parameters, reusing 28 GLM-5 layers over two passes, with Low, High and Max reasoning, a 1M-token window and up to 128K output.",
-  "caution": "It costs about $6.62 a benchmark task at Max, more than Amazon Ergo or MiniMax-M4. Low effort costs $3.47 and scores 26.6. You can’t download it.",
+  "caution": "It costs about $6.62 a benchmark task at Max, more than Amazon Ergo or MiniMax-M4. Low effort costs $3.47 and scores 27. Z.ai has since put the weights on Hugging Face, but at 754B parameters they’re far too big for a home computer.",
   "prices": [
     { "from": "2026-12-02", "input": 1.4, "output": 4.4, "cached": 0.26, "batchOut": null }
   ],
@@ -20,9 +21,9 @@
   "context": 1000000,
   "maxOutput": 128000,
   "modalities": "Text + image + video → text",
-  "access": "Z.ai’s API (glm-5.4) and Amazon Bedrock, where keeping requests in the US costs 10% more.",
+  "access": "Z.ai’s API (glm-5.4) and Amazon Bedrock, where keeping requests in the US costs 10% more. Open weights on Hugging Face.",
   "tasks": ["Coding"],
-  "sources": ["Z1", "Z2", "Z3", "B11"],
+  "sources": ["Z1", "Z2", "Z3", "Z4", "OR_ZAI", "B11"],
   "priceSource": "Z2",
   "efforts": [
     { "level": "max", "index": 37.2, "taskCost": 6.624, "reasoningTokens": 49146, "outputTokens": 87171, "taskMinutes": 15.2, "tps": 98 },

@@ -38,7 +38,7 @@ export const BENCHMARK_CONFLICTS: Fact[] = read('benchmarks/conflicts.json');
 export const READING_LIST: Fact[] = read('benchmarks/reading-list.json');
 
 export const SPEC_PATH = '/models/specialist-models';
-const slug = (name: string) =>
+export const slug = (name: string) =>
   name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')

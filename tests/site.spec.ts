@@ -216,7 +216,7 @@ test.describe('journeys', () => {
     // Command palette preset for the top three models loads all 3 models into /compare
     await page.goto('/');
     await page.getByRole('button', { name: 'Search models, apps, and tools' }).click();
-    await page.getByText('Compare: the three top models').click();
+    await page.getByText('Compare: the best of the top three labs').click();
     const top = RULES.comparisons.find((c) => c.id === 'top')!;
     await expect.poll(() => new URL(page.url()).searchParams.get('m')).toBe(top.ids.join(','));
     await expect(page.locator('.compare-pick strong')).toHaveText(top.ids.map((id) => MODELS_BY_ID.get(id)!.name));
@@ -446,7 +446,7 @@ test.describe('journeys', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Search models, apps, and tools' }).click();
     const cmdInput = page.getByRole('combobox', { name: 'Search models, apps, and tools' });
-    await cmdInput.fill('opus');
+    await cmdInput.fill('opus 5.5');
     const firstRow = page.locator('.cmd-row').first();
     await expect(firstRow).toContainText('Claude Opus 5.5');
     // Inline +Compare adds Opus without navigating away
@@ -495,6 +495,7 @@ test.describe('journeys', () => {
     // 4. /models URL state sync (?new=1&frontier=1) + aria-sort header toggle
     await page.goto('/models?new=1');
     await expect(page.getByRole('button', { name: /New only/ })).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/models');
     const indexTh = page.locator('th[aria-sort]').first();
     await expect(indexTh).toHaveAttribute('aria-sort', 'descending');
     await indexTh.getByRole('button').click();
@@ -517,7 +518,7 @@ test('chart points can be reached by keyboard after moving between pages', async
   await page.goto('/models');
   await page.waitForSelector('html[data-ready]');
   for (const [link, points] of [
-    ['a[href^="/pro"]', '.vm-dot'],
+    ['a[href^="/pro"]', '.vm-field[role=listbox]'],
     ['a[href^="/models/"]', 'input[name=effort]'],
   ]) {
     await page.locator(`main ${link}`).first().click();
@@ -527,6 +528,23 @@ test('chart points can be reached by keyboard after moving between pages', async
     await page.goto('/models');
     await page.waitForSelector('html[data-ready]');
   }
+});
+
+test('the arrow keys move along the map and Enter picks the model', async ({ page }) => {
+  await page.goto('/pro');
+  await page.waitForSelector('html[data-ready]');
+  const map = page.locator('.vm-field[role=listbox]');
+  await map.focus();
+  await page.keyboard.press('End');
+  const last = await map.getAttribute('aria-activedescendant');
+  await page.keyboard.press('Home');
+  const first = await map.getAttribute('aria-activedescendant');
+  expect(first).not.toEqual(last);
+  await page.keyboard.press('ArrowRight');
+  const picked = await map.getAttribute('aria-activedescendant');
+  await page.keyboard.press('Enter');
+  await expect(page.locator(`#${picked}`)).toHaveAttribute('aria-selected', 'true');
+  await expect(map).toBeFocused();
 });
 
 test.skip('going Back while a page is loading never leaves a blank page', async ({ page }) => {

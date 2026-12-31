@@ -19,6 +19,7 @@ const PAGES = [
   '/coding/tools',
   '/coding/builders',
   '/agents',
+  '/make',
   '/best',
   '/best/coding',
   '/benchmarks?q=Vals',

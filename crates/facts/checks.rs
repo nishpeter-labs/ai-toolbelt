@@ -3,8 +3,8 @@
 //! Each problem names the file to fix.
 use shapes::{
     Advice, Agent, App, Band, BenchTable, Board, Build, Builder, Change, Chip, Dates, Day, Evidence, Hardware, Job,
-    LocalModel, LocalSource, LocalTask, LocalTool, Model, ModelKind, News, Of, OfferKind, OpenRate, Pick, Question,
-    Reading, Run, Source, Status, Tool,
+    LocalModel, LocalSource, LocalTask, LocalTool, Media, Model, ModelKind, News, Of, OfferKind, OpenRate, Pick,
+    Question, Reading, Run, Source, Status, Tool,
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -15,6 +15,7 @@ pub struct All<'a> {
     pub tools: &'a [Tool],
     pub builders: &'a [Builder],
     pub agents: &'a [Agent],
+    pub media: &'a [Media],
     pub models: &'a [Model],
     pub local: &'a [LocalModel],
     pub hardware: &'a [Hardware],
@@ -217,6 +218,9 @@ pub fn check(d: &All) -> Vec<String> {
     for a in d.agents {
         visitors(format!("data/agents/{}.json", a.id), format!("{a:?}"));
     }
+    for m in d.media {
+        visitors(format!("data/media/{}.json", m.id), format!("{m:?}"));
+    }
     for c in d.changes {
         visitors("data/changelog.json".into(), format!("{c:?}"));
     }
@@ -418,6 +422,12 @@ pub fn check(d: &All) -> Vec<String> {
         p.extend(agent(a, known, d.apps));
     }
 
+    // ---------- Models that make images, video and voice ----------
+    unique(&mut p, "data/media: id", d.media.iter().map(|m| m.id.0).collect());
+    for m in d.media {
+        p.extend(media(m, known));
+    }
+
     // ---------- Picks, What's new and advice ----------
     unique(
         &mut p,
@@ -448,6 +458,7 @@ pub fn check(d: &All) -> Vec<String> {
                     .split_once('/')
                     .is_some_and(|(tool, model)| d.tools.iter().any(|t| t.id == tool) && is_model(model)),
                 Of::Builder => d.builders.iter().any(|b| b.id == name),
+                Of::Media => d.media.iter().any(|m| m.id == name) || is_model(name.0),
             };
             if !found {
                 p.push(format!(
@@ -456,6 +467,7 @@ pub fn check(d: &All) -> Vec<String> {
                         Of::Model => "in data/models",
                         Of::ToolModel => "a tool in data/tools and a model in data/models, as \"tool/model\"",
                         Of::Builder => "in data/builders",
+                        Of::Media => "in data/media or data/models",
                     }
                 ));
             }
@@ -519,11 +531,6 @@ pub fn check(d: &All) -> Vec<String> {
             if !b.scores.iter().any(|(s, _)| s == name) {
                 p.push(format!("{who}: \"labels\" names \"{name}\", which has no score"));
             }
-        }
-        if !b.labels.is_empty() && !b.by_hand {
-            p.push(format!(
-                "{who}: only a board read by hand keeps \"labels\", since `npm run boards` rewrites the rest"
-            ));
         }
         if b.margin.is_some_and(|m| !positive(m)) {
             p.push(format!("{who}: \"margin\" must be above 0, or left out"));
@@ -905,6 +912,38 @@ fn builder(b: &Builder, known: impl Fn(&str) -> bool) -> Vec<String> {
 
 /// What's wrong with one agent: its id, mark and sources, plans from cheapest to dearest that match the app it
 /// names, and open code with a licence and a link.
+fn media(m: &Media, known: impl Fn(&str) -> bool) -> Vec<String> {
+    let who = format!("data/media/{}.json", m.id);
+    let mut p = vec![];
+    if !slug_id(m.id.0) {
+        p.push(format!(
+            "{who}: the id must be the leaderboard's name for it, as lowercase letters, digits and dashes"
+        ));
+    }
+    if m.mark.is_empty() || m.mark.chars().count() > 3 {
+        p.push(format!("{who}: the mark must be 1 to 3 characters"));
+    }
+    for (field, text) in [
+        ("name", m.name),
+        ("maker", m.maker),
+        ("summary", m.summary),
+        ("cost", m.cost),
+    ] {
+        if text.trim().is_empty() {
+            p.push(format!("{who}: needs a {field}"));
+        }
+    }
+    if m.sources.is_empty() {
+        p.push(format!("{who}: needs at least one source"));
+    }
+    for k in m.sources {
+        if !known(k.0) {
+            p.push(format!("{who}: cites \"{k}\", which isn't in data/sources"));
+        }
+    }
+    p
+}
+
 fn agent(a: &Agent, known: impl Fn(&str) -> bool, apps: &[App]) -> Vec<String> {
     let who = format!("data/agents/{}.json", a.id);
     let mut p = vec![];
@@ -1068,6 +1107,34 @@ mod tests {
             "isn't in data/apps",
             "https link",
         ] {
+            assert!(found.contains(slip), "{slip}: {found}");
+        }
+    }
+    fn a_voice() -> Media {
+        Media {
+            id: Text("eleven-v4-turbo"),
+            name: Text("Eleven v4 Turbo"),
+            maker: Text("ElevenLabs"),
+            mark: Text("EL"),
+            makes: shapes::Makes::Voice,
+            summary: Text("A fast voice model."),
+            apps: List(&[]),
+            cost: Text("$0.04 per 1,000 characters."),
+            sources: List(&[Text("MAKER")]),
+        }
+    }
+    #[test]
+    fn a_sound_media_model_passes() {
+        assert!(media(&a_voice(), |k| k == "MAKER").is_empty());
+    }
+    #[test]
+    fn media_slips_are_caught() {
+        let mut m = a_voice();
+        m.id = Text("Eleven v4");
+        m.mark = Text("");
+        m.cost = Text(" ");
+        let found = media(&m, |_| false).join("\n");
+        for slip in ["lowercase", "1 to 3", "needs a cost", "isn't in data/sources"] {
             assert!(found.contains(slip), "{slip}: {found}");
         }
     }

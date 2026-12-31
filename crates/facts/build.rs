@@ -3,9 +3,9 @@
 mod checks;
 use serde::de::DeserializeOwned;
 use shapes::{
-    Advice, Agent, App, BenchTable, Board, Build, Builder, Change, Chip, Conflict, Dates, Device, FitBuild, Fits,
-    Format, Hardware, Input, Job, List, LocalModel, LocalSource, LocalTool, Model, OpenRate, Pick, Plan, Plans, Pool,
-    Preset, Question, Reading, Run, Shortlist, Source, Term, Text, Tool, ToolPick,
+    Advice, Agent, AgentGuide, App, BenchTable, Board, Build, Builder, Change, Chip, Conflict, Dates, Device, FitBuild,
+    Fits, Format, Hardware, Input, Job, List, LocalModel, LocalSource, LocalTool, Media, Model, OpenRate, Pick, Plan,
+    Plans, Pool, Preset, Question, Reading, Run, Shortlist, Source, Term, Text, Tool, ToolPick,
 };
 use std::{
     collections::BTreeMap,
@@ -125,6 +125,8 @@ fn main() {
     let tools: Vec<Tool> = f.folder("tools", |t: &Tool| t.id.to_string());
     let builders: Vec<Builder> = f.folder("builders", |b: &Builder| b.id.to_string());
     let agents: Vec<Agent> = f.folder("agents", |a: &Agent| a.id.to_string());
+    let guides: Vec<AgentGuide> = f.folder("guides", |g: &AgentGuide| g.agent.to_string());
+    let media: Vec<Media> = f.folder("media", |m: &Media| m.id.to_string());
     let models: Vec<Model> = f.folder("models", |m: &Model| slug(&m.name));
     let local: Vec<LocalModel> = f.folder("local/models", |m: &LocalModel| m.id.to_string());
     let hardware: Vec<Hardware> = f.folder("local/hardware", |h: &Hardware| h.id.to_string());
@@ -152,6 +154,7 @@ fn main() {
     sources.extend(f.keyed("sources/tools.json"));
     sources.extend(f.keyed("sources/builders.json"));
     sources.extend(f.keyed("sources/agents.json"));
+    sources.extend(f.keyed("sources/media.json"));
     let runs: Vec<Run> = f.list("local/runs.json");
     let questions: Vec<Question> = f.list("local/faq.json");
     let mut local_sources: BTreeMap<String, LocalSource> = f.keyed("local/sources.json");
@@ -204,6 +207,7 @@ fn main() {
             tools: &tools,
             builders: &builders,
             agents: &agents,
+            media: &media,
             models: &models,
             local: &local,
             hardware: &hardware,
@@ -301,7 +305,38 @@ fn main() {
         .collect();
     f.write_keyed("TOOL_PICKS", "ToolPick", &tool_picks);
     f.write_list("BUILDERS", "Builder", &builders);
+    for g in &guides {
+        let who = format!("data/guides/{}.json", g.agent);
+        if !agents.iter().any(|a| a.id == g.agent) {
+            f.problems.push(format!("{who}: \"{}\" isn't in data/agents", g.agent));
+        }
+        let cited = g
+            .starts
+            .iter()
+            .map(|x| x.source)
+            .chain(g.abilities.iter().map(|x| x.source));
+        for k in g
+            .sources
+            .iter()
+            .copied()
+            .chain(cited)
+            .chain(g.releases.iter().map(|r| r.source))
+        {
+            if !sources.contains_key(k.0) {
+                f.problems
+                    .push(format!("{who}: cites \"{k}\", which isn't in data/sources"));
+            }
+        }
+        for r in g.releases.0 {
+            if r.date.len() != 10 || r.date.as_bytes()[4] != b'-' {
+                f.problems
+                    .push(format!("{who}: release {} needs its date as YYYY-MM-DD", r.version));
+            }
+        }
+    }
     f.write_list("AGENTS", "Agent", &agents);
+    f.write_list("GUIDES", "AgentGuide", &guides);
+    f.write_list("MEDIA", "Media", &media);
     f.write_list("MODELS", "Model", &models);
     f.write_list("LOCAL_MODELS", "LocalModel", &local);
     let text = |s: String| Text(s.leak());

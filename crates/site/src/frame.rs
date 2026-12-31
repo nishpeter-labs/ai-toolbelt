@@ -87,6 +87,7 @@ impl Section {
                 link("/compare", "Compare", "Up to four models side by side"),
                 CALCULATOR,
                 link(crate::coding::PATH, "Coding", "Tools, models and app builders"),
+                link(crate::make::PATH, "Media", "The best AI for images, video and voice"),
                 link("/best", "Shortlists", "Which model to try for each task"),
             ],
             Section::Local => vec![
@@ -387,6 +388,7 @@ fn footer(p: &Page) -> Html {
                             (crate::coding::PATH.into(), "AI for coding".into()),
                             (crate::tools_page::PATH.into(), "Coding tools".into()),
                             (crate::builders::PATH.into(), "App builders".into()),
+                            (crate::make::PATH.into(), "Images, video and voice".into()),
                             ("/best".into(), "Shortlists".into()),
                             (SPECIALISTS.into(), "Specialist models".into()),
                         ],

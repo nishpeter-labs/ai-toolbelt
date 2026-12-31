@@ -1,7 +1,7 @@
 //! Which model a leaderboard says is best for a job, and whether that's enough to look at our pick again. Nothing here
 //! changes a pick: `npm run fresh` lists what it finds, and a pick changes only when someone edits data/picks.json.
 use crate::models::{retired, slug};
-use facts::{Board, Day, Model, MustHave, Pick};
+use facts::{Board, Day, MEDIA, Model, MustHave, Of, Pick};
 
 /// Points ahead that count as better, on a board that doesn't set its own.
 const MARGIN: f64 = 20.0;
@@ -15,8 +15,13 @@ pub struct Challenger {
     pub lead: f64,
 }
 
-fn margin(b: &Board) -> f64 {
+pub fn margin(b: &Board) -> f64 {
     b.margin.unwrap_or(MARGIN)
+}
+/// Whether a lead is more than the margin. Scores like 1.87 and 1.67 don't subtract exactly, so a lead of exactly
+/// the margin stays inside it.
+fn clear_of(b: &Board, lead: f64) -> bool {
+    lead > margin(b) + 1e-9
 }
 fn score(b: &Board, model: &str) -> Option<f64> {
     b.scores.iter().find(|(name, _)| *name == *model).map(|(_, s)| *s)
@@ -40,14 +45,26 @@ fn listed<'a>(models: &'a [Model], name: &str) -> Option<&'a Model> {
     let model = name.rsplit_once('/').map_or(name, |(_, m)| m);
     models.iter().find(|m| slug(&m.name) == model)
 }
-/// Whether a model is on the site and has everything the job needs.
+/// A model that makes images, video or speech, in data/media.
+fn media(pick: &Pick, name: &str) -> bool {
+    pick.of == Some(Of::Media) && MEDIA.iter().any(|m| m.id == name)
+}
+/// Whether a model is on the site and has everything the job needs. A model in data/media has nothing more to show.
 fn qualifies(pick: &Pick, models: &[Model], name: &str, today: &str) -> bool {
-    listed(models, name).is_some_and(|m| {
-        pick.must_have.iter().all(|need| match need {
-            MustHave::PriceKnown => m.prices.is_some(),
-            MustHave::PublicAccess => !m.restricted && !retired(m, today),
+    media(pick, name)
+        || listed(models, name).is_some_and(|m| {
+            pick.must_have.iter().all(|need| match need {
+                MustHave::PriceKnown => m.prices.is_some(),
+                MustHave::PublicAccess => !m.restricted && !retired(m, today),
+            })
         })
-    })
+}
+/// The day a model came out, from its page on the site, or else from the board.
+fn released(models: &[Model], board: &Board, name: &str) -> Option<&'static str> {
+    listed(models, name)
+        .and_then(|m| m.released)
+        .or_else(|| board.released.iter().find(|(k, _)| *k == *name).map(|(_, day)| *day))
+        .map(|day| day.0)
 }
 
 /// The model to consider instead of our pick: it leads the job's board by more than the margin, and it's either been
@@ -58,13 +75,11 @@ pub fn review(pick: &Pick, boards: &[Board], models: &[Model], today: &str) -> O
     let counts = |name: &str| qualifies(pick, models, name, today);
     let (name, top) = leader(board, counts)?;
     let lead = ahead(board, top, score(board, &ours)?);
-    let settled = listed(models, name)
-        .and_then(|m| m.released)
-        .is_some_and(|day| Day::of(today) - Day::of(&day) >= SETTLED)
+    let settled = released(models, board, name).is_some_and(|day| Day::of(today) - Day::of(day) >= SETTLED)
         || boards
             .iter()
             .any(|b| b.board != board.board && leader(b, counts).is_some_and(|(first, _)| first == name));
-    (name != ours.0 && lead > margin(board) && settled).then(|| Challenger {
+    (name != ours.0 && clear_of(board, lead) && settled).then(|| Challenger {
         model: name.into(),
         lead,
     })
@@ -75,7 +90,8 @@ pub fn missing(pick: &Pick, boards: &[Board], models: &[Model]) -> Option<Challe
     let board = boards.iter().find(|b| Some(b.board) == pick.board)?;
     let (name, top) = leader(board, |_| true)?;
     let lead = ahead(board, top, score(board, &pick.pick?)?);
-    (listed(models, name).is_none() && lead > margin(board)).then(|| Challenger {
+    let on_site = listed(models, name).is_some() || media(pick, name);
+    (!on_site && clear_of(board, lead)).then(|| Challenger {
         model: name.into(),
         lead,
     })

@@ -24,6 +24,6 @@
       "note": "At least $100 of credits, for up to 15 collaborators."
     }
   ],
-  "note": "The pricing page lists no free plan.",
-  "sources": ["REPLIT_PRICING"]
+  "note": "There’s no free plan: since November 2026, new users get a 3-day trial of Core instead.",
+  "sources": ["REPLIT_PRICING", "REPLIT_STARTER"]
 }

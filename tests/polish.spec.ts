@@ -55,6 +55,7 @@ test('every page title starts at the same height', async ({ page }) => {
     '/coding/tools',
     '/coding/builders',
     '/agents',
+    '/make',
     '/best',
     '/changelog',
     '/methods',

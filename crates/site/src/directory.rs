@@ -351,7 +351,7 @@ impl Dir {
                         [
                             m.name.0.to_string(),
                             m.lab.0.into(),
-                            dash(self.score(m).map(|e| fixed(e.index, 1))),
+                            dash(self.score(m).map(|e| fixed(e.index, 0))),
                             dash(p.map(|p| rate(p.input))),
                             dash(p.map(|p| rate(p.output))),
                             dash(sample_cost(m, today()).map(price)),
@@ -813,7 +813,7 @@ pub fn view(d: &Dir) -> Html {
                                                         @match e {
                                                             Some(e) => {
                                                                 span.micro-bar {
-                                                                    strong { (fixed(e.index, 1)) }
+                                                                    strong { (fixed(e.index, 0)) }
                                                                     span.micro-bar-track {
                                                                         span.micro-bar-fill
                                                                             style={

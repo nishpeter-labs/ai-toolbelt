@@ -387,7 +387,7 @@ pub fn view(v: &MapView) -> Html {
                     dl.map-facts {
                         div {
                             dt { "Score" @if let Some(e) = eff { ", " (crate::directory::effort_label(e.level)) } }
-                            dd { @match eff { Some(e) => (fixed(e.index, 1)), None => "—" } }
+                            dd { @match eff { Some(e) => (fixed(e.index, 0)), None => "—" } }
                         }
                         div { dt { "Sample request" } dd { @match req { Some(c) => (price(c)), None => "—" } } }
                         div {
@@ -401,7 +401,7 @@ pub fn view(v: &MapView) -> Html {
                             "Not measured at "
                             (effort_label(v.effort))
                             ". Its main score is "
-                            (fixed(h.index, 1))
+                            (fixed(h.index, 0))
                             " at "
                             (effort_label(h.level))
                             "."
@@ -429,7 +429,7 @@ pub fn view(v: &MapView) -> Html {
                 }
             }
             p.map-note {
-                "Point at, tap or tab through the dots. "
+                "Point at or tap a dot, or tab to the map and use the arrow keys. "
                 (active().count() - scored_all.len())
                 " models have no current score or token price: "
                 a.text-link href=(directory) { "see the full directory" }
@@ -499,7 +499,7 @@ pub fn view(v: &MapView) -> Html {
                                             td.num {
                                                 @if let Some(e) = e {
                                                     span.micro-bar {
-                                                        strong { (fixed(e.index, 1)) }
+                                                        strong { (fixed(e.index, 0)) }
                                                         span.micro-bar-track {
                                                             span.micro-bar-fill
                                                                 style={

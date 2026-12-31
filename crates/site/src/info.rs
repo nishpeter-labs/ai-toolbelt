@@ -69,10 +69,18 @@ fn say_n(v: f64) -> String {
     ["$", &trim(v)].concat()
 }
 
+/// An entry's address on this page: its day and the first words of its title, as "2026-12-21-botdev-joins-the-local".
+/// The feeds link to it, so it stays the same once published.
+pub fn change_id(c: &Change) -> String {
+    let words = rules::models::slug(&c.title.0.replace(" (sources disagree)", ""));
+    let short: Vec<&str> = words.split('-').take(6).collect();
+    [c.date.0, "-", &short.join("-")].concat()
+}
+
 fn entry(c: &Change) -> Html {
     let ahead = c.date.0 > today();
     html! {
-        article.timeline-entry {
+        article.timeline-entry id=(change_id(c)) {
             div {
                 (day(&c.date, short_day(&c.date)))
                 span
@@ -124,7 +132,11 @@ pub fn changelog() -> Page {
                 h1.page-title { "What’s new" }
                 p.page-lead {
                     "Model releases, price changes and updates to this guide, newest first. Announced changes that "
-                    "haven’t happened yet are at the top."
+                    "haven’t happened yet are at the top. To follow along in a feed reader, use the "
+                    a href="/feed.xml" { "Atom feed" }
+                    " or the "
+                    a href="/feed.json" { "JSON feed" }
+                    "."
                 }
                 (price_steps())
             }

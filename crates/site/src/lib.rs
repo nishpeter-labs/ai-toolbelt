@@ -2,10 +2,12 @@
 //! functions also run in the browser, so a page and its redraw can't disagree.
 // A template takes the markup it wraps by value, as maud's own html! does.
 #![allow(clippy::needless_pass_by_value)]
+pub mod agent_guide;
 pub mod agents;
 pub mod app;
 pub mod best;
 pub mod bits;
+pub mod board;
 pub mod builders;
 pub mod coding;
 pub mod directory;
@@ -17,6 +19,7 @@ pub mod info;
 pub mod local;
 pub mod local_page;
 pub mod logo;
+pub mod make;
 pub mod model;
 pub mod plans;
 pub mod sources;

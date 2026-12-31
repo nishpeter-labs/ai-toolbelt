@@ -1,0 +1,41 @@
+{
+  "id": "opus56",
+  "name": "Claude Opus 5.6",
+  "lab": "Anthropic",
+  "kind": "General",
+  "released": "2026-12-21",
+  "verified": "2026-12-31",
+  "role": "Default starting point",
+  "summary": "Anthropic’s newest default for long coding and knowledge work, first on the Artificial Analysis index at the same price as Opus 5.5.",
+  "caution": "Thinking is always on. Its default, medium effort, scores 59 for about $1.62 a benchmark task; max scores 65 for about $11.54.",
+  "prices": [
+    { "from": "2026-12-21", "input": 4, "output": 20, "cached": 0.2, "batchOut": 10 }
+  ],
+  "tier": null,
+  "aa": { "index": 65, "effort": "Max · default fallback", "taskCost": 11.54, "taskMinutes": 27.0 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Anthropic’s API, Amazon Web Services, Google Cloud and Microsoft Foundry. Also in the Claude app on every paid plan.",
+  "tasks": ["Coding", "Documents", "Research"],
+  "sources": ["A1", "A2", "A9", "B1", "B11"],
+  "priceSource": "A1",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 65, "taskCost": 11.54, "outputTokens": 200000, "taskMinutes": 27.0, "tps": 123 },
+    { "level": "xhigh", "index": 62, "taskCost": 3.48, "outputTokens": 68200, "taskMinutes": 9.6, "tps": 117 },
+    { "level": "high", "index": 61, "taskCost": 2.2, "outputTokens": 44800, "taskMinutes": 6.3, "tps": 118 },
+    { "level": "medium", "index": 59, "taskCost": 1.62, "outputTokens": 34400, "taskMinutes": 4.8, "tps": 118 },
+    { "level": "low", "index": 59, "taskCost": 1.44, "outputTokens": 30900, "taskMinutes": 4.4, "tps": 116 }
+  ],
+  "speed": { "tps": 123, "ttfa": 165.4 },
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/claude-opus-5-6",
+  "speedTiers": [
+    { "name": "Fast mode", "mult": 2, "what": "Up to 2.5× faster for 2× the token price. On Google Cloud now; Anthropic lists it as coming soon to its own API. Not available with Batch." }
+  ],
+  "speedSource": "A1"
+}
