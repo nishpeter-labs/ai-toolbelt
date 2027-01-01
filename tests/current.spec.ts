@@ -27,9 +27,15 @@ test('specialist models say what they cost and who can use them, and the old add
     await expect(card, m.name).toContainText(m.cost!);
     await expect(card, m.name).toContainText(m.access);
   }
-  await page.goto('/models?kind=Specialist');
-  for (const m of MODELS.filter((x) => x.restricted))
-    await expect(page.locator('tr', { hasText: m.name })).toContainText('Approved partners only');
+  // A closed general model, such as one in a closed beta, lists with the general models.
+  for (const [path, kind] of [
+    ['/models?kind=Specialist', true],
+    ['/models', false],
+  ] as const) {
+    await page.goto(path);
+    for (const m of MODELS.filter((x) => x.restricted && (x.kind === 'Specialist') === kind))
+      await expect(page.locator('tr', { hasText: m.name }), m.name).toContainText('Approved partners only');
+  }
   const closed = MODELS.find((x) => x.restricted)!;
   await page.goto(`/compare?m=${closed.id},${RULES.mapStart}`);
   await expect(page.locator('main')).toContainText(`Only approved partners can use ${closed.name}`);
