@@ -1,0 +1,11 @@
+{
+  "id": "qwen-audio-3-1-tts-plus",
+  "name": "Qwen Audio 3.1 TTS Plus",
+  "maker": "Alibaba",
+  "mark": "Q",
+  "makes": "voice",
+  "summary": "Alibaba’s voice model, in English, Chinese, Japanese, Spanish, French and other languages.",
+  "apps": [],
+  "cost": "$0.30 per 10,000 characters, through Alibaba Cloud’s API in Singapore.",
+  "sources": ["QWEN_TTS_31"]
+}

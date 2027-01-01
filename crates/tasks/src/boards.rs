@@ -11,6 +11,8 @@ const KEPT: usize = 30;
 
 /// One line of a board: its name, score and release day.
 type Entry = (String, f64, Option<String>);
+/// One line as kept: its name as a file name, score, release day, and its name as the board writes it.
+type Kept = (String, f64, Option<String>, String);
 
 pub fn run() -> Result {
     let today = Day::today().iso();
@@ -117,7 +119,7 @@ fn rows(answer: &Value) -> Vec<Entry> {
 }
 
 /// Each model once, at its best setting, named as in data/models: "GPT-6.3 Astra (Max)" is "gpt-6-3-astra".
-fn best_first(mut all: Vec<Entry>, lower_is_better: bool) -> Vec<Entry> {
+fn best_first(mut all: Vec<Entry>, lower_is_better: bool) -> Vec<Kept> {
     all.retain(|e| e.1 > 0.0);
     all.sort_by(|a, b| {
         if lower_is_better {
@@ -126,11 +128,12 @@ fn best_first(mut all: Vec<Entry>, lower_is_better: bool) -> Vec<Entry> {
             b.1.total_cmp(&a.1)
         }
     });
-    let mut out: Vec<Entry> = vec![];
+    let mut out: Vec<Kept> = vec![];
     for (name, score, released) in all {
-        let name = slug(name.split(" (").next().unwrap_or(&name));
-        if !name.is_empty() && !out.iter().any(|o| o.0 == name) {
-            out.push((name, score, released));
+        let label = name.split(" (").next().unwrap_or(&name).trim().to_string();
+        let key = slug(&label);
+        if !key.is_empty() && !out.iter().any(|o| o.0 == key) {
+            out.push((key, score, released, label));
         }
     }
     out.truncate(KEPT);
@@ -147,7 +150,7 @@ fn number(v: f64) -> String {
 }
 
 /// The board's file. Its margin was set by hand, so it stays.
-fn written(b: &Board, today: &str, best: &[Entry]) -> String {
+fn written(b: &Board, today: &str, best: &[Kept]) -> String {
     let pairs = |lines: Vec<String>| format!("{{\n    {}\n  }}", lines.join(",\n    "));
     let mut fields = vec![
         format!("\"board\": \"{}\"", b.board),
@@ -171,6 +174,12 @@ fn written(b: &Board, today: &str, best: &[Entry]) -> String {
     if !days.is_empty() {
         fields.push(format!("\"released\": {}", pairs(days)));
     }
+    // The board's own names, for the pages that draw it: "GPT Image 2.6 Sunburst", not "gpt-image-2-6-sunburst".
+    let labels = best
+        .iter()
+        .map(|e| format!("\"{}\": {}", e.0, serde_json::Value::from(e.3.as_str())))
+        .collect();
+    fields.push(format!("\"labels\": {}", pairs(labels)));
     format!("{{\n  {}\n}}\n", fields.join(",\n  "))
 }
 
@@ -221,6 +230,11 @@ mod tests {
                 .collect::<Vec<_>>()
         };
         assert_eq!(names(false), [("gpt-6-3-astra".into(), 61.5), ("other".into(), 50.0)]);
+        assert_eq!(
+            best_first(all.clone(), false)[0].3,
+            "GPT-6.3 Astra",
+            "the board's own name is kept"
+        );
         assert_eq!(names(true)[0], ("gpt-6-3-astra".into(), 38.6));
     }
 }

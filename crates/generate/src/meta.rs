@@ -1,6 +1,6 @@
 //! What each page says about itself to search engines and link previews: head tags and one schema.org graph.
 use facts::{
-    AGENTS, APPS, BUILDERS, DATES, HARDWARE, LOCAL_MODELS, MODELS, ModelKind, PLANS, READING, SHORTLISTS, TABLES,
+    AGENTS, APPS, BUILDERS, DATES, HARDWARE, LOCAL_MODELS, MEDIA, MODELS, ModelKind, PLANS, READING, SHORTLISTS, TABLES,
 };
 use serde_json::{Value, json};
 use site::{
@@ -238,6 +238,16 @@ fn nodes(
                 AGENTS
                     .iter()
                     .map(|a| (a.name.0.into(), format!("{}#{}", site::agents::PATH, a.id.0))),
+            )],
+            None,
+        ),
+        (site::make::PATH, _) => (
+            "CollectionPage",
+            None,
+            vec![item_list(
+                u,
+                "The best AI for images, video and voice",
+                MEDIA.iter().map(|m| (m.name.0.into(), site::make::PATH.into())),
             )],
             None,
         ),
@@ -645,11 +655,26 @@ fn nodes(
     }
 }
 
+/// Whether search engines should list this build. Vercel names the project's main address and says when a build
+/// is only a preview; any build whose main address isn't the site's own, such as a working copy, stays unlisted.
+pub fn listed() -> bool {
+    listed_on(
+        std::env::var("VERCEL_ENV").ok().as_deref(),
+        std::env::var("VERCEL_PROJECT_PRODUCTION_URL").ok().as_deref(),
+    )
+}
+
+fn listed_on(build: Option<&str>, address: Option<&str>) -> bool {
+    let ours = SITE.trim_start_matches("https://");
+    build != Some("preview") && address.is_none_or(|a| a == ours)
+}
+
 /// The head tags a page adds after the shared ones.
 pub fn head(p: &Page) -> String {
-    let index = p.path != "/404";
+    let found = p.path != "/404";
+    let index = found && listed();
     let u = url(&p.path);
-    let title = if index {
+    let title = if found {
         full_title(p)
     } else {
         ["Page not found | ", NAME].concat()
@@ -668,6 +693,16 @@ pub fn head(p: &Page) -> String {
     ];
     if index {
         tags.push("<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large\">".into());
+    }
+    if p.path == "/" || p.path == "/changelog" {
+        tags.push(format!(
+            "<link rel=\"alternate\" type=\"application/atom+xml\" title=\"{}\" href=\"/feed.xml\">",
+            esc(crate::feeds::FEED_TITLE)
+        ));
+        tags.push(format!(
+            "<link rel=\"alternate\" type=\"application/feed+json\" title=\"{}\" href=\"/feed.json\">",
+            esc(crate::feeds::FEED_TITLE)
+        ));
     }
     let image = format!("{SITE}{img}");
     for (k, v) in [
@@ -746,6 +781,7 @@ pub fn head(p: &Page) -> String {
                 "@type": "WebSite",
                 "@id": format!("{SITE}/#website"),
                 "name": NAME,
+                "alternateName": SITE.trim_start_matches("https://"),
                 "url": format!("{SITE}/"),
                 "description": "A guide to choosing an AI app, an API model or a model to run locally.",
                 "publisher": { "@id": format!("{SITE}/#organization") },
@@ -762,4 +798,23 @@ pub fn head(p: &Page) -> String {
         tags.push(format!("<script type=\"application/ld+json\">{ld}</script>"));
     }
     tags.join("")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::listed_on;
+
+    #[test]
+    fn only_the_site_itself_is_listed() {
+        assert!(listed_on(None, None), "a build on a computer matches the site");
+        assert!(listed_on(Some("production"), Some("aitoolbelt.site")));
+        assert!(
+            !listed_on(Some("production"), Some("copy.example.com")),
+            "a copy elsewhere"
+        );
+        assert!(
+            !listed_on(Some("preview"), Some("aitoolbelt.site")),
+            "a preview of the site"
+        );
+    }
 }

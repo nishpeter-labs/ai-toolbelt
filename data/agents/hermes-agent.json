@@ -3,7 +3,7 @@
   "name": "Hermes Agent",
   "maker": "Nous Research",
   "mark": "H",
-  "summary": "An open-source agent that learns new skills and keeps a memory, on your own computer, a small server or cloud machines.",
+  "summary": "Nous Research’s open-source agent. It remembers your work, writes its own skills and runs on your computer, a server or Nous Research’s cloud.",
   "runs": "yours",
   "apps": [
     "Telegram",
@@ -12,13 +12,29 @@
     "Discord",
     "Signal",
     "email",
+    "its desktop and phone apps",
     "its command line"
   ],
   "plans": [
     {
       "name": "Free",
       "monthlyUSD": 0,
-      "note": "The software is free. You pay for the model it uses: Nous Portal, OpenRouter, OpenAI or any other."
+      "note": "The software is free. Bring any model, run one on your own computer, or use Nous Portal’s free models."
+    },
+    {
+      "name": "Plus",
+      "monthlyUSD": 20,
+      "note": "Nous Portal’s paid models and hosted tools, and one cloud agent with 4 GB of memory."
+    },
+    {
+      "name": "Super",
+      "monthlyUSD": 100,
+      "note": "Five times the Plus usage, and 100 GB of storage for the cloud agent."
+    },
+    {
+      "name": "Ultra",
+      "monthlyUSD": 200,
+      "note": "Ten times the Plus usage, and a cloud agent with 8 GB of memory."
     }
   ],
   "app": null,
@@ -26,10 +42,12 @@
     "license": "MIT",
     "url": "https://github.com/NousResearch/hermes-agent"
   },
-  "regions": "Anywhere you can run it: Linux, Mac, Windows, or Android through Termux.",
-  "asks": "Asks you to approve risky commands, and refuses one if you don't answer within 5 minutes. A few destructive commands are always refused.",
+  "regions": "Anywhere you can run it: Mac, Windows, Linux, Android through Termux, Docker, or Nous Research’s cloud.",
+  "asks": "Checks risky commands first: a helper model lets safe ones through and asks you about the rest, and refuses if you don’t answer within 5 minutes. A few destructive commands are always refused.",
   "goodFor": "Running your own agent with any model, and talking to it from the chat apps you already use.",
   "sources": [
+    "HERMES_SITE",
+    "HERMES_PORTAL",
     "HERMES",
     "HERMES_SECURITY",
     "HERMES_CODE"

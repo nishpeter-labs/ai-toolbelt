@@ -4,7 +4,7 @@
   "lab": "Google",
   "kind": "General",
   "released": "2026-12-18",
-  "verified": "2026-12-19",
+  "verified": "2026-12-31",
   "role": "Fast everyday execution",
   "summary": "Google’s successor to Gemini 4 Hydrogen for everyday work, coding and large batches. It costs the same per token and scores higher at the same settings.",
   "caution": "High effort, its default, scores 50 for $2.28 a task. It has a free API tier, where Google may use what you send to improve its products. One answer is capped at 64K tokens unless you ask for more.",
@@ -20,7 +20,7 @@
   "modalities": "Text, image, audio, video → text",
   "access": "Google’s Gemini API. Also in the Gemini app, where limits depend on your plan.",
   "tasks": ["Everyday", "Coding", "Automation", "Multimodal"],
-  "sources": ["G11", "G1", "G12", "B11"],
+  "sources": ["G11", "G1", "G12", "OR_GOOGLE", "B11"],
   "priceSource": "G1",
   "longContext": null,
   "efforts": [

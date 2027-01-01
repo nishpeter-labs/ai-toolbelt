@@ -1,0 +1,10 @@
+{
+  "id": "botdev",
+  "name": "botdev",
+  "kind": "Quick start (Mac)",
+  "platforms": "Apple Silicon, macOS 26.2+",
+  "license": "Not stated",
+  "version": "CLI v0.2.4",
+  "url": "https://bot.dev/local",
+  "what": "One command picks a model that fits your Mac’s memory, from 16 GB to 512 GB, downloads it and starts a private server that Claude Code and Cursor can use. Its speed figures come from its own tests, and its programs aren’t notarized by Apple."
+}

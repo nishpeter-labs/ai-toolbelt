@@ -4,13 +4,40 @@ use crate::{
     frame::{Page, Section},
     icon::Icon,
 };
-use facts::{DATES, Effort, MODELS, Model, ModelKind, SHORTLISTS, source};
+use facts::{CHANGES, Change, DATES, Effort, MODELS, Model, ModelKind, SHORTLISTS, source};
 use maud::{Html, html};
 use rules::{
     models::{active, best_effort, effort_name, efforts, in_plain, price_at, retired, sample_cost, score},
     say,
     words::{date, fixed, grouped, price, rate, thousands, trim},
 };
+
+/// The changes What's new lists for a model, newest first, each linked to its entry there.
+fn changes(m: &Model) -> Html {
+    let mut list: Vec<&Change> = CHANGES.iter().filter(|c| c.models.contains(&m.id)).collect();
+    if list.is_empty() {
+        return html! {};
+    }
+    list.sort_by(|a, b| b.date.0.cmp(a.date.0));
+    html! {
+        section.band aria-labelledby="h-changes" {
+            div.section-head { div { h2 #h-changes { "What changed" } } }
+            ol.model-changes {
+                @for c in list.iter().take(5) {
+                    li {
+                        time datetime=(c.date.0) { (date(c.date.0)) }
+                        span {
+                            a href={ "/changelog#" (crate::info::change_id(c)) } {
+                                (c.title.0.replace(" (sources disagree)", ""))
+                            }
+                            @if c.date.0 > rules::today() { " " span.pill.pill-amber { "Coming up" } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 pub fn slug(m: &Model) -> String {
     rules::models::slug(&m.name)
@@ -75,26 +102,26 @@ pub fn skyline(rows: &mut [(&'static Model, f64)], lit: &str) -> Html {
                     " models, from "
                     (low.0.name.0)
                     " at "
-                    (fixed(low.1, 1))
+                    (fixed(low.1, 0))
                     " to "
                     (top.0.name.0)
                     " at "
-                    (fixed(top.1, 1))
+                    (fixed(top.1, 0))
                     ". "
                     (here.0.name.0)
                     " scores "
-                    (fixed(here.1, 1))
+                    (fixed(here.1, 0))
                     "."
                 } {
                 @for (m, score) in rows.iter() {
                     i.is-lit[m.id == *lit] style={ "height:" (fixed(score / top.1 * 100.0, 1)) "%" } {
-                        b { (m.name.0) " " (fixed(*score, 1)) }
+                        b { (m.name.0) " " (fixed(*score, 0)) }
                     }
                 }
             }
             figcaption.sky-ends {
-                span { (low.0.name.0) " " (fixed(low.1, 1)) }
-                span { (top.0.name.0) " " (fixed(top.1, 1)) }
+                span { (low.0.name.0) " " (fixed(low.1, 0)) }
+                span { (top.0.name.0) " " (fixed(top.1, 0)) }
             }
         }
     }
@@ -147,19 +174,23 @@ fn curve(all: &[&Effort], pick: &str) -> Html {
                         } {}
                     path.curve-line d=(line) {}
                 }
-                @for p in &points {
+                @for (i, p) in points.iter().enumerate() {
+                    @let crowded = points[i + 1..].iter().any(|q| {
+                        (x(q.task_cost) - x(p.task_cost)).abs() < 0.1 && (y(q.index) - y(p.index)).abs() < 0.12
+                    });
                     label
                         class={
                             "curve-point"
                             @if p.level == *pick { " is-pick" }
                             @if x(p.task_cost) < 0.32 { " is-early" }
+                            @if crowded { " is-below" }
                         }
                         for={ "effort-" (p.level.0) }
                         style={ "left:" (percent(x(p.task_cost))) ";top:" (percent(y(p.index))) }
                         title={
                             (effort_name(&p.level))
                             " effort: index "
-                            (fixed(p.index, 1))
+                            (fixed(p.index, 0))
                             ", "
                             (price(p.task_cost))
                             " per task"
@@ -257,7 +288,7 @@ fn efforts_section(m: &'static Model, day: &str) -> Html {
                             @for (i, (tier, k)) in tiers.iter().enumerate() {
                                 div.effort-at data-for={ (e.level.0) " " (i) } {
                                     div.cost-kpi-row {
-                                        div.kpi-tile { b { (fixed(e.index, 1)) } span { "Index score" } }
+                                        div.kpi-tile { b { (fixed(e.index, 0)) } span { "Index score" } }
                                         div.kpi-tile { b { (price(e.task_cost * k)) } span { "Per task" } }
                                         div.kpi-tile {
                                             b {
@@ -268,12 +299,13 @@ fn efforts_section(m: &'static Model, day: &str) -> Html {
                                     }
                                     @let think = e.reasoning_tokens;
                                     @let answer = think.and_then(|t| Some(e.output_tokens? - t));
+                                    @let total = e.output_tokens;
                                     div {
                                         div.token-stack-bar aria-hidden="true" {
                                             div.token-think
                                                 style={
                                                     "width:"
-                                                    (fixed(think.unwrap_or(0.0) / biggest * 100.0, 1))
+                                                    (fixed(think.or(total).unwrap_or(0.0) / biggest * 100.0, 1))
                                                     "%"
                                                 } {}
                                             div.token-ans
@@ -284,52 +316,69 @@ fn efforts_section(m: &'static Model, day: &str) -> Html {
                                                 } {}
                                         }
                                         p.token-key {
-                                            span {
-                                                i.token-think {}
-                                                "Thinking "
-                                                strong { (think.map_or("—".into(), thousands)) }
-                                            }
-                                            span {
-                                                i.token-ans {}
-                                                "Answer "
-                                                strong { (answer.map_or("—".into(), thousands)) }
+                                            @if think.is_some() {
+                                                span {
+                                                    i.token-think {}
+                                                    "Thinking "
+                                                    strong { (think.map_or("—".into(), thousands)) }
+                                                }
+                                                span {
+                                                    i.token-ans {}
+                                                    "Answer "
+                                                    strong { (answer.map_or("—".into(), thousands)) }
+                                                }
+                                            } @else {
+                                                span {
+                                                    i.token-think {}
+                                                    "Thinking and answer "
+                                                    strong { (total.map_or("—".into(), thousands)) }
+                                                }
                                             }
                                             span { "tokens per task" }
                                         }
                                     }
-                                    p {
-                                        @if let (Some(t), Some(a)) = (think, answer) {
-                                            "At "
-                                            (effort_name(&e.level))
+                                    @let versus = html! {
+                                        (price(e.task_cost))
+                                        " per task"
+                                        @if std::ptr::eq(*e, least) {
+                                            ", the cheapest setting."
+                                        } @else {
                                             ", "
-                                            (name)
+                                            (fixed(times(e), 1))
+                                            "× "
+                                            (effort_name(&least.level))
+                                            @let gap = e.index.round() - least.index.round();
+                                            @if gap == 0.0 {
+                                                ", for the same score."
+                                            } @else {
+                                                ", for "
+                                                (if gap > 0.0 {"+"} else {"−"})
+                                                (fixed(gap.abs(), 0))
+                                                @if gap.abs() == 1.0 { " point." } @else { " points." }
+                                            }
+                                        }
+                                    };
+                                    p {
+                                        "At "
+                                        (effort_name(&e.level))
+                                        ", "
+                                        (name)
+                                        @if let (Some(t), Some(a)) = (think, answer) {
                                             " thinks for about "
                                             (thousands(t))
                                             " tokens per task, then writes about "
                                             (thousands(a))
                                             " more as its answer: "
-                                            (price(e.task_cost))
-                                            " per task"
-                                            @if std::ptr::eq(*e, least) {
-                                                ", the cheapest setting."
-                                            } @else {
-                                                ", "
-                                                (fixed(times(e), 1))
-                                                "× "
-                                                (effort_name(&least.level))
-                                                ", for "
-                                                (if e.index >= least.index {"+"} else {"−"})
-                                                (fixed((e.index - least.index).abs(), 1))
-                                                " points."
-                                            }
+                                        } @else if let Some(t) = total {
+                                            " writes about "
+                                            (thousands(t))
+                                            " tokens per task, thinking included: "
                                         } @else {
-                                            (effort_name(&e.level))
-                                            " turns thinking off: "
-                                            (fixed(e.index, 1))
-                                            " points for "
-                                            (price(e.task_cost))
-                                            " per task. Token counts aren’t published for this setting."
+                                            " scores "
+                                            (fixed(e.index, 0))
+                                            " for "
                                         }
+                                        (versus)
                                         @if i > 0 {
                                             " On "
                                             (tier)
@@ -386,7 +435,7 @@ fn efforts_section(m: &'static Model, day: &str) -> Html {
                                                 strong { (effort_name(&e.level)) }
                                                 @if std::ptr::eq(*e, best) { span.pill.pill-emerald { "Start here" } }
                                             }
-                                            td.num { (fixed(e.index, 1)) }
+                                            td.num { (fixed(e.index, 0)) }
                                             td.num { (price(e.task_cost)) }
                                             td.num { (e.reasoning_tokens.map_or("—".into(), thousands)) }
                                             td.num { (e.output_tokens.map_or("—".into(), thousands)) }
@@ -526,7 +575,7 @@ pub fn page(m: &'static Model) -> Page {
                                     }
                                 }
                             }
-                            @if let Some(s) = m.aa { strong.display.score-card-num { (fixed(s.index, 1)) } }
+                            @if let Some(s) = m.aa { strong.display.score-card-num { (fixed(s.index, 0)) } }
                         }
                         @if let Some(s) = m.aa {
                             @if m.score_version.is_none() { (skyline(&mut scored, &m.id)) }
@@ -641,16 +690,16 @@ pub fn page(m: &'static Model) -> Page {
                     }
                     div.model-peers {
                         @for (x, index, c, _) in &near {
-                            @let (points, money) = (index - s.index, c - mine);
+                            @let (points, money) = (index.round() - s.index.round(), c - mine);
                             a href={ "/compare?m=" (m.id.0) "," (x.id.0) } {
                                 (lab_tile(&x.lab, Tile::Medium))
                                 strong.display { (x.name.0) }
                                 span {
-                                    @if points.abs() < 0.05 {
+                                    @if points.abs() < 0.5 {
                                         "Same score"
                                     } @else {
-                                        (fixed(points.abs(), 1))
-                                        " points "
+                                        (fixed(points.abs(), 0))
+                                        @if points.abs() < 1.5 { " point " } @else { " points " }
                                         (if points > 0.0 {"higher"} else {"lower"})
                                     }
                                     ", "
@@ -662,7 +711,7 @@ pub fn page(m: &'static Model) -> Page {
                                     }
                                 }
                                 dl {
-                                    div { dt { "Score" } dd { (fixed(*index, 1)) } }
+                                    div { dt { "Score" } dd { (fixed(*index, 0)) } }
                                     div { dt { "Sample request" } dd { (price(*c)) } }
                                 }
                             }
@@ -814,6 +863,7 @@ pub fn page(m: &'static Model) -> Page {
                     }
                 }
             }
+            (changes(m))
             section.band {
                 nav.model-turn aria-label="More models" {
                     @if at > 0 {
@@ -856,7 +906,7 @@ pub fn page(m: &'static Model) -> Page {
                 ".",
                 m.aa.map_or(String::new(), |s| say!(
                     " Last Intelligence Index ",
-                    fixed(s.index, 1),
+                    fixed(s.index, 0),
                     "."
                 ))
             )
@@ -867,7 +917,7 @@ pub fn page(m: &'static Model) -> Page {
                 m.lab.0,
                 ": ",
                 rates,
-                score(m).map_or(String::new(), |s| say!(", Intelligence Index ", fixed(s.index, 1))),
+                score(m).map_or(String::new(), |s| say!(", Intelligence Index ", fixed(s.index, 0))),
                 ". ",
                 m.summary.0
             )

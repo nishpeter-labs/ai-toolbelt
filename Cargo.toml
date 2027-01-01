@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/facts", "crates/generate", "crates/rules", "crates/shapes", "crates/site", "crates/tasks", "crates/tools/*"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/nishpeter-labs/ai-toolbelt"

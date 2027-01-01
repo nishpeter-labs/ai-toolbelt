@@ -419,7 +419,7 @@ impl Cost {
                 let mut cells = vec![
                     m.name.0.to_string(),
                     m.lab.0.into(),
-                    score.map_or("—".into(), |s| fixed(s, 1)),
+                    score.map_or("—".into(), |s| fixed(s, 0)),
                     money_in(c * k, &cur),
                 ];
                 if !self.sample {
@@ -792,7 +792,7 @@ fn row(
                         "Approved partners only"
                     } @else if let Some(s) = score {
                         "Score "
-                        (fixed(s, 1))
+                        (fixed(s, 0))
                     } @else {
                         (m.lab.0)
                     }

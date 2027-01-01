@@ -111,26 +111,27 @@ fn notes(models: &[&'static Model], effort: &str) -> Vec<String> {
     let mut out = vec![];
     let scores: Vec<Option<At>> = models.iter().map(|m| eff_at(m, effort)).collect();
     if scores.iter().all(Option::is_some) {
-        let idx: Vec<f64> = scores.iter().map(|s| s.map_or(0.0, |s| s.index)).collect();
+        // Whole points, as Artificial Analysis shows them.
+        let idx: Vec<f64> = scores.iter().map(|s| s.map_or(0.0, |s| s.index.round())).collect();
         let top = idx.iter().copied().fold(f64::MIN, f64::max);
         let low = idx.iter().copied().fold(f64::MAX, f64::min);
-        let delta = fixed(top - low, 1);
+        let delta = fixed(top - low, 0);
         let leader = models[idx.iter().position(|v| *v == top).unwrap_or(0)].name.0;
-        if delta == "0.0" {
-            out.push(say!("The Intelligence Index scores are tied at ", fixed(top, 1), "."));
+        if delta == "0" {
+            out.push(say!("The Intelligence Index scores are tied at ", fixed(top, 0), "."));
         } else if pair {
             out.push(say!(
                 leader,
                 " scores ",
                 delta,
-                if delta == "1.0" { " point" } else { " points" },
+                if delta == "1" { " point" } else { " points" },
                 " higher on the Intelligence Index."
             ));
         } else if idx.iter().filter(|v| **v == top).count() == 1 {
             out.push(say!(
                 leader,
                 " has the highest Intelligence Index score (",
-                fixed(top, 1),
+                fixed(top, 0),
                 ")."
             ));
         }
@@ -215,7 +216,7 @@ fn head_to_head(models: &[&'static Model], effort: &str) -> Html {
             values: models.iter().map(|m| eff_at(m, effort).map(|e| e.index)).collect(),
             more: true,
             tested: true,
-            show: &|v| fixed(v, 1),
+            show: &|v| fixed(v, 0),
         },
         Measure {
             ask: "What does it cost?",
@@ -320,7 +321,7 @@ fn rows(models: &[&'static Model], effort: &str) -> Vec<(&'static str, Vec<Row>)
                 row(
                     term("intelligence-index", "Intelligence Index"),
                     "Intelligence Index",
-                    num(&|m| eff_at(m, effort).map(|e| e.index), &|v, _| fixed(v, 1)),
+                    num(&|m| eff_at(m, effort).map(|e| e.index), &|v, _| fixed(v, 0)),
                     1,
                     true,
                 ),
@@ -422,7 +423,7 @@ fn rows(models: &[&'static Model], effort: &str) -> Vec<(&'static str, Vec<Row>)
                             say!(
                                 price(v),
                                 " · ",
-                                eff_at(m, lv).map_or("—".into(), |e| fixed(e.index, 1)),
+                                eff_at(m, lv).map_or("—".into(), |e| fixed(e.index, 0)),
                                 " pts"
                             )
                         }),

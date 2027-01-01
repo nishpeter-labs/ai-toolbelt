@@ -1,0 +1,11 @@
+{
+  "id": "scribe-v3-elevenlabs",
+  "name": "Scribe v3",
+  "maker": "ElevenLabs",
+  "mark": "EL",
+  "makes": "transcripts",
+  "summary": "Turns recordings into text in 102 languages and labels who said what. ElevenLabs says it makes 27% fewer mistakes than Scribe v2.",
+  "apps": ["ElevenLabs’ app, where it’s the default"],
+  "cost": "$0.20 an hour of audio, through the API.",
+  "sources": ["SCRIBE_V3", "ELEVEN_API_PRICING"]
+}

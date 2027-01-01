@@ -4,7 +4,7 @@
   "lab": "Meta",
   "kind": "General",
   "released": "2026-10-12",
-  "verified": "2026-12-19",
+  "verified": "2026-12-31",
   "role": "Long coding and agent runs",
   "summary": "Meta’s most capable API model, in preview. Built for changes across many files, agents that run for hours and using a computer from screenshots.",
   "caution": "The stronger Muse Wonder Full isn’t on the API. It comes only with a Muse Code subscription, from $50 a month. Neither is available in South Korea.",
@@ -20,7 +20,7 @@
   "modalities": "Text + image + audio + video → text",
   "access": "Meta Model API (muse-wonder-1.0) and every Muse Code plan.",
   "tasks": ["Coding", "Automation"],
-  "sources": ["ME5", "ME2", "ME6", "B11"],
+  "sources": ["ME5", "ME2", "ME6", "OR_META", "B11"],
   "priceSource": "ME2",
   "longContext": null,
   "efforts": [

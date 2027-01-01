@@ -1,0 +1,11 @@
+{
+  "id": "eleven-v4-turbo",
+  "name": "Eleven v4 Turbo",
+  "maker": "ElevenLabs",
+  "mark": "EL",
+  "makes": "voice",
+  "summary": "ElevenLabs’ fast voice model, built for live uses such as voice agents, in more than 90 languages.",
+  "apps": ["ElevenLabs’ app, which you can start on a free account"],
+  "cost": "$0.04 per 1,000 characters, through the API.",
+  "sources": ["ELEVEN_V4", "ELEVEN_API_PRICING"]
+}

@@ -4,6 +4,7 @@
   "lab": "Anthropic",
   "kind": "General",
   "released": "2026-10-07",
+  "verified": "2026-12-31",
   "role": "High-volume & subagents",
   "summary": "Classification, extraction, routing, summaries, subagents and browser use at very low cost.",
   "caution": "Scores much lower than the larger Claude models. Prompts over 100K tokens cost 5× for the whole request.",

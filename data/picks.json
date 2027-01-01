@@ -4,14 +4,14 @@
     "label": "General work",
     "lead": "Your everyday starting point.",
     "advice": "Run the same real prompts through each candidate. Choose by useful answers and editing time, not only the overall index.",
-    "models": ["sol", "opus", "sonnet", "helium"]
+    "models": ["sol", "opus56", "sonnet56", "helium"]
   },
   {
     "job": "coding",
     "label": "Coding",
     "lead": "Match the model to the change.",
     "advice": "Scoped fixes and open-ended engineering are different jobs. Neon at high effort is a strong value test. Microsoft’s MAI cost claims use promotional prices and its own coding tests. Review changes and run your own tests.",
-    "models": ["sonnet", "neon", "opus", "astra63", "fable", "code", "codeflash", "ergo"]
+    "models": ["sonnet56", "neon", "opus56", "astra63", "fable", "code", "codeflash", "ergo"]
   },
   {
     "job": "frontend",
@@ -19,9 +19,9 @@
     "board": "arena-webdev",
     "mustHave": ["priceKnown", "publicAccess"],
     "pick": "gpt-6-3-astra",
-    "runnerUp": "claude-opus-5-5",
-    "decided": "2026-12-19",
-    "why": "First on Arena’s WebDev board, by 123 points.",
+    "runnerUp": "claude-opus-5-6",
+    "decided": "2026-12-31",
+    "why": "First on Arena’s WebDev board, 19 points ahead of Claude Opus 5.6.",
     "source": "arena-webdev"
   },
   {
@@ -31,9 +31,9 @@
     "of": "toolModel",
     "mustHave": ["publicAccess"],
     "pick": "antigravity/gemini-4-neon",
-    "runnerUp": "claude-code/claude-fable-5-2",
-    "decided": "2026-12-19",
-    "why": "First on the Coding Agent Index at 59, a point ahead of Claude Code with Claude Fable 5.2, at less than half the cost per task: $6.86 against $15.47. Neon comes with Google AI Pro, $19.99 a month.",
+    "runnerUp": "claude-code/claude-opus-5-6",
+    "decided": "2026-12-31",
+    "why": "59 on the Coding Agent Index, a point behind Claude Code with Claude Opus 5.6, which is too close to call, and a little cheaper per task: $9.96 against $10.92. Neon comes with Google AI Pro, $19.99 a month; Opus 5.6 with Claude Pro, $20.",
     "also": "Tools that mix models score 60: GitHub Copilot’s Copilot Fusion, and Perplexity’s command line tool with Gemini 4 Carbon checked by Claude Opus 5.5.",
     "source": "aa-coding-agents"
   },
@@ -43,8 +43,8 @@
     "of": "toolModel",
     "pick": "antigravity/gemini-4-hydrogen",
     "runnerUp": "antigravity/gemini-helium",
-    "decided": "2026-12-19",
-    "why": "Antigravity’s free plan comes with Gemini 4 Hydrogen, which scores 52 on the Coding Agent Index, 7 points behind the leader.",
+    "decided": "2026-12-31",
+    "why": "Antigravity’s free plan comes with Gemini 4 Hydrogen, which scores 52 on the Coding Agent Index, 8 points behind the leader.",
     "also": "Google doesn’t publish the free allowance, which refreshes each week.",
     "source": "aa-coding-agents"
   },
@@ -52,25 +52,74 @@
     "job": "app-builder",
     "label": "Build an app without code",
     "of": "builder",
-    "pick": "lovable",
-    "runnerUp": "bolt",
-    "decided": "2026-12-19",
-    "why": "Free to start with no card, $25 a month for Pro with credits that roll over, and the code is yours.",
-    "also": "Bolt’s free plan gives more to build with each month, but apps on it carry Bolt’s branding.",
-    "source": "LOVABLE_PRICING"
+    "pick": "replit",
+    "runnerUp": "lovable",
+    "decided": "2026-12-21",
+    "why": "First of the four app builders we compare in Design Arena’s blind votes, 25 points ahead of Lovable. There’s no free plan: new users get a 3-day trial of Core, then $20 a month.",
+    "also": "Lovable is free to start with no card, $25 a month for Pro with credits that roll over, and the code is yours. v0 and Bolt are further behind, at 1,190 and 1,182.",
+    "source": "DESIGN_ARENA_BUILDERS"
+  },
+  {
+    "job": "make-images",
+    "label": "Make images",
+    "board": "aa-image",
+    "of": "media",
+    "pick": "gpt-image-2-6-sunburst",
+    "runnerUp": "nano-banana-3",
+    "decided": "2026-12-21",
+    "why": "First on Artificial Analysis’s image arena, 36 points ahead of the next model. It’s in ChatGPT on every plan.",
+    "also": "Nano Banana 3 is 51 points behind, and anyone 18 or over can use it in the Gemini app. Through the API it costs about a sixth as much.",
+    "source": "aa-image"
+  },
+  {
+    "job": "make-video",
+    "label": "Make video",
+    "board": "aa-video",
+    "of": "media",
+    "pick": "muse-video-2",
+    "runnerUp": "kling-4-5-preview",
+    "decided": "2026-12-31",
+    "why": "Second on Artificial Analysis’s video arena, 8 points behind Kling 4.5 Preview, which is too close to call. It makes clips up to 30 seconds with sound, and you can use it on Instagram, Edits, WhatsApp and Messenger.",
+    "also": "Kling 4.5 Preview makes clips up to 45 seconds and lets you try 480p drafts without paying, but it’s still a preview and Kling hasn’t published a price for each clip.",
+    "source": "aa-video"
+  },
+  {
+    "job": "make-voice",
+    "label": "Turn text into speech",
+    "board": "aa-voice",
+    "of": "media",
+    "pick": "qwen-audio-4-tts",
+    "runnerUp": "eleven-v4-turbo",
+    "decided": "2026-12-31",
+    "why": "First on Artificial Analysis’s voice arena. Qwen Audio 3.1 TTS Plus is only 5 points behind, too close to call, but costs more. Qwen Audio 4 TTS is for developers, through Alibaba Cloud’s API, at $0.20 per 10,000 characters.",
+    "also": "Eleven v4 Turbo is 26 points behind, but it’s in ElevenLabs’ app, which you can start on a free account. Through the API it costs $0.04 per 1,000 characters.",
+    "source": "aa-voice"
+  },
+  {
+    "job": "make-transcripts",
+    "label": "Turn speech into text",
+    "board": "aa-transcription",
+    "of": "media",
+    "pick": "scribe-v3-elevenlabs",
+    "runnerUp": "mai-transcribe-2-5",
+    "decided": "2026-12-31",
+    "why": "Second on Artificial Analysis’s test of transcription mistakes, getting 1.87% of words wrong, and the default in ElevenLabs’ app.",
+    "also": "MAI Transcribe 2.5 is level at 1.88% and costs half as much, $0.10 an hour. ByteDance’s Seed ASR 2.5 makes fewer mistakes, at 1.59%, but we couldn’t find its details or price on BytePlus’s own pages yet.",
+    "source": "aa-transcription"
   },
   {
     "job": "research",
     "label": "Research & analysis",
     "lead": "Go deep, and check the sources.",
-    "advice": "Fable leads the overall index, not every research task. Tool access and source checking still decide quality. Carbon is positioned for long, deep work even though Neon scores higher overall.",
-    "models": ["fable", "astra63", "carbon", "neon"],
+    "advice": "Opus 5.6 leads the overall index, not every research task. Tool access and source checking still decide quality. Carbon is positioned for long, deep work even though Neon scores higher overall.",
+    "models": ["opus56", "fable", "astra63", "carbon", "neon"],
     "board": "aa-text",
     "mustHave": ["priceKnown", "publicAccess"],
-    "pick": "claude-fable-5-2",
+    "pick": "claude-opus-5-6",
     "runnerUp": "gpt-6-3-astra",
-    "decided": "2026-12-19",
-    "why": "First on the Intelligence Index, by 0.16 points.",
+    "decided": "2026-12-31",
+    "why": "First on the Intelligence Index at 65, 3 points ahead of Claude Fable 5.2, for about a third of Fable’s cost per task: $11.54 against $32.63.",
+    "also": "GPT-6.3 Astra scores 61, a point behind Fable, for $8.07 a task.",
     "source": "aa-text"
   },
   {
@@ -78,14 +127,14 @@
     "label": "Writing",
     "lead": "Make it sound like you.",
     "advice": "Style is subjective, and no benchmark here measures it. Test voice, factual accuracy and how much you end up rewriting.",
-    "models": ["sonnet", "opus", "terra", "neon"]
+    "models": ["sonnet56", "opus56", "terra", "neon"]
   },
   {
     "job": "documents",
     "label": "Documents & office",
     "lead": "The app matters as much as the model.",
     "advice": "Reasoning over documents is different from editing live workbooks or decks. Check the app’s integrations and permissions. MAI Work Flash is built into Microsoft products.",
-    "models": ["astra63", "opus", "neon", "work"]
+    "models": ["astra63", "opus56", "neon", "work"]
   },
   {
     "job": "agents",

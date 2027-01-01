@@ -48,11 +48,10 @@ details[open]>summary>.bm-chev { transform:rotate(180deg); color:var(--ink) }
 #conflicts input { color:var(--ink) }
 .bm-conflicts td { font-size:var(--t2) }
 .bm-conflicts td:first-child { font-weight:620; color:var(--ink) }
-.bm-conflicts tr { content-visibility:auto; contain-intrinsic-size:auto 62px }
-.bm-conflict-vals { display:grid; gap:4px }
+.bm-conflict-vals { display:grid; gap:8px }
 .bm-conflict-val { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px }
 .bm-conflict-val span { line-height:26px; color:var(--muted) }
-.bm-conflict-val a { display:inline-block; text-decoration:underline; text-underline-offset:2px }
+.bm-conflict-val a { display:inline-block; min-width:24px; min-height:26px; text-decoration:underline; text-underline-offset:2px }
 
 /* Sources */
 .src-mix { display:flex; gap:2px; height:5px; border-radius:3px; overflow:hidden }

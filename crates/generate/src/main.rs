@@ -131,6 +131,8 @@ fn write_beside(root: &Path, out: &Out, pages: &[Page]) -> Result<()> {
     let mut beside: Vec<(String, String)> = vec![
         ("sitemap.xml".into(), feeds::sitemap(pages)),
         ("robots.txt".into(), feeds::robots()),
+        ("feed.xml".into(), feeds::atom()),
+        ("feed.json".into(), feeds::json_feed()),
         ("llms.txt".into(), feeds::llms(pages)),
         ("llms-full.txt".into(), feeds::llms_full()),
     ];

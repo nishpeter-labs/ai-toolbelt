@@ -1,7 +1,8 @@
 //! What quick search looks through: every page, model, app, computer, tool, shortlist and term, as one small file
 //! the browser fetches the first time someone opens search.
 use facts::{
-    AGENTS, APPS, BUILDERS, GLOSSARY, HARDWARE, JOBS, LOCAL_MODELS, MODELS, MachineKind, ModelKind, SHORTLISTS, TOOLS,
+    AGENTS, APPS, BUILDERS, GLOSSARY, HARDWARE, JOBS, LOCAL_MODELS, MEDIA, MODELS, MachineKind, ModelKind, SHORTLISTS,
+    TOOLS,
 };
 use rules::models::{comparisons, eff_at, retired};
 use site::model::path;
@@ -158,6 +159,15 @@ pub fn index(today: &str) -> String {
         ),
         entry(
             "Page",
+            "Images, video and voice",
+            "The best model for images, video, speech and transcripts",
+            site::make::PATH,
+            "image images picture photo art video clip voice speech text to speech tts transcribe transcription \
+                audio dictation make create generate",
+            "",
+        ),
+        entry(
+            "Page",
             "App builders",
             &BUILDERS.iter().map(|b| b.name.0).collect::<Vec<_>>().join(", "),
             site::builders::PATH,
@@ -217,12 +227,7 @@ pub fn index(today: &str) -> String {
     for (_, label, names, ids) in comparisons() {
         all.push(entry(
             "Action",
-            &format!(
-                "Compare: {}",
-                label
-                    .replacen("The three", "the three", 1)
-                    .replacen("The new", "the new", 1)
-            ),
+            &format!("Compare: {}", label.replacen("The ", "the ", 1)),
             &names,
             &format!("/compare?m={}", ids.join(",")),
             &format!("action compare preset {label} {names}"),
@@ -291,7 +296,7 @@ pub fn index(today: &str) -> String {
         ));
     }
     for m in MODELS {
-        let score = eff_at(m, "").map(|e| format!("Index {}", rules::words::fixed(e.index, 1)));
+        let score = eff_at(m, "").map(|e| format!("Index {}", rules::words::fixed(e.index, 0)));
         let sub = [
             Some(m.lab.0.to_string()),
             Some(m.role.0.to_string()),
@@ -305,7 +310,7 @@ pub fn index(today: &str) -> String {
         let current = if m.score_version.is_none() { m.efforts.0 } else { &[] };
         let scores = current
             .iter()
-            .map(|e| format!("{}:{}", e.level.0, rules::words::fixed(e.index, 1)))
+            .map(|e| format!("{}:{}", e.level.0, rules::words::fixed(e.index, 0)))
             .collect::<Vec<_>>()
             .join(" ");
         all.push(model_entry(
@@ -339,8 +344,21 @@ pub fn index(today: &str) -> String {
             "AI agent",
             &a.name,
             &format!("{} · {}", a.maker.0, a.summary.0),
-            &format!("{}#{}", site::agents::PATH, a.id.0),
+            &site::agent_guide::of(a.id.0).map_or_else(
+                || format!("{}#{}", site::agents::PATH, a.id.0),
+                |_| site::agent_guide::path(a.id.0),
+            ),
             &format!("{} {} agent {}", a.name.0, a.maker.0, a.summary.0),
+            "",
+        ));
+    }
+    for m in MEDIA {
+        all.push(entry(
+            "Media model",
+            &m.name,
+            &format!("{} · {}", m.maker.0, m.summary.0),
+            site::make::PATH,
+            &format!("{} {} {}", m.name.0, m.maker.0, m.makes.word()),
             "",
         ));
     }

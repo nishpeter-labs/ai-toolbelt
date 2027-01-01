@@ -43,7 +43,10 @@ pub fn site(root: &Path, pages: &[Page]) -> Vec<String> {
     for h in HARDWARE {
         need(&mut p, "hardware maker", &h.maker, marks::maker_mark(&h.maker));
     }
-    for t in LOCAL_TOOLS {
+    for t in LOCAL_TOOLS
+        .iter()
+        .filter(|t| !marks::TOOLS_WITHOUT_LOGO.contains(&t.id.0))
+    {
         need(&mut p, "tool", &t.id, marks::tool_mark(&t.id));
     }
     need(&mut p, "cloud", "OpenRouter", marks::cloud_mark("OpenRouter"));

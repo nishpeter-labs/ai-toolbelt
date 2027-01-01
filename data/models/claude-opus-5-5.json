@@ -4,8 +4,8 @@
   "lab": "Anthropic",
   "kind": "General",
   "released": "2026-09-22",
-  "role": "Default starting point",
-  "summary": "Anthropic’s recommended default for most work, including long-running coding and knowledge work.",
+  "role": "Previous default",
+  "summary": "Anthropic’s default for long-running coding and knowledge work until Opus 5.6 replaced it on 21 December, at the same price.",
   "caution": "Costs twice as much per token as Sonnet. It starts at medium effort, so raise that only when you need to.",
   "prices": [
     { "from": "2026-11-20", "input": 4, "output": 20, "cached": 0.2, "batchOut": 10 }
@@ -37,5 +37,6 @@
     { "name": "Fast mode", "mult": 2, "what": "Faster output for 2× the token price. Not available with Batch." }
   ],
   "speedSource": "A1",
-  "benchmarkTable": "anthropic-claude-opus-5-5"
+  "benchmarkTable": "anthropic-claude-opus-5-5",
+  "superseded": "opus56"
 }

@@ -63,7 +63,7 @@ test('default advice and professional tools are available in the initial HTML', 
     '/local/models',
     '/local/hardware',
     '/local/setup',
-    '/local/cost',
+    '/make',
   ])
     expect(tools).toContain(`href="${path}"`);
 });

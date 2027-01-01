@@ -1,0 +1,33 @@
+{
+  "id": "kimik32flash",
+  "name": "Kimi K3.2 Flash",
+  "lab": "Moonshot AI",
+  "kind": "General",
+  "released": "2026-12-21",
+  "verified": "2026-12-31",
+  "role": "Highest index outside the US labs",
+  "summary": "Moonshot’s low-cost model for high-volume work, real-time assistants and browser use, with image and video input and a 1M-token window. It scores a point above Kimi K3.1 Pro for about a quarter of the cost per benchmark task.",
+  "caution": "It always thinks, and at its default Max effort a benchmark task takes about 33 minutes. Moonshot says the weights will follow, but they aren’t out yet.",
+  "prices": [
+    { "from": "2026-12-21", "input": 0.3, "output": 1.2, "cached": 0.006 }
+  ],
+  "tier": null,
+  "aa": { "index": 44, "effort": "Max", "taskCost": 1.13, "taskMinutes": 33.2 },
+  "context": 1048576,
+  "maxInput": null,
+  "maxOutput": 1048576,
+  "longDecode": false,
+  "modalities": "Text + image + video → text",
+  "access": "Kimi API Platform (kimi-k3.2-flash), the Kimi app, Kimi Code and Kimi Work. Effort goes from low to max, and max is the default.",
+  "tasks": ["Automation", "Coding"],
+  "sources": ["K3", "K4", "K2", "B11"],
+  "priceSource": "K4",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 44, "taskCost": 1.13, "outputTokens": 297000, "taskMinutes": 33.2, "tps": 149 }
+  ],
+  "speed": { "tps": 149, "ttfa": 41.7 },
+  "discounts": { "cacheRead": 0.02 },
+  "caps": { "tools": true, "structured": true, "computerUse": null },
+  "aaUrl": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "gpt-image-2-6-sunburst",
+  "name": "GPT Image 2.6 Sunburst",
+  "maker": "OpenAI",
+  "mark": "O",
+  "makes": "images",
+  "summary": "OpenAI’s image model, tuned for detail and for keeping images consistent from one edit to the next.",
+  "apps": ["ChatGPT and Codex, on every plan"],
+  "cost": "$30 per 1M image tokens out, through the API. Artificial Analysis puts that at about $0.21 an image at the highest quality.",
+  "sources": ["IMAGES_26", "O5", "AA_IMAGE_PRICES"]
+}

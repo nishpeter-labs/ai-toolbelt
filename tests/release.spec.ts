@@ -12,7 +12,7 @@ test('Astra search, effort, official results and comparison stay connected', asy
   await expect(page.locator('#cmd-opt-0')).toContainText('GPT-6.3 Astra');
   await search.press('Enter');
   await expect(page).toHaveURL(slug);
-  await expect(page.locator('.score-card-num')).toHaveText('61.5');
+  await expect(page.locator('.score-card-num')).toHaveText('61');
   await expect(page.locator('.fact-rates')).toContainText('$0.40');
   await expect(page.getByRole('radio', { name: / effort$/ })).toHaveCount(5);
   await page.locator('label.chip[for=effort-max]').click();

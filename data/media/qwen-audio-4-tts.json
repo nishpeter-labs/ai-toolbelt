@@ -1,0 +1,11 @@
+{
+  "id": "qwen-audio-4-tts",
+  "name": "Qwen Audio 4 TTS",
+  "maker": "Alibaba",
+  "mark": "Q",
+  "makes": "voice",
+  "summary": "Alibaba’s newest voice model, for developers. It can also speak Chinese dialects such as Shanghainese.",
+  "apps": [],
+  "cost": "$0.20 per 10,000 characters, through Alibaba Cloud’s API in Singapore.",
+  "sources": ["QWEN_TTS_4", "Q2"]
+}

@@ -4,6 +4,7 @@
   "lab": "OpenAI",
   "kind": "General",
   "released": null,
+  "verified": "2026-12-31",
   "role": "Visual automation",
   "summary": "Low-cost screen work, visual reasoning and drafting.",
   "caution": "Scores lower than the pricier GPT-6 models. It’s the only one of them that can run with reasoning turned off.",

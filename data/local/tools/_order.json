@@ -3,6 +3,7 @@
   "ollama",
   "lm-studio",
   "mlx-mlx-lm",
+  "botdev",
   "vllm",
   "sglang",
   "exllamav3-tabbyapi",

@@ -4,9 +4,10 @@
   "lab": "Alibaba",
   "kind": "General",
   "released": "2026-11-16",
+  "verified": "2026-12-31",
   "role": "Low-cost Alibaba flagship",
   "summary": "Alibaba’s closed 2.4T-parameter MoE flagship (71B active) for coding, agents and visual reasoning, with a 1M-token window.",
-  "caution": "It’s slow, at about 17.5 minutes a benchmark task. Prices are for Alibaba Cloud’s international region and differ elsewhere. Alibaba discounts repeated prompts but doesn’t publish the price, so we leave it out.",
+  "caution": "It’s slow, at about 24 minutes a benchmark task. Prices are for Alibaba Cloud’s international region and differ elsewhere. Alibaba discounts repeated prompts but doesn’t publish the price, so we leave it out.",
   "prices": [
     { "from": "2026-11-29", "input": 1.5, "output": 4.5, "cached": null, "batchOut": null }
   ],

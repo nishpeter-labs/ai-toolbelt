@@ -24,6 +24,101 @@
     "source": "G1"
   },
   {
+    "date": "2026-12-31",
+    "type": "atlas",
+    "title": "AI Toolbelt 1.1",
+    "body": "Images, video and voice now have their own page, with a pick and a runner-up for each. Hermes Agent has a full guide, and What’s new has feeds you can follow. Every model, price, plan and pick was re-read on 31 December, and every page we measured scores 100 for speed on a phone.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-31",
+    "type": "atlas",
+    "title": "A full guide to Hermes Agent",
+    "body": "How to start at every level, what it can do, what it costs, where it runs, how it keeps you safe, and the highlights of every stable release up to 1.1.2.",
+    "models": [],
+    "source": "HERMES_V112"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "atlas",
+    "title": "Claude Opus 5.6 is our pick for research",
+    "body": "It leads Artificial Analysis’s Intelligence Index at 65, 3 points ahead of Claude Fable 5.2, for about a third of the cost per task. On the Coding Agent Index, Claude Code with Opus 5.6 scores 60, a point above our pick, Antigravity with Gemini 4 Neon. That’s too close to call, so Opus 5.6 is the runner-up there.",
+    "models": ["opus56", "fable", "neon"],
+    "source": "B11"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "atlas",
+    "title": "New runner-up for video, new pick for voice",
+    "body": "Kling 4.5 Preview now tops Artificial Analysis’s video arena, 8 points ahead of Muse Video 2. That’s too close to call, so Muse Video 2 stays our pick and Kling is the runner-up. For speech, Alibaba’s newest voice model leads, so Qwen Audio 4 TTS is the pick and Eleven v4 Turbo the runner-up. For front-end work, Claude Opus 5.6 is the new runner-up to GPT-6.3 Astra on Arena’s WebDev board.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-31",
+    "type": "atlas",
+    "title": "Scores now show as whole numbers",
+    "body": "Artificial Analysis moved its index to v5.1.1 and now publishes whole numbers, so we show them that way too. Gemini 4 Hydrogen was rescored to 51 and DeepSeek V4.1 Flash 1214 to 40.",
+    "models": ["hydrogen", "dsflash1214"],
+    "source": "B11"
+  },
+  {
+    "date": "2026-12-23",
+    "type": "market",
+    "title": "Nous Research ships Hermes Agent 1.1",
+    "body": "It makes videos starring the people and products in your photos, adds a toolkit for plugin makers, and makes computer use and Voice Chat much faster. Voice Chat now starts answering in 1.2 to 2.2 seconds.",
+    "models": [],
+    "source": "HERMES_V110"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "market",
+    "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6",
+    "body": "They cost the same as 5.5: $4 / $20 and $2 / $10 per 1M tokens. Artificial Analysis scores Opus 5.6 at 65, first on its index, and Sonnet 5.6 at 59.",
+    "models": ["opus56", "sonnet56", "opus", "sonnet"],
+    "source": "A9"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "market",
+    "title": "Moonshot launches Kimi K3.2 Flash",
+    "body": "$0.30 / $1.20 per 1M tokens. Artificial Analysis scores it 44, a point above Kimi K3.1 Pro, for about a quarter of the cost per task. Moonshot says the weights will follow.",
+    "models": ["kimik32flash", "kimik31"],
+    "source": "K3"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "atlas",
+    "title": "Replit is now our pick for building an app without code",
+    "body": "Design Arena’s blind votes, updated 20 December, put Replit first of the four app builders we compare, 25 points ahead of Lovable. Replit has no free plan, so Lovable is the runner-up for anyone who wants to start free.",
+    "models": [],
+    "source": "DESIGN_ARENA_BUILDERS"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "atlas",
+    "title": "Follow what’s new in a feed reader",
+    "body": "What’s new now has an Atom feed and a JSON feed, with a link to the source of each change. Each model’s page also lists its latest changes, newest first.",
+    "models": []
+  },
+  {
+    "date": "2026-12-21",
+    "type": "atlas",
+    "title": "Images, video and voice, on one page",
+    "body": "The best model for making images, making video, turning text into speech and turning speech into text, each with a runner-up, where you can use it without code and what it costs. The picks come from Artificial Analysis’s blind votes and tests, and the top voices are too close to call.",
+    "models": [],
+    "source": null
+  },
+  {
+    "date": "2026-12-21",
+    "type": "atlas",
+    "title": "botdev joins the local AI tools",
+    "body": "A Mac-only quick start: one command picks a model for your Mac’s memory and starts a private server that Claude Code and Cursor can use. It needs Apple Silicon and macOS 26.2 or later.",
+    "models": [],
+    "source": null
+  },
+  {
     "date": "2026-12-20",
     "type": "atlas",
     "title": "AI agents, compared",

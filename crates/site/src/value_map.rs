@@ -358,9 +358,12 @@ pub fn value_map(o: &Map) -> Html {
                 span { svg width="22" height="8" aria-hidden="true" { path d="M1 4h20" {} } "Best score at each price" }
                 @if !rises.is_empty() { span { i.vm-ghost {} "Announced price rise" } }
             }
+            // With picks, the map is one stop for the keyboard: a list of its models, moved through with the arrows.
             div.vm-field
-                role=(if o.picks {"group"} else {"img"})
+                role=(if o.picks {"listbox"} else {"img"})
                 aria-label="Intelligence Index plotted against API cost"
+                tabindex=[o.picks.then_some("0")]
+                aria-activedescendant=[o.picks.then(|| now.or(shown.first()).map(|d| say!("vm-", d.m.id.0))).flatten()]
                 data-near=[o.picks.then_some("")] {
                 @for s in &rows {
                     span.vm-row style={ "top:" (pct(fy(*s))) } {
@@ -398,7 +401,7 @@ pub fn value_map(o: &Map) -> Html {
                 }
                 @if let Some(n) = now {
                     b.vm-read.is-score style={ "top:" (pct(fy(n.s))) ";width:" (pct(fx(n.c))) } {
-                        em { (fixed(n.s, 1)) }
+                        em { (fixed(n.s, 0)) }
                     }
                     b.vm-read.is-cost style={ "left:" (pct(fx(n.c))) ";top:" (pct(fy(n.s))) } { em { (price(n.c)) } }
                 }
@@ -483,15 +486,16 @@ pub fn value_map(o: &Map) -> Html {
                         }
                     };
                     @if o.picks {
-                        button
+                        span
                             class=(look)
-                            type="button"
+                            id={ "vm-" (d.m.id.0) }
+                            role="option"
                             style=(place)
-                            aria-pressed=(if selected(d) {"true"} else {"false"})
+                            aria-selected=(if selected(d) {"true"} else {"false"})
                             data-set={ "model=" (d.m.id.0) }
                             data-x=(fixed(fx(d.c), 4))
                             data-y=(fixed(fy(d.s), 4))
-                            aria-label={ (d.m.name.0) ": index " (fixed(d.s, 1)) ", " (price(d.c)) " per " (unit) } {
+                            aria-label={ (d.m.name.0) ": index " (fixed(d.s, 0)) ", " (price(d.c)) " per " (unit) } {
                             (inner)
                         }
                     } @else {

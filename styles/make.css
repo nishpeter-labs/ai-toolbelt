@@ -1,0 +1,9 @@
+/* Images, video and voice: what each pick lets you do today, under its reason. Four picks sit two by two. */
+.coding-picks { grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)) }
+.make-facts { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; margin:14px 0 0; padding:12px 14px; border-radius:var(--r-lg); background:var(--surface-2); font-size:var(--t2); line-height:1.5 }
+.make-facts dt { font-weight:600; color:var(--muted) }
+.make-facts dd { margin:0; color:var(--ink-2) }
+@media (--phone) {
+  .make-facts { grid-template-columns:minmax(0,1fr); gap:2px }
+  .make-facts dd + dt { margin-top:8px }
+}

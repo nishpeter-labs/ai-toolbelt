@@ -349,12 +349,12 @@ test.describe('v2.5.0 Local AI QoL', () => {
     await page.goto('/local/setup');
     const bodyText = await page.locator('main').innerText();
     expect(bodyText).not.toContain('November research');
-    await expect(page.locator('#tool-hermes-agent')).toContainText('v1.0.0');
+    await expect(page.locator('#tool-hermes-agent')).toContainText('v1.1.2');
     await page.getByText('Apps, engines and agents').click();
     await page.getByRole('button', { name: 'Agents & CLIs' }).click();
     await expect(page.locator('#tool-hermes-agent')).toBeVisible();
     await expect(page.locator('#tool-ollama')).toBeHidden();
-    await page.getByLabel('Filter local AI tools').fill('v1.0.0');
+    await page.getByLabel('Filter local AI tools').fill('v1.1.2');
     await expect(page.locator('#tool-hermes-agent')).toBeVisible();
     expect(problems).toEqual([]);
   });

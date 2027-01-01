@@ -1,0 +1,37 @@
+{
+  "id": "sonnet56",
+  "name": "Claude Sonnet 5.6",
+  "lab": "Anthropic",
+  "kind": "General",
+  "released": "2026-12-21",
+  "verified": "2026-12-31",
+  "role": "Scoped coding & writing",
+  "summary": "Everyday coding, agents and writing at half Opus’s token price, and the default model on Claude’s free plan.",
+  "caution": "Thinking can’t be turned off. For quick answers, set effort to low, which scores 46 for about $0.56 a benchmark task.",
+  "prices": [
+    { "from": "2026-12-21", "input": 2, "output": 10, "cached": 0.1, "batchOut": 5 }
+  ],
+  "tier": null,
+  "aa": { "index": 59, "effort": "Max · default fallback", "taskCost": 7.96, "taskMinutes": 22.3 },
+  "context": 1000000,
+  "maxInput": null,
+  "maxOutput": 128000,
+  "longDecode": false,
+  "modalities": "Text + image → text",
+  "access": "Anthropic’s API, Amazon Web Services, Google Cloud and Microsoft Foundry. Also in the Claude app, including the free plan.",
+  "tasks": ["Everyday", "Coding", "Writing"],
+  "sources": ["A1", "A2", "A9", "B1", "B11"],
+  "priceSource": "A1",
+  "longContext": null,
+  "efforts": [
+    { "level": "max", "index": 59, "taskCost": 7.96, "outputTokens": 223000, "taskMinutes": 22.3, "tps": 167 },
+    { "level": "xhigh", "index": 57, "taskCost": 2.84, "outputTokens": 100000, "taskMinutes": 10.5, "tps": 159 },
+    { "level": "high", "index": 54, "taskCost": 1.42, "outputTokens": 56700, "taskMinutes": 6.0, "tps": 157 },
+    { "level": "medium", "index": 49, "taskCost": 0.74, "outputTokens": 32100, "taskMinutes": 3.4, "tps": 155 },
+    { "level": "low", "index": 46, "taskCost": 0.56, "outputTokens": 24600, "taskMinutes": 2.7, "tps": 153 }
+  ],
+  "speed": { "tps": 167, "ttfa": 132.9 },
+  "discounts": { "cacheRead": 0.05, "batch": 0.5 },
+  "caps": { "tools": true, "structured": true, "computerUse": true },
+  "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
+}

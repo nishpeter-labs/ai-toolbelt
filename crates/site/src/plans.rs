@@ -249,7 +249,7 @@ pub fn view(s: &Find) -> Html {
                                                     @match offers(&a.features, f) {
                                                         Some(true) => {
                                                             span.plan-yes {
-                                                                (icon_labelled(Icon::Check, 15, "Yes,"))
+                                                                (icon(Icon::Check, 15))
                                                                 " Yes"
                                                             }
                                                         },

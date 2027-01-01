@@ -187,7 +187,7 @@ pub fn page() -> Page {
         ("Local models", "/local/models"),
         ("Hardware", "/local/hardware"),
         ("Setup guides", "/local/setup"),
-        ("Local vs cloud", "/local/cost"),
+        ("Images, video and voice", crate::make::PATH),
     ];
     let body = html! {
         div.start {

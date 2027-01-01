@@ -4,6 +4,7 @@
   "lab": "Anthropic",
   "kind": "General",
   "released": "2026-11-09",
+  "verified": "2026-12-31",
   "role": "Demanding reasoning",
   "summary": "Hard reasoning and long-horizon agents.",
   "caution": "Costs the most per benchmark task in this guide. In the Claude app, Pro plans pay extra for it, and Max and Ultra can spend up to half their weekly limit on it.",

@@ -4,6 +4,7 @@
   "lab": "Google",
   "kind": "General",
   "released": "2026-11-18",
+  "verified": "2026-12-31",
   "role": "Multimodal knowledge work",
   "summary": "Complex coding, analytical reasoning and mixed-media workflows.",
   "caution": "High effort scores 57 for $4.39 a task. The next setting up scores 59 for $7.52, so try High first. From 12 January 2027, saving a prompt to the cache costs 1.25× the input price. Reading it back stays 95% off.",
@@ -19,7 +20,7 @@
   "modalities": "Text, image, audio, video → text",
   "access": "Google’s Gemini API. Also in the Gemini app, where limits depend on your plan.",
   "tasks": ["Coding", "Research", "Documents", "Multimodal"],
-  "sources": ["G1", "G2", "G4", "B2", "B7", "G10", "B11"],
+  "sources": ["G1", "G2", "G4", "B2", "B7", "G10", "OR_GOOGLE", "B11"],
   "priceSource": "G1",
   "longContext": null,
   "efforts": [

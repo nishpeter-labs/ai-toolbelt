@@ -4,9 +4,10 @@
   "lab": "Moonshot AI",
   "kind": "General",
   "released": "2026-10-24",
+  "verified": "2026-12-31",
   "role": "Strongest open weights",
   "summary": "Moonshot’s 2.78T-parameter open-weights MoE (104B active) for coding, agents and long documents, with a 1M-token window.",
-  "caution": "It’s slow: about 33 minutes a benchmark task. It has the best score of any model with open weights, but it’s far too big for a home computer.",
+  "caution": "It’s slow: about 38 minutes a benchmark task. It has the best score of any model with open weights, but it’s far too big for a home computer.",
   "prices": [
     { "from": "2026-11-29", "input": 2, "output": 10, "cached": 0.2, "batchOut": 6 }
   ],
