@@ -27,11 +27,11 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.11",
-    "@playwright/test": "^1.65.1",
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "binaryen": "^132.0.0",
-    "lucide-static": "1.94.0"
+    "binaryen": "^134.0.0",
+    "lucide-static": "1.96.0"
   },
   "engines": {
     "node": "26.x"
