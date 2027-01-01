@@ -30,6 +30,9 @@
   "B2": { "title": "Artificial Analysis · Google endpoints", "url": "https://artificialanalysis.ai/providers/google", "covers": "Independent measurement" },
   "X1": { "title": "xAI · Grok 4.7 model page", "url": "https://docs.x.ai/developers/models/grok-4.7", "covers": "Official documentation" },
   "X2": { "title": "Artificial Analysis · Grok 4.7", "url": "https://artificialanalysis.ai/models/grok-4-7", "covers": "Independent benchmark" },
+  "X5": { "title": "SpaceXSI (xAI) · Introducing Grok 5", "url": "https://spacexsi.com/news/grok-5", "covers": "Official announcement, 31 Dec 2026; closed beta, list price and beta discount" },
+  "X6": { "title": "SpaceXSI Docs · Grok 5 beta", "url": "https://docs.grok.com/developers/grok-5-beta", "covers": "Official documentation; access, prices, context and output limits" },
+  "X7": { "title": "Artificial Analysis · Grok 5", "url": "https://artificialanalysis.ai/models/grok-5", "covers": "Independent benchmark" },
   "G7": { "title": "Google · Gemini 4 Carbon model page (token limits)", "url": "https://aistudio.google.com/docs/models/gemini-4-carbon", "covers": "Official documentation" },
   "GT1": {
     "title": "Google · Introducing Gemini Titanium",

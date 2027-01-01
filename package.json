@@ -19,7 +19,7 @@
     "starter": "cd docs/starter && cmp ../../rust-toolchain.toml rust-toolchain.toml && cargo fmt --all --check && cargo clippy --workspace --all-targets --quiet -- -D warnings && cargo test --quiet --workspace && cargo run --quiet -p generate",
     "test": "playwright test",
     "test:smoke": "playwright test --config=playwright.smoke.config.ts --workers=2",
-    "check": "npm run lint && npm run build && npm run budget && cargo test --quiet --workspace && npm run starter && npm test"
+    "check": "export TEST_PRICE_CHANGE=2099-01-01 && npm run lint && npm run build && npm run budget && cargo test --quiet --workspace && npm run starter && npm test"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.5",

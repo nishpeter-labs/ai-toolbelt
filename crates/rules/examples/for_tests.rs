@@ -113,10 +113,14 @@ fn main() {
     out.push(format!(
         "\"priceSteps\":{}",
         list(steps().into_iter().map(|s| format!(
-            "{{\"model\":{},\"name\":{},\"from\":{}}}",
+            "{{\"model\":{},\"name\":{},\"page\":{},\"from\":{},\"tier\":{},\"input\":[{},{}]}}",
             text(&s.model.id),
             text(&s.model.name),
-            text(&s.from)
+            text(&format!("/models/{}", rules::models::slug(&s.model.name))),
+            text(&s.from),
+            s.tier.map_or("null".into(), text),
+            text(&rules::words::rate(s.before[0])),
+            text(&rules::words::rate(s.after[0]))
         )))
     ));
     // What reading 75,000 words and writing 7,500 costs today, for every model you can call.

@@ -3,7 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * Tests run against the real production build (dist/) served by `npm run preview` (crates/tasks), which
  * mirrors Vercel's routing and headers, so CSP, clean URLs and 404s are tested too.
- * Run `npm run build` first; `npm run check` does build + budgets + tests in one go.
+ * Build with `TEST_PRICE_CHANGE=2099-01-01 npm run build` first, so a price change is always still to come;
+ * `npm run check` does that, the budgets and the tests in one go.
  */
 const PORT = 4174;
 
