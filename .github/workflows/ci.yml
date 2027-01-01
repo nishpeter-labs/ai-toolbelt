@@ -54,6 +54,8 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           rust: site
+      # A price change far ahead, for the browser tests only (crates/facts/build.rs). Vercel's builds don't set it.
+      - run: echo "TEST_PRICE_CHANGE=2099-01-01" >> "$GITHUB_ENV"
       - run: npm run build
       - run: npm run budget
 

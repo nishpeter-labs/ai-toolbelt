@@ -111,6 +111,34 @@ struct Chips {
     sources: BTreeMap<String, LocalSource>,
 }
 
+/// The browser tests build with `TEST_PRICE_CHANGE` set to a day, which gives the first general model with prices a
+/// second price from then, doubled. A price still to come can then be tested whatever the calendar says. Visitors'
+/// builds never set it, and the data is checked before it's added.
+fn ahead_for_tests(models: &mut [Model]) {
+    println!("cargo::rerun-if-env-changed=TEST_PRICE_CHANGE");
+    let Ok(day) = env::var("TEST_PRICE_CHANGE") else { return };
+    let m = models
+        .iter_mut()
+        .find(|m| {
+            m.kind == shapes::ModelKind::General && m.retired.is_none() && m.prices.is_some_and(|p| !p.is_empty())
+        })
+        .expect("TEST_PRICE_CHANGE needs a general model with prices");
+    let prices = m.prices.unwrap().0;
+    let last = prices[prices.len() - 1];
+    assert!(
+        *last.from < *day,
+        "TEST_PRICE_CHANGE must be after every price in data/models"
+    );
+    let doubled = shapes::Price {
+        from: Text(day.leak()),
+        input: last.input * 2.0,
+        output: last.output * 2.0,
+        cached: last.cached.map(|c| c * 2.0),
+        batch_out: last.batch_out.map(|b| b * 2.0),
+    };
+    m.prices = Some(List([prices, &[doubled]].concat().leak()));
+}
+
 fn main() {
     let root = Path::new(&env::var("CARGO_MANIFEST_DIR").unwrap()).join("../../data");
     println!("cargo::rerun-if-changed={}", root.display());
@@ -127,7 +155,7 @@ fn main() {
     let agents: Vec<Agent> = f.folder("agents", |a: &Agent| a.id.to_string());
     let guides: Vec<AgentGuide> = f.folder("guides", |g: &AgentGuide| g.agent.to_string());
     let media: Vec<Media> = f.folder("media", |m: &Media| m.id.to_string());
-    let models: Vec<Model> = f.folder("models", |m: &Model| slug(&m.name));
+    let mut models: Vec<Model> = f.folder("models", |m: &Model| slug(&m.name));
     let local: Vec<LocalModel> = f.folder("local/models", |m: &LocalModel| m.id.to_string());
     let hardware: Vec<Hardware> = f.folder("local/hardware", |h: &Hardware| h.id.to_string());
     let jobs: Vec<Job> = f.list("jobs.json");
@@ -337,6 +365,7 @@ fn main() {
     f.write_list("AGENTS", "Agent", &agents);
     f.write_list("GUIDES", "AgentGuide", &guides);
     f.write_list("MEDIA", "Media", &media);
+    ahead_for_tests(&mut models);
     f.write_list("MODELS", "Model", &models);
     f.write_list("LOCAL_MODELS", "LocalModel", &local);
     let text = |s: String| Text(s.leak());

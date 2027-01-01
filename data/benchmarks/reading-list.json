@@ -336,6 +336,27 @@
   },
   {
     "area": "API models & apps",
+    "title": "SpaceXSI (xAI) · Introducing Grok 5",
+    "url": "https://spacexsi.com/news/grok-5",
+    "type": "Official announcement",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "SpaceXSI Docs · Grok 5 beta",
+    "url": "https://docs.grok.com/developers/grok-5-beta",
+    "type": "Official documentation",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
+    "title": "Artificial Analysis · Grok 5",
+    "url": "https://artificialanalysis.ai/models/grok-5",
+    "type": "Independent benchmark",
+    "checked": "2026-12-31"
+  },
+  {
+    "area": "API models & apps",
     "title": "xAI · Grok 4.7 model page",
     "url": "https://docs.x.ai/developers/models/grok-4.7",
     "type": "Official documentation",

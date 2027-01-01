@@ -279,7 +279,8 @@ pub fn rating(m: &Model) -> &'static str {
 /// Scored, priced general models, newest first.
 fn ready() -> Vec<&'static Model> {
     let mut all: Vec<&'static Model> = active()
-        .filter(|m| m.kind == ModelKind::General && eff_at(m, "").is_some() && sample_cost(m, crate::today()).is_some())
+        .filter(|m| m.kind == ModelKind::General && !m.restricted)
+        .filter(|m| eff_at(m, "").is_some() && sample_cost(m, crate::today()).is_some())
         .collect();
     crate::sort(&mut all, |a, b| b.released.map(|d| d.0).cmp(&a.released.map(|d| d.0)));
     all

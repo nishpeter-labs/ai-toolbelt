@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { ACTIVE_MODELS, LAST_FULL_REVIEW, MODELS, dateLabel } from './facts';
+import { RULES } from './rules';
 
 /** Facts that change on a date: retirements, scheduled prices and the dates printed beside them. */
 const ARGON = '/models/gemini-4-argon';
@@ -58,15 +59,17 @@ test.describe('retired models', () => {
 });
 
 test('a scheduled price applies on its day', async ({ page }) => {
+  const step = RULES.priceSteps.find((s) => s.from > RULES.today && !s.tier)!;
   const rate = page.locator('.fact-rates .stat-box').first().locator('dd');
-  await page.clock.setFixedTime(new Date('2026-12-31T12:00:00'));
-  await page.goto('/models/gemini-3-8-flash');
+  const eve = new Date(Date.parse(`${step.from}T12:00:00`) - 864e5);
+  await page.clock.setFixedTime(eve);
+  await page.goto(step.page);
   await expect(page.locator('html[data-ready]')).toBeAttached();
-  await expect(rate).toHaveText('$0.75');
-  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00'));
-  await page.goto('/models/gemini-3-8-flash');
+  await expect(rate).toHaveText(step.input[0]);
+  await page.clock.setFixedTime(new Date(`${step.from}T12:00:00`));
+  await page.goto(step.page);
   await expect(page.locator('html[data-ready]')).toBeAttached();
-  await expect(rate).toHaveText('$1.50');
+  await expect(rate).toHaveText(step.input[1]);
 });
 
 test('the directory shows when prices were reviewed, not today’s date, and warns once that is long ago', async ({

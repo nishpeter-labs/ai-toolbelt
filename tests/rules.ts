@@ -23,7 +23,16 @@ export const RULES: {
   upgrade: [string, string] | null;
   /** Home's score chart, lowest first. */
   scored: { id: string; name: string; score: number }[];
-  priceSteps: { model: string; name: string; from: string }[];
+  /** Sorted by day. The test build adds one far ahead (TEST_PRICE_CHANGE), so one is always still to come. */
+  priceSteps: {
+    model: string;
+    name: string;
+    page: string;
+    from: string;
+    tier: string | null;
+    /** The input rate before and after, as a model's page writes it. */
+    input: [string, string];
+  }[];
   /** What 100K tokens in and 10K out cost today. */
   sampleCost: Record<string, number>;
   retired: string[];

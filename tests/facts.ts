@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { RULES } from './rules';
 
 /** The facts in data/, read as they are, so tests know what the pages should show without the site's code. */
 const read = (file: string) => JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8'));
@@ -10,9 +11,8 @@ export const DATES: Fact = read('dates.json');
 export const CHECKED: string = DATES.updated;
 export const LAST_FULL_REVIEW: string = DATES.fullReview;
 export const SCORE_VERSION: string = DATES.scoreVersion;
-const today = new Date().toISOString().slice(0, 10);
-/** The day the site counts from: today, or the data's own date when that's later. */
-export const ANCHOR = today < CHECKED ? CHECKED : today;
+/** The day the site was built for, not today's date, so a test doesn't change its answer at midnight. */
+export const ANCHOR = RULES.today;
 
 export const MODELS: Fact[] = folder('models');
 export const MODELS_BY_ID = new Map(MODELS.map((m) => [m.id as string, m]));

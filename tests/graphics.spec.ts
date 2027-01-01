@@ -310,14 +310,24 @@ test('sources open by website and each address can be copied', async ({ page }) 
 });
 
 test('the price timeline shows past and coming changes from the catalogue', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-16T12:00:00Z'));
   await page.goto('/changelog');
   await page.waitForSelector('html[data-ready]');
   const rows = page.locator('.price-steps li');
-  await expect(rows).toHaveCount(RULES.priceSteps.filter((s) => s.from > '2026-10-17').length); // Past changes stay for 60 days.
-  await expect(rows.filter({ hasText: 'Gemini 4 Carbon' })).not.toHaveClass(/is-ahead/);
-  await expect(rows.filter({ hasText: 'Gemini 3.8 Flash' })).toHaveClass(/is-ahead/);
-  await expect(rows.filter({ hasText: 'Gemini 3.8 Flash' })).toContainText(/\$0\.75 \/ \$3\.75.+\$1\.50 \/ \$7\.50/);
+  // Past changes stay for 60 days; every change still to come is listed.
+  const gone = new Date(Date.parse(`${RULES.today}T00:00:00Z`) - 60 * 864e5).toISOString().slice(0, 10);
+  const shown = RULES.priceSteps.filter((s) => s.from > gone);
+  await expect(rows).toHaveCount(shown.length);
+  expect(shown.some((s) => s.from > RULES.today)).toBe(true);
+  for (const [i, s] of shown.entries()) {
+    const row = rows.nth(i);
+    await expect(row).toContainText(s.name);
+    if (s.from > RULES.today) await expect(row).toHaveClass(/is-ahead/);
+    else await expect(row).not.toHaveClass(/is-ahead/);
+  }
+  // The test build's change doubles the price, and the timeline says so.
+  const last = shown.at(-1)!;
+  await expect(rows.last()).toContainText('Doubles on');
+  await expect(rows.last()).toContainText(last.name);
 });
 
 test('each numbered pick keeps its own name beside it, even where picks coincide', async ({ page }) => {
